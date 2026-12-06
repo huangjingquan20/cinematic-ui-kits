@@ -11,7 +11,7 @@ export interface AccordionFaqProps {
   title?: string;
   subtitle?: string;
   items?: FaqEntry[];
-  defaultOpenIndex?: number;
+  defaultOpenIndex?: number | null;
   className?: string;
 }
 
@@ -112,6 +112,7 @@ const STYLES = `
   gap: 12px;
   text-align: left;
   cursor: pointer;
+  transition: color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-acc-trigger:hover {
   color: var(--k09-accent, #8c1d2c);
@@ -150,8 +151,8 @@ const STYLES = `
   top: 50%;
   background-color: var(--k09-accent, #8c1d2c);
   transform: translate(-50%, -50%);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.28s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-acc-sign::before {
   width: 12px;
@@ -168,7 +169,7 @@ const STYLES = `
 .k09-acc-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.32s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-acc-item[data-open='true'] .k09-acc-panel {
   grid-template-rows: 1fr;
@@ -191,8 +192,10 @@ const STYLES = `
   outline-offset: -2px;
 }
 @container (max-width: 400px) {
-  .k09-acc-root { padding: 13px 12px 10px; }
   .k09-acc-answer { margin-left: 8px; }
+}
+@media (max-width: 440px) {
+  .k09-acc-root { padding: 13px 12px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k09-acc-root,
@@ -218,9 +221,11 @@ export function AccordionFaq({
 }: AccordionFaqProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;
-  const [openIdx, setOpenIdx] = useState<number>(
-    defaultOpenIndex >= 0 && defaultOpenIndex < safeItems.length ? defaultOpenIndex : -1
-  );
+  const [openIdx, setOpenIdx] = useState<number>(() => {
+    if (defaultOpenIndex === null || !Number.isFinite(defaultOpenIndex)) return -1;
+    const normalized = Math.trunc(defaultOpenIndex);
+    return normalized >= 0 && normalized < safeItems.length ? normalized : -1;
+  });
 
   return (
     <div className={className ? `k09-acc-root ${className}` : 'k09-acc-root'}>

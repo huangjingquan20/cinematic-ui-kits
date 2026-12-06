@@ -120,7 +120,7 @@ const STYLES = `
   gap: 4px;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-tab-btn:hover {
   color: var(--k09-text, #1c1714);
@@ -141,12 +141,12 @@ const STYLES = `
   height: 2px;
   background-color: var(--k09-accent, #8c1d2c);
   pointer-events: none;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.32s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    width 0.32s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-tab-panel {
   padding-top: 14px;
-  animation: k09-tab-reveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: k09-tab-reveal 0.28s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-tab-panel[hidden] {
   display: none;
@@ -212,7 +212,6 @@ const STYLES = `
   outline-offset: -2px;
 }
 @container (max-width: 410px) {
-  .k09-tab-root { padding: 13px 12px; }
   .k09-tab-idx { display: none; }
   .k09-tab-btn { font-size: 12px; padding: 9px 2px; }
   .k09-tab-spread { grid-template-columns: 1fr; gap: 10px; }
@@ -220,6 +219,9 @@ const STYLES = `
     border-left: 2px solid var(--k09-accent, #8c1d2c);
     padding-left: 10px;
   }
+}
+@media (max-width: 440px) {
+  .k09-tab-root { padding: 13px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k09-tab-root,
@@ -257,7 +259,9 @@ export function InteractiveTabs({
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rafRef = useRef(0);
 
-  const clampedIdx = Math.min(activeIdx, safeTabs.length - 1);
+  const clampedIdx = Number.isFinite(activeIdx)
+    ? Math.min(Math.max(0, Math.trunc(activeIdx)), safeTabs.length - 1)
+    : 0;
 
   const measureBar = useCallback(() => {
     const btn = btnRefs.current[clampedIdx];

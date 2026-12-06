@@ -86,6 +86,8 @@ const STYLES = `
   padding: 3px 9px;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-feat-angle[aria-pressed='true'] {
   background-color: var(--k10-plinth, #f8f5ef);
@@ -110,6 +112,7 @@ const STYLES = `
   inset: 0;
   pointer-events: none;
   background: radial-gradient(ellipse 74% 68% at var(--k10-feat-sx, 50%) 12%, rgba(255, 251, 240, 0.72), transparent 72%);
+  transition: background 0.35s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-feat-svg {
   position: relative;
@@ -119,7 +122,7 @@ const STYLES = `
   display: block;
 }
 .k10-feat-beam {
-  transition: transform 0.4s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transition: transform 0.4s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)), opacity 0.3s;
   transform-origin: 150px 0px;
 }
 .k10-feat-root[data-angle='30'] .k10-feat-beam {
@@ -129,7 +132,7 @@ const STYLES = `
   transform: skewX(-18deg) translateX(16px);
 }
 .k10-feat-cast {
-  transition: transform 0.4s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transition: transform 0.4s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-feat-root[data-angle='30'] .k10-feat-cast {
   transform: translateX(14px) scaleX(1.15);
@@ -191,8 +194,10 @@ const STYLES = `
   outline-offset: 2px;
 }
 @container (max-width: 380px) {
-  .k10-feat-root { padding: 12px; }
   .k10-feat-svg { height: 156px; }
+}
+@media (max-width: 440px) {
+  .k10-feat-root { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k10-feat-root,
@@ -218,8 +223,10 @@ export function FeatureCard({
   className,
 }: FeatureCardProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const [angle, setAngle] = useState<SkylightAngle>(defaultAngle);
-  const [sx, setSx] = useState(50);
+  const initialOpt =
+    ANGLE_OPTIONS.find((opt) => opt.angle === defaultAngle) ?? ANGLE_OPTIONS[1]!;
+  const [angle, setAngle] = useState<SkylightAngle>(initialOpt.angle);
+  const [sx, setSx] = useState<number>(() => initialOpt.sx);
 
   const beamId = `${uid}-beam`;
   const vesselId = `${uid}-vessel`;

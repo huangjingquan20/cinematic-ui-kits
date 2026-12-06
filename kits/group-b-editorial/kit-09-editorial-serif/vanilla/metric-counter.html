@@ -132,11 +132,12 @@
       stroke-linecap: butt;
       stroke-dasharray: 120;
       stroke-dashoffset: 120;
-      transition: stroke-dashoffset 0.9s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
+      transition: none;
     }
 
     .k09-met-root[data-drawn='true'] .k09-met-ribbon {
       stroke-dashoffset: var(--k09-met-offset, 12);
+      transition: stroke-dashoffset 0.9s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
     }
 
     .k09-met-desc {
@@ -152,9 +153,6 @@
     }
 
     @container (max-width: 400px) {
-      .k09-met-root {
-        padding: 13px 12px;
-      }
       .k09-met-grid {
         grid-template-columns: 1fr;
       }
@@ -169,6 +167,12 @@
       .k09-met-col:last-child {
         padding-bottom: 2px;
         border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .k09-met-root {
+        padding: 13px 12px;
       }
     }
 

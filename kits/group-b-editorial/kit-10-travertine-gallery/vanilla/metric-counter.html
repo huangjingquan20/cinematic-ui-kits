@@ -61,6 +61,8 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: border-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
     }
 
     .k10-met-replay:hover {
@@ -147,11 +149,12 @@
       stroke-linecap: round;
       stroke-dasharray: 64;
       stroke-dashoffset: 64;
-      transition: stroke-dashoffset 0.92s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+      transition: none;
     }
 
     .k10-met-root[data-drawn='true'] .k10-met-pillar {
       stroke-dashoffset: var(--k10-met-offset, 8);
+      transition: stroke-dashoffset 0.92s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
     }
 
     .k10-met-root :focus-visible {
@@ -160,9 +163,12 @@
     }
 
     @container (max-width: 430px) {
-      .k10-met-root { padding: 12px; }
       .k10-met-steles { grid-template-columns: 1fr; }
       .k10-met-colsvg { height: 54px; }
+    }
+
+    @media (max-width: 440px) {
+      .k10-met-root { padding: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

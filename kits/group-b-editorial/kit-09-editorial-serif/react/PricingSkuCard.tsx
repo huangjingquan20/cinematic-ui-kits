@@ -64,7 +64,13 @@ const DEFAULT_VARIANTS: PricingVariant[] = [
 ];
 
 function formatRmb(amount: number): string {
-  return `¥${amount.toLocaleString('en-US')}`;
+  const safe = Number.isFinite(amount) ? amount : 0;
+  return `¥${safe.toLocaleString('en-US')}`;
+}
+
+function clampIndex(raw: number, len: number, fallback: number): number {
+  if (!Number.isFinite(raw)) return Math.min(Math.max(0, fallback), len - 1);
+  return Math.min(Math.max(0, Math.trunc(raw)), len - 1);
 }
 
 const STYLES = `
@@ -139,8 +145,8 @@ const STYLES = `
   gap: 10px;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-left-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-left-color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-sku-tier:hover,
 .k09-sku-tier[aria-pressed='true'] {
@@ -231,6 +237,9 @@ const STYLES = `
   font-family: var(--k09-font-serif, 'Georgia', 'Songti SC', serif);
   font-size: 12px;
   cursor: pointer;
+  transition: border-color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-sku-variant[aria-pressed='true'] {
   border-color: var(--k09-accent, #8c1d2c);
@@ -286,9 +295,14 @@ const STYLES = `
   letter-spacing: 0.06em;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.16s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-sku-cta:hover {
   background-color: var(--k09-accent-deep, #6b1320);
+}
+.k09-sku-cta:active {
+  transform: translateY(1px);
 }
 .k09-sku-cta[data-confirmed='true'] {
   background-color: var(--k09-text, #1c1714);
@@ -299,10 +313,12 @@ const STYLES = `
   outline-offset: 2px;
 }
 @container (max-width: 400px) {
-  .k09-sku-root { padding: 13px 12px; }
   .k09-sku-tier { padding: 8px 6px 8px 8px; }
   .k09-sku-tierdesc { padding-left: 0; }
   .k09-sku-cta { width: 100%; }
+}
+@media (max-width: 440px) {
+  .k09-sku-root { padding: 13px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k09-sku-root,
@@ -332,17 +348,17 @@ export function PricingSkuCard({
   const safeTiers = tiers.length > 0 ? tiers : DEFAULT_TIERS;
   const safeVariants = variants.length > 0 ? variants : DEFAULT_VARIANTS;
 
-  const [tierIdx, setTierIdx] = useState(
-    Math.min(Math.max(0, defaultTierIndex), safeTiers.length - 1)
+  const [tierIdx, setTierIdx] = useState(() =>
+    clampIndex(defaultTierIndex, safeTiers.length, 1)
   );
-  const [varIdx, setVarIdx] = useState(
-    Math.min(Math.max(0, defaultVariantIndex), safeVariants.length - 1)
+  const [varIdx, setVarIdx] = useState(() =>
+    clampIndex(defaultVariantIndex, safeVariants.length, 0)
   );
   const [confirmed, setConfirmed] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const clampedTier = Math.min(tierIdx, safeTiers.length - 1);
-  const clampedVar = Math.min(varIdx, safeVariants.length - 1);
+  const clampedTier = clampIndex(tierIdx, safeTiers.length, 0);
+  const clampedVar = clampIndex(varIdx, safeVariants.length, 0);
   const activeTier = safeTiers[clampedTier] ?? safeTiers[0]!;
   const activeVariant = safeVariants[clampedVar] ?? safeVariants[0]!;
   const total = activeTier.basePrice + activeVariant.deltaPrice;

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 
 export interface CompareSliderProps {
@@ -11,6 +11,9 @@ export interface CompareSliderProps {
 }
 
 const PRESETS = [20, 50, 80] as const;
+
+const clampPos = (v: number, fallback: number): number =>
+  Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : fallback;
 
 const STYLES = `
 .k09-cmp-root {
@@ -65,6 +68,9 @@ const STYLES = `
   padding: 3px 7px;
   border-radius: 1px;
   cursor: pointer;
+  transition: background-color 0.2s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.2s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.2s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-cmp-preset[aria-pressed='true'] {
   background-color: var(--k09-accent, #8c1d2c);
@@ -148,8 +154,8 @@ const STYLES = `
   cursor: ew-resize;
   z-index: 6;
   padding: 0;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.16s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 0.2s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-cmp-knob:hover {
   background-color: #fffdf9;
@@ -197,16 +203,32 @@ export function CompareSlider({
   className,
 }: CompareSliderProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const [pos, setPos] = useState(() => Math.max(0, Math.min(100, Math.round(defaultPosition))));
+  const [pos, setPos] = useState(() => clampPos(defaultPosition, 52));
   const draggingRef = useRef(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const knobRef = useRef<HTMLButtonElement | null>(null);
+  const winEndRef = useRef<((ev: globalThis.PointerEvent) => void) | null>(null);
 
   const paperId = `${uid}-paper`;
   const velvetId = `${uid}-velvet`;
 
+  const detachWindowListeners = useCallback(() => {
+    if (winEndRef.current) {
+      window.removeEventListener('pointerup', winEndRef.current);
+      window.removeEventListener('pointercancel', winEndRef.current);
+      winEndRef.current = null;
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    return () => {
+      draggingRef.current = false;
+      detachWindowListeners();
+    };
+  }, [detachWindowListeners]);
+
   const applyPos = (next: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(next)));
+    const clamped = clampPos(next, pos);
     setPos(clamped);
     onPositionChange?.(clamped);
   };
@@ -217,9 +239,32 @@ export function CompareSlider({
     applyPos(((clientX - rect.left) / rect.width) * 100);
   };
 
+  const endDrag = useCallback(
+    (pointerId?: number) => {
+      if (!draggingRef.current) return;
+      draggingRef.current = false;
+      detachWindowListeners();
+      if (typeof pointerId === 'number' && stageRef.current) {
+        try {
+          stageRef.current.releasePointerCapture(pointerId);
+        } catch {
+          // Ignore
+        }
+      }
+    },
+    [detachWindowListeners]
+  );
+
   const handlePointerDown = (ev: PointerEvent<HTMLDivElement>) => {
     if (ev.button !== 0 && ev.pointerType === 'mouse') return;
     draggingRef.current = true;
+    detachWindowListeners();
+    const onWinEnd = (winEv: globalThis.PointerEvent) => {
+      endDrag(winEv.pointerId);
+    };
+    winEndRef.current = onWinEnd;
+    window.addEventListener('pointerup', onWinEnd);
+    window.addEventListener('pointercancel', onWinEnd);
     updateFromClientX(ev.clientX);
     try {
       ev.currentTarget.setPointerCapture(ev.pointerId);
@@ -231,17 +276,15 @@ export function CompareSlider({
 
   const handlePointerMove = (ev: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current) return;
+    if (ev.pointerType === 'mouse' && ev.buttons === 0) {
+      endDrag(ev.pointerId);
+      return;
+    }
     updateFromClientX(ev.clientX);
   };
 
   const handlePointerEnd = (ev: PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current) return;
-    draggingRef.current = false;
-    try {
-      ev.currentTarget.releasePointerCapture(ev.pointerId);
-    } catch {
-      // Ignore
-    }
+    endDrag(ev.pointerId);
   };
 
   const handleKeyDown = (ev: KeyboardEvent<HTMLButtonElement>) => {
@@ -452,7 +495,8 @@ export function CompareSlider({
       <div className="k09-cmp-foot">
         <span>拖拽印艺放大镜或使用方向键微调</span>
         <span className="k09-cmp-readout">
-          精印 {pos}% · 校样 {100 - pos}%
+          {leftLabel === '四色精印' ? '精印' : leftLabel} {pos}% ·{' '}
+          {rightLabel === '校样线稿' ? '校样' : rightLabel} {100 - pos}%
         </span>
       </div>
     </div>

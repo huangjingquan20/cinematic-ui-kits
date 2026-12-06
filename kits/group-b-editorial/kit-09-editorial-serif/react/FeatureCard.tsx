@@ -65,9 +65,9 @@ const STYLES = `
   padding: 3px 7px;
   border-radius: 1px;
   cursor: pointer;
-  transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-feat-platebtn[aria-pressed='true'] {
   background-color: var(--k09-accent, #8c1d2c);
@@ -96,7 +96,7 @@ const STYLES = `
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(circle 140px at var(--k09-feat-mx, 50%) var(--k09-feat-my, 45%), rgba(255, 253, 249, 0.72), transparent 72%);
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.28s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-feat-figure:hover .k09-feat-sheen {
   opacity: 1;
@@ -115,8 +115,8 @@ const STYLES = `
   display: block;
 }
 .k09-feat-plate-g {
-  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.34s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.34s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
   transform-origin: center;
 }
 .k09-feat-plate-g[data-visible='false'] {
@@ -189,6 +189,7 @@ const STYLES = `
   font-size: 11.5px;
   padding: 2px 0;
   cursor: pointer;
+  transition: color 0.2s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-feat-notebtn:hover {
   color: var(--k09-accent, #8c1d2c);
@@ -196,7 +197,7 @@ const STYLES = `
 .k09-feat-margin {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.28s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-feat-margin[data-open='true'] {
   grid-template-rows: 1fr;
@@ -219,7 +220,6 @@ const STYLES = `
   outline-offset: 2px;
 }
 @container (max-width: 420px) {
-  .k09-feat-root { padding: 12px; }
   .k09-feat-spread { grid-template-columns: 1fr; gap: 12px; }
   .k09-feat-copy {
     border-left: 0;
@@ -228,6 +228,9 @@ const STYLES = `
     padding-top: 12px;
   }
   .k09-feat-crop { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 440px) {
+  .k09-feat-root { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k09-feat-root,

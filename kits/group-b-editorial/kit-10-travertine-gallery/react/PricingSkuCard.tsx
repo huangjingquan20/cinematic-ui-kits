@@ -98,7 +98,13 @@ const DEFAULT_VARIANTS: StoneFinishVariant[] = [
 ];
 
 function formatRmb(amount: number): string {
-  return `¥${amount.toLocaleString('en-US')}`;
+  const safe = Number.isFinite(amount) ? amount : 0;
+  return `¥${safe.toLocaleString('en-US')}`;
+}
+
+function clampIndex(raw: number, len: number, fallback: number): number {
+  if (!Number.isFinite(raw)) return Math.min(Math.max(0, fallback), len - 1);
+  return Math.min(Math.max(0, Math.trunc(raw)), len - 1);
 }
 
 const STYLES = `
@@ -175,6 +181,9 @@ const STYLES = `
   gap: 5px;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: border-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    box-shadow 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-sku-card:hover {
   border-color: var(--k10-accent, #7c634b);
@@ -246,6 +255,9 @@ const STYLES = `
   font-family: inherit;
   font-size: 11.5px;
   cursor: pointer;
+  transition: border-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    background-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-sku-var[aria-pressed='true'] {
   border-color: var(--k10-accent, #7c634b);
@@ -339,9 +351,14 @@ const STYLES = `
   cursor: pointer;
   white-space: nowrap;
   box-shadow: 0 5px 14px rgba(94, 73, 54, 0.22);
+  transition: background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    transform 0.16s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-sku-cta:hover {
   background-color: var(--k10-accent-deep, #5e4936);
+}
+.k10-sku-cta:active {
+  transform: translateY(1px);
 }
 .k10-sku-cta[data-confirmed='true'] {
   background-color: var(--k10-text, #262320);
@@ -352,10 +369,12 @@ const STYLES = `
   outline-offset: 2px;
 }
 @container (max-width: 410px) {
-  .k10-sku-root { padding: 12px; }
   .k10-sku-grid { grid-template-columns: 1fr; }
   .k10-sku-matrix { grid-template-columns: 1fr; }
   .k10-sku-cta { width: 100%; }
+}
+@media (max-width: 440px) {
+  .k10-sku-root { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k10-sku-root,
@@ -385,17 +404,17 @@ export function PricingSkuCard({
   const safeTiers = tiers.length > 0 ? tiers : DEFAULT_TIERS;
   const safeVariants = variants.length > 0 ? variants : DEFAULT_VARIANTS;
 
-  const [tierIdx, setTierIdx] = useState(
-    Math.min(Math.max(0, defaultTierIndex), safeTiers.length - 1)
+  const [tierIdx, setTierIdx] = useState(() =>
+    clampIndex(defaultTierIndex, safeTiers.length, 1)
   );
-  const [varIdx, setVarIdx] = useState(
-    Math.min(Math.max(0, defaultVariantIndex), safeVariants.length - 1)
+  const [varIdx, setVarIdx] = useState(() =>
+    clampIndex(defaultVariantIndex, safeVariants.length, 0)
   );
   const [confirmed, setConfirmed] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const clampedTier = Math.min(tierIdx, safeTiers.length - 1);
-  const clampedVar = Math.min(varIdx, safeVariants.length - 1);
+  const clampedTier = clampIndex(tierIdx, safeTiers.length, 0);
+  const clampedVar = clampIndex(varIdx, safeVariants.length, 0);
   const activeTier = safeTiers[clampedTier] ?? safeTiers[0]!;
   const activeVariant = safeVariants[clampedVar] ?? safeVariants[0]!;
   const total = activeTier.basePrice + activeVariant.deltaPrice;

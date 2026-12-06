@@ -35,6 +35,10 @@
       box-sizing: border-box;
     }
 
+    .k10-fbk-main {
+      display: block;
+    }
+
     .k10-fbk-head {
       display: flex;
       align-items: baseline;
@@ -126,6 +130,9 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: background-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        border-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
     }
 
     .k10-fbk-btn:hover {
@@ -194,7 +201,7 @@
     }
 
     .k10-fbk-root[data-open='true'] .k10-fbk-drawer {
-      clip-path: inset(0 0 0 0%);
+      clip-path: inset(0 0 0 -40px);
       opacity: 1;
       pointer-events: auto;
       visibility: visible;
@@ -397,28 +404,30 @@
     }
   </style>
 
-  <div class="k10-fbk-head">
-    <h3 class="k10-fbk-title">展厅导览与播报台</h3>
-    <span class="k10-fbk-tag">GALLERY DESK · G1</span>
-  </div>
+  <div class="k10-fbk-main" data-k10-fbk-main>
+    <div class="k10-fbk-head">
+      <h3 class="k10-fbk-title">展厅导览与播报台</h3>
+      <span class="k10-fbk-tag">GALLERY DESK · G1</span>
+    </div>
 
-  <div class="k10-fbk-badges" aria-label="展厅实时状态">
-    <span class="k10-fbk-badge k10-fbk-badge--open">
-      <span class="k10-fbk-dot" aria-hidden="true"></span>主展厅开放
-    </span>
-    <span class="k10-fbk-badge k10-fbk-badge--mono">420 LX</span>
-    <span class="k10-fbk-badge k10-fbk-badge--mono">48% RH</span>
-  </div>
+    <div class="k10-fbk-badges" aria-label="展厅实时状态">
+      <span class="k10-fbk-badge k10-fbk-badge--open">
+        <span class="k10-fbk-dot" aria-hidden="true"></span>主展厅开放
+      </span>
+      <span class="k10-fbk-badge k10-fbk-badge--mono">420 LX</span>
+      <span class="k10-fbk-badge k10-fbk-badge--mono">48% RH</span>
+    </div>
 
-  <div class="k10-fbk-console">
-    <button type="button" class="k10-fbk-btn k10-fbk-btn--primary" data-k10-fbk-open aria-expanded="false">
-      打开策展导览
-    </button>
-    <button type="button" class="k10-fbk-btn" data-k10-fbk-notify>发送展厅播报</button>
-    <button type="button" class="k10-fbk-btn" data-k10-fbk-clear>清除播报</button>
-  </div>
+    <div class="k10-fbk-console">
+      <button type="button" class="k10-fbk-btn k10-fbk-btn--primary" data-k10-fbk-open aria-expanded="false">
+        打开策展导览
+      </button>
+      <button type="button" class="k10-fbk-btn" data-k10-fbk-notify>发送展厅播报</button>
+      <button type="button" class="k10-fbk-btn" data-k10-fbk-clear>清除播报</button>
+    </div>
 
-  <p class="k10-fbk-hint" data-k10-fbk-hint>右侧滑出策展导览抽屉，底部铭牌播报最多叠放 3 条。</p>
+    <p class="k10-fbk-hint" data-k10-fbk-hint>右侧滑出策展导览抽屉，底部铭牌播报最多叠放 3 条。</p>
+  </div>
 
   <div class="k10-fbk-backdrop" data-k10-fbk-backdrop aria-hidden="true"></div>
 
@@ -427,6 +436,7 @@
     role="dialog"
     aria-modal="true"
     aria-hidden="true"
+    tabindex="-1"
     inert
     data-k10-fbk-drawer
   >
@@ -479,6 +489,7 @@
         root.dataset.k10FbkInit = '1';
 
         var uid = nextUid();
+        var mainEl = root.querySelector('[data-k10-fbk-main]');
         var openBtn = root.querySelector('[data-k10-fbk-open]');
         var notifyBtn = root.querySelector('[data-k10-fbk-notify]');
         var clearBtn = root.querySelector('[data-k10-fbk-clear]');
@@ -489,6 +500,8 @@
         var backdrop = root.querySelector('[data-k10-fbk-backdrop]');
         var toastBox = root.querySelector('[data-k10-fbk-toasts]');
         var hintEl = root.querySelector('[data-k10-fbk-hint]');
+        var focusableSelector =
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
         if (drawer && dTitle && openBtn) {
           var drawerId = uid + '-drawer';
@@ -503,21 +516,73 @@
         var msgSeq = 0;
         var activeToasts = [];
 
+        function handleDocKeyDown(ev) {
+          if (!root.isConnected) {
+            document.removeEventListener('keydown', handleDocKeyDown);
+            isOpen = false;
+            return;
+          }
+          if (!isOpen || !drawer) return;
+          var active = document.activeElement;
+          if (active && !root.contains(active) && active.closest && active.closest('[role="dialog"]')) {
+            return;
+          }
+          if (ev.key === 'Escape') {
+            ev.preventDefault();
+            closeDrawer();
+            return;
+          }
+          if (ev.key === 'Tab') {
+            var focusables = Array.prototype.slice.call(drawer.querySelectorAll(focusableSelector));
+            if (focusables.length === 0) {
+              ev.preventDefault();
+              drawer.focus({ preventScroll: true });
+              return;
+            }
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (!drawer.contains(active) || active === drawer) {
+              ev.preventDefault();
+              (ev.shiftKey ? last : first).focus({ preventScroll: true });
+              return;
+            }
+            if (ev.shiftKey && active === first) {
+              ev.preventDefault();
+              last.focus({ preventScroll: true });
+            } else if (!ev.shiftKey && active === last) {
+              ev.preventDefault();
+              first.focus({ preventScroll: true });
+            }
+          }
+        }
+
         function openDrawer() {
-          if (!drawer || !openBtn) return;
+          if (!drawer || !openBtn || isOpen) return;
           isOpen = true;
           drawer.inert = false;
           drawer.setAttribute('aria-hidden', 'false');
           root.dataset.open = 'true';
           openBtn.setAttribute('aria-expanded', 'true');
+          document.addEventListener('keydown', handleDocKeyDown);
           if (closeBtn) {
             closeBtn.focus({ preventScroll: true });
+          } else {
+            drawer.focus({ preventScroll: true });
+          }
+          if (mainEl) {
+            mainEl.inert = true;
+            mainEl.setAttribute('aria-hidden', 'true');
           }
         }
 
         function closeDrawer() {
           if (!drawer || !openBtn) return;
           isOpen = false;
+          document.removeEventListener('keydown', handleDocKeyDown);
+          if (mainEl) {
+            mainEl.inert = false;
+            mainEl.removeAttribute('aria-hidden');
+          }
           openBtn.focus({ preventScroll: true });
           openBtn.setAttribute('aria-expanded', 'false');
           root.dataset.open = 'false';
@@ -590,13 +655,6 @@
 
         if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
         if (backdrop) backdrop.addEventListener('click', closeDrawer);
-
-        root.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape' && isOpen) {
-            ev.preventDefault();
-            closeDrawer();
-          }
-        });
 
         if (notifyBtn) {
           notifyBtn.addEventListener('click', function () {

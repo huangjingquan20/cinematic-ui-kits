@@ -25,6 +25,10 @@
       box-sizing: border-box;
     }
 
+    .k09-fbk-main {
+      display: block;
+    }
+
     .k09-fbk-head {
       display: flex;
       align-items: baseline;
@@ -383,28 +387,30 @@
     }
   </style>
 
-  <div class="k09-fbk-head">
-    <h3 class="k09-fbk-title">编辑部刊务台</h3>
-    <span class="k09-fbk-edition">FOLIO DESK · NO. 09</span>
-  </div>
+  <div class="k09-fbk-main" data-k09-fbk-main>
+    <div class="k09-fbk-head">
+      <h3 class="k09-fbk-title">编辑部刊务台</h3>
+      <span class="k09-fbk-edition">FOLIO DESK · NO. 09</span>
+    </div>
 
-  <div class="k09-fbk-badges" aria-label="刊物状态徽章">
-    <span class="k09-fbk-badge k09-fbk-badge--live">
-      <span class="k09-fbk-dot" aria-hidden="true"></span>校样终审
-    </span>
-    <span class="k09-fbk-badge k09-fbk-badge--mono">EDITION 09/500</span>
-    <span class="k09-fbk-badge">手工锁线</span>
-  </div>
+    <div class="k09-fbk-badges" aria-label="刊物状态徽章">
+      <span class="k09-fbk-badge k09-fbk-badge--live">
+        <span class="k09-fbk-dot" aria-hidden="true"></span>校样终审
+      </span>
+      <span class="k09-fbk-badge k09-fbk-badge--mono">EDITION 09/500</span>
+      <span class="k09-fbk-badge">手工锁线</span>
+    </div>
 
-  <div class="k09-fbk-console">
-    <button type="button" class="k09-fbk-btn k09-fbk-btn--primary" data-k09-fbk-open aria-expanded="false">
-      展开剪报夹
-    </button>
-    <button type="button" class="k09-fbk-btn" data-k09-fbk-notify>推送刊务通知</button>
-    <button type="button" class="k09-fbk-btn" data-k09-fbk-clear>清空通知</button>
-  </div>
+    <div class="k09-fbk-console">
+      <button type="button" class="k09-fbk-btn k09-fbk-btn--primary" data-k09-fbk-open aria-expanded="false">
+        展开剪报夹
+      </button>
+      <button type="button" class="k09-fbk-btn" data-k09-fbk-notify>推送刊务通知</button>
+      <button type="button" class="k09-fbk-btn" data-k09-fbk-clear>清空通知</button>
+    </div>
 
-  <p class="k09-fbk-note" data-k09-fbk-note>提示：点击左侧剪报夹或触发单行刊务通知（最多叠放 3 条）。</p>
+    <p class="k09-fbk-note" data-k09-fbk-note>提示：点击左侧剪报夹或触发单行刊务通知（最多叠放 3 条）。</p>
+  </div>
 
   <div class="k09-fbk-backdrop" data-k09-fbk-backdrop aria-hidden="true"></div>
 
@@ -413,6 +419,7 @@
     role="dialog"
     aria-modal="true"
     aria-hidden="true"
+    tabindex="-1"
     inert
     data-k09-fbk-drawer
   >
@@ -465,6 +472,7 @@
         root.dataset.k09FbkInit = '1';
 
         var uid = nextUid();
+        var mainEl = root.querySelector('[data-k09-fbk-main]');
         var openBtn = root.querySelector('[data-k09-fbk-open]');
         var notifyBtn = root.querySelector('[data-k09-fbk-notify]');
         var clearBtn = root.querySelector('[data-k09-fbk-clear]');
@@ -475,6 +483,8 @@
         var backdrop = root.querySelector('[data-k09-fbk-backdrop]');
         var toastBox = root.querySelector('[data-k09-fbk-toasts]');
         var noteEl = root.querySelector('[data-k09-fbk-note]');
+        var focusableSelector =
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
         if (drawer && dTitle && openBtn) {
           var drawerId = uid + '-drawer';
@@ -489,21 +499,73 @@
         var msgSeq = 0;
         var activeToasts = [];
 
+        function handleDocKeyDown(ev) {
+          if (!root.isConnected) {
+            document.removeEventListener('keydown', handleDocKeyDown);
+            isOpen = false;
+            return;
+          }
+          if (!isOpen || !drawer) return;
+          var active = document.activeElement;
+          if (active && !root.contains(active) && active.closest && active.closest('[role="dialog"]')) {
+            return;
+          }
+          if (ev.key === 'Escape') {
+            ev.preventDefault();
+            closeDrawer();
+            return;
+          }
+          if (ev.key === 'Tab') {
+            var focusables = Array.prototype.slice.call(drawer.querySelectorAll(focusableSelector));
+            if (focusables.length === 0) {
+              ev.preventDefault();
+              drawer.focus({ preventScroll: true });
+              return;
+            }
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (!drawer.contains(active) || active === drawer) {
+              ev.preventDefault();
+              (ev.shiftKey ? last : first).focus({ preventScroll: true });
+              return;
+            }
+            if (ev.shiftKey && active === first) {
+              ev.preventDefault();
+              last.focus({ preventScroll: true });
+            } else if (!ev.shiftKey && active === last) {
+              ev.preventDefault();
+              first.focus({ preventScroll: true });
+            }
+          }
+        }
+
         function openDrawer() {
-          if (!drawer || !openBtn) return;
+          if (!drawer || !openBtn || isOpen) return;
           isOpen = true;
           drawer.inert = false;
           drawer.setAttribute('aria-hidden', 'false');
           root.dataset.open = 'true';
           openBtn.setAttribute('aria-expanded', 'true');
+          document.addEventListener('keydown', handleDocKeyDown);
           if (closeBtn) {
             closeBtn.focus({ preventScroll: true });
+          } else {
+            drawer.focus({ preventScroll: true });
+          }
+          if (mainEl) {
+            mainEl.inert = true;
+            mainEl.setAttribute('aria-hidden', 'true');
           }
         }
 
         function closeDrawer() {
           if (!drawer || !openBtn) return;
           isOpen = false;
+          document.removeEventListener('keydown', handleDocKeyDown);
+          if (mainEl) {
+            mainEl.inert = false;
+            mainEl.removeAttribute('aria-hidden');
+          }
           openBtn.focus({ preventScroll: true });
           openBtn.setAttribute('aria-expanded', 'false');
           root.dataset.open = 'false';
@@ -571,13 +633,6 @@
 
         if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
         if (backdrop) backdrop.addEventListener('click', closeDrawer);
-
-        root.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape' && isOpen) {
-            ev.preventDefault();
-            closeDrawer();
-          }
-        });
 
         if (notifyBtn) {
           notifyBtn.addEventListener('click', function () {

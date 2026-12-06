@@ -83,6 +83,9 @@ const STYLES = `
   padding: 3px 10px;
   cursor: pointer;
   white-space: nowrap;
+  transition: border-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    background-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-mrq-toggle[aria-pressed='true'] {
   border-color: var(--k10-accent, #7c634b);
@@ -110,8 +113,8 @@ const STYLES = `
 .k10-mrq-track--rev {
   animation: k10-mrq-glide-r 34s linear infinite;
 }
-.k10-mrq-root:hover .k10-mrq-track,
-.k10-mrq-root:focus-within .k10-mrq-track,
+.k10-mrq-rows:hover .k10-mrq-track,
+.k10-mrq-rows:focus-within .k10-mrq-track,
 .k10-mrq-root[data-paused='true'] .k10-mrq-track {
   animation-play-state: paused;
 }

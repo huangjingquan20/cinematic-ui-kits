@@ -22,11 +22,13 @@ export interface MetricCounterProps {
 const DEFAULT_METRICS: MetricEntry[] = [
   { id: 'pages', tag: 'FOLIO 01', target: 186, decimals: 0, unit: '页', description: '全彩手工锁线精印页码', fillPercent: 92 },
   { id: 'readers', tag: 'FOLIO 02', target: 24.8, decimals: 1, unit: '万', description: '全球藏家与买手传阅量', fillPercent: 82 },
-  { id: 'retention', tag: 'FOLIO 03', target: 98.4, decimals: 1, unit: '%', description: '年度纸本续订留存率', fillPercent: 98 },
+  { id: 'retention', tag: 'FOLIO 03', target: 98.4, decimals: 1, unit: '%', description: '年度纸本续订留存率', fillPercent: 97.5 },
 ];
 
 function formatValue(val: number, decimals: number): string {
-  return decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+  const safeVal = Number.isFinite(val) ? val : 0;
+  const safeDec = Number.isFinite(decimals) ? Math.max(0, Math.min(6, Math.trunc(decimals))) : 0;
+  return safeDec > 0 ? safeVal.toFixed(safeDec) : String(Math.round(safeVal));
 }
 
 const STYLES = `
@@ -78,6 +80,9 @@ const STYLES = `
   border-radius: 1px;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-met-replay:hover {
   background-color: var(--k09-accent, #8c1d2c);
@@ -138,10 +143,11 @@ const STYLES = `
   stroke-linecap: butt;
   stroke-dasharray: 120;
   stroke-dashoffset: 120;
-  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: none;
 }
 .k09-met-root[data-drawn='true'] .k09-met-ribbon {
   stroke-dashoffset: var(--k09-met-offset, 12);
+  transition: stroke-dashoffset 0.9s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-met-desc {
   margin: 0;
@@ -154,7 +160,6 @@ const STYLES = `
   outline-offset: 2px;
 }
 @container (max-width: 400px) {
-  .k09-met-root { padding: 13px 12px; }
   .k09-met-grid { grid-template-columns: 1fr; }
   .k09-met-col {
     padding: 10px 0;
@@ -163,6 +168,9 @@ const STYLES = `
   }
   .k09-met-col:first-child { padding-top: 2px; }
   .k09-met-col:last-child { padding-bottom: 2px; border-bottom: 0; }
+}
+@media (max-width: 440px) {
+  .k09-met-root { padding: 13px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k09-met-root,
@@ -192,6 +200,7 @@ export function MetricCounter({
   );
   const [drawn, setDrawn] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const countRafRef = useRef(0);
   const drawRaf1Ref = useRef(0);
   const drawRaf2Ref = useRef(0);
@@ -230,6 +239,7 @@ export function MetricCounter({
     setDrawn(false);
     drawRaf1Ref.current = requestAnimationFrame(() => {
       drawRaf1Ref.current = 0;
+      void rootRef.current?.offsetWidth;
       drawRaf2Ref.current = requestAnimationFrame(() => {
         drawRaf2Ref.current = 0;
         setDrawn(true);
@@ -241,7 +251,12 @@ export function MetricCounter({
       const elapsed = Math.max(0, now - start);
       const t = Math.min(1, elapsed / safeDuration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setValues(safeMetrics.map((m) => formatValue(m.target * eased, m.decimals)));
+      setValues(
+        safeMetrics.map((m) => {
+          const safeTarget = Number.isFinite(m.target) ? m.target : 0;
+          return formatValue(safeTarget * eased, m.decimals);
+        })
+      );
       if (t < 1) {
         countRafRef.current = requestAnimationFrame(step);
       } else {
@@ -258,6 +273,7 @@ export function MetricCounter({
 
   return (
     <div
+      ref={rootRef}
       className={className ? `k09-met-root ${className}` : 'k09-met-root'}
       data-drawn={drawn ? 'true' : 'false'}
     >
@@ -271,8 +287,10 @@ export function MetricCounter({
 
       <div className="k09-met-grid">
         {safeMetrics.map((metric, idx) => {
-          const clampedPct = Math.max(0, Math.min(100, metric.fillPercent));
-          const offset = Number((120 * (1 - clampedPct / 100)).toFixed(1));
+          const clampedPct = Number.isFinite(metric.fillPercent)
+            ? Math.max(0, Math.min(100, metric.fillPercent))
+            : 0;
+          const offset = Math.round(120 * (1 - clampedPct / 100));
           const lineStyle = { '--k09-met-offset': String(offset) } as CSSProperties;
           return (
             <div key={metric.id} className="k09-met-col">

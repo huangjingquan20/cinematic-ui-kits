@@ -67,6 +67,8 @@
       font-size: 10px;
       padding: 3px 8px;
       cursor: pointer;
+      transition: background-color 0.2s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        color 0.2s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
     }
 
     .k10-cmp-jump[aria-pressed='true'] {
@@ -357,7 +359,7 @@
         var dragging = false;
 
         function setPos(next) {
-          var clamped = Math.max(0, Math.min(100, Math.round(next)));
+          var clamped = Number.isFinite(next) ? Math.max(0, Math.min(100, Math.round(next))) : pos;
           pos = clamped;
           stage.style.setProperty('--k10-cmp-pos', clamped + '%');
           grip.setAttribute('aria-valuenow', String(clamped));
@@ -376,9 +378,27 @@
           setPos(((clientX - rect.left) / rect.width) * 100);
         }
 
+        function endDrag(ev) {
+          if (!dragging) return;
+          dragging = false;
+          window.removeEventListener('pointerup', endDrag);
+          window.removeEventListener('pointercancel', endDrag);
+          if (ev && typeof ev.pointerId === 'number') {
+            try {
+              stage.releasePointerCapture(ev.pointerId);
+            } catch (_err) {
+              /* ignore */
+            }
+          }
+        }
+
         stage.addEventListener('pointerdown', function (ev) {
           if (ev.button !== 0 && ev.pointerType === 'mouse') return;
-          dragging = true;
+          if (!dragging) {
+            dragging = true;
+            window.addEventListener('pointerup', endDrag);
+            window.addEventListener('pointercancel', endDrag);
+          }
           updateFromClientX(ev.clientX);
           try {
             stage.setPointerCapture(ev.pointerId);
@@ -390,18 +410,12 @@
 
         stage.addEventListener('pointermove', function (ev) {
           if (!dragging) return;
+          if (ev.pointerType === 'mouse' && ev.buttons === 0) {
+            endDrag(ev);
+            return;
+          }
           updateFromClientX(ev.clientX);
         });
-
-        function endDrag(ev) {
-          if (!dragging) return;
-          dragging = false;
-          try {
-            stage.releasePointerCapture(ev.pointerId);
-          } catch (_err) {
-            /* ignore */
-          }
-        }
 
         stage.addEventListener('pointerup', endDrag);
         stage.addEventListener('pointercancel', endDrag);

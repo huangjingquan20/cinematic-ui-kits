@@ -109,8 +109,8 @@ const STYLES = `
   box-shadow: 0 2px 8px rgba(38, 35, 32, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   pointer-events: none;
   z-index: 1;
-  transition: transform 0.34s cubic-bezier(0.25, 0.9, 0.3, 1),
-    width 0.34s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transition: transform 0.34s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    width 0.34s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-tab-btn {
   appearance: none;
@@ -128,6 +128,7 @@ const STYLES = `
   padding: 8px 6px;
   cursor: pointer;
   white-space: nowrap;
+  transition: color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-tab-btn:hover,
 .k10-tab-btn[aria-selected='true'] {
@@ -143,7 +144,7 @@ const STYLES = `
   background-color: var(--k10-plinth, #f8f5ef);
   border: 1px solid var(--k10-border, #d5ccbe);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  animation: k10-tab-fade 0.28s cubic-bezier(0.25, 0.9, 0.3, 1);
+  animation: k10-tab-fade 0.28s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-tab-panel[hidden] {
   display: none;
@@ -200,10 +201,12 @@ const STYLES = `
   outline-offset: 2px;
 }
 @container (max-width: 410px) {
-  .k10-tab-root { padding: 12px; }
   .k10-tab-btn { font-size: 12px; padding: 7px 4px; }
   .k10-tab-grid { grid-template-columns: 1fr; }
   .k10-tab-svg { height: 92px; }
+}
+@media (max-width: 440px) {
+  .k10-tab-root { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k10-tab-root,
@@ -286,7 +289,9 @@ export function InteractiveTabs({
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rafRef = useRef(0);
 
-  const clampedIdx = Math.min(activeIdx, safeTabs.length - 1);
+  const clampedIdx = Number.isFinite(activeIdx)
+    ? Math.min(Math.max(0, Math.trunc(activeIdx)), safeTabs.length - 1)
+    : 0;
 
   const measurePill = useCallback(() => {
     const btn = btnRefs.current[clampedIdx];

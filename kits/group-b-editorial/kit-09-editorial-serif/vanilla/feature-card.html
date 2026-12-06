@@ -238,9 +238,6 @@
     }
 
     @container (max-width: 420px) {
-      .k09-feat-root {
-        padding: 12px;
-      }
       .k09-feat-spread {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -253,6 +250,12 @@
       }
       .k09-feat-crop {
         aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .k09-feat-root {
+        padding: 12px;
       }
     }
 

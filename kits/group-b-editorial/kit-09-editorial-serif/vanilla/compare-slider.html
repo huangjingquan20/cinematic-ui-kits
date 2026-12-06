@@ -339,7 +339,7 @@
         var dragging = false;
 
         function setPos(next) {
-          var clamped = Math.max(0, Math.min(100, Math.round(next)));
+          var clamped = Number.isFinite(next) ? Math.max(0, Math.min(100, Math.round(next))) : pos;
           pos = clamped;
           stage.style.setProperty('--k09-cmp-pos', clamped + '%');
           knob.setAttribute('aria-valuenow', String(clamped));
@@ -359,9 +359,27 @@
           setPos(ratio);
         }
 
+        function endDrag(ev) {
+          if (!dragging) return;
+          dragging = false;
+          window.removeEventListener('pointerup', endDrag);
+          window.removeEventListener('pointercancel', endDrag);
+          if (ev && typeof ev.pointerId === 'number') {
+            try {
+              stage.releasePointerCapture(ev.pointerId);
+            } catch (_err) {
+              /* ignore */
+            }
+          }
+        }
+
         stage.addEventListener('pointerdown', function (ev) {
           if (ev.button !== 0 && ev.pointerType === 'mouse') return;
-          dragging = true;
+          if (!dragging) {
+            dragging = true;
+            window.addEventListener('pointerup', endDrag);
+            window.addEventListener('pointercancel', endDrag);
+          }
           updateFromClientX(ev.clientX);
           try {
             stage.setPointerCapture(ev.pointerId);
@@ -373,18 +391,12 @@
 
         stage.addEventListener('pointermove', function (ev) {
           if (!dragging) return;
+          if (ev.pointerType === 'mouse' && ev.buttons === 0) {
+            endDrag(ev);
+            return;
+          }
           updateFromClientX(ev.clientX);
         });
-
-        function endDrag(ev) {
-          if (!dragging) return;
-          dragging = false;
-          try {
-            stage.releasePointerCapture(ev.pointerId);
-          } catch (_err) {
-            /* ignore */
-          }
-        }
 
         stage.addEventListener('pointerup', endDrag);
         stage.addEventListener('pointercancel', endDrag);

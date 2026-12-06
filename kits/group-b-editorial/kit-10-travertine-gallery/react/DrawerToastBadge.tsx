@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
 
 export interface GalleryStop {
   id: string;
@@ -66,6 +65,9 @@ const STYLES = `
 .k10-fbk-root *::before,
 .k10-fbk-root *::after {
   box-sizing: border-box;
+}
+.k10-fbk-main {
+  display: block;
 }
 .k10-fbk-head {
   display: flex;
@@ -146,6 +148,9 @@ const STYLES = `
   cursor: pointer;
   white-space: nowrap;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: background-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    border-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-fbk-btn:hover {
   border-color: var(--k10-accent, #7c634b);
@@ -174,7 +179,7 @@ const STYLES = `
   opacity: 0;
   pointer-events: none;
   z-index: 15;
-  transition: opacity 0.26s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transition: opacity 0.26s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-fbk-root[data-open='true'] .k10-fbk-backdrop {
   opacity: 1;
@@ -199,17 +204,17 @@ const STYLES = `
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
-  transition: clip-path 0.3s cubic-bezier(0.25, 0.9, 0.3, 1),
-    opacity 0.24s cubic-bezier(0.25, 0.9, 0.3, 1),
+  transition: clip-path 0.3s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    opacity 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
     visibility 0s linear 0.3s;
 }
 .k10-fbk-root[data-open='true'] .k10-fbk-drawer {
-  clip-path: inset(0 0 0 0%);
+  clip-path: inset(0 0 0 -40px);
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
-  transition: clip-path 0.3s cubic-bezier(0.25, 0.9, 0.3, 1),
-    opacity 0.24s cubic-bezier(0.25, 0.9, 0.3, 1),
+  transition: clip-path 0.3s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    opacity 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
     visibility 0s linear 0s;
 }
 .k10-fbk-dhead {
@@ -323,7 +328,7 @@ const STYLES = `
   box-shadow: 0 5px 14px rgba(38, 35, 32, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   font-size: 11.5px;
   line-height: 1.28;
-  animation: k10-fbk-slide 0.24s cubic-bezier(0.25, 0.9, 0.3, 1);
+  animation: k10-fbk-slide 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 @keyframes k10-fbk-slide {
   from { opacity: 0; transform: translateY(6px); }
@@ -399,29 +404,48 @@ export function DrawerToastBadge({
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
   const [hint, setHint] = useState('右侧滑出策展导览抽屉，底部铭牌播报最多叠放 3 条。');
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const mainRef = useRef<HTMLDivElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
-  const focusRafRef = useRef(0);
   const toastSeqRef = useRef(0);
   const msgSeqRef = useRef(0);
   const timersRef = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
 
+  const safeStops = stops.length > 0 ? stops : DEFAULT_STOPS;
+
   useLayoutEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.inert = open;
+    }
     if (drawerRef.current) {
       drawerRef.current.inert = !open;
+    }
+    if (open) {
+      if (closeBtnRef.current) {
+        closeBtnRef.current.focus({ preventScroll: true });
+      } else {
+        drawerRef.current?.focus({ preventScroll: true });
+      }
     }
   }, [open]);
 
   useEffect(() => {
+    const activeIds = new Set(toasts.map((item) => item.id));
+    timersRef.current.forEach((timer, id) => {
+      if (!activeIds.has(id)) {
+        clearTimeout(timer);
+        timersRef.current.delete(id);
+      }
+    });
+  }, [toasts]);
+
+  useLayoutEffect(() => {
     const timers = timersRef.current;
     return () => {
       timers.forEach((timer) => clearTimeout(timer));
       timers.clear();
-      if (focusRafRef.current) {
-        cancelAnimationFrame(focusRafRef.current);
-        focusRafRef.current = 0;
-      }
     };
   }, []);
 
@@ -457,38 +481,80 @@ export function DrawerToastBadge({
   }, []);
 
   const openDrawer = useCallback(() => {
-    if (focusRafRef.current) {
-      cancelAnimationFrame(focusRafRef.current);
-      focusRafRef.current = 0;
+    if (mainRef.current) {
+      mainRef.current.inert = true;
     }
     if (drawerRef.current) {
       drawerRef.current.inert = false;
     }
     setOpen(true);
-    focusRafRef.current = requestAnimationFrame(() => {
-      focusRafRef.current = 0;
-      closeBtnRef.current?.focus({ preventScroll: true });
-    });
   }, []);
 
   const closeDrawer = useCallback(() => {
-    if (focusRafRef.current) {
-      cancelAnimationFrame(focusRafRef.current);
-      focusRafRef.current = 0;
+    if (mainRef.current) {
+      mainRef.current.inert = false;
+      mainRef.current.removeAttribute('aria-hidden');
     }
     openBtnRef.current?.focus({ preventScroll: true });
     if (drawerRef.current) {
+      drawerRef.current.setAttribute('aria-hidden', 'true');
       drawerRef.current.inert = true;
     }
     setOpen(false);
   }, []);
 
-  const handleRootKeyDown = (ev: KeyboardEvent<HTMLDivElement>) => {
-    if (ev.key === 'Escape' && open) {
-      ev.preventDefault();
-      closeDrawer();
-    }
-  };
+  useEffect(() => {
+    if (!open) return;
+    const focusableSelector =
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const handleDocKeyDown = (ev: globalThis.KeyboardEvent) => {
+      const rootEl = rootRef.current;
+      const drawerEl = drawerRef.current;
+      if (!rootEl || !drawerEl) return;
+      const active = document.activeElement;
+      if (
+        active instanceof Element &&
+        !rootEl.contains(active) &&
+        active.closest('[role="dialog"]')
+      ) {
+        return;
+      }
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeDrawer();
+        return;
+      }
+      if (ev.key === 'Tab') {
+        const focusables = Array.from(drawerEl.querySelectorAll<HTMLElement>(focusableSelector));
+        if (focusables.length === 0) {
+          ev.preventDefault();
+          drawerEl.focus({ preventScroll: true });
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!first || !last) return;
+        if (!drawerEl.contains(active) || active === drawerEl) {
+          ev.preventDefault();
+          (ev.shiftKey ? last : first).focus({ preventScroll: true });
+          return;
+        }
+        if (ev.shiftKey && active === first) {
+          ev.preventDefault();
+          last.focus({ preventScroll: true });
+        } else if (!ev.shiftKey && active === last) {
+          ev.preventDefault();
+          first.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleDocKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleDocKeyDown);
+    };
+  }, [open, closeDrawer]);
 
   const handleNotify = () => {
     const text = GALLERY_NOTICES[msgSeqRef.current % GALLERY_NOTICES.length] ?? GALLERY_NOTICES[0]!;
@@ -501,49 +567,54 @@ export function DrawerToastBadge({
     setHint('已登记专场席位，凭电子导览码提前 10 分钟入场。');
   };
 
-  const safeStops = stops.length > 0 ? stops : DEFAULT_STOPS;
-
   return (
     <div
+      ref={rootRef}
       className={className ? `k10-fbk-root ${className}` : 'k10-fbk-root'}
       data-open={open ? 'true' : 'false'}
-      onKeyDown={handleRootKeyDown}
     >
       <style>{STYLES}</style>
-      <div className="k10-fbk-head">
-        <h3 className="k10-fbk-title">{deskTitle}</h3>
-        <span className="k10-fbk-tag">{hallTag}</span>
-      </div>
+      <div
+        ref={mainRef}
+        className="k10-fbk-main"
+        data-k10-fbk-main=""
+        aria-hidden={open || undefined}
+      >
+        <div className="k10-fbk-head">
+          <h3 className="k10-fbk-title">{deskTitle}</h3>
+          <span className="k10-fbk-tag">{hallTag}</span>
+        </div>
 
-      <div className="k10-fbk-badges" aria-label="展厅实时状态">
-        <span className="k10-fbk-badge k10-fbk-badge--open">
-          <span className="k10-fbk-dot" aria-hidden="true" />
-          主展厅开放
-        </span>
-        <span className="k10-fbk-badge k10-fbk-badge--mono">420 LX</span>
-        <span className="k10-fbk-badge k10-fbk-badge--mono">48% RH</span>
-      </div>
+        <div className="k10-fbk-badges" aria-label="展厅实时状态">
+          <span className="k10-fbk-badge k10-fbk-badge--open">
+            <span className="k10-fbk-dot" aria-hidden="true" />
+            主展厅开放
+          </span>
+          <span className="k10-fbk-badge k10-fbk-badge--mono">420 LX</span>
+          <span className="k10-fbk-badge k10-fbk-badge--mono">48% RH</span>
+        </div>
 
-      <div className="k10-fbk-console">
-        <button
-          ref={openBtnRef}
-          type="button"
-          className="k10-fbk-btn k10-fbk-btn--primary"
-          aria-expanded={open}
-          aria-controls={drawerId}
-          onClick={() => (open ? closeDrawer() : openDrawer())}
-        >
-          打开策展导览
-        </button>
-        <button type="button" className="k10-fbk-btn" onClick={handleNotify}>
-          发送展厅播报
-        </button>
-        <button type="button" className="k10-fbk-btn" onClick={clearToasts}>
-          清除播报
-        </button>
-      </div>
+        <div className="k10-fbk-console">
+          <button
+            ref={openBtnRef}
+            type="button"
+            className="k10-fbk-btn k10-fbk-btn--primary"
+            aria-expanded={open}
+            aria-controls={drawerId}
+            onClick={() => (open ? closeDrawer() : openDrawer())}
+          >
+            打开策展导览
+          </button>
+          <button type="button" className="k10-fbk-btn" onClick={handleNotify}>
+            发送展厅播报
+          </button>
+          <button type="button" className="k10-fbk-btn" onClick={clearToasts}>
+            清除播报
+          </button>
+        </div>
 
-      <p className="k10-fbk-hint">{hint}</p>
+        <p className="k10-fbk-hint">{hint}</p>
+      </div>
 
       <div className="k10-fbk-backdrop" aria-hidden="true" onClick={closeDrawer} />
 
@@ -555,6 +626,7 @@ export function DrawerToastBadge({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-hidden={!open}
+        tabIndex={-1}
       >
         <div className="k10-fbk-dhead">
           <h4 id={titleId} className="k10-fbk-dtitle">

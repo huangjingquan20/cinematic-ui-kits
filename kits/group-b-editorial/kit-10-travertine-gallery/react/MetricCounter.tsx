@@ -27,8 +27,10 @@ const DEFAULT_METRICS: SteleMetric[] = [
 ];
 
 function formatNumber(val: number, decimals: number, useComma?: boolean): string {
-  if (decimals > 0) return val.toFixed(decimals);
-  const rounded = Math.round(val);
+  const safeVal = Number.isFinite(val) ? val : 0;
+  const safeDec = Number.isFinite(decimals) ? Math.max(0, Math.min(6, Math.trunc(decimals))) : 0;
+  if (safeDec > 0) return safeVal.toFixed(safeDec);
+  const rounded = Math.round(safeVal);
   return useComma ? rounded.toLocaleString('en-US') : String(rounded);
 }
 
@@ -90,6 +92,8 @@ const STYLES = `
   cursor: pointer;
   white-space: nowrap;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: border-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-met-replay:hover {
   border-color: var(--k10-accent, #7c634b);
@@ -163,19 +167,22 @@ const STYLES = `
   stroke-linecap: round;
   stroke-dasharray: 64;
   stroke-dashoffset: 64;
-  transition: stroke-dashoffset 0.92s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transition: none;
 }
 .k10-met-root[data-drawn='true'] .k10-met-pillar {
   stroke-dashoffset: var(--k10-met-offset, 8);
+  transition: stroke-dashoffset 0.92s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-met-root :focus-visible {
   outline: 2px solid var(--k10-accent, #7c634b);
   outline-offset: 2px;
 }
 @container (max-width: 430px) {
-  .k10-met-root { padding: 12px; }
   .k10-met-steles { grid-template-columns: 1fr; }
   .k10-met-colsvg { height: 54px; }
+}
+@media (max-width: 440px) {
+  .k10-met-root { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k10-met-root,
@@ -205,6 +212,7 @@ export function MetricCounter({
   );
   const [drawn, setDrawn] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const countRafRef = useRef(0);
   const drawRaf1Ref = useRef(0);
   const drawRaf2Ref = useRef(0);
@@ -243,6 +251,7 @@ export function MetricCounter({
     setDrawn(false);
     drawRaf1Ref.current = requestAnimationFrame(() => {
       drawRaf1Ref.current = 0;
+      void rootRef.current?.offsetWidth;
       drawRaf2Ref.current = requestAnimationFrame(() => {
         drawRaf2Ref.current = 0;
         setDrawn(true);
@@ -254,7 +263,12 @@ export function MetricCounter({
       const elapsed = Math.max(0, now - start);
       const t = Math.min(1, elapsed / safeDuration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setValues(safeMetrics.map((m) => formatNumber(m.target * eased, m.decimals, m.useComma)));
+      setValues(
+        safeMetrics.map((m) => {
+          const safeTarget = Number.isFinite(m.target) ? m.target : 0;
+          return formatNumber(safeTarget * eased, m.decimals, m.useComma);
+        })
+      );
       if (t < 1) {
         countRafRef.current = requestAnimationFrame(step);
       } else {
@@ -271,6 +285,7 @@ export function MetricCounter({
 
   return (
     <div
+      ref={rootRef}
       className={className ? `k10-met-root ${className}` : 'k10-met-root'}
       data-drawn={drawn ? 'true' : 'false'}
     >
@@ -284,8 +299,10 @@ export function MetricCounter({
 
       <div className="k10-met-steles">
         {safeMetrics.map((metric, idx) => {
-          const pct = Math.max(0, Math.min(100, metric.fillPercent));
-          const offset = Number((64 * (1 - pct / 100)).toFixed(1));
+          const pct = Number.isFinite(metric.fillPercent)
+            ? Math.max(0, Math.min(100, metric.fillPercent))
+            : 0;
+          const offset = Math.round(64 * (1 - pct / 100));
           const lineStyle = { '--k10-met-offset': String(offset) } as CSSProperties;
           return (
             <div key={metric.id} className="k10-met-stele">

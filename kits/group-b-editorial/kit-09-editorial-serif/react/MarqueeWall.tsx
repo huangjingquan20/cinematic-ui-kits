@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 
 export interface CriticQuote {
   id: string;
@@ -74,6 +74,8 @@ const STYLES = `
   border-radius: 1px;
   cursor: pointer;
   white-space: nowrap;
+  transition: border-color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.22s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-mrq-toggle[aria-pressed='true'] {
   border-color: var(--k09-accent, #8c1d2c);
@@ -107,8 +109,8 @@ const STYLES = `
 .k09-mrq-belt--reverse {
   animation: k09-mrq-right 32s linear infinite;
 }
-.k09-mrq-root:hover .k09-mrq-belt,
-.k09-mrq-root:focus-within .k09-mrq-belt,
+.k09-mrq-lanes:hover .k09-mrq-belt,
+.k09-mrq-lanes:focus-within .k09-mrq-belt,
 .k09-mrq-root[data-paused='true'] .k09-mrq-belt {
   animation-play-state: paused;
 }
@@ -219,24 +221,26 @@ export function MarqueeWall({
           <div className="k09-mrq-belt">
             <div className="k09-mrq-group">
               {safeQuotes.map((q) => (
-                <span key={q.id} className="k09-mrq-quote">
-                  {q.quote}
-                  <span className="k09-mrq-source">{q.source}</span>
-                  <span className="k09-mrq-fleuron" style={{ marginLeft: '16px' }} aria-hidden="true">
+                <Fragment key={q.id}>
+                  <span className="k09-mrq-quote">
+                    {q.quote}
+                    <span className="k09-mrq-source">{q.source}</span>
+                  </span>
+                  <span className="k09-mrq-fleuron" aria-hidden="true">
                     ✦
                   </span>
-                </span>
+                </Fragment>
               ))}
             </div>
             <div className="k09-mrq-group k09-mrq-clone" aria-hidden="true">
               {safeQuotes.map((q) => (
-                <span key={`${q.id}-clone`} className="k09-mrq-quote">
-                  {q.quote}
-                  <span className="k09-mrq-source">{q.source}</span>
-                  <span className="k09-mrq-fleuron" style={{ marginLeft: '16px' }}>
-                    ✦
+                <Fragment key={`${q.id}-clone`}>
+                  <span className="k09-mrq-quote">
+                    {q.quote}
+                    <span className="k09-mrq-source">{q.source}</span>
                   </span>
-                </span>
+                  <span className="k09-mrq-fleuron">✦</span>
+                </Fragment>
               ))}
             </div>
           </div>
@@ -246,22 +250,20 @@ export function MarqueeWall({
           <div className="k09-mrq-belt k09-mrq-belt--reverse">
             <div className="k09-mrq-group">
               {safeHouses.map((house, idx) => (
-                <span key={`${house}-${idx}`} className="k09-mrq-house">
-                  {house}
-                  <span className="k09-mrq-fleuron" style={{ marginLeft: '16px' }} aria-hidden="true">
+                <Fragment key={`${house}-${idx}`}>
+                  <span className="k09-mrq-house">{house}</span>
+                  <span className="k09-mrq-fleuron" aria-hidden="true">
                     ✦
                   </span>
-                </span>
+                </Fragment>
               ))}
             </div>
             <div className="k09-mrq-group k09-mrq-clone" aria-hidden="true">
               {safeHouses.map((house, idx) => (
-                <span key={`${house}-${idx}-clone`} className="k09-mrq-house">
-                  {house}
-                  <span className="k09-mrq-fleuron" style={{ marginLeft: '16px' }}>
-                    ✦
-                  </span>
-                </span>
+                <Fragment key={`${house}-${idx}-clone`}>
+                  <span className="k09-mrq-house">{house}</span>
+                  <span className="k09-mrq-fleuron">✦</span>
+                </Fragment>
               ))}
             </div>
           </div>

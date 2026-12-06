@@ -92,9 +92,9 @@ const STYLES = `
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-nav-fold:hover {
   color: var(--k09-accent, #8c1d2c);
@@ -108,8 +108,8 @@ const STYLES = `
 .k09-nav-deckwrap {
   display: grid;
   grid-template-rows: 1fr;
-  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.32s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.26s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
   opacity: 1;
 }
 .k09-nav-root[data-folded='true'] .k09-nav-deckwrap {
@@ -162,7 +162,7 @@ const STYLES = `
   justify-content: center;
   gap: 5px;
   white-space: nowrap;
-  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.24s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-nav-item:hover {
   color: var(--k09-text, #1c1714);
@@ -183,8 +183,8 @@ const STYLES = `
   height: 2px;
   background-color: var(--k09-accent, #8c1d2c);
   pointer-events: none;
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.34s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    width 0.34s var(--k09-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k09-nav-folio {
   display: flex;
@@ -216,11 +216,13 @@ const STYLES = `
   outline-offset: -2px;
 }
 @container (max-width: 400px) {
-  .k09-nav-root { padding: 13px 12px 12px; }
   .k09-nav-title { font-size: 17px; letter-spacing: 0.1em; }
   .k09-nav-num { display: none; }
   .k09-nav-item { font-size: 12.5px; padding: 9px 4px; }
   .k09-nav-deck { font-size: 11px; }
+}
+@media (max-width: 440px) {
+  .k09-nav-root { padding: 13px 12px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k09-nav-root,
@@ -260,7 +262,9 @@ export function NavbarDock({
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rafRef = useRef(0);
 
-  const clampedIdx = Math.min(activeIdx, safeItems.length - 1);
+  const clampedIdx = Number.isFinite(activeIdx)
+    ? Math.min(Math.max(0, Math.trunc(activeIdx)), safeItems.length - 1)
+    : 0;
   const currentItem = safeItems[clampedIdx] ?? safeItems[0]!;
 
   const measureInk = useCallback(() => {

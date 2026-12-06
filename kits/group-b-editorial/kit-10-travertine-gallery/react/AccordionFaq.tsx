@@ -11,7 +11,7 @@ export interface AccordionFaqProps {
   title?: string;
   subtitle?: string;
   items?: VisitorFaqItem[];
-  defaultOpenIndex?: number;
+  defaultOpenIndex?: number | null;
   className?: string;
 }
 
@@ -106,6 +106,8 @@ const STYLES = `
   background-color: var(--k10-plinth, #f8f5ef);
   border: 1px solid var(--k10-border, #d5ccbe);
   box-shadow: 0 2px 6px rgba(38, 35, 32, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: border-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-acc-slab[data-open='true'] {
   border-color: var(--k10-accent, #7c634b);
@@ -158,9 +160,9 @@ const STYLES = `
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.28s cubic-bezier(0.25, 0.9, 0.3, 1),
-    background-color 0.24s cubic-bezier(0.25, 0.9, 0.3, 1),
-    color 0.24s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transition: transform 0.28s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-acc-trigger[aria-expanded='true'] .k10-acc-chev {
   transform: rotate(180deg);
@@ -170,7 +172,7 @@ const STYLES = `
 .k10-acc-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transition: grid-template-rows 0.32s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
 .k10-acc-slab[data-open='true'] .k10-acc-panel {
   grid-template-rows: 1fr;
@@ -192,9 +194,11 @@ const STYLES = `
   outline-offset: -2px;
 }
 @container (max-width: 390px) {
-  .k10-acc-root { padding: 12px; }
   .k10-acc-trigger { padding: 10px; }
   .k10-acc-q { font-size: 12.5px; }
+}
+@media (max-width: 440px) {
+  .k10-acc-root { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k10-acc-root,
@@ -220,9 +224,11 @@ export function AccordionFaq({
 }: AccordionFaqProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;
-  const [openIdx, setOpenIdx] = useState<number>(
-    defaultOpenIndex >= 0 && defaultOpenIndex < safeItems.length ? defaultOpenIndex : -1
-  );
+  const [openIdx, setOpenIdx] = useState<number>(() => {
+    if (defaultOpenIndex === null || !Number.isFinite(defaultOpenIndex)) return -1;
+    const normalized = Math.trunc(defaultOpenIndex);
+    return normalized >= 0 && normalized < safeItems.length ? normalized : -1;
+  });
 
   return (
     <div className={className ? `k10-acc-root ${className}` : 'k10-acc-root'}>

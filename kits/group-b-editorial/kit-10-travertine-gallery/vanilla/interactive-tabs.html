@@ -176,10 +176,13 @@
     }
 
     @container (max-width: 410px) {
-      .k10-tab-root { padding: 12px; }
       .k10-tab-btn { font-size: 12px; padding: 7px 4px; }
       .k10-tab-grid { grid-template-columns: 1fr; }
       .k10-tab-svg { height: 92px; }
+    }
+
+    @media (max-width: 440px) {
+      .k10-tab-root { padding: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
