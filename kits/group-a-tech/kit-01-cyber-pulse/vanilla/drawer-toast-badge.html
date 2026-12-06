@@ -1,0 +1,572 @@
+<!-- Kit 01 — Cyber Pulse | Slot 10: drawer-toast-badge -->
+<style>
+  .k01-root[data-k01-feedback],
+  .k01-root[data-k01-feedback] *,
+  .k01-root[data-k01-feedback] *::before,
+  .k01-root[data-k01-feedback] *::after {
+    box-sizing: border-box;
+  }
+
+  .k01-root[data-k01-feedback] {
+    --k01-bg: #070b14;
+    --k01-surface: #0f172a;
+    --k01-accent: #22d3ee;
+    --k01-accent-alt: #a855f7;
+    --k01-success: #34d399;
+    --k01-warning: #fbbf24;
+    --k01-text: #f1f5f9;
+    --k01-muted: #94a3b8;
+    --k01-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --k01-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --k01-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: var(--k01-font-sans);
+    color: var(--k01-text);
+    width: 100%;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .k01-fb-stage {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    min-height: 318px;
+    padding: 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    background:
+      radial-gradient(240px circle at 15% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+      radial-gradient(240px circle at 88% 110%, rgba(168, 85, 247, 0.16), transparent 60%),
+      linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(7, 11, 20, 0.99));
+    background-size: auto, auto, 24px 24px, 24px 24px, auto;
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.65);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .k01-fb-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .k01-fb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: var(--k01-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(7, 11, 20, 0.8);
+  }
+
+  .k01-fb-badge--live {
+    color: #a7f3d0;
+    border-color: rgba(52, 211, 153, 0.42);
+    background: rgba(52, 211, 153, 0.12);
+  }
+
+  .k01-fb-badge--cyan {
+    color: #cffafe;
+    border-color: rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.12);
+  }
+
+  .k01-fb-badge--violet {
+    color: #e9d5ff;
+    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(168, 85, 247, 0.14);
+  }
+
+  .k01-fb-badge--warn {
+    color: #fde68a;
+    border-color: rgba(251, 191, 36, 0.42);
+    background: rgba(251, 191, 36, 0.12);
+  }
+
+  .k01-fb-radar {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .k01-fb-radar::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    animation: k01-fb-ping 1.9s var(--k01-ease-out) infinite;
+  }
+
+  .k01-fb-console {
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(7, 11, 20, 0.78);
+    border: 1px solid rgba(30, 41, 59, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k01-fb-console-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .k01-fb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .k01-fb-btn {
+    appearance: none;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: rgba(15, 23, 42, 0.92);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+  }
+
+  .k01-fb-btn--primary {
+    border-color: rgba(34, 211, 238, 0.75);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(168, 85, 247, 0.26));
+    color: #ffffff;
+  }
+
+  .k01-fb-btn:hover {
+    border-color: var(--k01-accent);
+    background: rgba(34, 211, 238, 0.18);
+  }
+
+  .k01-fb-btn:active {
+    transform: scale(0.96);
+  }
+
+  .k01-fb-readout {
+    font-family: var(--k01-font-mono);
+    font-size: 11.5px;
+    color: var(--k01-muted);
+  }
+
+  /* Contained Slide-Out Drawer (STRICTLY position: absolute) */
+  .k01-fb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+    z-index: 10;
+  }
+
+  .k01-fb-backdrop[data-k01-open="1"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .k01-fb-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(276px, 86%);
+    padding: 15px;
+    background: linear-gradient(180deg, #0f172a, #070b14);
+    border-left: 1px solid rgba(34, 211, 238, 0.45);
+    box-shadow: -14px 0 36px rgba(2, 6, 23, 0.8);
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.28s var(--k01-ease-out);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 20;
+  }
+
+  .k01-fb-drawer[hidden] {
+    display: none;
+  }
+
+  .k01-fb-drawer[data-k01-open="1"] {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .k01-fb-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+  }
+
+  .k01-fb-drawer-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .k01-fb-close {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.9);
+    color: #e2e8f0;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .k01-fb-close:hover {
+    border-color: var(--k01-accent);
+    color: #ffffff;
+  }
+
+  .k01-fb-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .k01-fb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(7, 11, 20, 0.78);
+    border: 1px solid rgba(30, 41, 59, 0.92);
+    font-size: 12px;
+  }
+
+  .k01-fb-row strong {
+    font-family: var(--k01-font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--k01-accent);
+  }
+
+  .k01-fb-mute {
+    margin-top: auto;
+    appearance: none;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(34, 211, 238, 0.42);
+    background: rgba(34, 211, 238, 0.12);
+    color: #cffafe;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .k01-fb-mute[aria-pressed="true"] {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(52, 211, 153, 0.16);
+    color: #a7f3d0;
+  }
+
+  /* Contained Stackable Toast Container (STRICTLY position: absolute) */
+  .k01-fb-toasts {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: min(268px, calc(100% - 24px));
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  .k01-fb-toast {
+    position: relative;
+    pointer-events: auto;
+    padding: 9px 10px 11px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: #f1f5f9;
+    overflow: hidden;
+    animation: k01-toast-in 0.22s var(--k01-ease-out);
+  }
+
+  .k01-fb-toast--warn {
+    border-color: rgba(251, 191, 36, 0.55);
+  }
+
+  .k01-fb-toast-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, #22d3ee, #a855f7);
+    transform-origin: left;
+    animation: k01-toast-bar 3.6s linear forwards;
+  }
+
+  .k01-fb-toast--warn .k01-fb-toast-bar {
+    background: linear-gradient(90deg, #fbbf24, #a855f7);
+  }
+
+  .k01-fb-toast-x {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--k01-muted);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 6px;
+  }
+
+  .k01-fb-toast-x:hover {
+    color: #ffffff;
+  }
+
+  .k01-root[data-k01-feedback] :focus-visible {
+    outline: 2px solid var(--k01-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.22);
+  }
+
+  @keyframes k01-fb-ping {
+    0% { transform: scale(0.9); opacity: 0.85; }
+    70% { transform: scale(2.1); opacity: 0; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+
+  @keyframes k01-toast-in {
+    from { opacity: 0; transform: translate3d(16px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes k01-toast-bar {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k01-fb-radar::after {
+      animation: none;
+      opacity: 0;
+    }
+    .k01-fb-backdrop,
+    .k01-fb-drawer {
+      transition: none;
+    }
+    .k01-fb-toast {
+      animation: none;
+    }
+  }
+</style>
+
+<div class="k01-root k01-stage" data-k01-feedback>
+  <section class="k01-fb-stage" aria-label="赛博抽屉通知与状态徽章演示" data-k01-stage>
+    <div class="k01-fb-badges">
+      <span class="k01-fb-badge k01-fb-badge--live"><span class="k01-fb-radar" aria-hidden="true"></span>系统在线 · LIVE</span>
+      <span class="k01-fb-badge k01-fb-badge--cyan">脉冲超频 · 240 TOPS</span>
+      <span class="k01-fb-badge k01-fb-badge--violet" data-k01-sync-badge>算力同步中</span>
+      <span class="k01-fb-badge k01-fb-badge--warn">核心温度 64°C</span>
+    </div>
+
+    <div class="k01-fb-console">
+      <h3 class="k01-fb-console-title">遥测反馈控制台（容器内限域抽屉 + 自动倒计时 Toast）</h3>
+      <div class="k01-fb-actions">
+        <button type="button" class="k01-fb-btn k01-fb-btn--primary" data-k01-open-drawer>打开遥测抽屉</button>
+        <button type="button" class="k01-fb-btn" data-k01-toast="ok">推送成功 Toast</button>
+        <button type="button" class="k01-fb-btn" data-k01-toast="warn">推送预警 Toast</button>
+      </div>
+      <div class="k01-fb-readout" data-k01-readout>当前活跃通知：0 条 · 抽屉状态：已收起</div>
+    </div>
+
+    <div class="k01-fb-backdrop" data-k01-backdrop data-k01-open="0" aria-hidden="true"></div>
+
+    <aside
+      class="k01-fb-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      hidden
+      data-k01-drawer
+      data-k01-open="0"
+    >
+      <div class="k01-fb-drawer-head">
+        <h4 class="k01-fb-drawer-title" data-k01-drawer-title>AETHER-X1 实时遥测抽屉</h4>
+        <button type="button" class="k01-fb-close" aria-label="关闭遥测抽屉" data-k01-close-drawer>×</button>
+      </div>
+      <div class="k01-fb-rows">
+        <div class="k01-fb-row"><span>核心张量负载</span><strong>76%</strong></div>
+        <div class="k01-fb-row"><span>液冷循环流速</span><strong>1.8 L/min</strong></div>
+        <div class="k01-fb-row"><span>统一显存占用</span><strong>84 / 128 GB</strong></div>
+      </div>
+      <button type="button" class="k01-fb-mute" aria-pressed="false" data-k01-mute>脉冲静音模式：关闭</button>
+    </aside>
+
+    <div class="k01-fb-toasts" role="status" aria-live="polite" aria-atomic="false" data-k01-toasts></div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    let seq = 0;
+    const roots = document.querySelectorAll('[data-k01-feedback]:not([data-k01-init])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k01-init', '1');
+      seq += 1;
+      const openBtn = root.querySelector('[data-k01-open-drawer]');
+      const closeBtn = root.querySelector('[data-k01-close-drawer]');
+      const backdrop = root.querySelector('[data-k01-backdrop]');
+      const drawer = root.querySelector('[data-k01-drawer]');
+      const drawerTitle = root.querySelector('[data-k01-drawer-title]');
+      const muteBtn = root.querySelector('[data-k01-mute]');
+      const syncBadge = root.querySelector('[data-k01-sync-badge]');
+      const toastWrap = root.querySelector('[data-k01-toasts]');
+      const readout = root.querySelector('[data-k01-readout]');
+      const toastBtns = Array.from(root.querySelectorAll('[data-k01-toast]'));
+
+      if (drawer && drawerTitle) {
+        const titleId = `k01-dt-${seq}`;
+        drawerTitle.id = titleId;
+        drawer.setAttribute('aria-labelledby', titleId);
+      }
+
+      let drawerOpen = false;
+      let muteOn = false;
+      let toastSeq = 0;
+      const activeToasts = new Map();
+
+      const syncReadout = () => {
+        if (readout) {
+          readout.textContent = `当前活跃通知：${activeToasts.size} 条 · 抽屉状态：${drawerOpen ? '已展开' : '已收起'}`;
+        }
+      };
+
+      const setDrawer = (next, restoreFocus) => {
+        if (!drawer || !backdrop) return;
+        drawerOpen = next;
+        if (next) {
+          drawer.hidden = false;
+          void drawer.offsetWidth;
+          drawer.setAttribute('data-k01-open', '1');
+          drawer.setAttribute('aria-hidden', 'false');
+          backdrop.setAttribute('data-k01-open', '1');
+          if (closeBtn) closeBtn.focus();
+        } else {
+          drawer.setAttribute('data-k01-open', '0');
+          drawer.setAttribute('aria-hidden', 'true');
+          backdrop.setAttribute('data-k01-open', '0');
+          drawer.hidden = true;
+          if (restoreFocus && openBtn) openBtn.focus();
+        }
+        syncReadout();
+      };
+
+      const dismissToast = (id) => {
+        const item = activeToasts.get(id);
+        if (!item) return;
+        window.clearTimeout(item.timer);
+        item.el.remove();
+        activeToasts.delete(id);
+        syncReadout();
+      };
+
+      const spawnToast = (kind, text) => {
+        if (!toastWrap) return;
+        if (activeToasts.size >= 3) {
+          const oldestId = activeToasts.keys().next().value;
+          if (oldestId !== undefined) dismissToast(oldestId);
+        }
+        toastSeq += 1;
+        const id = toastSeq;
+        const el = document.createElement('div');
+        el.className = kind === 'warn' ? 'k01-fb-toast k01-fb-toast--warn' : 'k01-fb-toast';
+        const span = document.createElement('span');
+        span.textContent = text;
+        const xBtn = document.createElement('button');
+        xBtn.type = 'button';
+        xBtn.className = 'k01-fb-toast-x';
+        xBtn.setAttribute('aria-label', '关闭通知');
+        xBtn.textContent = '×';
+        const bar = document.createElement('span');
+        bar.className = 'k01-fb-toast-bar';
+        bar.setAttribute('aria-hidden', 'true');
+        el.appendChild(span);
+        el.appendChild(xBtn);
+        el.appendChild(bar);
+        toastWrap.appendChild(el);
+
+        xBtn.addEventListener('click', () => dismissToast(id));
+        const timer = window.setTimeout(() => dismissToast(id), 3600);
+        activeToasts.set(id, { el, timer });
+        syncReadout();
+      };
+
+      if (openBtn) openBtn.addEventListener('click', () => setDrawer(true, false));
+      if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false, true));
+      if (backdrop) backdrop.addEventListener('click', () => setDrawer(false, true));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawerOpen) {
+          setDrawer(false, true);
+        }
+      });
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', () => {
+          muteOn = !muteOn;
+          muteBtn.setAttribute('aria-pressed', String(muteOn));
+          muteBtn.textContent = muteOn ? '脉冲静音模式：已开启 (18 dBA)' : '脉冲静音模式：关闭';
+          if (syncBadge) syncBadge.textContent = muteOn ? '静音巡航中' : '算力同步中';
+          spawnToast('ok', muteOn ? '已切换至 18 dBA 液冷静音曲线' : '已恢复 240 TOPS 满血脉冲');
+        });
+      }
+
+      toastBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kind = btn.getAttribute('data-k01-toast') || 'ok';
+          const text =
+            kind === 'warn'
+              ? '预警：3 号液冷通道负载达到 82%'
+              : '成功：量子算力节点 AX1-CN04 已同步';
+          spawnToast(kind, text);
+        });
+      });
+
+      syncReadout();
+    });
+  })();
+</script>

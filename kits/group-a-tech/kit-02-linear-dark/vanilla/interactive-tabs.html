@@ -1,0 +1,346 @@
+<!-- Kit 02 — Linear Hairline Dark | Slot 5: interactive-tabs -->
+<style>
+  .k02-root[data-k02-tabs],
+  .k02-root[data-k02-tabs] *,
+  .k02-root[data-k02-tabs] *::before,
+  .k02-root[data-k02-tabs] *::after {
+    box-sizing: border-box;
+  }
+
+  .k02-root[data-k02-tabs] {
+    --k02-bg: #09090b;
+    --k02-surface: #121217;
+    --k02-accent: #818cf8;
+    --k02-accent-soft: #c7d2fe;
+    --k02-text: #f4f4f5;
+    --k02-text-2: #a1a1aa;
+    --k02-text-3: #71717a;
+    --k02-hairline: rgba(255, 255, 255, 0.08);
+    --k02-hairline-strong: rgba(255, 255, 255, 0.15);
+    --k02-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --k02-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --k02-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: var(--k02-font-sans);
+    color: var(--k02-text);
+    width: 100%;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .k02-tabs-frame {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 10px;
+    background: var(--k02-surface);
+    border: 1px solid var(--k02-hairline-strong);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+
+  .k02-tabs-rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 10px;
+    background: var(--k02-bg);
+    border-bottom: 1px solid var(--k02-hairline);
+  }
+
+  .k02-tabs-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1.5px;
+    width: 0;
+    background: linear-gradient(90deg, var(--k02-accent), var(--k02-accent-soft));
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.22s var(--k02-ease), width 0.22s var(--k02-ease);
+    pointer-events: none;
+  }
+
+  .k02-tabs-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--k02-text-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 12px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: color 0.16s ease;
+  }
+
+  .k02-tabs-btn:hover {
+    color: var(--k02-text);
+  }
+
+  .k02-tabs-btn[aria-selected="true"] {
+    color: var(--k02-text);
+  }
+
+  .k02-tabs-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+    font-family: var(--k02-font-mono);
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: var(--k02-text-3);
+  }
+
+  .k02-tabs-btn[aria-selected="true"] .k02-tabs-kbd {
+    border-color: rgba(129, 140, 248, 0.45);
+    color: var(--k02-accent-soft);
+  }
+
+  .k02-tabs-panel {
+    padding: 14px;
+  }
+
+  .k02-tabs-panel[hidden] {
+    display: none;
+  }
+
+  .k02-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--k02-hairline);
+    border: 1px solid var(--k02-hairline);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .k02-kv-cell {
+    padding: 10px 12px;
+    background: var(--k02-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .k02-kv-k {
+    font-size: 11px;
+    color: var(--k02-text-3);
+  }
+
+  .k02-kv-v {
+    font-family: var(--k02-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    color: var(--k02-text);
+  }
+
+  .k02-diff-box {
+    border-radius: 8px;
+    border: 1px solid var(--k02-hairline);
+    background: var(--k02-bg);
+    font-family: var(--k02-font-mono);
+    font-size: 11.5px;
+    line-height: 1.65;
+    overflow: hidden;
+  }
+
+  .k02-diff-line {
+    padding: 5px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .k02-diff-line:last-child {
+    border-bottom: 0;
+  }
+
+  .k02-diff-del {
+    background: rgba(248, 113, 113, 0.1);
+    color: #fca5a5;
+  }
+
+  .k02-diff-add {
+    background: rgba(52, 211, 153, 0.1);
+    color: #a7f3d0;
+  }
+
+  .k02-timeline {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--k02-hairline);
+    border-radius: 8px;
+    background: var(--k02-hairline);
+    gap: 1px;
+    overflow: hidden;
+  }
+
+  .k02-tl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--k02-bg);
+    font-size: 12px;
+    color: var(--k02-text);
+  }
+
+  .k02-tl-time {
+    font-family: var(--k02-font-mono);
+    font-size: 11px;
+    color: var(--k02-text-3);
+    white-space: nowrap;
+  }
+
+  .k02-root[data-k02-tabs] :focus-visible {
+    outline: 2px solid var(--k02-accent);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k02-tabs-bar,
+    .k02-tabs-btn {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="k02-root k02-stage" data-k02-tabs>
+  <div class="k02-tabs-frame">
+    <div class="k02-tabs-rail" role="tablist" aria-label="工程参数与提交视图" data-k02-rail>
+      <span class="k02-tabs-bar" aria-hidden="true" data-k02-bar></span>
+      <button type="button" class="k02-tabs-btn" role="tab" aria-selected="true" tabindex="0" data-k02-tab="spec">
+        <span>规格参数</span><kbd class="k02-tabs-kbd">1</kbd>
+      </button>
+      <button type="button" class="k02-tabs-btn" role="tab" aria-selected="false" tabindex="-1" data-k02-tab="diff">
+        <span>变更差异</span><kbd class="k02-tabs-kbd">2</kbd>
+      </button>
+      <button type="button" class="k02-tabs-btn" role="tab" aria-selected="false" tabindex="-1" data-k02-tab="activity">
+        <span>提交动态</span><kbd class="k02-tabs-kbd">3</kbd>
+      </button>
+    </div>
+
+    <div class="k02-tabs-panel" role="tabpanel" data-k02-panel="spec">
+      <div class="k02-kv-grid">
+        <div class="k02-kv-cell"><span class="k02-kv-k">协议版本</span><span class="k02-kv-v">GraphQL v3</span></div>
+        <div class="k02-kv-cell"><span class="k02-kv-k">增量同步</span><span class="k02-kv-v">&lt; 18ms</span></div>
+        <div class="k02-kv-cell"><span class="k02-kv-k">端到端加密</span><span class="k02-kv-v">AES-256-GCM</span></div>
+        <div class="k02-kv-cell"><span class="k02-kv-k">节点区域</span><span class="k02-kv-v">CN-East / US-West</span></div>
+      </div>
+    </div>
+
+    <div class="k02-tabs-panel" role="tabpanel" hidden data-k02-panel="diff">
+      <div class="k02-diff-box">
+        <div class="k02-diff-line k02-diff-del">- syncMode: "poll-5000ms"</div>
+        <div class="k02-diff-line k02-diff-add">+ syncMode: "delta-stream"</div>
+        <div class="k02-diff-line k02-diff-add">+ retryBudget: 3, backoffMs: 120</div>
+      </div>
+    </div>
+
+    <div class="k02-tabs-panel" role="tabpanel" hidden data-k02-panel="activity">
+      <div class="k02-timeline">
+        <div class="k02-tl-row"><span>LIN-408 合并至 main 分支</span><span class="k02-tl-time">2m 前</span></div>
+        <div class="k02-tl-row"><span>LIN-405 基准回归测试通过</span><span class="k02-tl-time">14m 前</span></div>
+        <div class="k02-tl-row"><span>v2.4.0 边缘节点预热完成</span><span class="k02-tl-time">1h 前</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    let seq = 0;
+    const roots = document.querySelectorAll('[data-k02-tabs]:not([data-k02-init])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k02-init', '1');
+      seq += 1;
+      const uid = `k02t${seq}`;
+      const rail = root.querySelector('[data-k02-rail]');
+      const bar = root.querySelector('[data-k02-bar]');
+      const tabs = Array.from(root.querySelectorAll('[data-k02-tab]'));
+      const panels = Array.from(root.querySelectorAll('[data-k02-panel]'));
+      if (!rail || !bar || !tabs.length) return;
+
+      tabs.forEach((tab) => {
+        const key = tab.getAttribute('data-k02-tab') || '';
+        const tId = `${uid}-tab-${key}`;
+        const pId = `${uid}-panel-${key}`;
+        tab.id = tId;
+        tab.setAttribute('aria-controls', pId);
+        const panel = panels.find((p) => p.getAttribute('data-k02-panel') === key);
+        if (panel) {
+          panel.id = pId;
+          panel.setAttribute('aria-labelledby', tId);
+        }
+      });
+
+      let activeIdx = 0;
+
+      const syncBar = () => {
+        const cur = tabs[activeIdx];
+        if (!cur) return;
+        bar.style.width = `${cur.offsetWidth}px`;
+        bar.style.transform = `translate3d(${cur.offsetLeft}px, 0, 0)`;
+      };
+
+      const selectIdx = (idx, focusTab) => {
+        activeIdx = (idx + tabs.length) % tabs.length;
+        const activeKey = tabs[activeIdx].getAttribute('data-k02-tab');
+        tabs.forEach((t, i) => {
+          const isSel = i === activeIdx;
+          t.setAttribute('aria-selected', String(isSel));
+          t.setAttribute('tabindex', isSel ? '0' : '-1');
+        });
+        panels.forEach((p) => {
+          p.hidden = p.getAttribute('data-k02-panel') !== activeKey;
+        });
+        syncBar();
+        if (focusTab) tabs[activeIdx].focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectIdx(idx, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            selectIdx(activeIdx + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            selectIdx(activeIdx - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            selectIdx(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            selectIdx(tabs.length - 1, true);
+          }
+        });
+      });
+
+      root.addEventListener('keydown', (e) => {
+        if (e.key === '1' || e.key === '2' || e.key === '3') {
+          const idx = Number(e.key) - 1;
+          if (idx >= 0 && idx < tabs.length) {
+            e.preventDefault();
+            selectIdx(idx, true);
+          }
+        }
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => syncBar());
+        ro.observe(rail);
+      }
+
+      requestAnimationFrame(syncBar);
+    });
+  })();
+</script>

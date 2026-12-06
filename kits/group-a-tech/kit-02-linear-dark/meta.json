@@ -1,0 +1,112 @@
+{
+  "id": "kit-02-linear-dark",
+  "name": "Linear 极细微边框暗夜套装",
+  "nameEn": "Linear Hairline Dark Kit",
+  "group": "group-a-tech",
+  "mode": "dark",
+  "scenes": ["showcase"],
+  "cssPrefix": "k02",
+  "styleTags": ["linear", "dark", "hairline", "minimal", "devtools", "极细微边框"],
+  "palette": {
+    "bg": "#09090b",
+    "surface": "#121217",
+    "accent": "#818cf8",
+    "text": "#f4f4f5",
+    "accentAlt": "#c7d2fe",
+    "border": "#27272a",
+    "muted": "#a1a1aa"
+  },
+  "description": "黑曜石锌灰基底搭配 1px 镜面微光描边与克制靛银光泽，融合键盘快捷键徽章与等宽工程元数据的下一代开发者工作台微交互组件套装。",
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "极细指令栏 Dock",
+      "nameEn": "Hairline Command Bar",
+      "category": "navbar",
+      "description": "1px 顶沿高光工程导航栏，含 ⌘K 快捷面板、平滑底线滑块与精简/展开密度切换",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "镜面微光指令按钮组",
+      "nameEn": "Specular Command Buttons",
+      "category": "buttons",
+      "description": "顶沿金属高光主按钮、克制靛银微光 Ghost、快捷键徽章指令按钮与分段图标操作对",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "微边沿追光 Bento 特性卡",
+      "nameEn": "Hairline Edge-Sheen Bento Card",
+      "category": "card",
+      "description": "1px 镜面微边框 Bento 网格，鼠标仅点亮最近边沿微光，支持同步模式切换与矢量架构图",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "工作区席位方案切价卡",
+      "nameEn": "Workspace Seat & Plan Card",
+      "category": "pricing",
+      "description": "开发者工作区 RMB ¥ 实时切价卡，支持席位档位与月/年付切换、推荐微光胶囊及配额确认",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "极细底线快捷键切换栏",
+      "nameEn": "Hairline Shortcut Tab Rail",
+      "category": "tabs",
+      "description": "带 1/2/3 快捷键徽章的极细底线 Tabs，合成层滑轨切换规格/差异/动态面板并支持方向键",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "工程遥测精度指标带",
+      "nameEn": "Engineering Telemetry Strip",
+      "category": "metrics",
+      "description": "1px 分割线三栏遥测带（P99 延迟/部署频次/成功率），等宽数字缓动递增、微折线与 R 重播",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "极简发布日志与团队跑马墙",
+      "nameEn": "Monochrome Engineering Ticker",
+      "category": "marquee",
+      "description": "单色极细边框变更日志与团队口碑无缝跑马墙，边缘渐隐遮罩、悬停缓停与方向/暂停控制",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "构建流水线耗时对比滑块",
+      "nameEn": "Pipeline Architecture Compare Slider",
+      "category": "compare",
+      "description": "传统串行构建 vs Turbo 增量引擎 SVG 架构对比，支持 PointerEvent 拖拽与键盘方向键微调",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "编号微分割线规范折叠表",
+      "nameEn": "Indexed Hairline Spec Accordion",
+      "category": "accordion",
+      "description": "01/02/03/04 等宽编号 API 规范折叠列表，+ 至 × 45° 旋转与 grid-template-rows 丝滑展开",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "议题侧滑面板与指令通知组合",
+      "nameEn": "Issue Sheet, Command Toast & Status Pills",
+      "category": "feedback",
+      "description": "容器内限域议题侧滑抽屉（Esc/遮罩关闭）、可撤销指令 Toast 堆栈与精密工程状态徽章",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

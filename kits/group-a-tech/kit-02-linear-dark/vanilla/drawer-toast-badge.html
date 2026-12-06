@@ -1,0 +1,602 @@
+<!-- Kit 02 — Linear Hairline Dark | Slot 10: drawer-toast-badge -->
+<style>
+  .k02-root[data-k02-workbench],
+  .k02-root[data-k02-workbench] *,
+  .k02-root[data-k02-workbench] *::before,
+  .k02-root[data-k02-workbench] *::after {
+    box-sizing: border-box;
+  }
+
+  .k02-root[data-k02-workbench] {
+    --k02-bg: #09090b;
+    --k02-surface: #121217;
+    --k02-surface-2: #18181f;
+    --k02-accent: #818cf8;
+    --k02-accent-soft: #c7d2fe;
+    --k02-success: #34d399;
+    --k02-text: #f4f4f5;
+    --k02-text-2: #a1a1aa;
+    --k02-text-3: #71717a;
+    --k02-hairline: rgba(255, 255, 255, 0.08);
+    --k02-hairline-strong: rgba(255, 255, 255, 0.15);
+    --k02-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --k02-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --k02-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: var(--k02-font-sans);
+    color: var(--k02-text);
+    width: 100%;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  /* Strictly iframe-contained workbench: absolute overlays inside relative frame */
+  .k02-wb-frame {
+    position: relative;
+    width: 100%;
+    max-width: 548px;
+    min-height: 312px;
+    border-radius: 10px;
+    background: var(--k02-bg);
+    border: 1px solid var(--k02-hairline-strong);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .k02-wb-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 14px;
+    background: var(--k02-surface);
+    border-bottom: 1px solid var(--k02-hairline);
+  }
+
+  .k02-wb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--k02-hairline);
+    background: rgba(255, 255, 255, 0.03);
+    font-family: var(--k02-font-mono);
+    font-size: 10.5px;
+    color: var(--k02-text-2);
+  }
+
+  .k02-wb-pill--accent {
+    border-color: rgba(129, 140, 248, 0.42);
+    background: rgba(129, 140, 248, 0.1);
+    color: var(--k02-accent-soft);
+  }
+
+  .k02-wb-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--k02-success);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+  }
+
+  .k02-wb-spin {
+    animation: k02-spin-arc 1.2s linear infinite;
+  }
+
+  .k02-wb-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .k02-wb-issue {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: var(--k02-surface);
+    border: 1px solid var(--k02-hairline);
+  }
+
+  .k02-wb-issue-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .k02-wb-issue-id {
+    font-family: var(--k02-font-mono);
+    font-size: 10.5px;
+    color: var(--k02-text-3);
+  }
+
+  .k02-wb-issue-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--k02-text);
+  }
+
+  .k02-wb-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--k02-hairline-strong);
+    background: var(--k02-surface-2);
+    color: var(--k02-accent-soft);
+    font-family: var(--k02-font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .k02-wb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .k02-wb-btn {
+    appearance: none;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid var(--k02-hairline-strong);
+    background: var(--k02-surface);
+    color: var(--k02-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .k02-wb-btn--primary {
+    border-color: rgba(199, 210, 254, 0.24);
+    background: linear-gradient(180deg, #5e6ad2 0%, #4b55be 100%);
+    color: #ffffff;
+  }
+
+  .k02-wb-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 17px;
+    min-width: 17px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-family: var(--k02-font-mono);
+    font-size: 9.5px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: inherit;
+  }
+
+  .k02-wb-summary {
+    font-family: var(--k02-font-mono);
+    font-size: 11px;
+    color: var(--k02-text-3);
+  }
+
+  /* Contained Side Sheet */
+  .k02-wb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+  }
+
+  .k02-wb-backdrop[data-k02-open="1"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .k02-wb-sheet {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(280px, 85%);
+    background: var(--k02-surface);
+    border-left: 1px solid var(--k02-hairline-strong);
+    box-shadow: -14px 0 32px rgba(0, 0, 0, 0.72);
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.22s var(--k02-ease);
+    display: flex;
+    flex-direction: column;
+    z-index: 15;
+  }
+
+  .k02-wb-sheet[hidden] {
+    display: none;
+  }
+
+  .k02-wb-sheet[data-k02-open="1"] {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .k02-wb-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--k02-hairline);
+  }
+
+  .k02-wb-sheet-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--k02-text);
+  }
+
+  .k02-wb-close {
+    appearance: none;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid var(--k02-hairline-strong);
+    background: var(--k02-bg);
+    color: var(--k02-text-2);
+    font-family: var(--k02-font-mono);
+    font-size: 10.5px;
+    cursor: pointer;
+  }
+
+  .k02-wb-kv {
+    display: flex;
+    flex-direction: column;
+    background: var(--k02-hairline);
+    gap: 1px;
+    border-bottom: 1px solid var(--k02-hairline);
+  }
+
+  .k02-wb-kv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 13px;
+    background: var(--k02-surface);
+    font-size: 11.5px;
+  }
+
+  .k02-wb-kv-row span {
+    color: var(--k02-text-3);
+  }
+
+  .k02-wb-kv-row strong {
+    font-family: var(--k02-font-mono);
+    font-weight: 500;
+    color: var(--k02-text);
+  }
+
+  .k02-wb-sheet-foot {
+    margin-top: auto;
+    padding: 12px 13px;
+    background: var(--k02-bg);
+    border-top: 1px solid var(--k02-hairline);
+  }
+
+  .k02-wb-cycle {
+    appearance: none;
+    width: 100%;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid rgba(129, 140, 248, 0.44);
+    background: rgba(129, 140, 248, 0.14);
+    color: var(--k02-accent-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* Contained Stacked Command Toasts */
+  .k02-wb-toasts {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: min(296px, calc(100% - 24px));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .k02-wb-toast {
+    pointer-events: auto;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--k02-surface-2);
+    border: 1px solid var(--k02-hairline-strong);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--k02-text);
+  }
+
+  .k02-wb-toast-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .k02-wb-undo {
+    appearance: none;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    background: rgba(129, 140, 248, 0.14);
+    color: var(--k02-accent-soft);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .k02-wb-dismiss {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--k02-text-3);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 1px 4px;
+  }
+
+  .k02-root[data-k02-workbench] :focus-visible {
+    outline: 2px solid var(--k02-accent);
+    outline-offset: 2px;
+  }
+
+  @keyframes k02-spin-arc {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k02-wb-spin {
+      animation: none;
+    }
+    .k02-wb-backdrop,
+    .k02-wb-sheet {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="k02-root k02-stage" data-k02-workbench>
+  <section class="k02-wb-frame" aria-label="议题侧滑面板与指令通知工作台">
+    <div class="k02-wb-pills">
+      <span class="k02-wb-pill">
+        <svg class="k02-wb-spin" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.5" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+          <path d="M8 2.5A5.5 5.5 0 0113.5 8" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        同步中
+      </span>
+      <span class="k02-wb-pill"><span class="k02-wb-dot" aria-hidden="true"></span>已部署 · v2.4.0</span>
+      <span class="k02-wb-pill k02-wb-pill--accent">P99 14ms</span>
+      <span class="k02-wb-pill k02-wb-pill--accent" data-k02-issue-pill>LIN-408 · 进行中</span>
+    </div>
+
+    <div class="k02-wb-body">
+      <div class="k02-wb-issue">
+        <div class="k02-wb-issue-main">
+          <span class="k02-wb-issue-id">LIN-408 · feat/delta-sync</span>
+          <span class="k02-wb-issue-title">优化边缘节点增量同步队列与回压阈值</span>
+        </div>
+        <span class="k02-wb-avatar" aria-hidden="true">LQ</span>
+      </div>
+
+      <div class="k02-wb-actions">
+        <button type="button" class="k02-wb-btn k02-wb-btn--primary" data-k02-open-sheet>
+          <span>打开议题面板</span>
+          <kbd class="k02-wb-kbd">O</kbd>
+        </button>
+        <button type="button" class="k02-wb-btn" data-k02-push-toast>
+          <span>发送指令通知</span>
+          <kbd class="k02-wb-kbd">T</kbd>
+        </button>
+      </div>
+
+      <div class="k02-wb-summary" data-k02-summary>通知堆栈：0 条 · 侧滑面板：已收起</div>
+    </div>
+
+    <div class="k02-wb-backdrop" data-k02-backdrop data-k02-open="0" aria-hidden="true"></div>
+
+    <aside
+      class="k02-wb-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      hidden
+      data-k02-sheet
+      data-k02-open="0"
+    >
+      <div class="k02-wb-sheet-head">
+        <h4 class="k02-wb-sheet-title" data-k02-sheet-title>议题详情 · LIN-408</h4>
+        <button type="button" class="k02-wb-close" aria-label="关闭议题面板" data-k02-close-sheet>Esc ×</button>
+      </div>
+      <div class="k02-wb-kv">
+        <div class="k02-wb-kv-row"><span>议题编号</span><strong>LIN-408</strong></div>
+        <div class="k02-wb-kv-row"><span>当前状态</span><strong data-k02-state-val>进行中</strong></div>
+        <div class="k02-wb-kv-row"><span>目标分支</span><strong>feat/delta-sync</strong></div>
+        <div class="k02-wb-kv-row"><span>预计耗时</span><strong>2h</strong></div>
+      </div>
+      <div class="k02-wb-sheet-foot">
+        <button type="button" class="k02-wb-cycle" data-k02-cycle-state>流转状态（进行中 → 待评审）</button>
+      </div>
+    </aside>
+
+    <div class="k02-wb-toasts" role="status" aria-live="polite" aria-atomic="false" data-k02-toasts></div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const STATES = ['进行中', '待评审', '已完成'];
+    let seq = 0;
+    const roots = document.querySelectorAll('[data-k02-workbench]:not([data-k02-init])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k02-init', '1');
+      seq += 1;
+      const openBtn = root.querySelector('[data-k02-open-sheet]');
+      const closeBtn = root.querySelector('[data-k02-close-sheet]');
+      const pushBtn = root.querySelector('[data-k02-push-toast]');
+      const backdrop = root.querySelector('[data-k02-backdrop]');
+      const sheet = root.querySelector('[data-k02-sheet]');
+      const sheetTitle = root.querySelector('[data-k02-sheet-title]');
+      const issuePill = root.querySelector('[data-k02-issue-pill]');
+      const stateVal = root.querySelector('[data-k02-state-val]');
+      const cycleBtn = root.querySelector('[data-k02-cycle-state]');
+      const toastBox = root.querySelector('[data-k02-toasts]');
+      const summary = root.querySelector('[data-k02-summary]');
+
+      if (sheet && sheetTitle) {
+        const id = `k02-st-${seq}`;
+        sheetTitle.id = id;
+        sheet.setAttribute('aria-labelledby', id);
+      }
+
+      let open = false;
+      let stateIdx = 0;
+      let toastSeq = 0;
+      const toasts = new Map();
+
+      const renderState = () => {
+        const label = STATES[stateIdx];
+        const nextLabel = STATES[(stateIdx + 1) % STATES.length];
+        if (issuePill) issuePill.textContent = `LIN-408 · ${label}`;
+        if (stateVal) stateVal.textContent = label;
+        if (cycleBtn) cycleBtn.textContent = `流转状态（${label} → ${nextLabel}）`;
+      };
+
+      const renderSummary = () => {
+        if (summary) summary.textContent = `通知堆栈：${toasts.size} 条 · 侧滑面板：${open ? '已展开' : '已收起'}`;
+      };
+
+      const setSheet = (next, restore) => {
+        if (!sheet || !backdrop) return;
+        open = next;
+        if (next) {
+          sheet.hidden = false;
+          void sheet.offsetWidth;
+          sheet.setAttribute('data-k02-open', '1');
+          sheet.setAttribute('aria-hidden', 'false');
+          backdrop.setAttribute('data-k02-open', '1');
+          if (closeBtn) closeBtn.focus();
+        } else {
+          sheet.setAttribute('data-k02-open', '0');
+          sheet.setAttribute('aria-hidden', 'true');
+          backdrop.setAttribute('data-k02-open', '0');
+          sheet.hidden = true;
+          if (restore && openBtn) openBtn.focus();
+        }
+        renderSummary();
+      };
+
+      const removeToast = (id) => {
+        const item = toasts.get(id);
+        if (!item) return;
+        window.clearTimeout(item.timer);
+        item.el.remove();
+        toasts.delete(id);
+        renderSummary();
+      };
+
+      const addToast = (text, undoFn) => {
+        if (!toastBox) return;
+        if (toasts.size >= 3) {
+          const oldest = toasts.keys().next().value;
+          if (oldest !== undefined) removeToast(oldest);
+        }
+        toastSeq += 1;
+        const id = toastSeq;
+        const el = document.createElement('div');
+        el.className = 'k02-wb-toast';
+        const msg = document.createElement('span');
+        msg.textContent = text;
+        const right = document.createElement('div');
+        right.className = 'k02-wb-toast-right';
+
+        if (typeof undoFn === 'function') {
+          const undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'k02-wb-undo';
+          undoBtn.textContent = '撤销';
+          undoBtn.addEventListener('click', () => {
+            undoFn();
+            removeToast(id);
+          });
+          right.appendChild(undoBtn);
+        }
+
+        const closeX = document.createElement('button');
+        closeX.type = 'button';
+        closeX.className = 'k02-wb-dismiss';
+        closeX.setAttribute('aria-label', '关闭指令通知');
+        closeX.textContent = '×';
+        closeX.addEventListener('click', () => removeToast(id));
+        right.appendChild(closeX);
+
+        el.appendChild(msg);
+        el.appendChild(right);
+        toastBox.appendChild(el);
+
+        const timer = window.setTimeout(() => removeToast(id), 4000);
+        toasts.set(id, { el, timer });
+        renderSummary();
+      };
+
+      if (openBtn) openBtn.addEventListener('click', () => setSheet(true, false));
+      if (closeBtn) closeBtn.addEventListener('click', () => setSheet(false, true));
+      if (backdrop) backdrop.addEventListener('click', () => setSheet(false, true));
+
+      if (cycleBtn) {
+        cycleBtn.addEventListener('click', () => {
+          const prevIdx = stateIdx;
+          stateIdx = (stateIdx + 1) % STATES.length;
+          renderState();
+          addToast(`已更新 LIN-408 状态为「${STATES[stateIdx]}」`, () => {
+            stateIdx = prevIdx;
+            renderState();
+          });
+        });
+      }
+
+      if (pushBtn) {
+        pushBtn.addEventListener('click', () => {
+          addToast('已同步 LIN-408 至分支 feat/delta-sync');
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && open) {
+          setSheet(false, true);
+        }
+      });
+
+      renderState();
+      renderSummary();
+    });
+  })();
+</script>

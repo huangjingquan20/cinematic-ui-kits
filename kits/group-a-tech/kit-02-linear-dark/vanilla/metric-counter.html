@@ -1,0 +1,439 @@
+<!-- Kit 02 — Linear Hairline Dark | Slot 6: metric-counter -->
+<style>
+  .k02-root[data-k02-metrics],
+  .k02-root[data-k02-metrics] *,
+  .k02-root[data-k02-metrics] *::before,
+  .k02-root[data-k02-metrics] *::after {
+    box-sizing: border-box;
+  }
+
+  .k02-root[data-k02-metrics] {
+    --k02-bg: #09090b;
+    --k02-surface: #121217;
+    --k02-surface-2: #18181f;
+    --k02-accent: #818cf8;
+    --k02-accent-soft: #c7d2fe;
+    --k02-text: #f4f4f5;
+    --k02-text-2: #a1a1aa;
+    --k02-text-3: #71717a;
+    --k02-success: #34d399;
+    --k02-hairline: rgba(255, 255, 255, 0.08);
+    --k02-hairline-strong: rgba(255, 255, 255, 0.15);
+    --k02-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --k02-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --k02-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: var(--k02-font-sans);
+    color: var(--k02-text);
+    width: 100%;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .k02-tel-frame {
+    width: 100%;
+    max-width: 548px;
+    border-radius: 10px;
+    background: var(--k02-bg);
+    border: 1px solid var(--k02-hairline-strong);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+
+  .k02-tel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--k02-surface);
+    border-bottom: 1px solid var(--k02-hairline);
+  }
+
+  .k02-tel-region {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--k02-font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--k02-text-2);
+  }
+
+  .k02-tel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--k02-success);
+  }
+
+  .k02-tel-replay {
+    appearance: none;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid var(--k02-hairline-strong);
+    background: var(--k02-surface-2);
+    color: var(--k02-text-2);
+    font-family: inherit;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .k02-tel-replay:hover {
+    color: var(--k02-text);
+    border-color: rgba(129, 140, 248, 0.45);
+  }
+
+  .k02-tel-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    font-family: var(--k02-font-mono);
+    font-size: 9.5px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--k02-text-3);
+  }
+
+  .k02-tel-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--k02-hairline);
+  }
+
+  .k02-tel-cell {
+    padding: 14px 13px 13px;
+    background: var(--k02-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .k02-tel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .k02-tel-label {
+    font-size: 11.5px;
+    color: var(--k02-text-2);
+  }
+
+  .k02-tel-delta {
+    font-family: var(--k02-font-mono);
+    font-size: 10px;
+    color: var(--k02-accent-soft);
+  }
+
+  .k02-tel-delta--ok {
+    color: var(--k02-success);
+  }
+
+  .k02-tel-val {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .k02-tel-num {
+    font-family: var(--k02-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--k02-text);
+  }
+
+  .k02-tel-unit {
+    font-family: var(--k02-font-mono);
+    font-size: 11px;
+    color: var(--k02-text-3);
+  }
+
+  .k02-tel-chart {
+    width: 100%;
+    height: 26px;
+    display: block;
+  }
+
+  .k02-tel-step {
+    fill: none;
+    stroke: var(--k02-accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 180;
+    stroke-dashoffset: 180;
+  }
+
+  .k02-tel-frame[data-k02-ready="1"] .k02-tel-step {
+    transition: stroke-dashoffset 0.9s var(--k02-ease);
+    stroke-dashoffset: 0;
+  }
+
+  .k02-tel-bar {
+    transform-origin: bottom;
+    transform-box: fill-box;
+    transform: scaleY(0.08);
+  }
+
+  .k02-tel-frame[data-k02-ready="1"] .k02-tel-bar {
+    transition: transform 0.8s var(--k02-ease);
+    transform: scaleY(1);
+  }
+
+  .k02-tel-ticks {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+    height: 26px;
+    align-items: end;
+  }
+
+  .k02-tel-tick {
+    height: 12px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: background 0.35s ease;
+  }
+
+  .k02-tel-frame[data-k02-ready="1"] .k02-tel-tick--on {
+    background: var(--k02-success);
+  }
+
+  .k02-tel-foot {
+    padding: 8px 14px;
+    background: var(--k02-surface);
+    border-top: 1px solid var(--k02-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--k02-font-mono);
+    font-size: 10.5px;
+    color: var(--k02-text-3);
+  }
+
+  .k02-root[data-k02-metrics] :focus-visible {
+    outline: 2px solid var(--k02-accent);
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 420px) {
+    .k02-tel-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k02-tel-step {
+      stroke-dashoffset: 0 !important;
+      transition: none !important;
+    }
+    .k02-tel-bar {
+      transform: scaleY(1) !important;
+      transition: none !important;
+    }
+    .k02-tel-tick {
+      transition: none !important;
+    }
+  }
+</style>
+
+<div class="k02-root k02-stage" data-k02-metrics tabindex="-1">
+  <section class="k02-tel-frame" aria-label="工程遥测精度指标带" data-k02-frame data-k02-ready="0">
+    <div class="k02-tel-head">
+      <span class="k02-tel-region">
+        <span class="k02-tel-dot" aria-hidden="true"></span>
+        TELEMETRY · PROD-CN-EAST
+      </span>
+      <button type="button" class="k02-tel-replay" aria-label="重新采样工程遥测指标" data-k02-replay>
+        <span>重播</span>
+        <kbd class="k02-tel-kbd">R</kbd>
+      </button>
+    </div>
+
+    <div class="k02-tel-strip">
+      <article class="k02-tel-cell" aria-label="P99 延迟 14.2 ms">
+        <div class="k02-tel-top">
+          <span class="k02-tel-label">P99 延迟</span>
+          <span class="k02-tel-delta">-3.8ms</span>
+        </div>
+        <div class="k02-tel-val">
+          <span class="k02-tel-num" data-k02-from="0" data-k02-to="14.2" data-k02-dec="1" data-k02-comma="0">0.0</span>
+          <span class="k02-tel-unit">ms</span>
+        </div>
+        <svg class="k02-tel-chart" viewBox="0 0 130 26" aria-hidden="true">
+          <path class="k02-tel-step" d="M2 7 H24 V12 H48 V9 H74 V17 H100 V15 H126 V21" />
+          <circle cx="126" cy="21" r="2.4" fill="#c7d2fe" />
+        </svg>
+      </article>
+
+      <article class="k02-tel-cell" aria-label="日均部署 1,284 次">
+        <div class="k02-tel-top">
+          <span class="k02-tel-label">日均部署</span>
+          <span class="k02-tel-delta">+18.4%</span>
+        </div>
+        <div class="k02-tel-val">
+          <span class="k02-tel-num" data-k02-from="0" data-k02-to="1284" data-k02-dec="0" data-k02-comma="1">0</span>
+          <span class="k02-tel-unit">次</span>
+        </div>
+        <svg class="k02-tel-chart" viewBox="0 0 130 26" aria-hidden="true">
+          <rect class="k02-tel-bar" x="2" y="15" width="8" height="10" rx="1.5" fill="#27272a" />
+          <rect class="k02-tel-bar" x="15" y="12" width="8" height="13" rx="1.5" fill="#27272a" />
+          <rect class="k02-tel-bar" x="28" y="14" width="8" height="11" rx="1.5" fill="#3f3f46" />
+          <rect class="k02-tel-bar" x="41" y="9" width="8" height="16" rx="1.5" fill="#3f3f46" />
+          <rect class="k02-tel-bar" x="54" y="11" width="8" height="14" rx="1.5" fill="#52525b" />
+          <rect class="k02-tel-bar" x="67" y="7" width="8" height="18" rx="1.5" fill="#6366f1" fill-opacity="0.7" />
+          <rect class="k02-tel-bar" x="80" y="9" width="8" height="16" rx="1.5" fill="#818cf8" fill-opacity="0.8" />
+          <rect class="k02-tel-bar" x="93" y="5" width="8" height="20" rx="1.5" fill="#818cf8" />
+          <rect class="k02-tel-bar" x="106" y="6" width="8" height="19" rx="1.5" fill="#a5b4fc" />
+          <rect class="k02-tel-bar" x="119" y="2" width="8" height="23" rx="1.5" fill="#c7d2fe" />
+        </svg>
+      </article>
+
+      <article class="k02-tel-cell" aria-label="构建成功率 99.98 %">
+        <div class="k02-tel-top">
+          <span class="k02-tel-label">构建成功率</span>
+          <span class="k02-tel-delta k02-tel-delta--ok">SLA 正常</span>
+        </div>
+        <div class="k02-tel-val">
+          <span class="k02-tel-num" data-k02-from="90" data-k02-to="99.98" data-k02-dec="2" data-k02-comma="0">90.00</span>
+          <span class="k02-tel-unit">%</span>
+        </div>
+        <div class="k02-tel-ticks" aria-hidden="true">
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick k02-tel-tick--on"></span>
+          <span class="k02-tel-tick"></span>
+        </div>
+      </article>
+    </div>
+
+    <div class="k02-tel-foot" role="status" aria-live="polite">
+      <span data-k02-status>近 24h 滑动窗口 · 全部节点健康</span>
+      <span data-k02-cycle>RUN #1</span>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-k02-metrics]:not([data-k02-init])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k02-init', '1');
+      const frame = root.querySelector('[data-k02-frame]');
+      const replayBtn = root.querySelector('[data-k02-replay]');
+      const statusEl = root.querySelector('[data-k02-status]');
+      const cycleEl = root.querySelector('[data-k02-cycle]');
+      const items = Array.from(root.querySelectorAll('[data-k02-to]')).map((el) => ({
+        el,
+        from: parseFloat(el.getAttribute('data-k02-from') || '0'),
+        to: parseFloat(el.getAttribute('data-k02-to') || '0'),
+        dec: parseInt(el.getAttribute('data-k02-dec') || '0', 10),
+        comma: el.getAttribute('data-k02-comma') === '1'
+      }));
+
+      let rafId = 0;
+      let runs = 0;
+      const DURATION = 900;
+      const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const formatVal = (val, dec, comma) => {
+        if (comma) return Math.round(val).toLocaleString('en-US');
+        return val.toFixed(dec);
+      };
+
+      const renderFinal = () => {
+        items.forEach((it) => {
+          it.el.textContent = formatVal(it.to, it.dec, it.comma);
+        });
+        if (frame) frame.setAttribute('data-k02-ready', '1');
+      };
+
+      const play = () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        runs += 1;
+        if (cycleEl) cycleEl.textContent = `RUN #${runs}`;
+
+        if (reduceMotion()) {
+          renderFinal();
+          if (statusEl) statusEl.textContent = '已尊重减弱动效 · 直接呈现终值';
+          return;
+        }
+
+        if (frame) {
+          frame.setAttribute('data-k02-ready', '0');
+          void frame.offsetWidth;
+          frame.setAttribute('data-k02-ready', '1');
+        }
+        if (statusEl) statusEl.textContent = '正在重算 24h 工程遥测窗口...';
+
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / DURATION);
+          const eased = 1 - Math.pow(1 - p, 3);
+          items.forEach((it) => {
+            const cur = it.from + (it.to - it.from) * eased;
+            it.el.textContent = formatVal(cur, it.dec, it.comma);
+          });
+          if (p < 1) {
+            rafId = requestAnimationFrame(step);
+          } else {
+            rafId = 0;
+            renderFinal();
+            if (statusEl) statusEl.textContent = '近 24h 滑动窗口 · 全部节点健康';
+          }
+        };
+        rafId = requestAnimationFrame(step);
+      };
+
+      if (replayBtn) replayBtn.addEventListener('click', play);
+
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          play();
+        }
+      });
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        let seen = false;
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (!seen && entries.some((entry) => entry.isIntersecting)) {
+              seen = true;
+              io.disconnect();
+              play();
+            }
+          },
+          { threshold: 0.1 }
+        );
+        io.observe(root);
+      } else {
+        play();
+      }
+    });
+  })();
+</script>
