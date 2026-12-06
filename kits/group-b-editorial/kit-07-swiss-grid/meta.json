@@ -1,0 +1,111 @@
+{
+  "id": "kit-07-swiss-grid",
+  "name": "瑞士冷白精密刻度套装",
+  "nameEn": "Swiss Precision Grid Kit",
+  "group": "group-b-editorial",
+  "cssPrefix": "k07",
+  "mode": "light",
+  "scenes": ["showcase"],
+  "styleTags": ["swiss", "light", "grid", "editorial", "精密刻度"],
+  "description": "苏黎世国际主义平面与精密游标刻度美学：冷白建筑画廊基调、1px 坐标基准线、等宽表格编号与瑞士信号红定位标尺。",
+  "palette": {
+    "bg": "#f7f8fa",
+    "surface": "#ffffff",
+    "accent": "#e11d2e",
+    "text": "#111318",
+    "border": "#d6dae2",
+    "muted": "#5a6270"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "建筑刻度索引导航",
+      "nameEn": "Architectural Coordinate Dock",
+      "category": "navbar",
+      "description": "苏黎世坐标索引导航条，含红色游标导轨滑块与紧凑/展开蓝图标尺模式切换",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "瑞士校准动作按钮组",
+      "nameEn": "Calibrated Swiss Action Buttons",
+      "category": "buttons",
+      "description": "信号红水平扫描主按钮、十字准星微磁吸线框按钮与位移索引幽灵触发器",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "坐标十字准星档案卡",
+      "nameEn": "Vernier Crosshair Dossier Card",
+      "category": "card",
+      "description": "实时追踪指针 X/Y 坐标与滑动十字准星线的建筑档案特性卡，含游标刻度高光与坐标锁定",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "展刊典藏 SKU 价格规格卡",
+      "nameEn": "Monograph Edition Pricing SKU Card",
+      "category": "pricing",
+      "description": "苏黎世年展图录与工作室版 SKU 选配卡，含人民币 ¥ 实时切价、装帧配色与瑞士红推荐印章",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "精密分段坐标标签页",
+      "nameEn": "Precision Segmented Coordinate Tabs",
+      "category": "tabs",
+      "description": "带滑动信号红标尺指示条与完整键盘方向键导航的模块化技术规范标签页",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "游标刻度遥测指标卡",
+      "nameEn": "Calibrated Vernier Metric Counter",
+      "category": "metrics",
+      "description": "入场缓动递增的年展精密指标矩阵，配 SVG 游标刻度尺与一键重播刻度按钮",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "建筑年展机构铭牌跑马灯",
+      "nameEn": "Architectural Colophon Marquee Wall",
+      "category": "marquee",
+      "description": "双轨无缝循环的苏黎世机构与排印铭牌带，支持悬停/聚焦缓停、边缘渐隐与减弱动态静态网格回退",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "蓝图网格 / 成图对比滑块",
+      "nameEn": "Blueprint Spec vs. Elevation Compare Slider",
+      "category": "compare",
+      "description": "基于 clip-path 与 PointerEvent 捕获的建筑立面线稿与渲染对比滑块，支持触控拖拽与键盘精细微调",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "建筑规范折叠索引",
+      "nameEn": "Architectural Specification Accordion",
+      "category": "accordion",
+      "description": "编号化 01–04 建筑年展规格手风琴，基于 CSS grid-template-rows 平滑展开与十字准星旋转指示",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "档案抽屉 · 印章通知 · 状态徽章",
+      "nameEn": "Index Drawer, Stamped Toast & Status Badges",
+      "category": "feedback",
+      "description": "隔离画布内原生受限的侧滑档案抽屉、自动消退时间戳通知栈与信号红脉冲状态登记徽章",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+<style>
+  .k07-nav-stage {
+    --k07-bg: #f7f8fa;
+    --k07-surface: #ffffff;
+    --k07-surface-alt: #eef0f4;
+    --k07-accent: #e11d2e;
+    --k07-accent-soft: rgba(225, 29, 46, 0.08);
+    --k07-text: #111318;
+    --k07-muted: #5a6270;
+    --k07-border: #d6dae2;
+    --k07-border-strong: #111318;
+    --k07-grid-line: rgba(17, 19, 24, 0.055);
+    --k07-font-sans: "Helvetica Neue", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --k07-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    --k07-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+    font-family: var(--k07-font-sans);
+    color: var(--k07-text);
+    background-color: var(--k07-bg);
+    background-image:
+      linear-gradient(to right, var(--k07-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--k07-grid-line) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid var(--k07-border);
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .k07-nav-stage,
+  .k07-nav-stage *,
+  .k07-nav-stage *::before,
+  .k07-nav-stage *::after {
+    box-sizing: border-box;
+  }
+
+  .k07-nav-stage :focus-visible {
+    outline: 2px solid var(--k07-accent);
+    outline-offset: 2px;
+  }
+
+  .k07-nav-ruler-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 220ms var(--k07-ease), margin-bottom 220ms var(--k07-ease);
+    margin-bottom: 10px;
+  }
+
+  .k07-nav-stage.k07-is-compact .k07-nav-ruler-wrap {
+    grid-template-rows: 0fr;
+    margin-bottom: 0;
+  }
+
+  .k07-nav-ruler-inner {
+    overflow: hidden;
+  }
+
+  .k07-nav-ruler-card {
+    background: var(--k07-surface);
+    border: 1px solid var(--k07-border);
+    padding: 7px 10px 5px;
+  }
+
+  .k07-nav-ruler-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--k07-muted);
+    margin-bottom: 4px;
+  }
+
+  .k07-nav-ruler-idx {
+    color: var(--k07-accent);
+    font-weight: 700;
+  }
+
+  .k07-nav-ruler-svg {
+    display: block;
+    width: 100%;
+    height: 16px;
+  }
+
+  .k07-nav-bar {
+    display: flex;
+    align-items: stretch;
+    background: var(--k07-surface);
+    border: 1px solid var(--k07-border-strong);
+    min-height: 44px;
+    transition: min-height 200ms var(--k07-ease);
+  }
+
+  .k07-nav-stage.k07-is-compact .k07-nav-bar {
+    min-height: 36px;
+  }
+
+  .k07-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 11px;
+    border-right: 1px solid var(--k07-border);
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--k07-text);
+    flex-shrink: 0;
+  }
+
+  .k07-nav-reg-bar {
+    width: 3px;
+    height: 14px;
+    background: var(--k07-accent);
+    display: inline-block;
+  }
+
+  .k07-nav-rail {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .k07-nav-btn {
+    position: relative;
+    flex: 1 1 0;
+    appearance: none;
+    border: 0;
+    border-right: 1px solid var(--k07-border);
+    background: transparent;
+    color: var(--k07-muted);
+    padding: 9px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    font-family: var(--k07-font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: color 180ms var(--k07-ease), background-color 180ms var(--k07-ease), padding 200ms var(--k07-ease);
+  }
+
+  .k07-nav-btn:last-of-type {
+    border-right: 0;
+  }
+
+  .k07-nav-stage.k07-is-compact .k07-nav-btn {
+    padding: 6px 5px;
+  }
+
+  .k07-nav-btn:hover {
+    color: var(--k07-text);
+    background: var(--k07-surface-alt);
+  }
+
+  .k07-nav-btn.k07-is-active {
+    color: var(--k07-text);
+    background: var(--k07-accent-soft);
+  }
+
+  .k07-nav-num {
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    color: var(--k07-muted);
+    transition: color 180ms var(--k07-ease);
+  }
+
+  .k07-nav-btn.k07-is-active .k07-nav-num {
+    color: var(--k07-accent);
+    font-weight: 700;
+  }
+
+  .k07-nav-caliper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: var(--k07-rail-w, 25%);
+    background: var(--k07-accent);
+    pointer-events: none;
+    transform: translate3d(var(--k07-rail-x, 0px), 0, 0);
+    transition: transform 220ms var(--k07-ease), width 220ms var(--k07-ease);
+  }
+
+  .k07-nav-caliper::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 6px;
+    height: 4px;
+    background: var(--k07-accent);
+    transform: translateX(-50%);
+  }
+
+  .k07-nav-compact-btn {
+    appearance: none;
+    border: 0;
+    border-left: 1px solid var(--k07-border-strong);
+    background: var(--k07-surface);
+    color: var(--k07-text);
+    padding: 0 10px;
+    font-family: var(--k07-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    transition: background-color 160ms var(--k07-ease), color 160ms var(--k07-ease);
+  }
+
+  .k07-nav-compact-btn:hover {
+    background: var(--k07-text);
+    color: var(--k07-surface);
+  }
+
+  .k07-nav-compact-btn[aria-pressed="true"] {
+    background: var(--k07-accent);
+    color: var(--k07-surface);
+    border-left-color: var(--k07-accent);
+  }
+
+  .k07-nav-telemetry {
+    margin-top: 10px;
+    background: var(--k07-surface);
+    border: 1px solid var(--k07-border);
+    padding: 10px 12px;
+  }
+
+  .k07-nav-telemetry-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .k07-nav-code {
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--k07-accent);
+    flex-shrink: 0;
+  }
+
+  .k07-nav-desc {
+    font-size: 12px;
+    color: var(--k07-text);
+    margin: 0;
+    flex: 1 1 auto;
+  }
+
+  .k07-nav-progress-track {
+    position: relative;
+    height: 3px;
+    background: var(--k07-surface-alt);
+    overflow: hidden;
+  }
+
+  .k07-nav-progress-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--k07-accent);
+    transform-origin: left center;
+    transform: scaleX(0.25);
+    transition: transform 240ms var(--k07-ease);
+  }
+
+  @media (max-width: 440px) {
+    .k07-nav-brand {
+      padding: 0 7px;
+      font-size: 10px;
+    }
+    .k07-nav-num {
+      display: none;
+    }
+    .k07-nav-compact-btn {
+      padding: 0 7px;
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k07-nav-stage,
+    .k07-nav-stage *,
+    .k07-nav-stage *::before,
+    .k07-nav-stage *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k07-root k07-nav-stage" data-k07-navbar>
+  <div class="k07-nav-ruler-wrap" data-k07-ruler-wrap>
+    <div class="k07-nav-ruler-inner">
+      <div class="k07-nav-ruler-card">
+        <div class="k07-nav-ruler-meta">
+          <span>ZÜRICH ARCHIV · GRID 1:50</span>
+          <span class="k07-nav-ruler-idx" data-k07-idx>IDX 01/04</span>
+        </div>
+        <svg class="k07-nav-ruler-svg" viewBox="0 0 520 16" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="15" x2="520" y2="15" stroke="#d6dae2" stroke-width="1" />
+          <g stroke="#5a6270" stroke-width="1">
+            <line x1="1" y1="4" x2="1" y2="15" stroke="#e11d2e" />
+            <line x1="27" y1="10" x2="27" y2="15" />
+            <line x1="53" y1="10" x2="53" y2="15" />
+            <line x1="79" y1="10" x2="79" y2="15" />
+            <line x1="105" y1="10" x2="105" y2="15" />
+            <line x1="130" y1="5" x2="130" y2="15" stroke="#111318" />
+            <line x1="156" y1="10" x2="156" y2="15" />
+            <line x1="182" y1="10" x2="182" y2="15" />
+            <line x1="208" y1="10" x2="208" y2="15" />
+            <line x1="234" y1="10" x2="234" y2="15" />
+            <line x1="260" y1="4" x2="260" y2="15" stroke="#e11d2e" />
+            <line x1="286" y1="10" x2="286" y2="15" />
+            <line x1="312" y1="10" x2="312" y2="15" />
+            <line x1="338" y1="10" x2="338" y2="15" />
+            <line x1="364" y1="10" x2="364" y2="15" />
+            <line x1="390" y1="5" x2="390" y2="15" stroke="#111318" />
+            <line x1="416" y1="10" x2="416" y2="15" />
+            <line x1="442" y1="10" x2="442" y2="15" />
+            <line x1="468" y1="10" x2="468" y2="15" />
+            <line x1="494" y1="10" x2="494" y2="15" />
+            <line x1="519" y1="4" x2="519" y2="15" stroke="#e11d2e" />
+          </g>
+          <g fill="#5a6270" font-family="ui-monospace, Menlo, monospace" font-size="7.5">
+            <text x="5" y="9">00</text>
+            <text x="134" y="9">25</text>
+            <text x="264" y="9">50</text>
+            <text x="394" y="9">75</text>
+            <text x="498" y="9">100</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <nav class="k07-nav-bar" aria-label="苏黎世建筑年展导航">
+    <div class="k07-nav-brand">
+      <span class="k07-nav-reg-bar" aria-hidden="true"></span>
+      <span>ZH.07</span>
+    </div>
+
+    <div class="k07-nav-rail" data-k07-rail>
+      <button type="button" class="k07-nav-btn k07-is-active" aria-current="page" data-k07-nav-item data-idx="0" data-code="SEC A-01" data-desc="国际主义模数排印与 8mm 建筑基线总纲">
+        <span class="k07-nav-num">01</span><span>概览</span>
+      </button>
+      <button type="button" class="k07-nav-btn" data-k07-nav-item data-idx="1" data-code="SEC B-04" data-desc="苏黎世精密游标仪器、立面原稿与声学模型">
+        <span class="k07-nav-num">02</span><span>展品</span>
+      </button>
+      <button type="button" class="k07-nav-btn" data-k07-nav-item data-idx="2" data-code="SEC C-08" data-desc="DIN 1451 刻度公差与无酸纸材技术规范">
+        <span class="k07-nav-num">03</span><span>规格</span>
+      </button>
+      <button type="button" class="k07-nav-btn" data-k07-nav-item data-idx="3" data-code="SEC D-12" data-desc="2026 年度策展卷宗、展厅导览与馆藏名录">
+        <span class="k07-nav-num">04</span><span>年鉴</span>
+      </button>
+      <span class="k07-nav-caliper" data-k07-caliper aria-hidden="true"></span>
+    </div>
+
+    <button type="button" class="k07-nav-compact-btn" data-k07-compact aria-pressed="false" aria-label="切换紧凑蓝图模式">
+      <span data-k07-compact-label>紧凑</span>
+    </button>
+  </nav>
+
+  <div class="k07-nav-telemetry" aria-live="polite">
+    <div class="k07-nav-telemetry-top">
+      <span class="k07-nav-code" data-k07-code>SEC A-01</span>
+      <p class="k07-nav-desc" data-k07-desc>国际主义模数排印与 8mm 建筑基线总纲</p>
+    </div>
+    <div class="k07-nav-progress-track">
+      <div class="k07-nav-progress-fill" data-k07-progress></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-k07-navbar]:not([data-k07-init])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k07-init', '1');
+      const rail = root.querySelector('[data-k07-rail]');
+      const caliper = root.querySelector('[data-k07-caliper]');
+      const buttons = Array.from(root.querySelectorAll('[data-k07-nav-item]'));
+      const compactBtn = root.querySelector('[data-k07-compact]');
+      const compactLabel = root.querySelector('[data-k07-compact-label]');
+      const idxEl = root.querySelector('[data-k07-idx]');
+      const codeEl = root.querySelector('[data-k07-code]');
+      const descEl = root.querySelector('[data-k07-desc]');
+      const progressEl = root.querySelector('[data-k07-progress]');
+
+      let activeIndex = 0;
+
+      const syncCaliper = () => {
+        const activeBtn = buttons[activeIndex];
+        if (!activeBtn || !caliper) return;
+        caliper.style.setProperty('--k07-rail-x', activeBtn.offsetLeft + 'px');
+        caliper.style.setProperty('--k07-rail-w', activeBtn.offsetWidth + 'px');
+      };
+
+      const selectIndex = (nextIdx, moveFocus) => {
+        const total = buttons.length;
+        if (!total) return;
+        activeIndex = ((nextIdx % total) + total) % total;
+        buttons.forEach((btn, i) => {
+          const isCurrent = i === activeIndex;
+          btn.classList.toggle('k07-is-active', isCurrent);
+          if (isCurrent) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+        const current = buttons[activeIndex];
+        if (idxEl) idxEl.textContent = 'IDX 0' + (activeIndex + 1) + '/0' + total;
+        if (codeEl) codeEl.textContent = current.getAttribute('data-code') || '';
+        if (descEl) descEl.textContent = current.getAttribute('data-desc') || '';
+        if (progressEl) {
+          progressEl.style.transform = 'scaleX(' + ((activeIndex + 1) / total).toFixed(4) + ')';
+        }
+        syncCaliper();
+        if (moveFocus) current.focus();
+      };
+
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectIndex(idx, false));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            selectIndex(activeIndex + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            selectIndex(activeIndex - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            selectIndex(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            selectIndex(buttons.length - 1, true);
+          }
+        });
+      });
+
+      if (compactBtn) {
+        compactBtn.addEventListener('click', () => {
+          const nextCompact = !root.classList.contains('k07-is-compact');
+          root.classList.toggle('k07-is-compact', nextCompact);
+          compactBtn.setAttribute('aria-pressed', nextCompact ? 'true' : 'false');
+          if (compactLabel) compactLabel.textContent = nextCompact ? '展开' : '紧凑';
+          window.requestAnimationFrame(syncCaliper);
+        });
+      }
+
+      if (typeof ResizeObserver !== 'undefined' && rail) {
+        const ro = new ResizeObserver(() => syncCaliper());
+        ro.observe(rail);
+      } else {
+        window.addEventListener('resize', syncCaliper);
+      }
+
+      window.requestAnimationFrame(syncCaliper);
+    });
+  })();
+</script>

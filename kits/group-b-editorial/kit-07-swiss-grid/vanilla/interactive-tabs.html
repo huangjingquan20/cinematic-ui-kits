@@ -1,0 +1,383 @@
+<style>
+  .k07-tabs-stage {
+    --k07-bg: #f7f8fa;
+    --k07-surface: #ffffff;
+    --k07-surface-alt: #eef0f4;
+    --k07-accent: #e11d2e;
+    --k07-accent-soft: rgba(225, 29, 46, 0.08);
+    --k07-text: #111318;
+    --k07-muted: #5a6270;
+    --k07-border: #d6dae2;
+    --k07-border-strong: #111318;
+    --k07-grid-line: rgba(17, 19, 24, 0.055);
+    --k07-font-sans: "Helvetica Neue", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --k07-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    --k07-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+    font-family: var(--k07-font-sans);
+    color: var(--k07-text);
+    background-color: var(--k07-bg);
+    background-image:
+      linear-gradient(to right, var(--k07-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--k07-grid-line) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid var(--k07-border);
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .k07-tabs-stage,
+  .k07-tabs-stage *,
+  .k07-tabs-stage *::before,
+  .k07-tabs-stage *::after {
+    box-sizing: border-box;
+  }
+
+  .k07-tabs-stage :focus-visible {
+    outline: 2px solid var(--k07-accent);
+    outline-offset: -2px;
+  }
+
+  .k07-tabs-box {
+    background: var(--k07-surface);
+    border: 1px solid var(--k07-border);
+  }
+
+  .k07-tabs-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--k07-border);
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--k07-muted);
+  }
+
+  .k07-tabs-counter {
+    color: var(--k07-accent);
+    font-weight: 700;
+  }
+
+  .k07-tablist {
+    --k07-tab-idx: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--k07-border);
+    background: var(--k07-bg);
+  }
+
+  .k07-tab {
+    appearance: none;
+    border: 0;
+    border-right: 1px solid var(--k07-border);
+    background: transparent;
+    color: var(--k07-muted);
+    padding: 10px 6px;
+    font-family: var(--k07-font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: color 180ms var(--k07-ease), background-color 180ms var(--k07-ease);
+  }
+
+  .k07-tab:last-of-type {
+    border-right: 0;
+  }
+
+  .k07-tab:hover {
+    color: var(--k07-text);
+    background: var(--k07-surface-alt);
+  }
+
+  .k07-tab[aria-selected="true"] {
+    color: var(--k07-text);
+    background: var(--k07-surface);
+  }
+
+  .k07-tab-num {
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    color: var(--k07-muted);
+  }
+
+  .k07-tab[aria-selected="true"] .k07-tab-num {
+    color: var(--k07-accent);
+    font-weight: 700;
+  }
+
+  .k07-tab-rail {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 25%;
+    height: 2px;
+    background: var(--k07-accent);
+    pointer-events: none;
+    transform: translate3d(calc(var(--k07-tab-idx) * 100%), 0, 0);
+    transition: transform 220ms var(--k07-ease);
+  }
+
+  .k07-tabpanel {
+    padding: 14px;
+    animation: k07-tab-enter 220ms var(--k07-ease);
+  }
+
+  .k07-tabpanel[hidden] {
+    display: none;
+  }
+
+  @keyframes k07-tab-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 5px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .k07-panel-grid {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .k07-panel-num {
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--k07-text);
+    border-right: 1px solid var(--k07-border);
+    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .k07-panel-code {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--k07-accent);
+    margin-top: 6px;
+  }
+
+  .k07-panel-title {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--k07-text);
+  }
+
+  .k07-panel-summary {
+    margin: 0;
+    font-size: 12px;
+    color: var(--k07-muted);
+    line-height: 1.55;
+  }
+
+  .k07-panel-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--k07-border);
+    border-left: 1px solid var(--k07-border);
+  }
+
+  .k07-panel-metric {
+    padding: 7px 9px;
+    border-right: 1px solid var(--k07-border);
+    border-bottom: 1px solid var(--k07-border);
+    background: var(--k07-bg);
+  }
+
+  .k07-panel-mk {
+    display: block;
+    font-size: 10px;
+    color: var(--k07-muted);
+  }
+
+  .k07-panel-mv {
+    display: block;
+    font-family: var(--k07-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--k07-text);
+    margin-top: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k07-tabs-stage,
+    .k07-tabs-stage *,
+    .k07-tabs-stage *::before,
+    .k07-tabs-stage *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k07-root k07-tabs-stage" data-k07-tabs>
+  <div class="k07-tabs-box">
+    <div class="k07-tabs-meta">
+      <span>MODULAR ARCHIVE · SPECIFICATION</span>
+      <span class="k07-tabs-counter" data-k07-tab-counter>01 / 04</span>
+    </div>
+
+    <div class="k07-tablist" role="tablist" aria-label="精密建筑规格分段" data-k07-tablist>
+      <button type="button" class="k07-tab" role="tab" aria-selected="true" tabindex="0" data-k07-tab-btn="0">
+        <span class="k07-tab-num">01</span><span>网格</span>
+      </button>
+      <button type="button" class="k07-tab" role="tab" aria-selected="false" tabindex="-1" data-k07-tab-btn="1">
+        <span class="k07-tab-num">02</span><span>光学</span>
+      </button>
+      <button type="button" class="k07-tab" role="tab" aria-selected="false" tabindex="-1" data-k07-tab-btn="2">
+        <span class="k07-tab-num">03</span><span>声学</span>
+      </button>
+      <button type="button" class="k07-tab" role="tab" aria-selected="false" tabindex="-1" data-k07-tab-btn="3">
+        <span class="k07-tab-num">04</span><span>档案</span>
+      </button>
+      <span class="k07-tab-rail" aria-hidden="true"></span>
+    </div>
+
+    <div class="k07-tabpanel" role="tabpanel" data-k07-tab-panel="0">
+      <div class="k07-panel-grid">
+        <div class="k07-panel-num"><span>01</span><span class="k07-panel-code">GRID-01</span></div>
+        <div>
+          <h3 class="k07-panel-title">8mm 国际主义建筑网格</h3>
+          <p class="k07-panel-summary">以固定模数统领栏宽、基线与留白比例，消除装饰冗余并建立高度可预测的阅读路径。</p>
+        </div>
+      </div>
+      <div class="k07-panel-metrics">
+        <div class="k07-panel-metric"><span class="k07-panel-mk">基线模数</span><span class="k07-panel-mv">8.0mm</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">栅格栏数</span><span class="k07-panel-mv">12 COL</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">版心比例</span><span class="k07-panel-mv">1:1.414</span></div>
+      </div>
+    </div>
+
+    <div class="k07-tabpanel" role="tabpanel" data-k07-tab-panel="1" hidden>
+      <div class="k07-panel-grid">
+        <div class="k07-panel-num"><span>02</span><span class="k07-panel-code">OPT-02</span></div>
+        <div>
+          <h3 class="k07-panel-title">精密游标光学对焦系统</h3>
+          <p class="k07-panel-summary">借鉴瑞士测绘仪器分划板设计，通过 1px 十字准星与坐标数字实现亚像素级视觉锚定。</p>
+        </div>
+      </div>
+      <div class="k07-panel-metrics">
+        <div class="k07-panel-metric"><span class="k07-panel-mk">游标分度</span><span class="k07-panel-mv">0.02mm</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">明暗对比</span><span class="k07-panel-mv">16.4:1</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">折射误差</span><span class="k07-panel-mv">&lt;0.1%</span></div>
+      </div>
+    </div>
+
+    <div class="k07-tabpanel" role="tabpanel" data-k07-tab-panel="2" hidden>
+      <div class="k07-panel-grid">
+        <div class="k07-panel-num"><span>03</span><span class="k07-panel-code">ACO-03</span></div>
+        <div>
+          <h3 class="k07-panel-title">高阻尼机械触控声学</h3>
+          <p class="k07-panel-summary">效仿博朗工业面板的微行程按键曲线，以克制阻尼替代弹性回弹，传递精密仪器级手感。</p>
+        </div>
+      </div>
+      <div class="k07-panel-metrics">
+        <div class="k07-panel-metric"><span class="k07-panel-mk">触发行程</span><span class="k07-panel-mv">1.2mm</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">阻尼曲线</span><span class="k07-panel-mv">0.2/0.85</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">响应时延</span><span class="k07-panel-mv">140ms</span></div>
+      </div>
+    </div>
+
+    <div class="k07-tabpanel" role="tabpanel" data-k07-tab-panel="3" hidden>
+      <div class="k07-panel-grid">
+        <div class="k07-panel-num"><span>04</span><span class="k07-panel-code">ARC-04</span></div>
+        <div>
+          <h3 class="k07-panel-title">博物馆级双版本组件归档</h3>
+          <p class="k07-panel-summary">原生 HTML 与 React TypeScript 同源封装，零外部依赖且严格遵守命名空间物理隔离。</p>
+        </div>
+      </div>
+      <div class="k07-panel-metrics">
+        <div class="k07-panel-metric"><span class="k07-panel-mk">命名空间</span><span class="k07-panel-mv">.k07-*</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">外部依赖</span><span class="k07-panel-mv">0 PKG</span></div>
+        <div class="k07-panel-metric"><span class="k07-panel-mk">无障碍规范</span><span class="k07-panel-mv">WCAG AA</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    let uidCounter = 0;
+    const roots = document.querySelectorAll('[data-k07-tabs]:not([data-k07-init])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k07-init', '1');
+      uidCounter += 1;
+      const prefix = 'k07-tabs-' + uidCounter + '-';
+      const tablist = root.querySelector('[data-k07-tablist]');
+      const tabs = Array.from(root.querySelectorAll('[data-k07-tab-btn]'));
+      const panels = Array.from(root.querySelectorAll('[data-k07-tab-panel]'));
+      const counter = root.querySelector('[data-k07-tab-counter]');
+
+      tabs.forEach((tab, idx) => {
+        const tId = prefix + 'tab-' + idx;
+        const pId = prefix + 'panel-' + idx;
+        tab.id = tId;
+        tab.setAttribute('aria-controls', pId);
+        if (panels[idx]) {
+          panels[idx].id = pId;
+          panels[idx].setAttribute('aria-labelledby', tId);
+        }
+      });
+
+      let current = 0;
+
+      const activate = (nextIdx, focusTab) => {
+        const total = tabs.length;
+        if (!total) return;
+        current = ((nextIdx % total) + total) % total;
+        if (tablist) tablist.style.setProperty('--k07-tab-idx', String(current));
+        if (counter) counter.textContent = '0' + (current + 1) + ' / 0' + total;
+        tabs.forEach((t, i) => {
+          const active = i === current;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach((p, i) => {
+          p.hidden = i !== current;
+        });
+        if (focusTab && tabs[current]) tabs[current].focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(idx, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(current + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(current - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+    });
+  })();
+</script>
