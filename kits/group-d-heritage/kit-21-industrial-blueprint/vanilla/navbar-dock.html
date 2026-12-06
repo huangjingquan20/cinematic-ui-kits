@@ -1,0 +1,472 @@
+<div class="k21-nav-root" data-k21-nav>
+  <style>
+    .k21-nav-root,
+    .k21-nav-root *,
+    .k21-nav-root *::before,
+    .k21-nav-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k21-nav-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      background-color: var(--k21-bg, #0a2240);
+      background-image:
+        linear-gradient(rgba(103, 232, 249, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.14) 1px, transparent 1px),
+        linear-gradient(rgba(103, 232, 249, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.36));
+      border-radius: var(--k21-radius, 2px);
+      color: var(--k21-text, #eef8ff);
+      font-family: var(--k21-font-sans, 'DIN Alternate', 'Helvetica Neue', 'PingFang SC', sans-serif);
+      box-shadow: 0 12px 30px rgba(3, 12, 26, 0.42), inset 0 0 0 1px rgba(103, 232, 249, 0.08);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k21-nav-root::before,
+    .k21-nav-root::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: var(--k21-accent, #67e8f9);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .k21-nav-root::before {
+      top: 4px;
+      left: 4px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+
+    .k21-nav-root::after {
+      bottom: 4px;
+      right: 4px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    .k21-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--k21-line, rgba(103, 232, 249, 0.32));
+    }
+
+    .k21-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .k21-nav-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border: 1px solid var(--k21-accent, #67e8f9);
+      background: rgba(103, 232, 249, 0.1);
+      color: var(--k21-accent, #67e8f9);
+    }
+
+    .k21-nav-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .k21-nav-code {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--k21-accent, #67e8f9);
+      white-space: nowrap;
+    }
+
+    .k21-nav-sub {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k21-text-muted, #9bc3e4);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k21-nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .k21-nav-coord {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      padding: 3px 6px;
+      background: var(--k21-surface-deep, #071930);
+      border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.25));
+      color: var(--k21-text-muted, #9bc3e4);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .k21-nav-compact-btn {
+      appearance: none;
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.4));
+      background: var(--k21-surface, #0e2d54);
+      color: var(--k21-text, #eef8ff);
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+      white-space: nowrap;
+    }
+
+    .k21-nav-compact-btn:hover {
+      background: rgba(103, 232, 249, 0.16);
+      border-color: var(--k21-accent, #67e8f9);
+      color: var(--k21-accent, #67e8f9);
+    }
+
+    .k21-nav-compact-btn:focus-visible,
+    .k21-nav-item:focus-visible {
+      outline: 2px solid var(--k21-warn, #facc15);
+      outline-offset: 2px;
+    }
+
+    .k21-nav-rail-wrap {
+      position: relative;
+      background: var(--k21-surface-deep, #071930);
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.34));
+      padding: 6px 4px;
+      overflow: hidden;
+      overflow: clip;
+      transition: padding 220ms var(--k21-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    .k21-nav-root.k21-nav-is-compact .k21-nav-rail-wrap {
+      padding: 3px 4px;
+    }
+
+    .k21-nav-list {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .k21-nav-crosshair {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      background: rgba(103, 232, 249, 0.12);
+      border-left: 1px solid var(--k21-accent, #67e8f9);
+      border-right: 1px solid var(--k21-accent, #67e8f9);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 240ms var(--k21-ease, cubic-bezier(0.22, 1, 0.36, 1)), width 240ms var(--k21-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    .k21-nav-crosshair::before,
+    .k21-nav-crosshair::after {
+      content: '';
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      height: 2px;
+      background: var(--k21-accent, #67e8f9);
+    }
+
+    .k21-nav-crosshair::before {
+      top: 0;
+    }
+
+    .k21-nav-crosshair::after {
+      bottom: 0;
+    }
+
+    .k21-nav-item {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--k21-text-muted, #9bc3e4);
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: color 160ms ease, padding 220ms var(--k21-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    .k21-nav-root.k21-nav-is-compact .k21-nav-item {
+      padding: 5px 4px;
+    }
+
+    .k21-nav-item:hover {
+      color: var(--k21-text, #eef8ff);
+    }
+
+    .k21-nav-item[aria-current="page"] {
+      color: var(--k21-accent, #67e8f9);
+    }
+
+    .k21-nav-idx {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      line-height: 1;
+    }
+
+    .k21-nav-root.k21-nav-is-compact .k21-nav-idx {
+      display: none;
+    }
+
+    .k21-nav-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .k21-nav-status {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      background: var(--k21-surface, #0e2d54);
+      border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.24));
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      color: var(--k21-text-muted, #9bc3e4);
+    }
+
+    .k21-nav-sheet {
+      color: var(--k21-text, #eef8ff);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .k21-nav-meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .k21-nav-pill {
+      padding: 1px 5px;
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.35));
+      color: var(--k21-accent, #67e8f9);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 400px) {
+      .k21-nav-root {
+        padding: 10px;
+      }
+      .k21-nav-coord {
+        display: none;
+      }
+      .k21-nav-label {
+        font-size: 11px;
+      }
+      .k21-nav-status {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k21-nav-root *,
+      .k21-nav-root *::before,
+      .k21-nav-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .k21-nav-crosshair {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <div class="k21-nav-header">
+    <div class="k21-nav-brand">
+      <span class="k21-nav-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M1 7H13M7 1V13" stroke="currentColor" stroke-width="1.2" />
+          <rect x="4" y="4" width="6" height="6" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </span>
+      <div class="k21-nav-title-wrap">
+        <span class="k21-nav-code">WERK-21 · DIN A4</span>
+        <span class="k21-nav-sub">REV 04 · 正交工程导航</span>
+      </div>
+    </div>
+    <div class="k21-nav-tools">
+      <span class="k21-nav-coord" data-k21-nav-coord>X:014 Y:008</span>
+      <button type="button" class="k21-nav-compact-btn" data-k21-nav-toggle aria-pressed="false">紧凑模式</button>
+    </div>
+  </div>
+
+  <nav class="k21-nav-rail-wrap" aria-label="蓝图工程视口导航" data-k21-nav-rail>
+    <div class="k21-nav-crosshair" aria-hidden="true" data-k21-nav-indicator></div>
+    <ul class="k21-nav-list">
+      <li>
+        <button type="button" class="k21-nav-item" data-k21-nav-item data-sheet="SHT-01 · 涡轮主总装图" data-scale="1:5" data-coord="X:014 Y:008" aria-current="page">
+          <span class="k21-nav-idx">A-01</span>
+          <span class="k21-nav-label">总装图</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="k21-nav-item" data-k21-nav-item data-sheet="SHT-02 · ISO 2768 形位公差" data-scale="1:2" data-coord="X:128 Y:042">
+          <span class="k21-nav-idx">B-02</span>
+          <span class="k21-nav-label">公差表</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="k21-nav-item" data-k21-nav-item data-sheet="SHT-03 · A-A 阶梯剖视图" data-scale="1:1" data-coord="X:256 Y:095">
+          <span class="k21-nav-idx">C-03</span>
+          <span class="k21-nav-label">剖视层</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="k21-nav-item" data-k21-nav-item data-sheet="SHT-04 · 42CrMo4 工艺清单" data-scale="1:10" data-coord="X:390 Y:120">
+          <span class="k21-nav-idx">D-04</span>
+          <span class="k21-nav-label">材料单</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="k21-nav-status" aria-live="polite">
+    <span class="k21-nav-sheet" data-k21-nav-sheet>SHT-01 · 涡轮主总装图</span>
+    <div class="k21-nav-meta-pills">
+      <span class="k21-nav-pill" data-k21-nav-scale>1:5</span>
+      <span class="k21-nav-pill">ISO-E</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k21-nav]:not([data-k21-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k21-init', '1');
+        var rail = root.querySelector('[data-k21-nav-rail]');
+        var indicator = root.querySelector('[data-k21-nav-indicator]');
+        var items = Array.prototype.slice.call(root.querySelectorAll('[data-k21-nav-item]'));
+        var toggleBtn = root.querySelector('[data-k21-nav-toggle]');
+        var sheetEl = root.querySelector('[data-k21-nav-sheet]');
+        var scaleEl = root.querySelector('[data-k21-nav-scale]');
+        var coordEl = root.querySelector('[data-k21-nav-coord]');
+        var activeIdx = 0;
+
+        function syncIndicator() {
+          var target = items[activeIdx];
+          if (!rail || !indicator || !target) return;
+          var railRect = rail.getBoundingClientRect();
+          var btnRect = target.getBoundingClientRect();
+          var x = Math.round((btnRect.left - railRect.left - rail.clientLeft) * 10) / 10;
+          var w = Math.round(btnRect.width * 10) / 10;
+          indicator.style.width = w + 'px';
+          indicator.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+        }
+
+        function setActive(index) {
+          activeIdx = index;
+          items.forEach(function (btn, idx) {
+            if (idx === index) {
+              btn.setAttribute('aria-current', 'page');
+            } else {
+              btn.removeAttribute('aria-current');
+            }
+          });
+          var activeBtn = items[index];
+          if (activeBtn) {
+            if (sheetEl) sheetEl.textContent = activeBtn.getAttribute('data-sheet') || '';
+            if (scaleEl) scaleEl.textContent = activeBtn.getAttribute('data-scale') || '1:5';
+            if (coordEl) coordEl.textContent = activeBtn.getAttribute('data-coord') || 'X:000 Y:000';
+          }
+          syncIndicator();
+        }
+
+        items.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            setActive(idx);
+          });
+          btn.addEventListener('keydown', function (e) {
+            var next = -1;
+            if (e.key === 'ArrowRight') next = (idx + 1) % items.length;
+            else if (e.key === 'ArrowLeft') next = (idx - 1 + items.length) % items.length;
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = items.length - 1;
+            if (next >= 0) {
+              e.preventDefault();
+              setActive(next);
+              items[next].focus({ preventScroll: true });
+            }
+          });
+        });
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var compact = root.classList.toggle('k21-nav-is-compact');
+            toggleBtn.setAttribute('aria-pressed', compact ? 'true' : 'false');
+            toggleBtn.textContent = compact ? '标准模式' : '紧凑模式';
+            syncIndicator();
+          });
+        }
+
+        if (rail) {
+          rail.addEventListener('transitionend', syncIndicator);
+          if (typeof ResizeObserver === 'function') {
+            var ro = new ResizeObserver(function () {
+              syncIndicator();
+            });
+            ro.observe(rail);
+          }
+        }
+        window.addEventListener('resize', syncIndicator);
+        setActive(0);
+        window.requestAnimationFrame(syncIndicator);
+      });
+    })();
+  </script>
+</div>

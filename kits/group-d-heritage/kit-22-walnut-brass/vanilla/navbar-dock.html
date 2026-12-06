@@ -1,0 +1,453 @@
+<div class="k22-nav-root" data-k22-nav>
+  <style>
+    .k22-nav-root,
+    .k22-nav-root *,
+    .k22-nav-root *::before,
+    .k22-nav-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k22-nav-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      background-color: var(--k22-bg, #1d140f);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(212, 168, 83, 0.03) 0,
+          rgba(212, 168, 83, 0.03) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(155deg, #2d2018 0%, #1b130e 60%, #140d09 100%);
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.38));
+      border-radius: var(--k22-radius, 10px);
+      color: var(--k22-text, #f5ecdf);
+      font-family: var(--k22-font-sans, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+      box-shadow: 0 16px 34px rgba(10, 6, 3, 0.52), inset 0 1px 0 rgba(239, 208, 141, 0.18);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k22-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .k22-nav-plate {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .k22-nav-screw {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 35% 35%, #f0d494, #9c7125);
+      box-shadow: inset 0 1px 1px rgba(255, 245, 220, 0.5), 0 1px 2px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .k22-nav-screw::after {
+      content: '';
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 50%;
+      height: 1px;
+      background: #3d2810;
+      transform: translateY(-50%) rotate(-28deg);
+    }
+
+    .k22-nav-brand-txt {
+      min-width: 0;
+    }
+
+    .k22-nav-name {
+      font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--k22-accent-bright, #efd08d);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k22-nav-model {
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      color: var(--k22-text-muted, #c2ab8f);
+      letter-spacing: 0.05em;
+    }
+
+    .k22-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .k22-nav-lamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--k22-surface-deep, #150e0a);
+      border: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.25));
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      color: var(--k22-amber, #f59e0b);
+      white-space: nowrap;
+    }
+
+    .k22-nav-filament {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--k22-amber, #f59e0b);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+    }
+
+    .k22-nav-mode-btn {
+      appearance: none;
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.42));
+      background: linear-gradient(180deg, #3a291f, #241812);
+      color: var(--k22-text, #f5ecdf);
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .k22-nav-mode-btn:hover {
+      border-color: var(--k22-accent-bright, #efd08d);
+      color: var(--k22-accent-bright, #efd08d);
+    }
+
+    .k22-nav-tuner {
+      position: relative;
+      padding: 8px 6px 14px;
+      background: var(--k22-surface-deep, #150e0a);
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.34));
+      border-radius: 8px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      overflow: clip;
+      transition: padding 220ms var(--k22-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k22-nav-root.k22-nav-compact .k22-nav-tuner {
+      padding: 5px 6px 9px;
+    }
+
+    .k22-nav-scale {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 5px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(212, 168, 83, 0.45) 0,
+        rgba(212, 168, 83, 0.45) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+      pointer-events: none;
+    }
+
+    .k22-nav-needle {
+      position: absolute;
+      top: 5px;
+      bottom: 4px;
+      left: 0;
+      width: 0;
+      border-radius: 6px;
+      background: linear-gradient(180deg, rgba(212, 168, 83, 0.2), rgba(212, 168, 83, 0.08));
+      border: 1px solid rgba(239, 208, 141, 0.55);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 260ms var(--k22-ease, cubic-bezier(0.25, 0.9, 0.3, 1)), width 260ms var(--k22-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k22-nav-needle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -3px;
+      width: 2px;
+      height: 8px;
+      transform: translateX(-50%);
+      background: var(--k22-amber, #f59e0b);
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.9);
+    }
+
+    .k22-nav-list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .k22-nav-item {
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--k22-text-muted, #c2ab8f);
+      padding: 7px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: color 160ms ease, padding 220ms var(--k22-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k22-nav-root.k22-nav-compact .k22-nav-item {
+      padding: 4px 4px;
+    }
+
+    .k22-nav-item:hover {
+      color: var(--k22-text, #f5ecdf);
+    }
+
+    .k22-nav-item[aria-current="page"] {
+      color: var(--k22-accent-bright, #efd08d);
+    }
+
+    .k22-nav-ch {
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 9px;
+      opacity: 0.78;
+      letter-spacing: 0.05em;
+    }
+
+    .k22-nav-root.k22-nav-compact .k22-nav-ch {
+      display: none;
+    }
+
+    .k22-nav-label {
+      font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .k22-nav-readout {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(21, 14, 10, 0.76);
+      border: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.24));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+    }
+
+    .k22-nav-signal {
+      color: var(--k22-text, #f5ecdf);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .k22-nav-db {
+      color: var(--k22-accent, #d4a853);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .k22-nav-root button:focus-visible {
+      outline: 2px solid var(--k22-amber, #f59e0b);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 400px) {
+      .k22-nav-root {
+        padding: 11px;
+      }
+      .k22-nav-lamp {
+        display: none;
+      }
+      .k22-nav-label {
+        font-size: 11.5px;
+      }
+      .k22-nav-readout {
+        font-size: 9.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k22-nav-root *,
+      .k22-nav-root *::before,
+      .k22-nav-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .k22-nav-needle {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <div class="k22-nav-top">
+    <div class="k22-nav-plate">
+      <span class="k22-nav-screw" aria-hidden="true"></span>
+      <div class="k22-nav-brand-txt">
+        <div class="k22-nav-name">KRONEN-22</div>
+        <div class="k22-nav-model">CLASS-A TUBE PREAMP</div>
+      </div>
+    </div>
+    <div class="k22-nav-right">
+      <span class="k22-nav-lamp"><span class="k22-nav-filament" aria-hidden="true"></span>300B WARM</span>
+      <button type="button" class="k22-nav-mode-btn" data-k22-nav-toggle aria-pressed="false">精简面板</button>
+    </div>
+  </div>
+
+  <nav class="k22-nav-tuner" aria-label="胆机面板讯源切换" data-k22-nav-rail>
+    <div class="k22-nav-needle" aria-hidden="true" data-k22-nav-needle></div>
+    <ul class="k22-nav-list">
+      <li>
+        <button type="button" class="k22-nav-item" data-k22-nav-item data-signal="PHONO MM/MC · RIAA 模拟黑胶直入" data-db="-14.2 dB · 47kΩ" aria-current="page">
+          <span class="k22-nav-ch">IN 01</span>
+          <span class="k22-nav-label">唱放</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="k22-nav-item" data-k22-nav-item data-signal="TUBE 300B · 纯甲类单端三极管" data-db="-9.8 dB · 8Ω">
+          <span class="k22-nav-ch">IN 02</span>
+          <span class="k22-nav-label">胆机</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="k22-nav-item" data-k22-nav-item data-signal="R-2R DAC · 24bit / 192kHz 平衡解码" data-db="-12.0 dB · XLR">
+          <span class="k22-nav-ch">IN 03</span>
+          <span class="k22-nav-label">解码</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="k22-nav-item" data-k22-nav-item data-signal="STUDIO MON · 近场参考级无染直通" data-db="-6.5 dB · FLAT">
+          <span class="k22-nav-ch">IN 04</span>
+          <span class="k22-nav-label">监听</span>
+        </button>
+      </li>
+    </ul>
+    <div class="k22-nav-scale" aria-hidden="true"></div>
+  </nav>
+
+  <div class="k22-nav-readout" aria-live="polite">
+    <span class="k22-nav-signal" data-k22-nav-signal>PHONO MM/MC · RIAA 模拟黑胶直入</span>
+    <span class="k22-nav-db" data-k22-nav-db>-14.2 dB · 47kΩ</span>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k22-nav]:not([data-k22-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k22-init', '1');
+        var rail = root.querySelector('[data-k22-nav-rail]');
+        var needle = root.querySelector('[data-k22-nav-needle]');
+        var items = Array.prototype.slice.call(root.querySelectorAll('[data-k22-nav-item]'));
+        var toggleBtn = root.querySelector('[data-k22-nav-toggle]');
+        var signalEl = root.querySelector('[data-k22-nav-signal]');
+        var dbEl = root.querySelector('[data-k22-nav-db]');
+        var activeIdx = 0;
+
+        function syncNeedle() {
+          var target = items[activeIdx];
+          if (!rail || !needle || !target) return;
+          var railRect = rail.getBoundingClientRect();
+          var btnRect = target.getBoundingClientRect();
+          var x = Math.round((btnRect.left - railRect.left - rail.clientLeft) * 10) / 10;
+          var w = Math.round(btnRect.width * 10) / 10;
+          needle.style.width = w + 'px';
+          needle.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+        }
+
+        function setActive(index) {
+          activeIdx = index;
+          items.forEach(function (btn, idx) {
+            if (idx === index) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          });
+          var cur = items[index];
+          if (cur) {
+            if (signalEl) signalEl.textContent = cur.getAttribute('data-signal') || '';
+            if (dbEl) dbEl.textContent = cur.getAttribute('data-db') || '';
+          }
+          syncNeedle();
+        }
+
+        items.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            setActive(idx);
+          });
+          btn.addEventListener('keydown', function (e) {
+            var next = -1;
+            if (e.key === 'ArrowRight') next = (idx + 1) % items.length;
+            else if (e.key === 'ArrowLeft') next = (idx - 1 + items.length) % items.length;
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = items.length - 1;
+            if (next >= 0) {
+              e.preventDefault();
+              setActive(next);
+              items[next].focus({ preventScroll: true });
+            }
+          });
+        });
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var compact = root.classList.toggle('k22-nav-compact');
+            toggleBtn.setAttribute('aria-pressed', compact ? 'true' : 'false');
+            toggleBtn.textContent = compact ? '完整面板' : '精简面板';
+            syncNeedle();
+          });
+        }
+
+        if (rail) {
+          rail.addEventListener('transitionend', syncNeedle);
+          if (typeof ResizeObserver === 'function') {
+            var ro = new ResizeObserver(syncNeedle);
+            ro.observe(rail);
+          }
+        }
+        window.addEventListener('resize', syncNeedle);
+        setActive(0);
+        window.requestAnimationFrame(syncNeedle);
+      });
+    })();
+  </script>
+</div>

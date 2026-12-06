@@ -1,0 +1,301 @@
+<div class="k22-met-root" data-k22-met>
+  <style>
+    .k22-met-root,
+    .k22-met-root *,
+    .k22-met-root *::before,
+    .k22-met-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k22-met-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 15px;
+      background-color: var(--k22-bg, #1d140f);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(212, 168, 83, 0.025) 0,
+          rgba(212, 168, 83, 0.025) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(155deg, #2e2018 0%, #1a120d 72%, #130c08 100%);
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.4));
+      border-radius: var(--k22-radius, 10px);
+      color: var(--k22-text, #f5ecdf);
+      font-family: var(--k22-font-sans, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+      box-shadow: 0 16px 34px rgba(10, 6, 3, 0.52), inset 0 1px 0 rgba(239, 208, 141, 0.16);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k22-met-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.24));
+    }
+
+    .k22-met-title {
+      font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--k22-accent-bright, #efd08d);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .k22-met-replay {
+      appearance: none;
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.44));
+      border-radius: 6px;
+      background: linear-gradient(180deg, #3b2a1f, #221711);
+      color: var(--k22-accent-bright, #efd08d);
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      padding: 4px 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 140ms ease, filter 140ms ease;
+    }
+
+    .k22-met-replay:hover {
+      border-color: var(--k22-amber, #f59e0b);
+      filter: brightness(1.08);
+    }
+
+    .k22-met-replay:focus-visible {
+      outline: 2px solid var(--k22-amber, #f59e0b);
+      outline-offset: 2px;
+    }
+
+    .k22-met-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .k22-met-row {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--k22-surface-deep, #150e0a);
+      border: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.24));
+    }
+
+    .k22-met-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .k22-met-label {
+      font-size: 12px;
+      color: var(--k22-text-muted, #c2ab8f);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .k22-met-val {
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--k22-accent-bright, #efd08d);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .k22-met-bars {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .k22-met-seg {
+      height: 8px;
+      border-radius: 2px;
+      background: rgba(212, 168, 83, 0.12);
+      border: 1px solid rgba(212, 168, 83, 0.14);
+      transition: background-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .k22-met-seg.k22-met-on-green {
+      background: var(--k22-olive, #84cc16);
+      border-color: #a3e635;
+      box-shadow: 0 0 6px rgba(132, 204, 22, 0.45);
+    }
+
+    .k22-met-seg.k22-met-on-brass {
+      background: var(--k22-accent, #d4a853);
+      border-color: #f0d494;
+      box-shadow: 0 0 6px rgba(212, 168, 83, 0.5);
+    }
+
+    .k22-met-seg.k22-met-on-peak {
+      background: var(--k22-amber, #f59e0b);
+      border-color: #fbbf24;
+      box-shadow: 0 0 7px rgba(245, 158, 11, 0.65);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k22-met-root *,
+      .k22-met-root *::before,
+      .k22-met-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k22-met-head">
+    <span class="k22-met-title">声学实验室 · 实时电平指标</span>
+    <button type="button" class="k22-met-replay" data-k22-met-replay>重新煲机测试</button>
+  </div>
+
+  <div class="k22-met-stack">
+    <div class="k22-met-row" data-k22-met-item data-target="114.5" data-decimals="1" data-suffix=" dB" data-segs="11">
+      <div class="k22-met-top">
+        <span class="k22-met-label">动态信噪比 · A 计权实测</span>
+        <span class="k22-met-val" data-k22-met-val>0.0 dB</span>
+      </div>
+      <div class="k22-met-bars" aria-hidden="true" data-k22-met-bars>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+      </div>
+    </div>
+
+    <div class="k22-met-row" data-k22-met-item data-target="0.018" data-decimals="3" data-suffix=" %" data-segs="9">
+      <div class="k22-met-top">
+        <span class="k22-met-label">总谐波失真 · THD+N @ 1kHz</span>
+        <span class="k22-met-val" data-k22-met-val>0.000 %</span>
+      </div>
+      <div class="k22-met-bars" aria-hidden="true" data-k22-met-bars>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+      </div>
+    </div>
+
+    <div class="k22-met-row" data-k22-met-item data-target="380" data-decimals="0" data-suffix=" 小时" data-segs="12">
+      <div class="k22-met-top">
+        <span class="k22-met-label">出厂胆管恒温老化煲机</span>
+        <span class="k22-met-val" data-k22-met-val>0 小时</span>
+      </div>
+      <div class="k22-met-bars" aria-hidden="true" data-k22-met-bars>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+        <span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span><span class="k22-met-seg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k22-met]:not([data-k22-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k22-init', '1');
+        var rows = Array.prototype.slice.call(root.querySelectorAll('[data-k22-met-item]'));
+        var replayBtn = root.querySelector('[data-k22-met-replay]');
+        var rafId = null;
+        var hasRun = false;
+
+        function formatVal(val, decimals, suffix) {
+          if (decimals > 0) return val.toFixed(decimals) + suffix;
+          return Math.round(val).toLocaleString('en-US') + suffix;
+        }
+
+        function applyProgress(t) {
+          rows.forEach(function (row) {
+            var target = Number(row.getAttribute('data-target') || '0');
+            var decimals = Number(row.getAttribute('data-decimals') || '0');
+            var suffix = row.getAttribute('data-suffix') || '';
+            var maxSegs = Number(row.getAttribute('data-segs') || '10');
+            var valEl = row.querySelector('[data-k22-met-val]');
+            var segs = Array.prototype.slice.call(row.querySelectorAll('.k22-met-seg'));
+            if (valEl) valEl.textContent = formatVal(target * t, decimals, suffix);
+            var lit = Math.round(maxSegs * t);
+            segs.forEach(function (seg, idx) {
+              seg.classList.remove('k22-met-on-green', 'k22-met-on-brass', 'k22-met-on-peak');
+              if (idx < lit) {
+                if (idx < 6) seg.classList.add('k22-met-on-green');
+                else if (idx < 10) seg.classList.add('k22-met-on-brass');
+                else seg.classList.add('k22-met-on-peak');
+              }
+            });
+          });
+        }
+
+        function runAnimation() {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) {
+            applyProgress(1);
+            return;
+          }
+          var start = performance.now();
+          var duration = 980;
+          function tick(now) {
+            var elapsed = Math.max(0, now - start);
+            var raw = Math.min(1, elapsed / duration);
+            var eased = 1 - Math.pow(1 - raw, 3);
+            applyProgress(eased);
+            if (raw < 1) {
+              rafId = window.requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+            }
+          }
+          applyProgress(0);
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', function () {
+            hasRun = true;
+            runAnimation();
+          });
+        }
+
+        if (typeof IntersectionObserver === 'function') {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && !hasRun) {
+                hasRun = true;
+                runAnimation();
+                io.disconnect();
+              }
+            });
+          }, { threshold: 0.15 });
+          io.observe(root);
+        }
+
+        window.setTimeout(function () {
+          if (!hasRun) {
+            hasRun = true;
+            runAnimation();
+          }
+        }, 200);
+      });
+    })();
+  </script>
+</div>
