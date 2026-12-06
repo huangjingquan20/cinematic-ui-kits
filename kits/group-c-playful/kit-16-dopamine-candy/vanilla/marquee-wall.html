@@ -75,6 +75,11 @@
       gap: 9px;
       width: 100%;
       min-width: 0;
+      border-radius: 16px;
+    }
+    .k16-mq-viewport:focus-visible {
+      outline: 3px solid var(--k16-focus, #7c2ae8);
+      outline-offset: 2px;
     }
     .k16-mq-scroller {
       width: 100%;
@@ -86,7 +91,7 @@
     .k16-mq-belt {
       display: flex;
       width: max-content;
-      gap: 10px;
+      gap: 0;
       animation: k16-mq-left 20s linear infinite;
     }
     .k16-mq-belt-rev {
@@ -108,6 +113,7 @@
     .k16-mq-group {
       display: flex;
       gap: 10px;
+      padding-right: 10px;
       flex-shrink: 0;
     }
     .k16-mq-sticker {
@@ -191,6 +197,9 @@
         animation: none !important;
         width: auto;
       }
+      .k16-mq-group {
+        padding-right: 0;
+      }
       .k16-mq-clone {
         display: none;
       }
@@ -202,7 +211,7 @@
     <button type="button" class="k16-mq-toggle" data-k16-mq-toggle aria-pressed="false">暂停弹幕</button>
   </div>
 
-  <div class="k16-mq-viewport">
+  <div class="k16-mq-viewport" tabindex="0" role="region" aria-label="糖波快闪弹幕墙，聚焦可暂停滚动">
     <div class="k16-mq-scroller">
       <div class="k16-mq-belt">
         <div class="k16-mq-group">

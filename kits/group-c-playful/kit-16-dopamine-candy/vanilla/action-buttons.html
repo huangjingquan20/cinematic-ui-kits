@@ -63,6 +63,7 @@
     .k16-btn-hero {
       position: relative;
       z-index: 2;
+      isolation: isolate;
       appearance: none;
       border: 0;
       width: 100%;
@@ -82,13 +83,18 @@
     .k16-btn-hero::before {
       content: '';
       position: absolute;
+      z-index: 0;
       left: 16px;
       right: 16px;
-      top: 4px;
-      height: 15px;
+      top: 3px;
+      height: 9px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0));
       pointer-events: none;
+    }
+    .k16-btn-herotxt {
+      position: relative;
+      z-index: 1;
     }
     .k16-btn-hero:hover {
       transform: translateY(-2px) scale(1.018);
@@ -238,7 +244,7 @@
       <span class="k16-btn-spark k16-btn-s5"></span>
       <span class="k16-btn-spark k16-btn-s6"></span>
     </div>
-    <button type="button" class="k16-btn-hero" data-k16-btn-buy>立即抢购爆珠箱 +1</button>
+    <button type="button" class="k16-btn-hero" data-k16-btn-buy><span class="k16-btn-herotxt">立即抢购爆珠箱 +1</span></button>
   </div>
 
   <div class="k16-btn-row">

@@ -78,6 +78,11 @@
       gap: 10px;
       width: 100%;
       min-width: 0;
+      border-radius: 18px;
+    }
+    .k15-mq-viewport:focus-visible {
+      outline: 3px solid var(--k15-focus, #b8382a);
+      outline-offset: 2px;
     }
     .k15-mq-scroller {
       width: 100%;
@@ -89,7 +94,7 @@
     .k15-mq-belt {
       display: flex;
       width: max-content;
-      gap: 10px;
+      gap: 0;
       animation: k15-mq-left 22s linear infinite;
     }
     .k15-mq-belt-rev {
@@ -111,6 +116,7 @@
     .k15-mq-group {
       display: flex;
       gap: 10px;
+      padding-right: 10px;
       flex-shrink: 0;
     }
     .k15-mq-card {
@@ -193,6 +199,9 @@
         animation: none !important;
         width: auto;
       }
+      .k15-mq-group {
+        padding-right: 0;
+      }
       .k15-mq-clone {
         display: none;
       }
@@ -204,7 +213,7 @@
     <button type="button" class="k15-mq-toggle" data-k15-mq-toggle aria-pressed="false">暂停滚动</button>
   </div>
 
-  <div class="k15-mq-viewport">
+  <div class="k15-mq-viewport" tabindex="0" role="region" aria-label="买手暖评滚动墙，聚焦可暂停滚动">
     <div class="k15-mq-scroller">
       <div class="k15-mq-belt">
         <div class="k15-mq-group">

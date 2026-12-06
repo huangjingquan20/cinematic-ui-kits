@@ -297,15 +297,15 @@
   </div>
 
   <div class="k15-sku-tiers" role="radiogroup" aria-label="套装规格选择">
-    <button type="button" class="k15-sku-tier" role="radio" aria-checked="false" data-k15-tier="single">
+    <button type="button" class="k15-sku-tier" role="radio" aria-checked="false" tabindex="-1" data-k15-tier="single">
       <span class="k15-sku-tname">单品装</span>
       <span class="k15-sku-tprice">¥268</span>
     </button>
-    <button type="button" class="k15-sku-tier" role="radio" aria-checked="true" data-k15-tier="gift">
+    <button type="button" class="k15-sku-tier" role="radio" aria-checked="true" tabindex="0" data-k15-tier="gift">
       <span class="k15-sku-tname">礼盒装 · 推荐</span>
       <span class="k15-sku-tprice">¥428</span>
     </button>
-    <button type="button" class="k15-sku-tier" role="radio" aria-checked="false" data-k15-tier="duo">
+    <button type="button" class="k15-sku-tier" role="radio" aria-checked="false" tabindex="-1" data-k15-tier="duo">
       <span class="k15-sku-tname">双机装</span>
       <span class="k15-sku-tprice">¥768</span>
     </button>
@@ -313,15 +313,15 @@
 
   <div class="k15-sku-row">
     <div class="k15-sku-colors" role="radiogroup" aria-label="釉色选择">
-      <button type="button" class="k15-sku-color" role="radio" aria-checked="true" data-k15-color="奶杏素釉">
+      <button type="button" class="k15-sku-color" role="radio" aria-checked="true" tabindex="0" data-k15-color="奶杏素釉">
         <span class="k15-sku-dome" style="background:#f5d7b5" aria-hidden="true"></span>
         <span>奶杏</span>
       </button>
-      <button type="button" class="k15-sku-color" role="radio" aria-checked="false" data-k15-color="珊瑚暖陶">
+      <button type="button" class="k15-sku-color" role="radio" aria-checked="false" tabindex="-1" data-k15-color="珊瑚暖陶">
         <span class="k15-sku-dome" style="background:#ff9486" aria-hidden="true"></span>
         <span>珊瑚</span>
       </button>
-      <button type="button" class="k15-sku-color" role="radio" aria-checked="false" data-k15-color="青苔冷釉">
+      <button type="button" class="k15-sku-color" role="radio" aria-checked="false" tabindex="-1" data-k15-color="青苔冷釉">
         <span class="k15-sku-dome" style="background:#a9dec0" aria-hidden="true"></span>
         <span>青苔</span>
       </button>
@@ -409,10 +409,14 @@
           renderSpecs(item.specs);
 
           tierBtns.forEach(function (btn) {
-            btn.setAttribute('aria-checked', btn.getAttribute('data-k15-tier') === tierKey ? 'true' : 'false');
+            var checked = btn.getAttribute('data-k15-tier') === tierKey;
+            btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+            btn.setAttribute('tabindex', checked ? '0' : '-1');
           });
           colorBtns.forEach(function (btn) {
-            btn.setAttribute('aria-checked', btn.getAttribute('data-k15-color') === glazeName ? 'true' : 'false');
+            var checked = btn.getAttribute('data-k15-color') === glazeName;
+            btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+            btn.setAttribute('tabindex', checked ? '0' : '-1');
           });
           if (giftBtn) {
             giftBtn.setAttribute('aria-pressed', giftWrap ? 'true' : 'false');

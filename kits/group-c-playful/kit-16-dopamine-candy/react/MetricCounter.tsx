@@ -25,8 +25,10 @@ const DEFAULT_ROWS: CandyMetricRow[] = [
 const SEG_INDICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 function formatVal(val: number, decimals: number, suffix: string): string {
-  if (decimals > 0) return `${val.toFixed(decimals)}${suffix}`;
-  return `${Math.round(val).toLocaleString('en-US')}${suffix}`;
+  const safeVal = Number.isFinite(val) ? val : 0;
+  const safeDec = Number.isFinite(decimals) ? Math.max(0, Math.min(6, Math.trunc(decimals))) : 0;
+  if (safeDec > 0) return `${safeVal.toFixed(safeDec)}${suffix}`;
+  return `${Math.round(safeVal).toLocaleString('en-US')}${suffix}`;
 }
 
 const STYLES = `
@@ -69,6 +71,7 @@ const STYLES = `
   flex-shrink: 0;
   box-shadow: 0 3px 0 var(--k16-lemon-lip, #d4b000);
 }
+.k16-met-replay:active { transform: translateY(2px) scale(0.95); }
 .k16-met-replay:focus-visible { outline: 3px solid var(--k16-focus, #7c2ae8); outline-offset: 2px; }
 .k16-met-rows { display: flex; flex-direction: column; gap: 9px; }
 .k16-met-row {
@@ -85,11 +88,17 @@ const STYLES = `
 .k16-met-name { font-size: 12.5px; font-weight: 800; color: var(--k16-text, #2a0f24); }
 .k16-met-num { font-size: 19px; font-weight: 900; color: var(--k16-accent-deep, #c4126b); font-variant-numeric: tabular-nums; line-height: 1; }
 .k16-met-fuel { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
-.k16-met-seg { height: 11px; border-radius: 999px; background: var(--k16-tray, #ffe9f4); border: 1px solid #f5b8d9; }
-.k16-met-seg[data-lit="1"] { transform: scaleY(1.08); box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.5); }
-.k16-met-row[data-tone="berry"] .k16-met-seg[data-lit="1"] { background: var(--k16-accent, #ff3d9a); border-color: #c4126b; }
-.k16-met-row[data-tone="mint"] .k16-met-seg[data-lit="1"] { background: var(--k16-mint, #6ef2c4); border-color: #1db987; }
-.k16-met-row[data-tone="lemon"] .k16-met-seg[data-lit="1"] { background: var(--k16-lemon, #ffe047); border-color: #d4b000; }
+.k16-met-seg {
+  height: 11px;
+  border-radius: 999px;
+  background: var(--k16-tray, #ffe9f4);
+  border: 1px solid #f5b8d9;
+  transition: transform 200ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), background-color 180ms ease;
+}
+.k16-met-seg[data-lit="1"] { border-width: 1.5px; transform: scaleY(1.08); box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.35); }
+.k16-met-row[data-tone="berry"] .k16-met-seg[data-lit="1"] { background: #e02482; border-color: #b00f5f; }
+.k16-met-row[data-tone="mint"] .k16-met-seg[data-lit="1"] { background: #108e65; border-color: #0b7553; }
+.k16-met-row[data-tone="lemon"] .k16-met-seg[data-lit="1"] { background: #f5c400; border-color: #8a6800; }
 @media (max-width: 420px) {
   .k16-met-stage { padding: 13px; border-radius: 20px; }
   .k16-met-fuel { gap: 3px; }
@@ -118,6 +127,8 @@ export function MetricCounter({
   const rafRef = useRef<number | null>(null);
   const fallbackRef = useRef<number | null>(null);
   const startedRef = useRef(false);
+  const durationRef = useRef(durationMs);
+  durationRef.current = durationMs;
 
   const runAnimation = useCallback(() => {
     if (rafRef.current !== null) {
@@ -131,7 +142,8 @@ export function MetricCounter({
       setProgress(1);
       return;
     }
-    const safeDuration = Number.isFinite(durationMs) ? Math.max(1, durationMs) : 900;
+    const curDuration = durationRef.current;
+    const safeDuration = Number.isFinite(curDuration) ? Math.max(1, curDuration) : 900;
     const start = window.performance.now();
     setProgress(0);
     const tick = (now: number) => {
@@ -144,7 +156,7 @@ export function MetricCounter({
       }
     };
     rafRef.current = window.requestAnimationFrame(tick);
-  }, [durationMs]);
+  }, []);
 
   useEffect(() => {
     const triggerOnce = () => {
@@ -204,14 +216,18 @@ export function MetricCounter({
       </div>
 
       <div className="k16-met-rows">
-        {safeItems.map((item) => {
-          const litCount = Math.round(item.litSegments * eased);
+        {safeItems.map((item, idx) => {
+          const safeTarget = Number.isFinite(item.target) ? item.target : 0;
+          const safeSegs = Number.isFinite(item.litSegments)
+            ? Math.max(0, Math.min(10, Math.round(item.litSegments)))
+            : 0;
+          const litCount = Math.round(safeSegs * eased);
           return (
-            <div key={item.label} className="k16-met-row" data-tone={item.tone}>
+            <div key={`${item.label}-${idx}`} className="k16-met-row" data-tone={item.tone}>
               <div className="k16-met-line">
                 <span className="k16-met-name">{item.label}</span>
                 <span className="k16-met-num">
-                  {formatVal(item.target * eased, item.decimals ?? 0, item.suffix ?? '')}
+                  {formatVal(safeTarget * eased, item.decimals ?? 0, item.suffix ?? '')}
                 </span>
               </div>
               <div className="k16-met-fuel" aria-hidden="true">

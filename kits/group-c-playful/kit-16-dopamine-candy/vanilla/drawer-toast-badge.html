@@ -405,6 +405,8 @@
         document.documentElement.dataset.k16Uid = String(seq);
         var uid = 'k16-fb-' + seq;
 
+        var badgesBox = stage.querySelector('.k16-fb-badges');
+        var consoleBox = stage.querySelector('.k16-fb-console');
         var openBtn = stage.querySelector('[data-k16-open-drawer]');
         var closeBtn = stage.querySelector('[data-k16-close]');
         var checkoutBtn = stage.querySelector('[data-k16-checkout]');
@@ -482,7 +484,23 @@
               void drawer.offsetWidth;
             }
             if (closeBtn) closeBtn.focus({ preventScroll: true });
+            if (badgesBox) {
+              badgesBox.inert = true;
+              badgesBox.setAttribute('aria-hidden', 'true');
+            }
+            if (consoleBox) {
+              consoleBox.inert = true;
+              consoleBox.setAttribute('aria-hidden', 'true');
+            }
           } else {
+            if (badgesBox) {
+              badgesBox.inert = false;
+              badgesBox.removeAttribute('aria-hidden');
+            }
+            if (consoleBox) {
+              consoleBox.inert = false;
+              consoleBox.removeAttribute('aria-hidden');
+            }
             if (openBtn) openBtn.focus({ preventScroll: true });
             stage.setAttribute('data-k16-open', 'false');
             if (openBtn) openBtn.setAttribute('aria-expanded', 'false');

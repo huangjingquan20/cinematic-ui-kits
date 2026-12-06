@@ -74,11 +74,15 @@ const STYLES = `
   font-weight: 800;
   cursor: pointer;
   flex-shrink: 0;
-  box-shadow: 0 5px 10px rgba(30, 70, 49, 0.14), inset 0 3px 5px rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 5px 10px rgba(30, 70, 49, 0.14),
+    inset 0 3px 5px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 6px rgba(92, 158, 118, 0.32);
 }
 .k15-mq-toggle[aria-pressed="true"] { background: var(--k15-accent, #ff7b6b); color: var(--k15-accent-ink, #2f1c19); }
 .k15-mq-toggle:focus-visible { outline: 3px solid var(--k15-focus, #b8382a); outline-offset: 2px; }
-.k15-mq-viewport { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
+.k15-mq-viewport { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; border-radius: 18px; }
+.k15-mq-viewport:focus-visible { outline: 3px solid var(--k15-focus, #b8382a); outline-offset: 2px; }
 .k15-mq-scroller {
   width: 100%;
   overflow: hidden;
@@ -86,7 +90,7 @@ const STYLES = `
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
-.k15-mq-belt { display: flex; width: max-content; gap: 10px; animation: k15-mq-left 22s linear infinite; }
+.k15-mq-belt { display: flex; width: max-content; gap: 0; animation: k15-mq-left 22s linear infinite; }
 .k15-mq-belt-rev { animation: k15-mq-right 26s linear infinite; }
 .k15-mq-viewport:hover .k15-mq-belt,
 .k15-mq-viewport:focus-within .k15-mq-belt,
@@ -101,7 +105,7 @@ const STYLES = `
   0% { transform: translateX(-50%); }
   100% { transform: translateX(0); }
 }
-.k15-mq-group { display: flex; gap: 10px; flex-shrink: 0; }
+.k15-mq-group { display: flex; gap: 10px; padding-right: 10px; flex-shrink: 0; }
 .k15-mq-card {
   width: 214px;
   padding: 11px 13px;
@@ -125,6 +129,7 @@ const STYLES = `
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.78), inset 0 -2px 4px rgba(51, 32, 28, 0.18);
 }
 .k15-mq-author { font-size: 12px; font-weight: 800; color: var(--k15-text, #33201c); }
 .k15-mq-stars { margin-left: auto; font-size: 11px; font-weight: 800; color: var(--k15-accent-deep, #b8382a); }
@@ -143,6 +148,7 @@ const STYLES = `
   }
   .k15-mq-scroller { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-bottom: 4px; }
   .k15-mq-belt, .k15-mq-belt-rev { animation: none !important; width: auto; }
+  .k15-mq-group { padding-right: 0; }
   .k15-mq-clone { display: none; }
 }
 `;
@@ -171,6 +177,8 @@ export function MarqueeWall({
   bottomRow = DEFAULT_BOTTOM,
   className = '',
 }: MarqueeWallProps) {
+  const safeTop = topRow.length > 0 ? topRow : DEFAULT_TOP;
+  const safeBottom = bottomRow.length > 0 ? bottomRow : DEFAULT_BOTTOM;
   const [paused, setPaused] = useState(false);
 
   return (
@@ -191,21 +199,26 @@ export function MarqueeWall({
         </button>
       </div>
 
-      <div className="k15-mq-viewport">
+      <div
+        className="k15-mq-viewport"
+        tabIndex={0}
+        role="region"
+        aria-label="买手暖评滚动墙，聚焦可暂停滚动"
+      >
         <div className="k15-mq-scroller">
           <div className="k15-mq-belt">
-            <div className="k15-mq-group">{renderCards(topRow, 'top-a')}</div>
+            <div className="k15-mq-group">{renderCards(safeTop, 'top-a')}</div>
             <div className="k15-mq-group k15-mq-clone" aria-hidden="true">
-              {renderCards(topRow, 'top-b')}
+              {renderCards(safeTop, 'top-b')}
             </div>
           </div>
         </div>
 
         <div className="k15-mq-scroller">
           <div className="k15-mq-belt k15-mq-belt-rev">
-            <div className="k15-mq-group">{renderCards(bottomRow, 'bot-a')}</div>
+            <div className="k15-mq-group">{renderCards(safeBottom, 'bot-a')}</div>
             <div className="k15-mq-group k15-mq-clone" aria-hidden="true">
-              {renderCards(bottomRow, 'bot-b')}
+              {renderCards(safeBottom, 'bot-b')}
             </div>
           </div>
         </div>

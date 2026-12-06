@@ -119,7 +119,9 @@ const STYLES = `
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
+  transition: transform 240ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), background-color 180ms ease;
 }
+.k16-card-fbtn:hover { transform: translateY(-1px) scale(1.04); }
 .k16-card-fbtn[aria-pressed="true"] {
   background: var(--k16-grape, #7c2ae8);
   border-color: var(--k16-grape-lip, #5516ad);

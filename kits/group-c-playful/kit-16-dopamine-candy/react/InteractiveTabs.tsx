@@ -86,7 +86,7 @@ const STYLES = `
   bottom: 4px;
   border-radius: 999px;
   background: linear-gradient(180deg, var(--k16-accent-hi, #cf1873) 0%, var(--k16-accent-lo, #a80d5b) 100%);
-  box-shadow: 0 3px 0 #7b0741;
+  box-shadow: 0 3px 0 #7b0741, inset 0 4px 5px rgba(255, 255, 255, 0.36);
   transition: transform 360ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
   pointer-events: none;
 }
@@ -106,6 +106,7 @@ const STYLES = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 180ms ease;
 }
 .k16-tab-btn[aria-selected="true"] { color: #ffffff; }
 .k16-tab-btn:focus-visible { outline: 3px solid var(--k16-focus, #7c2ae8); outline-offset: 2px; }
@@ -117,6 +118,12 @@ const STYLES = `
   display: flex;
   flex-direction: column;
   gap: 10px;
+  animation: k16-tab-pop 280ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+.k16-tab-panel[hidden] { display: none; }
+@keyframes k16-tab-pop {
+  0% { opacity: 0; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
 }
 .k16-tab-ptitle { margin: 0; font-size: 14.5px; font-weight: 900; color: var(--k16-text, #2a0f24); }
 .k16-tab-pbody { margin: 0; font-size: 12px; line-height: 1.55; color: var(--k16-muted, #6d4764); }
@@ -148,8 +155,12 @@ export function InteractiveTabs({
 }: InteractiveTabsProps) {
   const uid = useId().replace(/:/g, '');
   const safeItems = items.length > 0 ? items : DEFAULT_TABS;
-  const [active, setActive] = useState(Math.max(0, Math.min(safeItems.length - 1, initialIndex)));
+  const safeInitial = Number.isFinite(initialIndex)
+    ? Math.max(0, Math.min(safeItems.length - 1, Math.trunc(initialIndex)))
+    : 0;
+  const [active, setActive] = useState(safeInitial);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const activeIndex = active < safeItems.length ? active : 0;
 
   const activate = (idx: number, moveFocus: boolean) => {
     const next = (idx + safeItems.length) % safeItems.length;
@@ -162,10 +173,10 @@ export function InteractiveTabs({
   const handleKeyDown = (ev: KeyboardEvent<HTMLButtonElement>) => {
     if (ev.key === 'ArrowRight') {
       ev.preventDefault();
-      activate(active + 1, true);
+      activate(activeIndex + 1, true);
     } else if (ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      activate(active - 1, true);
+      activate(activeIndex - 1, true);
     } else if (ev.key === 'Home') {
       ev.preventDefault();
       activate(0, true);
@@ -174,8 +185,6 @@ export function InteractiveTabs({
       activate(safeItems.length - 1, true);
     }
   };
-
-  const current = safeItems[active] ?? safeItems[0];
 
   return (
     <div className={`k16-tab-stage ${className}`.trim()}>
@@ -191,12 +200,12 @@ export function InteractiveTabs({
           aria-hidden="true"
           style={{
             width: `calc((100% - 8px) / ${safeItems.length})`,
-            transform: `translateX(${active * 100}%)`,
+            transform: `translateX(${activeIndex * 100}%)`,
           }}
         />
         {safeItems.map((item, idx) => (
           <button
-            key={item.label}
+            key={`${item.label}-${idx}`}
             ref={(el) => {
               tabRefs.current[idx] = el;
             }}
@@ -204,9 +213,9 @@ export function InteractiveTabs({
             type="button"
             className="k16-tab-btn"
             role="tab"
-            aria-selected={idx === active}
+            aria-selected={idx === activeIndex}
             aria-controls={`k16-tab-${uid}-p-${idx}`}
-            tabIndex={idx === active ? 0 : -1}
+            tabIndex={idx === activeIndex ? 0 : -1}
             onClick={() => activate(idx, false)}
             onKeyDown={handleKeyDown}
           >
@@ -215,20 +224,22 @@ export function InteractiveTabs({
         ))}
       </div>
 
-      {current ? (
+      {safeItems.map((panel, idx) => (
         <div
-          id={`k16-tab-${uid}-p-${active}`}
+          key={`${panel.label}-${idx}`}
+          id={`k16-tab-${uid}-p-${idx}`}
           className="k16-tab-panel"
           role="tabpanel"
-          aria-labelledby={`k16-tab-${uid}-t-${active}`}
+          aria-labelledby={`k16-tab-${uid}-t-${idx}`}
           tabIndex={0}
+          hidden={idx !== activeIndex}
         >
-          <h4 className="k16-tab-ptitle">{current.title}</h4>
-          <p className="k16-tab-pbody">{current.body}</p>
+          <h4 className="k16-tab-ptitle">{panel.title}</h4>
+          <p className="k16-tab-pbody">{panel.body}</p>
           <div className="k16-tab-badges">
-            {current.badges.map((badge) => (
+            {panel.badges.map((badge, bIdx) => (
               <span
-                key={badge.text}
+                key={`${badge.text}-${bIdx}`}
                 className={
                   badge.tone === 'lemon'
                     ? 'k16-tab-badge k16-tab-b-lemon'
@@ -242,7 +253,7 @@ export function InteractiveTabs({
             ))}
           </div>
         </div>
-      ) : null}
+      ))}
     </div>
   );
 }

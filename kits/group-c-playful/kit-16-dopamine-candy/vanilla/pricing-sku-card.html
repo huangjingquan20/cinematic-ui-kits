@@ -267,15 +267,15 @@
   </div>
 
   <div class="k16-sku-packs" role="radiogroup" aria-label="气泡水规格箱型">
-    <button type="button" class="k16-sku-pack" role="radio" aria-checked="false" data-k16-pack="p6">
+    <button type="button" class="k16-sku-pack" role="radio" aria-checked="false" tabindex="-1" data-k16-pack="p6">
       <span class="k16-sku-pname">6 罐尝鲜</span>
       <span class="k16-sku-pnum">¥59</span>
     </button>
-    <button type="button" class="k16-sku-pack" role="radio" aria-checked="true" data-k16-pack="p12">
+    <button type="button" class="k16-sku-pack" role="radio" aria-checked="true" tabindex="0" data-k16-pack="p12">
       <span class="k16-sku-pname">12 罐 · 推荐</span>
       <span class="k16-sku-pnum">¥108</span>
     </button>
-    <button type="button" class="k16-sku-pack" role="radio" aria-checked="false" data-k16-pack="p24">
+    <button type="button" class="k16-sku-pack" role="radio" aria-checked="false" tabindex="-1" data-k16-pack="p24">
       <span class="k16-sku-pname">24 罐囤货</span>
       <span class="k16-sku-pnum">¥198</span>
     </button>
@@ -283,9 +283,9 @@
 
   <div class="k16-sku-mixrow">
     <div class="k16-sku-mixes" role="radiogroup" aria-label="口味拼箱组合">
-      <button type="button" class="k16-sku-mix" role="radio" aria-checked="true" data-k16-mix="招牌混拼">招牌混拼</button>
-      <button type="button" class="k16-sku-mix" role="radio" aria-checked="false" data-k16-mix="全莓爆珠">全莓爆珠</button>
-      <button type="button" class="k16-sku-mix" role="radio" aria-checked="false" data-k16-mix="青柠爽口">青柠爽口</button>
+      <button type="button" class="k16-sku-mix" role="radio" aria-checked="true" tabindex="0" data-k16-mix="招牌混拼">招牌混拼</button>
+      <button type="button" class="k16-sku-mix" role="radio" aria-checked="false" tabindex="-1" data-k16-mix="全莓爆珠">全莓爆珠</button>
+      <button type="button" class="k16-sku-mix" role="radio" aria-checked="false" tabindex="-1" data-k16-mix="青柠爽口">青柠爽口</button>
     </div>
     <button type="button" class="k16-sku-coupon" data-k16-coupon aria-pressed="false">满99减10</button>
   </div>
@@ -334,6 +334,8 @@
         var ctaEl = stage.querySelector('[data-k16-sku-cta]');
         var noteEl = stage.querySelector('[data-k16-sku-note]');
 
+        var DEFAULT_NOTE = '破损漏气拍照即赔 · 24h 发出';
+        var WARN_NOTE = '6 罐装未满 ¥99，切换 12 罐立享减 ¥10！';
         var packKey = 'p12';
         var mixName = '招牌混拼';
         var useCoupon = false;
@@ -371,14 +373,21 @@
           renderPerks(item.perks);
 
           packBtns.forEach(function (btn) {
-            btn.setAttribute('aria-checked', btn.getAttribute('data-k16-pack') === packKey ? 'true' : 'false');
+            var checked = btn.getAttribute('data-k16-pack') === packKey;
+            btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+            btn.setAttribute('tabindex', checked ? '0' : '-1');
           });
           mixBtns.forEach(function (btn) {
-            btn.setAttribute('aria-checked', btn.getAttribute('data-k16-mix') === mixName ? 'true' : 'false');
+            var checked = btn.getAttribute('data-k16-mix') === mixName;
+            btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+            btn.setAttribute('tabindex', checked ? '0' : '-1');
           });
           if (couponBtn) {
             couponBtn.setAttribute('aria-pressed', useCoupon && eligible ? 'true' : 'false');
             couponBtn.textContent = !eligible ? '满99可用券' : (useCoupon ? '已减 ¥10' : '满99减10');
+          }
+          if (eligible && noteEl && noteEl.textContent === WARN_NOTE) {
+            noteEl.textContent = DEFAULT_NOTE;
           }
         }
 
@@ -413,7 +422,7 @@
           couponBtn.addEventListener('click', function () {
             var item = packs[packKey] || packs.p12;
             if (item.price < 99) {
-              if (noteEl) noteEl.textContent = '6 罐装未满 ¥99，切换 12 罐立享减 ¥10！';
+              if (noteEl) noteEl.textContent = WARN_NOTE;
               return;
             }
             useCoupon = !useCoupon;

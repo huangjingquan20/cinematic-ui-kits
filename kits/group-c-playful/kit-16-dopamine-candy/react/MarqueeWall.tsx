@@ -74,7 +74,8 @@ const STYLES = `
 }
 .k16-mq-toggle[aria-pressed="true"] { background: var(--k16-lemon, #ffe047); border-color: #d4b000; box-shadow: 0 3px 0 var(--k16-lemon-lip, #d4b000); }
 .k16-mq-toggle:focus-visible { outline: 3px solid var(--k16-focus, #7c2ae8); outline-offset: 2px; }
-.k16-mq-viewport { display: flex; flex-direction: column; gap: 9px; width: 100%; min-width: 0; }
+.k16-mq-viewport { display: flex; flex-direction: column; gap: 9px; width: 100%; min-width: 0; border-radius: 16px; }
+.k16-mq-viewport:focus-visible { outline: 3px solid var(--k16-focus, #7c2ae8); outline-offset: 2px; }
 .k16-mq-scroller {
   width: 100%;
   overflow: hidden;
@@ -82,7 +83,7 @@ const STYLES = `
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
-.k16-mq-belt { display: flex; width: max-content; gap: 10px; animation: k16-mq-left 20s linear infinite; }
+.k16-mq-belt { display: flex; width: max-content; gap: 0; animation: k16-mq-left 20s linear infinite; }
 .k16-mq-belt-rev { animation: k16-mq-right 18s linear infinite; }
 .k16-mq-viewport:hover .k16-mq-belt,
 .k16-mq-viewport:focus-within .k16-mq-belt,
@@ -91,7 +92,7 @@ const STYLES = `
 }
 @keyframes k16-mq-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 @keyframes k16-mq-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
-.k16-mq-group { display: flex; gap: 10px; flex-shrink: 0; }
+.k16-mq-group { display: flex; gap: 10px; padding-right: 10px; flex-shrink: 0; }
 .k16-mq-sticker {
   width: 210px;
   padding: 10px 12px;
@@ -130,6 +131,7 @@ const STYLES = `
   }
   .k16-mq-scroller { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-bottom: 4px; }
   .k16-mq-belt, .k16-mq-belt-rev { animation: none !important; width: auto; }
+  .k16-mq-group { padding-right: 0; }
   .k16-mq-clone { display: none; }
 }
 `;
@@ -140,10 +142,12 @@ export function MarqueeWall({
   tickers = DEFAULT_TICKERS,
   className = '',
 }: MarqueeWallProps) {
+  const safeReviews = reviews.length > 0 ? reviews : DEFAULT_REVIEWS;
+  const safeTickers = tickers.length > 0 ? tickers : DEFAULT_TICKERS;
   const [paused, setPaused] = useState(false);
 
   const renderReviews = (prefix: string) =>
-    reviews.map((item, idx) => (
+    safeReviews.map((item, idx) => (
       <article key={`${prefix}-${idx}`} className="k16-mq-sticker">
         <div className="k16-mq-shead">
           <span className="k16-mq-user">{item.user}</span>
@@ -154,7 +158,7 @@ export function MarqueeWall({
     ));
 
   const renderTickers = (prefix: string) =>
-    tickers.map((chip, idx) => (
+    safeTickers.map((chip, idx) => (
       <span key={`${prefix}-${idx}`} className={`k16-mq-chip k16-mq-c-${chip.tone}`}>
         {chip.text}
       </span>
@@ -178,7 +182,12 @@ export function MarqueeWall({
         </button>
       </div>
 
-      <div className="k16-mq-viewport">
+      <div
+        className="k16-mq-viewport"
+        tabIndex={0}
+        role="region"
+        aria-label="糖波快闪弹幕墙，聚焦可暂停滚动"
+      >
         <div className="k16-mq-scroller">
           <div className="k16-mq-belt">
             <div className="k16-mq-group">{renderReviews('rev-a')}</div>

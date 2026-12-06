@@ -105,6 +105,7 @@ const STYLES = `
   color: var(--k15-butter-ink, #33201c);
   font-size: 12.5px;
   font-weight: 800;
+  letter-spacing: 0.02em;
   flex-shrink: 0;
   box-shadow:
     0 5px 10px rgba(150, 104, 42, 0.16),
@@ -188,9 +189,12 @@ const STYLES = `
     0 6px 12px rgba(30, 70, 49, 0.14),
     inset 0 4px 6px rgba(255, 255, 255, 0.78),
     inset 0 -4px 7px rgba(84, 152, 112, 0.32);
-  transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1));
+  transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1)), box-shadow 200ms ease;
 }
-.k15-nav-modebtn:active { transform: scale(0.95) translateY(1px); }
+.k15-nav-modebtn:active {
+  transform: scale(0.95) translateY(1px);
+  box-shadow: 0 2px 5px rgba(30, 70, 49, 0.12), inset 0 4px 7px rgba(72, 134, 98, 0.3);
+}
 .k15-nav-readout {
   display: flex;
   align-items: center;
@@ -212,13 +216,17 @@ const STYLES = `
   font-size: 11px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 4px 8px rgba(105, 62, 44, 0.1), inset 0 3px 5px rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 4px 8px rgba(105, 62, 44, 0.1),
+    inset 0 3px 5px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 5px rgba(212, 174, 142, 0.34);
 }
 @media (max-width: 420px) {
   .k15-nav-stage { padding: 12px; border-radius: 24px; gap: 10px; }
   .k15-nav-bar { flex-wrap: wrap; gap: 8px; padding: 8px; border-radius: 22px; }
   .k15-nav-groove { order: 3; flex: 1 0 100%; }
   .k15-nav-item { font-size: 12px; padding: 7px 2px; }
+  .k15-nav-readout { padding: 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k15-nav-stage, .k15-nav-stage *, .k15-nav-stage *::before, .k15-nav-stage *::after {
@@ -239,16 +247,19 @@ export function NavbarDock({
   onSelect,
 }: NavbarDockProps) {
   const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;
-  const clampedInit = Math.max(0, Math.min(safeItems.length - 1, initialIndex));
+  const clampedInit = Number.isFinite(initialIndex)
+    ? Math.max(0, Math.min(safeItems.length - 1, Math.trunc(initialIndex)))
+    : 0;
   const [activeIndex, setActiveIndex] = useState(clampedInit);
   const [compact, setCompact] = useState(false);
   const [thumbStyle, setThumbStyle] = useState<{ x: number; w: number } | null>(null);
   const grooveRef = useRef<HTMLDivElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const currentIdx = activeIndex < safeItems.length ? activeIndex : 0;
 
   useEffect(() => {
     const sync = () => {
-      const btn = btnRefs.current[activeIndex];
+      const btn = btnRefs.current[currentIdx];
       if (!btn) return;
       if (btn.offsetWidth > 0) {
         setThumbStyle({ x: btn.offsetLeft - 4, w: btn.offsetWidth });
@@ -269,7 +280,7 @@ export function NavbarDock({
       window.cancelAnimationFrame(raf);
       window.removeEventListener('resize', sync);
     };
-  }, [activeIndex, compact, safeItems.length]);
+  }, [currentIdx, compact, safeItems.length]);
 
   const selectIndex = (idx: number, shouldFocus: boolean) => {
     const next = (idx + safeItems.length) % safeItems.length;
@@ -284,10 +295,10 @@ export function NavbarDock({
   const handleKeyDown = (ev: KeyboardEvent<HTMLButtonElement>) => {
     if (ev.key === 'ArrowRight') {
       ev.preventDefault();
-      selectIndex(activeIndex + 1, true);
+      selectIndex(currentIdx + 1, true);
     } else if (ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      selectIndex(activeIndex - 1, true);
+      selectIndex(currentIdx - 1, true);
     } else if (ev.key === 'Home') {
       ev.preventDefault();
       selectIndex(0, true);
@@ -297,7 +308,7 @@ export function NavbarDock({
     }
   };
 
-  const current = safeItems[activeIndex] ?? safeItems[0];
+  const current = safeItems[currentIdx] ?? safeItems[0];
 
   return (
     <div
@@ -323,19 +334,19 @@ export function NavbarDock({
                 ? { width: `${thumbStyle.w}px`, transform: `translateX(${thumbStyle.x}px)` }
                 : {
                     width: `calc((100% - 8px) / ${safeItems.length})`,
-                    transform: `translateX(${activeIndex * 100}%)`,
+                    transform: `translateX(${currentIdx * 100}%)`,
                   }
             }
           />
           {safeItems.map((item, idx) => (
             <button
-              key={item.label}
+              key={`${item.label}-${idx}`}
               ref={(el) => {
                 btnRefs.current[idx] = el;
               }}
               type="button"
               className="k15-nav-item"
-              aria-current={idx === activeIndex ? 'page' : undefined}
+              aria-current={idx === currentIdx ? 'page' : undefined}
               onClick={() => selectIndex(idx, false)}
               onKeyDown={handleKeyDown}
             >

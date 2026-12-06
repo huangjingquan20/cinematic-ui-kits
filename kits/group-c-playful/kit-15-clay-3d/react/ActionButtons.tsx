@@ -74,20 +74,35 @@ const STYLES = `
   box-shadow: 0 12px 20px rgba(184, 56, 42, 0.28), inset 0 5px 8px rgba(255, 198, 186, 0.45), inset 0 -6px 10px rgba(102, 22, 14, 0.42);
 }
 .k15-btn-primary:hover { background: var(--k15-accent-deep-hover, #9f2d21); }
+.k15-btn-primary:active {
+  box-shadow:
+    0 4px 8px rgba(184, 56, 42, 0.22),
+    inset 0 5px 10px rgba(84, 18, 12, 0.48),
+    inset 0 -3px 6px rgba(255, 198, 186, 0.36);
+}
 .k15-btn-coral {
   background: var(--k15-accent, #ff7b6b);
   color: var(--k15-accent-ink, #2f1c19);
   box-shadow: 0 10px 18px rgba(196, 86, 72, 0.22), inset 0 5px 8px rgba(255, 228, 220, 0.72), inset 0 -6px 10px rgba(196, 72, 58, 0.34);
+}
+.k15-btn-coral:active {
+  box-shadow: 0 3px 8px rgba(196, 86, 72, 0.16), inset 0 5px 9px rgba(176, 62, 48, 0.36);
 }
 .k15-btn-sage {
   background: var(--k15-sage, #b7e4c7);
   color: var(--k15-sage-ink, #1e4631);
   box-shadow: 0 10px 18px rgba(42, 102, 68, 0.16), inset 0 5px 8px rgba(255, 255, 255, 0.8), inset 0 -6px 10px rgba(96, 166, 124, 0.34);
 }
+.k15-btn-sage:active {
+  box-shadow: 0 3px 8px rgba(42, 102, 68, 0.14), inset 0 5px 9px rgba(78, 142, 104, 0.34);
+}
 .k15-btn-butter {
   background: var(--k15-butter, #fde4a2);
   color: var(--k15-butter-ink, #33201c);
   box-shadow: 0 10px 18px rgba(164, 118, 44, 0.17), inset 0 5px 8px rgba(255, 255, 255, 0.82), inset 0 -6px 10px rgba(212, 164, 68, 0.38);
+}
+.k15-btn-butter:active {
+  box-shadow: 0 3px 8px rgba(164, 118, 44, 0.14), inset 0 5px 9px rgba(188, 140, 52, 0.36);
 }
 .k15-btn-dot {
   width: 10px;
@@ -164,11 +179,14 @@ export function ActionButtons({
   className = '',
   onReserve,
 }: ActionButtonsProps) {
-  const [orders, setOrders] = useState(initialOrders);
+  const [orders, setOrders] = useState(() =>
+    Number.isFinite(initialOrders) ? Math.max(0, Math.floor(initialOrders)) : 1
+  );
   const [fav, setFav] = useState(false);
   const [mist, setMist] = useState(true);
   const [levelIdx, setLevelIdx] = useState(1);
   const [pulse, setPulse] = useState(false);
+  const [pulseSeq, setPulseSeq] = useState(0);
   const [log, setLog] = useState('轻按任意软泥枕按钮，感受捏塑回弹');
   const timerRef = useRef<number | null>(null);
 
@@ -185,6 +203,7 @@ export function ActionButtons({
     setOrders(next);
     setLog(`已登记第 ${next} 批手工窑烧名额`);
     setPulse(true);
+    setPulseSeq((seq) => seq + 1);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       setPulse(false);
@@ -208,7 +227,7 @@ export function ActionButtons({
           data-k15-pulse={pulse ? '1' : '0'}
           onClick={handleReserve}
         >
-          <span className="k15-btn-ring" aria-hidden="true" />
+          <span key={pulseSeq} className="k15-btn-ring" aria-hidden="true" />
           <span>{primaryLabel}</span>
         </button>
 

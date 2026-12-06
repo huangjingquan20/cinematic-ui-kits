@@ -114,6 +114,7 @@ const STYLES = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 200ms ease;
 }
 .k15-tab-btn[aria-selected="true"] { color: var(--k15-accent-deep, #b8382a); }
 .k15-tab-btn:focus-visible { outline: 3px solid var(--k15-focus, #b8382a); outline-offset: 2px; }
@@ -126,6 +127,12 @@ const STYLES = `
   display: flex;
   flex-direction: column;
   gap: 10px;
+  animation: k15-tab-rise 260ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1));
+}
+.k15-tab-panel[hidden] { display: none; }
+@keyframes k15-tab-rise {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 .k15-tab-ptitle { margin: 0; font-size: 15px; font-weight: 800; color: var(--k15-text, #33201c); }
 .k15-tab-pbody { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--k15-muted, #6e554e); }
@@ -155,8 +162,12 @@ export function InteractiveTabs({
 }: InteractiveTabsProps) {
   const uid = useId().replace(/:/g, '');
   const safeItems = items.length > 0 ? items : DEFAULT_TABS;
-  const [active, setActive] = useState(Math.max(0, Math.min(safeItems.length - 1, initialIndex)));
+  const safeInitial = Number.isFinite(initialIndex)
+    ? Math.max(0, Math.min(safeItems.length - 1, Math.trunc(initialIndex)))
+    : 0;
+  const [active, setActive] = useState(safeInitial);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const activeIndex = active < safeItems.length ? active : 0;
 
   const activate = (idx: number, moveFocus: boolean) => {
     const next = (idx + safeItems.length) % safeItems.length;
@@ -169,10 +180,10 @@ export function InteractiveTabs({
   const handleKeyDown = (ev: KeyboardEvent<HTMLButtonElement>) => {
     if (ev.key === 'ArrowRight') {
       ev.preventDefault();
-      activate(active + 1, true);
+      activate(activeIndex + 1, true);
     } else if (ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      activate(active - 1, true);
+      activate(activeIndex - 1, true);
     } else if (ev.key === 'Home') {
       ev.preventDefault();
       activate(0, true);
@@ -181,8 +192,6 @@ export function InteractiveTabs({
       activate(safeItems.length - 1, true);
     }
   };
-
-  const current = safeItems[active] ?? safeItems[0];
 
   return (
     <div className={`k15-tab-stage ${className}`.trim()}>
@@ -198,12 +207,12 @@ export function InteractiveTabs({
           aria-hidden="true"
           style={{
             width: `calc((100% - 10px) / ${safeItems.length})`,
-            transform: `translateX(${active * 100}%)`,
+            transform: `translateX(${activeIndex * 100}%)`,
           }}
         />
         {safeItems.map((item, idx) => (
           <button
-            key={item.label}
+            key={`${item.label}-${idx}`}
             ref={(el) => {
               tabRefs.current[idx] = el;
             }}
@@ -211,9 +220,9 @@ export function InteractiveTabs({
             type="button"
             className="k15-tab-btn"
             role="tab"
-            aria-selected={idx === active}
+            aria-selected={idx === activeIndex}
             aria-controls={`k15-tab-${uid}-p-${idx}`}
-            tabIndex={idx === active ? 0 : -1}
+            tabIndex={idx === activeIndex ? 0 : -1}
             onClick={() => activate(idx, false)}
             onKeyDown={handleKeyDown}
           >
@@ -222,20 +231,22 @@ export function InteractiveTabs({
         ))}
       </div>
 
-      {current ? (
+      {safeItems.map((panel, idx) => (
         <div
-          id={`k15-tab-${uid}-p-${active}`}
+          key={`${panel.label}-${idx}`}
+          id={`k15-tab-${uid}-p-${idx}`}
           className="k15-tab-panel"
           role="tabpanel"
-          aria-labelledby={`k15-tab-${uid}-t-${active}`}
+          aria-labelledby={`k15-tab-${uid}-t-${idx}`}
           tabIndex={0}
+          hidden={idx !== activeIndex}
         >
-          <h4 className="k15-tab-ptitle">{current.title}</h4>
-          <p className="k15-tab-pbody">{current.body}</p>
+          <h4 className="k15-tab-ptitle">{panel.title}</h4>
+          <p className="k15-tab-pbody">{panel.body}</p>
           <div className="k15-tab-chips">
-            {current.chips.map((chip) => (
+            {panel.chips.map((chip, cIdx) => (
               <span
-                key={chip.text}
+                key={`${chip.text}-${cIdx}`}
                 className={
                   chip.tone === 'warm'
                     ? 'k15-tab-chip k15-tab-chip-warm'
@@ -249,7 +260,7 @@ export function InteractiveTabs({
             ))}
           </div>
         </div>
-      ) : null}
+      ))}
     </div>
   );
 }

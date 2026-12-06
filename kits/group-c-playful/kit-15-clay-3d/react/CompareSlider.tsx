@@ -112,6 +112,10 @@ const STYLES = `
 }
 `;
 
+function clampPos(v: number, fallback: number): number {
+  return Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : fallback;
+}
+
 export function CompareSlider({
   title = '素坯生陶 vs 1180°C 窑变釉',
   initialPosition = 54,
@@ -119,12 +123,12 @@ export function CompareSlider({
   onPositionChange,
 }: CompareSliderProps) {
   const uid = useId().replace(/:/g, '');
-  const [pos, setPos] = useState(Math.max(0, Math.min(100, Math.round(initialPosition))));
+  const [pos, setPos] = useState(() => clampPos(initialPosition, 54));
   const draggingRef = useRef(false);
   const handleRef = useRef<HTMLDivElement | null>(null);
 
   const updatePos = (next: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(next)));
+    const clamped = clampPos(next, 54);
     setPos(clamped);
     if (onPositionChange) onPositionChange(clamped);
   };

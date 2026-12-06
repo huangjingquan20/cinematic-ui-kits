@@ -17,16 +17,18 @@ export interface MetricCounterProps {
 }
 
 const DEFAULT_METRICS: ClayMetricItem[] = [
-  { label: '窑烧釉面良率', target: 98.6, decimals: 1, suffix: '%', ringGoal: 0.95, color: '#ff7b6b' },
+  { label: '窑烧釉面良率', target: 98.6, decimals: 1, suffix: '%', ringGoal: 0.95, color: '#c84334' },
   { label: '累计手作交付', target: 12480, decimals: 0, suffix: '+', ringGoal: 0.88, color: '#b8382a' },
-  { label: '柔雾静音续航', target: 36, decimals: 0, suffix: 'h', ringGoal: 0.82, color: '#4d8f68' },
+  { label: '柔雾静音续航', target: 36, decimals: 0, suffix: 'h', ringGoal: 0.82, color: '#387853' },
 ];
 
 const CIRC = 2 * Math.PI * 24;
 
 function formatVal(val: number, decimals: number, suffix: string): string {
-  if (decimals > 0) return `${val.toFixed(decimals)}${suffix}`;
-  return `${Math.round(val).toLocaleString('en-US')}${suffix}`;
+  const safeVal = Number.isFinite(val) ? val : 0;
+  const safeDec = Number.isFinite(decimals) ? Math.max(0, Math.min(6, Math.trunc(decimals))) : 0;
+  if (safeDec > 0) return `${safeVal.toFixed(safeDec)}${suffix}`;
+  return `${Math.round(safeVal).toLocaleString('en-US')}${suffix}`;
 }
 
 const STYLES = `
@@ -75,7 +77,11 @@ const STYLES = `
   font-weight: 800;
   cursor: pointer;
   flex-shrink: 0;
-  box-shadow: 0 5px 10px rgba(154, 110, 40, 0.16), inset 0 3px 5px rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 5px 10px rgba(154, 110, 40, 0.16),
+    inset 0 3px 5px rgba(255, 255, 255, 0.82),
+    inset 0 -3px 6px rgba(212, 164, 68, 0.34);
+  transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1));
 }
 .k15-met-replay:active { transform: scale(0.95) translateY(1px); }
 .k15-met-replay:focus-visible { outline: 3px solid var(--k15-focus, #b8382a); outline-offset: 2px; }
@@ -138,6 +144,8 @@ export function MetricCounter({
   const rafRef = useRef<number | null>(null);
   const fallbackTimerRef = useRef<number | null>(null);
   const startedRef = useRef(false);
+  const durationRef = useRef(durationMs);
+  durationRef.current = durationMs;
 
   const runAnimation = useCallback(() => {
     if (rafRef.current !== null) {
@@ -151,7 +159,8 @@ export function MetricCounter({
       setProgress(1);
       return;
     }
-    const safeDuration = Number.isFinite(durationMs) ? Math.max(1, durationMs) : 950;
+    const curDuration = durationRef.current;
+    const safeDuration = Number.isFinite(curDuration) ? Math.max(1, curDuration) : 950;
     const start = window.performance.now();
     setProgress(0);
     const tick = (now: number) => {
@@ -164,7 +173,7 @@ export function MetricCounter({
       }
     };
     rafRef.current = window.requestAnimationFrame(tick);
-  }, [durationMs]);
+  }, []);
 
   useEffect(() => {
     const triggerOnce = () => {
@@ -224,11 +233,15 @@ export function MetricCounter({
       </div>
 
       <div className="k15-met-grid">
-        {safeItems.map((item) => {
-          const offset = CIRC * (1 - item.ringGoal * eased);
-          const pct = Math.round(item.ringGoal * eased * 100);
+        {safeItems.map((item, idx) => {
+          const safeTarget = Number.isFinite(item.target) ? item.target : 0;
+          const safeGoal = Number.isFinite(item.ringGoal)
+            ? Math.max(0, Math.min(1, item.ringGoal))
+            : 0;
+          const offset = CIRC * (1 - safeGoal * eased);
+          const pct = Math.round(safeGoal * eased * 100);
           return (
-            <div key={item.label} className="k15-met-tile">
+            <div key={`${item.label}-${idx}`} className="k15-met-tile">
               <div className="k15-met-ringwrap">
                 <svg className="k15-met-svg" viewBox="0 0 64 64" aria-hidden="true">
                   <circle className="k15-met-track" cx="32" cy="32" r="24" />
@@ -246,7 +259,7 @@ export function MetricCounter({
               </div>
               <div className="k15-met-meta">
                 <div className="k15-met-val">
-                  {formatVal(item.target * eased, item.decimals ?? 0, item.suffix ?? '')}
+                  {formatVal(safeTarget * eased, item.decimals ?? 0, item.suffix ?? '')}
                 </div>
                 <div className="k15-met-label">{item.label}</div>
               </div>

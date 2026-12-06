@@ -84,7 +84,10 @@ const STYLES = `
   font-size: 11px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 5px 10px rgba(154, 110, 40, 0.16), inset 0 3px 5px rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 5px 10px rgba(154, 110, 40, 0.16),
+    inset 0 3px 5px rgba(255, 255, 255, 0.84),
+    inset 0 -3px 5px rgba(214, 166, 70, 0.36);
 }
 .k15-sku-pricebar { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .k15-sku-price { font-size: 28px; font-weight: 900; line-height: 1.05; color: var(--k15-accent-deep, #b8382a); font-variant-numeric: tabular-nums; }
@@ -99,6 +102,7 @@ const STYLES = `
   box-shadow: inset 0 4px 9px rgba(138, 97, 73, 0.17), inset 0 -3px 6px rgba(255, 255, 255, 0.84);
 }
 .k15-sku-tier {
+  position: relative;
   appearance: none;
   border: 0;
   padding: 8px 6px;
@@ -111,7 +115,9 @@ const STYLES = `
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1)), background-color 200ms ease, box-shadow 200ms ease;
 }
+.k15-sku-tier:active { transform: scale(0.96); }
 .k15-sku-tier[aria-checked="true"] {
   background: var(--k15-surface, #fff9f1);
   color: var(--k15-text, #33201c);
@@ -139,7 +145,10 @@ const STYLES = `
   align-items: center;
   gap: 5px;
   cursor: pointer;
-  box-shadow: 0 4px 8px rgba(105, 62, 44, 0.1), inset 0 3px 5px rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 4px 8px rgba(105, 62, 44, 0.1),
+    inset 0 3px 5px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 5px rgba(212, 174, 142, 0.3);
 }
 .k15-sku-color[aria-checked="true"] { border-color: var(--k15-accent-deep, #b8382a); background: var(--k15-well, #f4e6d6); }
 .k15-sku-dome { width: 11px; height: 11px; border-radius: 999px; box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 3px rgba(51, 32, 28, 0.25); }
@@ -154,6 +163,10 @@ const STYLES = `
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
+  box-shadow:
+    0 4px 8px rgba(30, 70, 49, 0.13),
+    inset 0 3px 5px rgba(255, 255, 255, 0.78),
+    inset 0 -3px 5px rgba(92, 158, 118, 0.3);
 }
 .k15-sku-gift[aria-pressed="true"] { background: var(--k15-accent, #ff7b6b); color: var(--k15-accent-ink, #2f1c19); }
 .k15-sku-list {
@@ -182,8 +195,9 @@ const STYLES = `
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 12px 20px rgba(184, 56, 42, 0.26), inset 0 5px 8px rgba(255, 198, 186, 0.44), inset 0 -6px 10px rgba(102, 22, 14, 0.42);
+  transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1)), background-color 180ms ease;
 }
-.k15-sku-cta:hover { background: var(--k15-accent-deep-hover, #9f2d21); }
+.k15-sku-cta:hover { background: var(--k15-accent-deep-hover, #9f2d21); transform: translateY(-1px); }
 .k15-sku-cta:active { transform: translateY(2px) scale(0.975); }
 .k15-sku-status { font-size: 11.5px; font-weight: 700; color: var(--k15-muted, #6e554e); text-align: center; min-height: 16px; }
 @media (max-width: 420px) {
@@ -271,6 +285,7 @@ export function PricingSkuCard({
             className="k15-sku-tier"
             role="radio"
             aria-checked={tier === key}
+            tabIndex={tier === key ? 0 : -1}
             onClick={() => setTier(key)}
             onKeyDown={(ev) => handleTierKey(idx, ev)}
           >
@@ -292,6 +307,7 @@ export function PricingSkuCard({
               className="k15-sku-color"
               role="radio"
               aria-checked={glaze === color.full}
+              tabIndex={glaze === color.full ? 0 : -1}
               onClick={() => setGlaze(color.full)}
               onKeyDown={(ev) => handleColorKey(idx, ev)}
             >

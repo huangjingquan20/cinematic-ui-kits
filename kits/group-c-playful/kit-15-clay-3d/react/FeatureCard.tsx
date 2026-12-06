@@ -131,7 +131,9 @@ const STYLES = `
   gap: 6px;
   cursor: pointer;
   box-shadow: 0 5px 10px rgba(105, 62, 44, 0.1), inset 0 3px 5px rgba(255, 255, 255, 0.9), inset 0 -3px 6px rgba(212, 174, 142, 0.34);
+  transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1)), border-color 180ms ease;
 }
+.k15-card-swatch:active { transform: scale(0.95); }
 .k15-card-swatch[aria-pressed="true"] { border-color: var(--k15-accent-deep, #b8382a); background: var(--k15-well, #f4e6d6); }
 .k15-card-swatch:focus-visible { outline: 3px solid var(--k15-focus, #b8382a); outline-offset: 2px; }
 .k15-card-bead {
@@ -220,7 +222,7 @@ export function FeatureCard({
             </radialGradient>
           </defs>
           <ellipse cx="110" cy="108" rx="74" ry="13" fill="#d9bca3" opacity="0.45" />
-          <circle cx="110" cy="68" r="52" fill={`url(#${auraGradId})`} />
+          <circle cx="110" cy="68" r="52" fill={`url(#${auraGradId})`} opacity="0.35" />
           <g className="k15-card-steam">
             <path d="M98 32c0-7 7-9 7-16" fill="none" stroke="#b8382a" strokeWidth="3" strokeLinecap="round" opacity="0.55" />
             <path d="M111 28c0-8 6-10 6-18" fill="none" stroke="#b8382a" strokeWidth="3.2" strokeLinecap="round" opacity="0.72" />

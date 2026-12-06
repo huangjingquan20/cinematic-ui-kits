@@ -83,7 +83,9 @@ const STYLES = `
   align-items: center;
   gap: 2px;
   box-shadow: 0 3px 0 #f4bcd9;
+  transition: transform 220ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), border-color 180ms ease;
 }
+.k16-sku-pack:active { transform: translateY(2px) scale(0.96); }
 .k16-sku-pack[aria-checked="true"] { background: var(--k16-tray, #ffe9f4); border-color: var(--k16-accent-deep, #c4126b); box-shadow: 0 3px 0 var(--k16-accent-deep, #c4126b); }
 .k16-sku-pack:focus-visible, .k16-sku-mix:focus-visible, .k16-sku-coupon:focus-visible, .k16-sku-cta:focus-visible { outline: 3px solid var(--k16-focus, #7c2ae8); outline-offset: 2px; }
 .k16-sku-pname { font-size: 11.5px; font-weight: 900; }
@@ -120,6 +122,7 @@ const STYLES = `
 .k16-sku-perk { font-size: 11.5px; font-weight: 700; color: var(--k16-text, #2a0f24); display: flex; align-items: center; gap: 6px; }
 .k16-sku-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--k16-accent-deep, #c4126b); flex-shrink: 0; }
 .k16-sku-cta {
+  position: relative;
   appearance: none;
   border: 0;
   width: 100%;
@@ -131,8 +134,11 @@ const STYLES = `
   font-size: 13.5px;
   font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 5px 0 #7b0741;
+  box-shadow: 0 5px 0 #7b0741, 0 10px 18px rgba(196, 18, 107, 0.24);
+  transition: transform 240ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
+.k16-sku-cta:hover { transform: translateY(-1px); }
+.k16-sku-cta:active { transform: translateY(2px) scale(0.97); }
 .k16-sku-note { font-size: 11.5px; font-weight: 700; color: var(--k16-muted, #6d4764); text-align: center; min-height: 16px; }
 @media (max-width: 420px) {
   .k16-sku-stage { padding: 13px; border-radius: 20px; }
@@ -149,6 +155,9 @@ const STYLES = `
 }
 `;
 
+const DEFAULT_NOTE = '破损漏气拍照即赔 · 24h 发出';
+const WARN_NOTE = '6 罐装未满 ¥99，切换 12 罐立享减 ¥10！';
+
 export function PricingSkuCard({
   title = 'FIZZPOP 爆珠气泡汽水箱',
   initialPack = 'p12',
@@ -158,7 +167,7 @@ export function PricingSkuCard({
   const [pack, setPack] = useState<CandyPackKey>(initialPack);
   const [mix, setMix] = useState('招牌混拼');
   const [useCoupon, setUseCoupon] = useState(false);
-  const [note, setNote] = useState('破损漏气拍照即赔 · 24h 发出');
+  const [note, setNote] = useState(DEFAULT_NOTE);
   const packRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const mixRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -168,6 +177,13 @@ export function PricingSkuCard({
   const total = item.price - (couponApplied ? 10 : 0);
   const perCan = (total / item.cans).toFixed(1);
 
+  const selectPack = (nextPack: CandyPackKey) => {
+    setPack(nextPack);
+    if (PACKS[nextPack].price >= 99) {
+      setNote((prev) => (prev === WARN_NOTE ? DEFAULT_NOTE : prev));
+    }
+  };
+
   const handlePackKey = (idx: number, ev: KeyboardEvent<HTMLButtonElement>) => {
     let next = -1;
     if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (idx + 1) % PACK_KEYS.length;
@@ -175,7 +191,7 @@ export function PricingSkuCard({
     if (next >= 0) {
       ev.preventDefault();
       const nextPack = PACK_KEYS[next];
-      if (nextPack) setPack(nextPack);
+      if (nextPack) selectPack(nextPack);
       packRefs.current[next]?.focus({ preventScroll: true });
     }
   };
@@ -221,7 +237,8 @@ export function PricingSkuCard({
             className="k16-sku-pack"
             role="radio"
             aria-checked={pack === key}
-            onClick={() => setPack(key)}
+            tabIndex={pack === key ? 0 : -1}
+            onClick={() => selectPack(key)}
             onKeyDown={(ev) => handlePackKey(idx, ev)}
           >
             <span className="k16-sku-pname">{PACKS[key].shortLabel}</span>
@@ -242,6 +259,7 @@ export function PricingSkuCard({
               className="k16-sku-mix"
               role="radio"
               aria-checked={mix === name}
+              tabIndex={mix === name ? 0 : -1}
               onClick={() => setMix(name)}
               onKeyDown={(ev) => handleMixKey(idx, ev)}
             >
@@ -256,7 +274,7 @@ export function PricingSkuCard({
           aria-pressed={couponApplied}
           onClick={() => {
             if (!eligible) {
-              setNote('6 罐装未满 ¥99，切换 12 罐立享减 ¥10！');
+              setNote(WARN_NOTE);
               return;
             }
             setUseCoupon((prev) => !prev);

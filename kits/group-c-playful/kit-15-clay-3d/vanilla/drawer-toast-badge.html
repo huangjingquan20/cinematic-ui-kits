@@ -363,7 +363,7 @@
       <span>窑温稳定 · 正常</span>
     </span>
     <span class="k15-fb-badge k15-fb-badge-warm">现货 18 件</span>
-    <span class="k15-fb-badge k15-fb-badge-coral" data-k15-fb-mode>白茶柔雾</span>
+    <span class="k15-fb-badge k15-fb-badge-coral" data-k15-fb-mode>白茶柔雾 · 夜灯</span>
   </div>
 
   <div class="k15-fb-console">
@@ -407,6 +407,8 @@
         document.documentElement.dataset.k15Uid = String(seq);
         var uid = 'k15-fb-' + seq;
 
+        var badgesBox = stage.querySelector('.k15-fb-badges');
+        var consoleBox = stage.querySelector('.k15-fb-console');
         var openBtn = stage.querySelector('[data-k15-open-drawer]');
         var closeBtn = stage.querySelector('[data-k15-close]');
         var saveBtn = stage.querySelector('[data-k15-save]');
@@ -472,7 +474,23 @@
               void drawer.offsetWidth;
             }
             if (closeBtn) closeBtn.focus({ preventScroll: true });
+            if (badgesBox) {
+              badgesBox.inert = true;
+              badgesBox.setAttribute('aria-hidden', 'true');
+            }
+            if (consoleBox) {
+              consoleBox.inert = true;
+              consoleBox.setAttribute('aria-hidden', 'true');
+            }
           } else {
+            if (badgesBox) {
+              badgesBox.inert = false;
+              badgesBox.removeAttribute('aria-hidden');
+            }
+            if (consoleBox) {
+              consoleBox.inert = false;
+              consoleBox.removeAttribute('aria-hidden');
+            }
             if (openBtn) openBtn.focus({ preventScroll: true });
             stage.setAttribute('data-k15-open', 'false');
             if (openBtn) openBtn.setAttribute('aria-expanded', 'false');

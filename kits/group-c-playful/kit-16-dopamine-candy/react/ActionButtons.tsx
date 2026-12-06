@@ -39,6 +39,7 @@ const STYLES = `
 .k16-btn-hero {
   position: relative;
   z-index: 2;
+  isolation: isolate;
   appearance: none;
   border: 0;
   width: 100%;
@@ -50,23 +51,32 @@ const STYLES = `
   font-family: inherit;
   font-size: 14px;
   font-weight: 900;
+  letter-spacing: 0.02em;
   cursor: pointer;
   box-shadow: 0 5px 0 #7b0741, 0 10px 18px rgba(196, 18, 107, 0.28);
-  transition: transform 260ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+  transition: transform 260ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), box-shadow 200ms ease;
 }
 .k16-btn-hero::before {
   content: '';
   position: absolute;
+  z-index: 0;
   left: 16px;
   right: 16px;
-  top: 4px;
-  height: 15px;
+  top: 3px;
+  height: 9px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0));
   pointer-events: none;
 }
+.k16-btn-herotxt {
+  position: relative;
+  z-index: 1;
+}
 .k16-btn-hero:hover { transform: translateY(-2px) scale(1.018); }
-.k16-btn-hero:active { transform: translateY(3px) scale(0.97); }
+.k16-btn-hero:active {
+  transform: translateY(3px) scale(0.97);
+  box-shadow: 0 2px 0 #7b0741, 0 4px 10px rgba(196, 18, 107, 0.22);
+}
 .k16-btn-burst { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .k16-btn-spark { position: absolute; top: 50%; left: 50%; width: 9px; height: 9px; border-radius: 999px; opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
 .k16-btn-herowrap[data-k16-burst="1"] .k16-btn-s1 { background: #ff3d9a; animation: k16-btn-p1 480ms ease-out; }
@@ -83,6 +93,7 @@ const STYLES = `
 @keyframes k16-btn-p6 { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); } 100% { opacity: 0; transform: translate(96px, 30px) scale(1.15); } }
 .k16-btn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .k16-btn-chip {
+  position: relative;
   appearance: none;
   border: 0;
   min-height: 40px;
@@ -95,11 +106,14 @@ const STYLES = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: transform 250ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
+.k16-btn-chip:hover { transform: translateY(-2px) scale(1.03); }
+.k16-btn-chip:active { transform: translateY(2px) scale(0.95); }
 .k16-btn-hero:focus-visible, .k16-btn-chip:focus-visible { outline: 3px solid var(--k16-focus, #7c2ae8); outline-offset: 2px; }
-.k16-btn-lemon { background: var(--k16-lemon, #ffe047); color: var(--k16-text, #2a0f24); box-shadow: 0 4px 0 var(--k16-lemon-lip, #d4b000); }
-.k16-btn-mint { background: var(--k16-mint, #6ef2c4); color: var(--k16-text, #2a0f24); box-shadow: 0 4px 0 var(--k16-mint-lip, #1db987); }
-.k16-btn-grape { background: var(--k16-grape, #7c2ae8); color: #ffffff; box-shadow: 0 4px 0 var(--k16-grape-lip, #5516ad); }
+.k16-btn-lemon { background: var(--k16-lemon, #ffe047); color: var(--k16-text, #2a0f24); box-shadow: 0 4px 0 var(--k16-lemon-lip, #d4b000), inset 0 5px 7px rgba(255, 255, 255, 0.6); }
+.k16-btn-mint { background: var(--k16-mint, #6ef2c4); color: var(--k16-text, #2a0f24); box-shadow: 0 4px 0 var(--k16-mint-lip, #1db987), inset 0 5px 7px rgba(255, 255, 255, 0.6); }
+.k16-btn-grape { background: var(--k16-grape, #7c2ae8); color: #ffffff; box-shadow: 0 4px 0 var(--k16-grape-lip, #5516ad), inset 0 5px 7px rgba(255, 255, 255, 0.3); }
 .k16-btn-tray {
   display: flex;
   align-items: center;
@@ -135,12 +149,15 @@ export function ActionButtons({
   className = '',
   onBuy,
 }: ActionButtonsProps) {
-  const [bagCount, setBagCount] = useState(initialBagCount);
+  const [bagCount, setBagCount] = useState(() =>
+    Number.isFinite(initialBagCount) ? Math.max(0, Math.floor(initialBagCount)) : 1
+  );
   const [quickAdded, setQuickAdded] = useState(false);
   const [hasCoupon, setHasCoupon] = useState(false);
   const [liked, setLiked] = useState(false);
   const [likes, setLikes] = useState(128);
   const [burst, setBurst] = useState(false);
+  const [burstSeq, setBurstSeq] = useState(0);
   const [msg, setMsg] = useState('点击主按钮触发 6 颗糖珠火花');
   const timerRef = useRef<number | null>(null);
 
@@ -155,6 +172,7 @@ export function ActionButtons({
     setBagCount(next);
     setMsg(`已极速抢购第 ${next} 箱草莓气泡水！`);
     setBurst(true);
+    setBurstSeq((seq) => seq + 1);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       setBurst(false);
@@ -172,7 +190,7 @@ export function ActionButtons({
       </div>
 
       <div className="k16-btn-herowrap" data-k16-burst={burst ? '1' : '0'}>
-        <div className="k16-btn-burst" aria-hidden="true">
+        <div key={burstSeq} className="k16-btn-burst" aria-hidden="true">
           <span className="k16-btn-spark k16-btn-s1" />
           <span className="k16-btn-spark k16-btn-s2" />
           <span className="k16-btn-spark k16-btn-s3" />
@@ -181,7 +199,7 @@ export function ActionButtons({
           <span className="k16-btn-spark k16-btn-s6" />
         </div>
         <button type="button" className="k16-btn-hero" onClick={handleBuy}>
-          {heroLabel}
+          <span className="k16-btn-herotxt">{heroLabel}</span>
         </button>
       </div>
 

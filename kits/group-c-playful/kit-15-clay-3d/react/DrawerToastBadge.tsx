@@ -55,7 +55,10 @@ const STYLES = `
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
-  box-shadow: 0 4px 8px rgba(105, 62, 44, 0.1), inset 0 3px 5px rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 4px 8px rgba(105, 62, 44, 0.1),
+    inset 0 3px 5px rgba(255, 255, 255, 0.82),
+    inset 0 -3px 5px rgba(182, 144, 114, 0.25);
 }
 .k15-fb-badge-live { background: var(--k15-sage, #b7e4c7); color: var(--k15-sage-ink, #1e4631); }
 .k15-fb-badge-warm { background: var(--k15-butter, #fde4a2); color: var(--k15-butter-ink, #33201c); }
@@ -85,6 +88,7 @@ const STYLES = `
   font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
+  transition: transform 180ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1));
 }
 .k15-fb-btn:active { transform: scale(0.95); }
 .k15-fb-btn:focus-visible, .k15-fb-close:focus-visible, .k15-fb-dcta:focus-visible, .k15-fb-dctrl:focus-visible {
@@ -94,12 +98,18 @@ const STYLES = `
 .k15-fb-btn-main {
   background: var(--k15-accent-deep, #b8382a);
   color: #ffffff;
-  box-shadow: 0 6px 12px rgba(184, 56, 42, 0.24), inset 0 3px 5px rgba(255, 198, 186, 0.42);
+  box-shadow:
+    0 6px 12px rgba(184, 56, 42, 0.24),
+    inset 0 3px 5px rgba(255, 198, 186, 0.42),
+    inset 0 -4px 6px rgba(102, 22, 14, 0.36);
 }
 .k15-fb-btn-soft {
   background: var(--k15-surface, #fff9f1);
   color: var(--k15-text, #33201c);
-  box-shadow: 0 5px 10px rgba(105, 62, 44, 0.11), inset 0 3px 5px rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 5px 10px rgba(105, 62, 44, 0.11),
+    inset 0 3px 5px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 6px rgba(212, 174, 142, 0.3);
 }
 .k15-fb-backdrop {
   position: absolute;
@@ -174,6 +184,10 @@ const STYLES = `
   font-weight: 800;
   cursor: pointer;
   flex-shrink: 0;
+  box-shadow:
+    0 6px 12px rgba(184, 56, 42, 0.24),
+    inset 0 3px 5px rgba(255, 198, 186, 0.42),
+    inset 0 -4px 6px rgba(102, 22, 14, 0.36);
 }
 .k15-fb-dlist { display: flex; flex-direction: column; gap: 6px; }
 .k15-fb-dctrl {
@@ -224,6 +238,11 @@ const STYLES = `
   align-items: center;
   gap: 7px;
   box-shadow: 0 8px 16px rgba(99, 57, 41, 0.16), inset 0 3px 5px rgba(255, 255, 255, 0.92);
+  animation: k15-fb-pop 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1));
+}
+@keyframes k15-fb-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 .k15-fb-tdot { width: 7px; height: 7px; border-radius: 999px; background: var(--k15-accent-deep, #b8382a); flex-shrink: 0; }
 .k15-fb-ttext { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -262,6 +281,8 @@ export function DrawerToastBadge({
   const [timerOn, setTimerOn] = useState(false);
   const [toasts, setToasts] = useState<ClayToast[]>([]);
 
+  const badgesRef = useRef<HTMLDivElement | null>(null);
+  const consoleRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -282,12 +303,34 @@ export function DrawerToastBadge({
   }, []);
 
   useEffect(() => {
-    const el = drawerRef.current;
-    if (!el) return undefined;
-    el.inert = !drawerOpen;
+    const drawer = drawerRef.current;
+    const badges = badgesRef.current;
+    const consoleEl = consoleRef.current;
+    if (!drawer) return undefined;
     if (drawerOpen) {
-      void el.offsetWidth;
+      drawer.inert = false;
+      drawer.setAttribute('aria-hidden', 'false');
+      void drawer.offsetWidth;
       closeBtnRef.current?.focus({ preventScroll: true });
+      if (badges) {
+        badges.inert = true;
+        badges.setAttribute('aria-hidden', 'true');
+      }
+      if (consoleEl) {
+        consoleEl.inert = true;
+        consoleEl.setAttribute('aria-hidden', 'true');
+      }
+    } else {
+      if (badges) {
+        badges.inert = false;
+        badges.removeAttribute('aria-hidden');
+      }
+      if (consoleEl) {
+        consoleEl.inert = false;
+        consoleEl.removeAttribute('aria-hidden');
+      }
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
     }
     return undefined;
   }, [drawerOpen]);
@@ -320,8 +363,24 @@ export function DrawerToastBadge({
     timersRef.current.set(id, timerId);
   };
 
+  const openDrawer = () => {
+    setDrawerOpen(true);
+  };
+
   const closeDrawer = () => {
+    if (badgesRef.current) {
+      badgesRef.current.inert = false;
+      badgesRef.current.removeAttribute('aria-hidden');
+    }
+    if (consoleRef.current) {
+      consoleRef.current.inert = false;
+      consoleRef.current.removeAttribute('aria-hidden');
+    }
     openBtnRef.current?.focus({ preventScroll: true });
+    if (drawerRef.current) {
+      drawerRef.current.setAttribute('aria-hidden', 'true');
+      drawerRef.current.inert = true;
+    }
     setDrawerOpen(false);
   };
 
@@ -361,7 +420,7 @@ export function DrawerToastBadge({
       onKeyDown={handleKeyDown}
     >
       <style>{STYLES}</style>
-      <div className="k15-fb-badges">
+      <div ref={badgesRef} className="k15-fb-badges">
         <span className="k15-fb-badge k15-fb-badge-live">
           <span className="k15-fb-pulse" aria-hidden="true" />
           <span>窑温稳定 · 正常</span>
@@ -372,7 +431,7 @@ export function DrawerToastBadge({
         </span>
       </div>
 
-      <div className="k15-fb-console">
+      <div ref={consoleRef} className="k15-fb-console">
         <h3 className="k15-fb-ctitle">{title}</h3>
         <div className="k15-fb-actions">
           <button
@@ -381,7 +440,7 @@ export function DrawerToastBadge({
             className="k15-fb-btn k15-fb-btn-main"
             aria-expanded={drawerOpen}
             aria-controls={drawerId}
-            onClick={() => setDrawerOpen(true)}
+            onClick={openDrawer}
           >
             打开调香抽屉
           </button>

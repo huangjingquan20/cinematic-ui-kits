@@ -56,12 +56,14 @@ const STYLES = `
   border-radius: 999px;
   background: var(--k16-surface, #fffbfd);
   border: 2px solid var(--k16-border, #f5b8d9);
-  box-shadow: 0 4px 0 #f6c2df;
+  box-shadow: 0 4px 0 #f6c2df, inset 0 6px 10px rgba(255, 255, 255, 0.9);
 }
 .k16-nav-logo {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   padding: 6px 11px;
   border-radius: 999px;
   background: linear-gradient(180deg, var(--k16-accent-hi, #cf1873) 0%, var(--k16-accent-lo, #a80d5b) 100%);
@@ -71,6 +73,24 @@ const STYLES = `
   letter-spacing: 0.04em;
   flex-shrink: 0;
   box-shadow: 0 3px 0 #7a0841;
+  overflow: hidden;
+  overflow: clip;
+}
+.k16-nav-logo::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 12%;
+  right: 12%;
+  top: 2px;
+  height: 28%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.k16-nav-logo-txt {
+  position: relative;
+  z-index: 1;
 }
 .k16-nav-track {
   position: relative;
@@ -88,7 +108,7 @@ const STYLES = `
   bottom: 3px;
   border-radius: 999px;
   background: linear-gradient(180deg, #9246ff 0%, var(--k16-grape, #7c2ae8) 100%);
-  box-shadow: 0 3px 0 var(--k16-grape-lip, #5516ad);
+  box-shadow: 0 3px 0 var(--k16-grape-lip, #5516ad), inset 0 4px 6px rgba(255, 255, 255, 0.32);
   transition:
     transform 360ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)),
     width 360ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
@@ -110,10 +130,13 @@ const STYLES = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 180ms ease, transform 220ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
+.k16-nav-link:hover { color: var(--k16-text, #2a0f24); transform: scale(1.04); }
 .k16-nav-link[aria-current="page"] { color: #ffffff; }
 .k16-nav-link:focus-visible, .k16-nav-flash:focus-visible { outline: 3px solid var(--k16-focus, #7c2ae8); outline-offset: 2px; }
 .k16-nav-flash {
+  position: relative;
   appearance: none;
   border: 1.5px solid #e6c300;
   padding: 7px 11px;
@@ -126,12 +149,15 @@ const STYLES = `
   cursor: pointer;
   flex-shrink: 0;
   white-space: nowrap;
-  box-shadow: 0 3px 0 var(--k16-lemon-lip, #d4b000);
+  box-shadow: 0 3px 0 var(--k16-lemon-lip, #d4b000), inset 0 4px 5px rgba(255, 255, 255, 0.65);
+  transition: transform 240ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
+.k16-nav-flash:hover { transform: translateY(-2px) scale(1.04); }
+.k16-nav-flash:active { transform: translateY(1px) scale(0.95); }
 .k16-nav-flash[aria-pressed="true"] {
   background: var(--k16-mint, #6ef2c4);
   border-color: #1db987;
-  box-shadow: 0 3px 0 var(--k16-mint-lip, #1db987);
+  box-shadow: 0 3px 0 var(--k16-mint-lip, #1db987), inset 0 4px 5px rgba(255, 255, 255, 0.65);
 }
 .k16-nav-banner {
   display: flex;
@@ -161,6 +187,7 @@ const STYLES = `
   .k16-nav-shell { flex-wrap: wrap; border-radius: 20px; padding: 7px; }
   .k16-nav-track { order: 3; flex: 1 0 100%; }
   .k16-nav-link { font-size: 12px; padding: 6px 2px; }
+  .k16-nav-banner { padding: 9px 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .k16-nav-stage, .k16-nav-stage *, .k16-nav-stage *::before, .k16-nav-stage *::after {
@@ -181,15 +208,19 @@ export function NavbarDock({
   onSelect,
 }: NavbarDockProps) {
   const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;
-  const [active, setActive] = useState(Math.max(0, Math.min(safeItems.length - 1, initialIndex)));
+  const safeInit = Number.isFinite(initialIndex)
+    ? Math.max(0, Math.min(safeItems.length - 1, Math.trunc(initialIndex)))
+    : 0;
+  const [active, setActive] = useState(safeInit);
   const [flashOn, setFlashOn] = useState(false);
   const [pillPos, setPillPos] = useState<{ x: number; w: number } | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const linkRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const currentIdx = active < safeItems.length ? active : 0;
 
   useEffect(() => {
     const sync = () => {
-      const btn = linkRefs.current[active];
+      const btn = linkRefs.current[currentIdx];
       if (!btn || btn.offsetWidth <= 0) return;
       setPillPos({ x: btn.offsetLeft - 3, w: btn.offsetWidth });
     };
@@ -208,7 +239,7 @@ export function NavbarDock({
       window.cancelAnimationFrame(raf);
       window.removeEventListener('resize', sync);
     };
-  }, [active, safeItems.length]);
+  }, [currentIdx, safeItems.length]);
 
   const select = (idx: number, shouldFocus: boolean) => {
     const next = (idx + safeItems.length) % safeItems.length;
@@ -223,10 +254,10 @@ export function NavbarDock({
   const handleKeyDown = (ev: KeyboardEvent<HTMLButtonElement>) => {
     if (ev.key === 'ArrowRight') {
       ev.preventDefault();
-      select(active + 1, true);
+      select(currentIdx + 1, true);
     } else if (ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      select(active - 1, true);
+      select(currentIdx - 1, true);
     } else if (ev.key === 'Home') {
       ev.preventDefault();
       select(0, true);
@@ -236,13 +267,15 @@ export function NavbarDock({
     }
   };
 
-  const current = safeItems[active] ?? safeItems[0];
+  const current = safeItems[currentIdx] ?? safeItems[0];
 
   return (
     <div className={`k16-nav-stage ${className}`.trim()}>
       <style>{STYLES}</style>
       <nav className="k16-nav-shell" aria-label="糖波快闪店导航">
-        <span className="k16-nav-logo">{brand}</span>
+        <span className="k16-nav-logo">
+          <span className="k16-nav-logo-txt">{brand}</span>
+        </span>
         <div
           className="k16-nav-track"
           ref={trackRef}
@@ -256,19 +289,19 @@ export function NavbarDock({
                 ? { width: `${pillPos.w}px`, transform: `translateX(${pillPos.x}px)` }
                 : {
                     width: `calc((100% - 6px) / ${safeItems.length})`,
-                    transform: `translateX(${active * 100}%)`,
+                    transform: `translateX(${currentIdx * 100}%)`,
                   }
             }
           />
           {safeItems.map((item, idx) => (
             <button
-              key={item.label}
+              key={`${item.label}-${idx}`}
               ref={(el) => {
                 linkRefs.current[idx] = el;
               }}
               type="button"
               className="k16-nav-link"
-              aria-current={idx === active ? 'page' : undefined}
+              aria-current={idx === currentIdx ? 'page' : undefined}
               onClick={() => select(idx, false)}
               onKeyDown={handleKeyDown}
             >
