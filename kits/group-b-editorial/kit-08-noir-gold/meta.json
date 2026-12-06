@@ -1,0 +1,112 @@
+{
+  "id": "kit-08-noir-gold",
+  "name": "黑金高奢微光套装",
+  "nameEn": "Noir Gold Atelier Kit",
+  "group": "group-b-editorial",
+  "mode": "dark",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["luxury", "dark", "gold", "atelier", "黑金高奢"],
+  "cssPrefix": "k08",
+  "description": "日内瓦与巴黎高定腕表黑金工坊美学（Maison Aurelia），融合曜石丝绒质感、拉丝香槟金箔流光、双层花丝线框、古典衬线排版与丝绸阻尼微交互。",
+  "palette": {
+    "bg": "#0b0a09",
+    "surface": "#161412",
+    "accent": "#d4af37",
+    "text": "#f5efe6",
+    "goldSoft": "#f3df9b",
+    "border": "#2d261b",
+    "muted": "#a89d8a"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "曜金沙龙悬浮导航",
+      "nameEn": "Maison Salon Dock",
+      "category": "navbar",
+      "description": "曜石黑金悬浮沙龙导航栏，支持鎏金下划线/菱形微光胶囊平滑滑移与徽章精简态切换。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "流金高定按钮组",
+      "nameEn": "Gilded Atelier Buttons",
+      "category": "buttons",
+      "description": "高定三联按钮：拉丝金箔斜向扫光主按钮、黑曜丝绒四角花丝显影次按钮、菱徽丝绸幽灵按钮。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "烛光鎏金典藏卡",
+      "nameEn": "Candlelight Horology Card",
+      "category": "card",
+      "description": "支持指针暖金烛光聚光灯追踪、克制 3D 鎏金斜面倾转与罗马编号压纹印记（NO. VIII）的高定腕表展卡。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "高定腕表 SKU 选配卡",
+      "nameEn": "Bespoke Timepiece SKU Card",
+      "category": "pricing",
+      "description": "人民币 ¥ 电商高奢腕表配置卡：三款版本切换、表带材质色板实时联动总价与机芯参数、压印金箔推荐徽章与私享预约反馈。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "工坊典藏档案分段",
+      "nameEn": "Atelier Dossier Tabs",
+      "category": "tabs",
+      "description": "鎏金花丝滑动指示器分段选项卡，支持方向键/Home/End 键盘导航与工艺/机芯/典藏丝绒浮现面板。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "制表铭文数据指标",
+      "nameEn": "Horology Provenance Metrics",
+      "category": "metrics",
+      "description": "高定制表传承三项精密指标，内置丝绸缓动递增动画、SVG 鎏金校准圆弧装饰与「重现数据」仪式感重播。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "高定世家赞誉画廊带",
+      "nameEn": "Maison Accolades Ribbon",
+      "category": "marquee",
+      "description": "无缝双轨无限循环世家荣誉与藏家赞誉画廊带，以菱形金饰分隔、曜石暗角渐隐、悬停/聚焦缓停与减弱动效静态回退。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "机雕素坯与鎏金表盘对比",
+      "nameEn": "Guilloché vs. Gilded Dial Slider",
+      "category": "compare",
+      "description": "纯 SVG 双层同心腕表表盘艺术，支持 clip-path 与 PointerEvent 捕获拖拽及键盘左右键精调对比机雕素坯与 18K 鎏金太阳纹成品。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "私人礼宾与养护典籍",
+      "nameEn": "Private Concierge & Care Dossier",
+      "category": "accordion",
+      "description": "以罗马数字（I–IV）编目的礼宾养护手风琴，Grid 丝滑展开高度、旋转金菱徽标与完整 ARIA 无障碍绑定。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "私人礼宾抽屉与鎏金徽章",
+      "nameEn": "Concierge Drawer, Toast & Hallmarks",
+      "category": "feedback",
+      "description": "沙箱视口内优雅限域的私享礼宾滑入抽屉（支持 Esc 与遮罩关闭）、自动消隐金边通知栈与脉动鎏金状态铭牌组合。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

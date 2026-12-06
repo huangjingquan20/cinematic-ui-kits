@@ -1,0 +1,361 @@
+<style>
+  .k08-tabs-stage {
+    --k08-bg: #0b0a09;
+    --k08-surface: #161412;
+    --k08-accent: #d4af37;
+    --k08-gold-soft: #f3df9b;
+    --k08-gold-foil: linear-gradient(125deg, #9b7a24 0%, #f5e19a 36%, #d4af37 64%, #8b6919 100%);
+    --k08-text: #f5efe6;
+    --k08-muted: #a89d8a;
+    --k08-border: #2d261b;
+    --k08-font-serif: Georgia, "Times New Roman", "Songti SC", "STSong", "Noto Serif SC", serif;
+    --k08-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    --k08-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    background: transparent;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 12px;
+    font-family: var(--k08-font-sans);
+    color: var(--k08-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .k08-tabs-stage,
+  .k08-tabs-stage *,
+  .k08-tabs-stage *::before,
+  .k08-tabs-stage *::after {
+    box-sizing: border-box;
+  }
+
+  .k08-tabs-stage :focus-visible {
+    outline: 1.5px solid var(--k08-gold-soft);
+    outline-offset: -2px;
+  }
+
+  .k08-tabs {
+    background: linear-gradient(165deg, #181512 0%, #0b0a09 100%);
+    border: 1px solid var(--k08-border);
+    border-radius: 4px;
+    box-shadow:
+      0 20px 46px rgba(0, 0, 0, 0.52),
+      inset 0 0 0 1px rgba(212, 175, 55, 0.14);
+    overflow: hidden;
+  }
+
+  .k08-tabs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 8px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--k08-accent);
+  }
+
+  .k08-tablist {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--k08-border);
+    background: rgba(11, 10, 9, 0.45);
+  }
+
+  .k08-tab-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--k08-tab-w, 33.333%);
+    transform: translate3d(var(--k08-tab-x, 0px), 0, 0);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.03) 100%);
+    pointer-events: none;
+    transition: transform 420ms var(--k08-ease), width 420ms var(--k08-ease);
+  }
+
+  .k08-tab-indicator::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0;
+    height: 2px;
+    background: var(--k08-gold-foil);
+  }
+
+  .k08-tab-gem {
+    position: absolute;
+    left: 50%;
+    bottom: -2.5px;
+    width: 6px;
+    height: 6px;
+    background: var(--k08-gold-soft);
+    transform: translateX(-50%) rotate(45deg);
+    box-shadow: 0 0 8px rgba(243, 223, 155, 0.6);
+  }
+
+  .k08-tab-btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--k08-muted);
+    padding: 11px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--k08-font-serif);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    transition: color 320ms var(--k08-ease);
+  }
+
+  .k08-tab-btn:hover {
+    color: var(--k08-text);
+  }
+
+  .k08-tab-btn[aria-selected="true"] {
+    color: var(--k08-gold-soft);
+  }
+
+  .k08-tab-roman {
+    font-size: 10.5px;
+    color: var(--k08-accent);
+  }
+
+  .k08-tabpanel {
+    padding: 16px;
+    animation: k08-fade-up 380ms var(--k08-ease);
+  }
+
+  .k08-tabpanel[hidden] {
+    display: none;
+  }
+
+  @keyframes k08-fade-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .k08-panel-kicker {
+    display: block;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--k08-accent);
+    margin-bottom: 5px;
+  }
+
+  .k08-panel-title {
+    margin: 0 0 8px;
+    font-family: var(--k08-font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--k08-text);
+    letter-spacing: 0.03em;
+  }
+
+  .k08-panel-copy {
+    margin: 0 0 13px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--k08-muted);
+  }
+
+  .k08-panel-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .k08-panel-pill {
+    padding: 8px 10px;
+    background: rgba(212, 175, 55, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 2px;
+    font-family: var(--k08-font-serif);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 11.5px;
+    color: var(--k08-gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .k08-panel-dot {
+    color: var(--k08-accent);
+    font-size: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k08-tabs-stage,
+    .k08-tabs-stage *,
+    .k08-tabs-stage *::before,
+    .k08-tabs-stage *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k08-stage k08-tabs-stage" data-k08-tabs>
+  <section class="k08-tabs" aria-label="Maison Aurelia 工坊典藏档案分段">
+    <header class="k08-tabs-head">
+      <span>ATELIER DOSSIER · GENÈVE</span>
+      <span data-k08-tab-roman>CHAPITRE I</span>
+    </header>
+
+    <div class="k08-tablist" role="tablist" aria-label="工坊典藏章节" data-k08-tablist>
+      <span class="k08-tab-indicator" data-k08-indicator aria-hidden="true">
+        <span class="k08-tab-gem"></span>
+      </span>
+      <button type="button" class="k08-tab-btn" role="tab" aria-selected="true" tabindex="0" data-k08-tab="0" data-chap="CHAPITRE I">
+        <span class="k08-tab-roman">I ·</span><span>工艺</span>
+      </button>
+      <button type="button" class="k08-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k08-tab="1" data-chap="CHAPITRE II">
+        <span class="k08-tab-roman">II ·</span><span>机芯</span>
+      </button>
+      <button type="button" class="k08-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k08-tab="2" data-chap="CHAPITRE III">
+        <span class="k08-tab-roman">III ·</span><span>典藏</span>
+      </button>
+    </div>
+
+    <div class="k08-tabpanel" role="tabpanel" data-k08-panel="0">
+      <span class="k08-panel-kicker">CRAFT · 匠艺雕琢</span>
+      <h3 class="k08-panel-title">日内瓦玑镂机雕与冷珐琅烧制</h3>
+      <p class="k08-panel-copy">沿用 19 世纪玫瑰引擎手工玑镂雕花机，于 780°C 窑炉中七次烧制曜石大明火珐琅，并以手工倒角打磨 45° 香槟金斜面。</p>
+      <div class="k08-panel-highlights">
+        <div class="k08-panel-pill"><span class="k08-panel-dot" aria-hidden="true">◆</span><span>手工倒角 · 45°</span></div>
+        <div class="k08-panel-pill"><span class="k08-panel-dot" aria-hidden="true">◆</span><span>窑烧次数 · 7 次</span></div>
+      </div>
+    </div>
+
+    <div class="k08-tabpanel" role="tabpanel" data-k08-panel="1" hidden>
+      <span class="k08-panel-kicker">CALIBER · 自制机芯</span>
+      <h3 class="k08-panel-title">Calibre AU-08 自制超薄陀飞轮</h3>
+      <p class="k08-panel-copy">搭载每小时 21,600 次振频无卡度黄金摆轮与串联双发条盒，提供 72 小时稳定动储，全机芯 312 枚零件均经手工倒角抛光。</p>
+      <div class="k08-panel-highlights">
+        <div class="k08-panel-pill"><span class="k08-panel-dot" aria-hidden="true">◆</span><span>振频 · 3 Hz</span></div>
+        <div class="k08-panel-pill"><span class="k08-panel-dot" aria-hidden="true">◆</span><span>红宝石轴承 · 33 颗</span></div>
+      </div>
+    </div>
+
+    <div class="k08-tabpanel" role="tabpanel" data-k08-panel="2" hidden>
+      <span class="k08-panel-kicker">ARCHIVE · 传世典藏</span>
+      <h3 class="k08-panel-title">私享编号配额与终身礼宾养护</h3>
+      <p class="k08-panel-copy">每枚作品于 18K 黄金底盖手工镌刻藏家专属铭文，附日内瓦金库溯源典籍证书，并享全球沙龙每两年一次免费精密养护。</p>
+      <div class="k08-panel-highlights">
+        <div class="k08-panel-pill"><span class="k08-panel-dot" aria-hidden="true">◆</span><span>年度配额 · 88 枚</span></div>
+        <div class="k08-panel-pill"><span class="k08-panel-dot" aria-hidden="true">◆</span><span>质保礼宾 · 终身</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const nextSeq = () => {
+      const n = Number(document.documentElement.dataset.k08Uid || '0') + 1;
+      document.documentElement.dataset.k08Uid = String(n);
+      return n;
+    };
+    const roots = document.querySelectorAll('[data-k08-tabs]:not([data-k08-bound])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k08-bound', '1');
+      const seq = nextSeq();
+      const prefix = 'k08-tabs-' + seq + '-';
+      const tablist = root.querySelector('[data-k08-tablist]');
+      const indicator = root.querySelector('[data-k08-indicator]');
+      const tabs = Array.from(root.querySelectorAll('[data-k08-tab]'));
+      const panels = Array.from(root.querySelectorAll('[data-k08-panel]'));
+      const chapEl = root.querySelector('[data-k08-tab-roman]');
+
+      tabs.forEach((tab, i) => {
+        const tid = prefix + 't-' + i;
+        const pid = prefix + 'p-' + i;
+        tab.id = tid;
+        tab.setAttribute('aria-controls', pid);
+        if (panels[i]) {
+          panels[i].id = pid;
+          panels[i].setAttribute('aria-labelledby', tid);
+        }
+      });
+
+      let current = 0;
+      let rafId = null;
+
+      const syncIndicator = () => {
+        const active = tabs[current];
+        if (!active || !tablist || !indicator) return;
+        const listRect = tablist.getBoundingClientRect();
+        const tabRect = active.getBoundingClientRect();
+        indicator.style.setProperty('--k08-tab-x', (tabRect.left - listRect.left).toFixed(2) + 'px');
+        indicator.style.setProperty('--k08-tab-w', tabRect.width.toFixed(2) + 'px');
+      };
+
+      const scheduleSync = () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          syncIndicator();
+        });
+      };
+
+      const activate = (nextIdx, moveFocus) => {
+        const total = tabs.length;
+        if (!total) return;
+        current = ((nextIdx % total) + total) % total;
+        tabs.forEach((t, i) => {
+          const on = i === current;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        panels.forEach((p, i) => {
+          p.hidden = i !== current;
+        });
+        if (chapEl) chapEl.textContent = tabs[current].getAttribute('data-chap') || '';
+        scheduleSync();
+        if (moveFocus && tabs[current]) tabs[current].focus();
+      };
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => activate(i, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(current + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(current - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+
+      if (typeof ResizeObserver !== 'undefined' && tablist) {
+        const ro = new ResizeObserver(scheduleSync);
+        ro.observe(tablist);
+      } else {
+        window.addEventListener('resize', scheduleSync);
+      }
+
+      scheduleSync();
+    });
+  })();
+</script>
