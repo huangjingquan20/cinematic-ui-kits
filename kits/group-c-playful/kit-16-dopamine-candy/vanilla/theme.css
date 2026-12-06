@@ -1,0 +1,71 @@
+/* kit-16-dopamine-candy · Dopamine Candy Bounce Kit (糖波快闪店) Design Tokens & Base */
+:root {
+  --k16-bg: #fff5fa;
+  --k16-surface: #fffbfd;
+  --k16-tray: #ffe9f4;
+  --k16-border: #f5b8d9;
+  --k16-text: #2a0f24;
+  --k16-muted: #6d4764;
+  --k16-accent: #ff3d9a;
+  --k16-accent-ink: #2a0f24;
+  --k16-accent-deep: #c4126b;
+  --k16-accent-hi: #cf1873;
+  --k16-accent-lo: #a80d5b;
+  --k16-lemon: #ffe047;
+  --k16-lemon-lip: #d4b000;
+  --k16-mint: #6ef2c4;
+  --k16-mint-lip: #1db987;
+  --k16-grape: #7c2ae8;
+  --k16-grape-lip: #5516ad;
+  --k16-pink-lip: #efa1cb;
+  --k16-focus: #7c2ae8;
+  --k16-radius-stage: 24px;
+  --k16-radius-card: 18px;
+  --k16-radius-pill: 999px;
+  --k16-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --k16-shadow-stage:
+    0 14px 28px rgba(196, 18, 107, 0.14),
+    0 5px 0 #f2a8cf,
+    inset 0 2px 0 rgba(255, 255, 255, 0.92);
+  --k16-shadow-stage-dark:
+    0 20px 42px rgba(0, 0, 0, 0.46),
+    0 5px 0 #d97db0,
+    0 0 0 1px rgba(255, 245, 250, 0.72),
+    inset 0 2px 0 rgba(255, 255, 255, 0.92);
+  --k16-font: 'PingFang SC', 'Hiragino Sans GB', 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+}
+
+.k16-theme {
+  box-sizing: border-box;
+  font-family: var(--k16-font);
+  color: var(--k16-text);
+  color-scheme: light;
+  overflow: hidden;
+  overflow: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k16-theme *,
+.k16-theme *::before,
+.k16-theme *::after {
+  box-sizing: border-box;
+}
+
+.k16-theme :focus-visible {
+  outline: 3px solid var(--k16-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k16-theme,
+  .k16-theme *,
+  .k16-theme *::before,
+  .k16-theme *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

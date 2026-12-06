@@ -1,0 +1,280 @@
+<div class="k16-met-stage" data-k16-met>
+  <style>
+    .k16-met-stage {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 510px;
+      min-width: 0;
+      padding: 16px;
+      border-radius: var(--k16-radius-stage, 24px);
+      background: linear-gradient(180deg, var(--k16-surface, #fffbfd) 0%, var(--k16-bg, #fff5fa) 100%);
+      border: 2px solid var(--k16-border, #f5b8d9);
+      color: var(--k16-text, #2a0f24);
+      color-scheme: light;
+      font-family: var(--k16-font, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif);
+      box-shadow:
+        0 14px 28px rgba(196, 18, 107, 0.14),
+        0 5px 0 var(--k16-pink-lip, #efa1cb),
+        inset 0 2px 0 rgba(255, 255, 255, 0.94);
+      overflow: hidden;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    [data-canvas-theme="dark"] .k16-met-stage {
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.46),
+        0 5px 0 #d97db0,
+        0 0 0 1px rgba(255, 245, 250, 0.72),
+        inset 0 2px 0 rgba(255, 255, 255, 0.94);
+    }
+    .k16-met-stage *,
+    .k16-met-stage *::before,
+    .k16-met-stage *::after {
+      box-sizing: border-box;
+    }
+    .k16-met-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .k16-met-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--k16-text, #2a0f24);
+    }
+    .k16-met-replay {
+      appearance: none;
+      border: 1.5px solid #e6c300;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--k16-lemon, #ffe047);
+      color: var(--k16-text, #2a0f24);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--k16-lemon-lip, #d4b000);
+    }
+    .k16-met-replay:active {
+      transform: translateY(2px) scale(0.95);
+    }
+    .k16-met-replay:focus-visible {
+      outline: 3px solid var(--k16-focus, #7c2ae8);
+      outline-offset: 2px;
+    }
+    .k16-met-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .k16-met-row {
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: var(--k16-surface, #fffbfd);
+      border: 1.5px solid var(--k16-border, #f5b8d9);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 3px 0 #f6c4e0;
+    }
+    .k16-met-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .k16-met-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--k16-text, #2a0f24);
+    }
+    .k16-met-num {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--k16-accent-deep, #c4126b);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .k16-met-fuel {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .k16-met-seg {
+      height: 11px;
+      border-radius: 999px;
+      background: var(--k16-tray, #ffe9f4);
+      border: 1px solid #f5b8d9;
+      transition: transform 200ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), background-color 180ms ease;
+    }
+    .k16-met-seg[data-lit="1"] {
+      border-width: 1.5px;
+      transform: scaleY(1.08);
+      box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.35);
+    }
+    .k16-met-row[data-tone="berry"] .k16-met-seg[data-lit="1"] {
+      background: #e02482;
+      border-color: #b00f5f;
+    }
+    .k16-met-row[data-tone="mint"] .k16-met-seg[data-lit="1"] {
+      background: #108e65;
+      border-color: #0b7553;
+    }
+    .k16-met-row[data-tone="lemon"] .k16-met-seg[data-lit="1"] {
+      background: #f5c400;
+      border-color: #8a6800;
+    }
+    @media (max-width: 420px) {
+      .k16-met-stage {
+        padding: 13px;
+        border-radius: 20px;
+      }
+      .k16-met-fuel {
+        gap: 3px;
+      }
+      .k16-met-num {
+        font-size: 17px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .k16-met-stage,
+      .k16-met-stage *,
+      .k16-met-stage *::before,
+      .k16-met-stage *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+
+  <div class="k16-met-head">
+    <h3 class="k16-met-title">FIZZPOP 快闪能量战报</h3>
+    <button type="button" class="k16-met-replay" data-k16-met-replay>刷新战报</button>
+  </div>
+
+  <div class="k16-met-rows">
+    <div class="k16-met-row" data-k16-metric data-tone="berry" data-target="8640" data-decimals="0" data-suffix=" 箱" data-segs="9">
+      <div class="k16-met-line">
+        <span class="k16-met-name">快闪累计抢购</span>
+        <span class="k16-met-num" data-k16-val>8,640 箱</span>
+      </div>
+      <div class="k16-met-fuel" aria-hidden="true">
+        <span class="k16-met-seg" data-k16-seg="0"></span><span class="k16-met-seg" data-k16-seg="1"></span><span class="k16-met-seg" data-k16-seg="2"></span><span class="k16-met-seg" data-k16-seg="3"></span><span class="k16-met-seg" data-k16-seg="4"></span><span class="k16-met-seg" data-k16-seg="5"></span><span class="k16-met-seg" data-k16-seg="6"></span><span class="k16-met-seg" data-k16-seg="7"></span><span class="k16-met-seg" data-k16-seg="8"></span><span class="k16-met-seg" data-k16-seg="9"></span>
+      </div>
+    </div>
+
+    <div class="k16-met-row" data-k16-metric data-tone="mint" data-target="99.2" data-decimals="1" data-suffix="%" data-segs="10">
+      <div class="k16-met-line">
+        <span class="k16-met-name">回购好评率</span>
+        <span class="k16-met-num" data-k16-val>99.2%</span>
+      </div>
+      <div class="k16-met-fuel" aria-hidden="true">
+        <span class="k16-met-seg" data-k16-seg="0"></span><span class="k16-met-seg" data-k16-seg="1"></span><span class="k16-met-seg" data-k16-seg="2"></span><span class="k16-met-seg" data-k16-seg="3"></span><span class="k16-met-seg" data-k16-seg="4"></span><span class="k16-met-seg" data-k16-seg="5"></span><span class="k16-met-seg" data-k16-seg="6"></span><span class="k16-met-seg" data-k16-seg="7"></span><span class="k16-met-seg" data-k16-seg="8"></span><span class="k16-met-seg" data-k16-seg="9"></span>
+      </div>
+    </div>
+
+    <div class="k16-met-row" data-k16-metric data-tone="lemon" data-target="18" data-decimals="0" data-suffix="h" data-segs="8">
+      <div class="k16-met-line">
+        <span class="k16-met-name">冰鲜仓平均直达</span>
+        <span class="k16-met-num" data-k16-val>18h</span>
+      </div>
+      <div class="k16-met-fuel" aria-hidden="true">
+        <span class="k16-met-seg" data-k16-seg="0"></span><span class="k16-met-seg" data-k16-seg="1"></span><span class="k16-met-seg" data-k16-seg="2"></span><span class="k16-met-seg" data-k16-seg="3"></span><span class="k16-met-seg" data-k16-seg="4"></span><span class="k16-met-seg" data-k16-seg="5"></span><span class="k16-met-seg" data-k16-seg="6"></span><span class="k16-met-seg" data-k16-seg="7"></span><span class="k16-met-seg" data-k16-seg="8"></span><span class="k16-met-seg" data-k16-seg="9"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var stages = document.querySelectorAll('[data-k16-met]:not([data-k16-init])');
+
+      function formatVal(val, decimals, suffix) {
+        if (decimals > 0) return val.toFixed(decimals) + suffix;
+        return Math.round(val).toLocaleString('en-US') + suffix;
+      }
+
+      stages.forEach(function (stage) {
+        stage.dataset.k16Init = '1';
+        var rows = Array.prototype.slice.call(stage.querySelectorAll('[data-k16-metric]'));
+        var replayBtn = stage.querySelector('[data-k16-met-replay]');
+        var rafId = 0;
+        var started = false;
+        var durationMs = 900;
+
+        function render(progress) {
+          var eased = 1 - Math.pow(1 - progress, 3);
+          rows.forEach(function (row) {
+            var target = Number(row.getAttribute('data-target') || '0');
+            var decimals = Number(row.getAttribute('data-decimals') || '0');
+            var suffix = row.getAttribute('data-suffix') || '';
+            var goalSegs = Number(row.getAttribute('data-segs') || '8');
+            var litCount = Math.round(goalSegs * eased);
+            var valEl = row.querySelector('[data-k16-val]');
+            var segs = row.querySelectorAll('[data-k16-seg]');
+
+            if (valEl) valEl.textContent = formatVal(target * eased, decimals, suffix);
+            segs.forEach(function (seg, idx) {
+              seg.setAttribute('data-lit', idx < litCount ? '1' : '0');
+            });
+          });
+        }
+
+        function run() {
+          if (rafId) window.cancelAnimationFrame(rafId);
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) {
+            render(1);
+            return;
+          }
+          var safeDuration = Number.isFinite(durationMs) ? Math.max(1, durationMs) : 900;
+          var start = window.performance.now();
+          render(0);
+          function tick(now) {
+            var t = Math.min(1, Math.max(0, now - start) / safeDuration);
+            render(t);
+            if (t < 1) {
+              rafId = window.requestAnimationFrame(tick);
+            } else {
+              rafId = 0;
+            }
+          }
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        function triggerOnce() {
+          if (started) return;
+          started = true;
+          run();
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', function () {
+            started = true;
+            run();
+          });
+        }
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                triggerOnce();
+                io.disconnect();
+              }
+            });
+          }, { threshold: 0.2 });
+          io.observe(stage);
+        }
+        window.setTimeout(triggerOnce, 200);
+      });
+    })();
+  </script>
+</div>

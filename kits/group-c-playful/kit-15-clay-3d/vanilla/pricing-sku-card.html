@@ -1,0 +1,476 @@
+<div class="k15-sku-stage" data-k15-sku>
+  <style>
+    .k15-sku-stage {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 420px;
+      min-width: 0;
+      padding: 18px;
+      border-radius: var(--k15-radius-stage, 30px);
+      background: linear-gradient(155deg, var(--k15-surface, #fff9f1) 0%, var(--k15-bg, #fdf6ec) 100%);
+      border: 1.5px solid var(--k15-rim, #ead7c3);
+      color: var(--k15-text, #33201c);
+      color-scheme: light;
+      font-family: var(--k15-font, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif);
+      box-shadow:
+        0 18px 36px rgba(99, 57, 41, 0.14),
+        0 4px 10px rgba(99, 57, 41, 0.08),
+        inset 0 6px 10px rgba(255, 255, 255, 0.92),
+        inset 0 -6px 12px rgba(212, 174, 142, 0.42);
+      overflow: hidden;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    [data-canvas-theme="dark"] .k15-sku-stage {
+      box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.44),
+        0 0 0 1px rgba(255, 249, 241, 0.65),
+        inset 0 6px 10px rgba(255, 255, 255, 0.92),
+        inset 0 -6px 12px rgba(212, 174, 142, 0.44);
+    }
+    .k15-sku-stage *,
+    .k15-sku-stage *::before,
+    .k15-sku-stage *::after {
+      box-sizing: border-box;
+    }
+    .k15-sku-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .k15-sku-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--k15-text, #33201c);
+    }
+    .k15-sku-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--k15-muted, #6e554e);
+    }
+    .k15-sku-rec {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--k15-butter, #fde4a2);
+      color: var(--k15-butter-ink, #33201c);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow:
+        0 5px 10px rgba(154, 110, 40, 0.16),
+        inset 0 3px 5px rgba(255, 255, 255, 0.84),
+        inset 0 -3px 5px rgba(214, 166, 70, 0.36);
+    }
+    .k15-sku-pricebar {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .k15-sku-price {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--k15-accent-deep, #b8382a);
+      font-variant-numeric: tabular-nums;
+    }
+    .k15-sku-orig {
+      font-size: 13px;
+      color: var(--k15-muted, #6e554e);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+    .k15-sku-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 5px;
+      border-radius: 22px;
+      background: var(--k15-well, #f4e6d6);
+      box-shadow:
+        inset 0 4px 9px rgba(138, 97, 73, 0.17),
+        inset 0 -3px 6px rgba(255, 255, 255, 0.84);
+    }
+    .k15-sku-tier {
+      position: relative;
+      appearance: none;
+      border: 0;
+      padding: 8px 6px;
+      border-radius: 17px;
+      background: transparent;
+      color: var(--k15-muted, #6e554e);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1)), background-color 200ms ease, box-shadow 200ms ease;
+    }
+    .k15-sku-tier:active {
+      transform: scale(0.96);
+    }
+    .k15-sku-tier[aria-checked="true"] {
+      background: var(--k15-surface, #fff9f1);
+      color: var(--k15-text, #33201c);
+      box-shadow:
+        0 6px 12px rgba(105, 62, 44, 0.14),
+        inset 0 4px 6px rgba(255, 255, 255, 0.94),
+        inset 0 -4px 7px rgba(212, 174, 142, 0.36);
+    }
+    .k15-sku-tier:focus-visible,
+    .k15-sku-color:focus-visible,
+    .k15-sku-gift:focus-visible,
+    .k15-sku-cta:focus-visible {
+      outline: 3px solid var(--k15-focus, #b8382a);
+      outline-offset: 2px;
+    }
+    .k15-sku-tname {
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .k15-sku-tprice {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--k15-accent-deep, #b8382a);
+      font-variant-numeric: tabular-nums;
+    }
+    .k15-sku-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .k15-sku-colors {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .k15-sku-color {
+      appearance: none;
+      border: 2px solid transparent;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--k15-surface, #fff9f1);
+      color: var(--k15-text, #33201c);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow:
+        0 4px 8px rgba(105, 62, 44, 0.1),
+        inset 0 3px 5px rgba(255, 255, 255, 0.92),
+        inset 0 -3px 5px rgba(212, 174, 142, 0.3);
+    }
+    .k15-sku-color[aria-checked="true"] {
+      border-color: var(--k15-accent-deep, #b8382a);
+      background: var(--k15-well, #f4e6d6);
+    }
+    .k15-sku-dome {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 3px rgba(51, 32, 28, 0.25);
+    }
+    .k15-sku-gift {
+      appearance: none;
+      border: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--k15-sage, #b7e4c7);
+      color: var(--k15-sage-ink, #1e4631);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow:
+        0 4px 8px rgba(30, 70, 49, 0.13),
+        inset 0 3px 5px rgba(255, 255, 255, 0.78),
+        inset 0 -3px 5px rgba(92, 158, 118, 0.3);
+    }
+    .k15-sku-gift[aria-pressed="true"] {
+      background: var(--k15-accent, #ff7b6b);
+      color: var(--k15-accent-ink, #2f1c19);
+    }
+    .k15-sku-list {
+      margin: 0;
+      padding: 10px 14px;
+      list-style: none;
+      border-radius: 20px;
+      background: var(--k15-well, #f4e6d6);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow:
+        inset 0 3px 8px rgba(138, 97, 73, 0.14),
+        inset 0 -3px 5px rgba(255, 255, 255, 0.8);
+    }
+    .k15-sku-spec {
+      font-size: 12px;
+      color: var(--k15-text, #33201c);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .k15-sku-bullet {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--k15-accent-deep, #b8382a);
+      flex-shrink: 0;
+    }
+    .k15-sku-cta {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 22px;
+      background: var(--k15-accent-deep, #b8382a);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow:
+        0 12px 20px rgba(184, 56, 42, 0.26),
+        inset 0 5px 8px rgba(255, 198, 186, 0.44),
+        inset 0 -6px 10px rgba(102, 22, 14, 0.42);
+      transition: transform 200ms var(--k15-ease-squish, cubic-bezier(0.22, 1.28, 0.36, 1)), background-color 180ms ease;
+    }
+    .k15-sku-cta:hover {
+      background: var(--k15-accent-deep-hover, #9f2d21);
+      transform: translateY(-1px);
+    }
+    .k15-sku-cta:active {
+      transform: translateY(2px) scale(0.975);
+    }
+    .k15-sku-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--k15-muted, #6e554e);
+      text-align: center;
+      min-height: 16px;
+    }
+    @media (max-width: 420px) {
+      .k15-sku-stage {
+        padding: 14px;
+        border-radius: 24px;
+        gap: 10px;
+      }
+      .k15-sku-price {
+        font-size: 24px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .k15-sku-stage,
+      .k15-sku-stage *,
+      .k15-sku-stage *::before,
+      .k15-sku-stage *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+
+  <div class="k15-sku-top">
+    <div>
+      <h3 class="k15-sku-name">云朵扩香仪 Mochi S1</h3>
+      <p class="k15-sku-sub" data-k15-sku-summary>礼盒装 · 奶杏素釉</p>
+    </div>
+    <span class="k15-sku-rec">工坊推荐</span>
+  </div>
+
+  <div class="k15-sku-pricebar" aria-live="polite">
+    <span class="k15-sku-price" data-k15-sku-price>¥428</span>
+    <span class="k15-sku-orig" data-k15-sku-orig>¥498</span>
+  </div>
+
+  <div class="k15-sku-tiers" role="radiogroup" aria-label="套装规格选择">
+    <button type="button" class="k15-sku-tier" role="radio" aria-checked="false" tabindex="-1" data-k15-tier="single">
+      <span class="k15-sku-tname">单品装</span>
+      <span class="k15-sku-tprice">¥268</span>
+    </button>
+    <button type="button" class="k15-sku-tier" role="radio" aria-checked="true" tabindex="0" data-k15-tier="gift">
+      <span class="k15-sku-tname">礼盒装 · 推荐</span>
+      <span class="k15-sku-tprice">¥428</span>
+    </button>
+    <button type="button" class="k15-sku-tier" role="radio" aria-checked="false" tabindex="-1" data-k15-tier="duo">
+      <span class="k15-sku-tname">双机装</span>
+      <span class="k15-sku-tprice">¥768</span>
+    </button>
+  </div>
+
+  <div class="k15-sku-row">
+    <div class="k15-sku-colors" role="radiogroup" aria-label="釉色选择">
+      <button type="button" class="k15-sku-color" role="radio" aria-checked="true" tabindex="0" data-k15-color="奶杏素釉">
+        <span class="k15-sku-dome" style="background:#f5d7b5" aria-hidden="true"></span>
+        <span>奶杏</span>
+      </button>
+      <button type="button" class="k15-sku-color" role="radio" aria-checked="false" tabindex="-1" data-k15-color="珊瑚暖陶">
+        <span class="k15-sku-dome" style="background:#ff9486" aria-hidden="true"></span>
+        <span>珊瑚</span>
+      </button>
+      <button type="button" class="k15-sku-color" role="radio" aria-checked="false" tabindex="-1" data-k15-color="青苔冷釉">
+        <span class="k15-sku-dome" style="background:#a9dec0" aria-hidden="true"></span>
+        <span>青苔</span>
+      </button>
+    </div>
+
+    <button type="button" class="k15-sku-gift" data-k15-gift aria-pressed="false">礼袋贺卡 +¥30</button>
+  </div>
+
+  <ul class="k15-sku-list" data-k15-sku-list>
+    <li class="k15-sku-spec"><span class="k15-sku-bullet" aria-hidden="true"></span><span>云朵扩香仪主机 ×1</span></li>
+    <li class="k15-sku-spec"><span class="k15-sku-bullet" aria-hidden="true"></span><span>3 支四季植物精油礼组</span></li>
+    <li class="k15-sku-spec"><span class="k15-sku-bullet" aria-hidden="true"></span><span>手工陶土收纳托盘</span></li>
+  </ul>
+
+  <button type="button" class="k15-sku-cta" data-k15-sku-cta>加入工坊清单 · ¥428</button>
+  <div class="k15-sku-status" data-k15-sku-status aria-live="polite">48 小时内窑房顺丰直发</div>
+
+  <script>
+    (function () {
+      var stages = document.querySelectorAll('[data-k15-sku]:not([data-k15-init])');
+      var catalog = {
+        single: {
+          label: '单品装',
+          price: 268,
+          orig: 318,
+          specs: ['云朵扩香仪主机 ×1', '素陶接香碟 ×1', '白茶精油 10ml 体验装']
+        },
+        gift: {
+          label: '礼盒装',
+          price: 428,
+          orig: 498,
+          specs: ['云朵扩香仪主机 ×1', '3 支四季植物精油礼组', '手工陶土收纳托盘']
+        },
+        duo: {
+          label: '双机装',
+          price: 768,
+          orig: 920,
+          specs: ['云朵扩香仪主机 ×2', '6 支调香师甄选精油', '双份礼盒顺丰保价包邮']
+        }
+      };
+
+      stages.forEach(function (stage) {
+        stage.dataset.k15Init = '1';
+        var tierBtns = Array.prototype.slice.call(stage.querySelectorAll('[data-k15-tier]'));
+        var colorBtns = Array.prototype.slice.call(stage.querySelectorAll('[data-k15-color]'));
+        var giftBtn = stage.querySelector('[data-k15-gift]');
+        var priceEl = stage.querySelector('[data-k15-sku-price]');
+        var origEl = stage.querySelector('[data-k15-sku-orig]');
+        var summaryEl = stage.querySelector('[data-k15-sku-summary]');
+        var listEl = stage.querySelector('[data-k15-sku-list]');
+        var ctaEl = stage.querySelector('[data-k15-sku-cta]');
+        var statusEl = stage.querySelector('[data-k15-sku-status]');
+
+        var tierKey = 'gift';
+        var glazeName = '奶杏素釉';
+        var giftWrap = false;
+
+        function renderSpecs(specs) {
+          if (!listEl) return;
+          var nodes = specs.map(function (text) {
+            var li = document.createElement('li');
+            li.className = 'k15-sku-spec';
+            var bullet = document.createElement('span');
+            bullet.className = 'k15-sku-bullet';
+            bullet.setAttribute('aria-hidden', 'true');
+            var span = document.createElement('span');
+            span.textContent = text;
+            li.appendChild(bullet);
+            li.appendChild(span);
+            return li;
+          });
+          listEl.replaceChildren.apply(listEl, nodes);
+        }
+
+        function update() {
+          var item = catalog[tierKey] || catalog.gift;
+          var total = item.price + (giftWrap ? 30 : 0);
+          var origTotal = item.orig + (giftWrap ? 30 : 0);
+          if (priceEl) priceEl.textContent = '¥' + total;
+          if (origEl) origEl.textContent = '¥' + origTotal;
+          if (summaryEl) {
+            summaryEl.textContent = item.label + ' · ' + glazeName + (giftWrap ? ' · 含手绘礼袋' : '');
+          }
+          if (ctaEl) ctaEl.textContent = '加入工坊清单 · ¥' + total;
+          renderSpecs(item.specs);
+
+          tierBtns.forEach(function (btn) {
+            var checked = btn.getAttribute('data-k15-tier') === tierKey;
+            btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+            btn.setAttribute('tabindex', checked ? '0' : '-1');
+          });
+          colorBtns.forEach(function (btn) {
+            var checked = btn.getAttribute('data-k15-color') === glazeName;
+            btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+            btn.setAttribute('tabindex', checked ? '0' : '-1');
+          });
+          if (giftBtn) {
+            giftBtn.setAttribute('aria-pressed', giftWrap ? 'true' : 'false');
+            giftBtn.textContent = giftWrap ? '已含礼袋 +¥30' : '礼袋贺卡 +¥30';
+          }
+        }
+
+        function wireRadioGroup(btns, onPick) {
+          btns.forEach(function (btn, idx) {
+            btn.addEventListener('click', function () {
+              onPick(btn);
+            });
+            btn.addEventListener('keydown', function (ev) {
+              var next = -1;
+              if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (idx + 1) % btns.length;
+              else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = (idx - 1 + btns.length) % btns.length;
+              if (next >= 0) {
+                ev.preventDefault();
+                onPick(btns[next]);
+                btns[next].focus({ preventScroll: true });
+              }
+            });
+          });
+        }
+
+        wireRadioGroup(tierBtns, function (btn) {
+          tierKey = btn.getAttribute('data-k15-tier') || 'gift';
+          update();
+        });
+
+        wireRadioGroup(colorBtns, function (btn) {
+          glazeName = btn.getAttribute('data-k15-color') || '奶杏素釉';
+          update();
+        });
+
+        if (giftBtn) {
+          giftBtn.addEventListener('click', function () {
+            giftWrap = !giftWrap;
+            update();
+          });
+        }
+
+        if (ctaEl) {
+          ctaEl.addEventListener('click', function () {
+            var item = catalog[tierKey] || catalog.gift;
+            var total = item.price + (giftWrap ? 30 : 0);
+            if (statusEl) {
+              statusEl.textContent = '已加入清单：' + item.label + '（' + glazeName + '）¥' + total;
+            }
+          });
+        }
+
+        update();
+      });
+    })();
+  </script>
+</div>
