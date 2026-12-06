@@ -67,7 +67,14 @@
 
 .k04-tch-replay:focus-visible {
   outline: 2px solid var(--k04-accent, #f97316);
-  outline-offset: 2px;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+
+.k04-tch-replay:hover:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
 }
 
 .k04-tch-hero {
@@ -242,6 +249,7 @@
     var runEl = root.querySelector('.k04-tch-run');
     var rafId = 0;
     var runCount = 0;
+    var triggered = false;
     var durationMs = 880;
     var targetLeds = 11;
 
@@ -267,6 +275,7 @@
     }
 
     function play() {
+      triggered = true;
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
@@ -298,12 +307,10 @@
     }
 
     if (typeof IntersectionObserver !== 'undefined') {
-      var triggered = false;
       var io = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting && !triggered) {
-              triggered = true;
               play();
               io.disconnect();
             }

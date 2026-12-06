@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 
 export interface SonarTierOption {
   id: string;
@@ -175,6 +176,7 @@ const STYLES = `
   justify-content: space-between;
   gap: 4px;
   white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
 }
 .k03-prc-band[aria-checked="true"] {
   border-color: var(--k03-accent-alt, #38e8ff);
@@ -207,8 +209,10 @@ const STYLES = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  transition: transform 0.14s ease, box-shadow 0.18s ease;
 }
 .k03-prc-cta:hover { box-shadow: 0 0 18px rgba(16, 245, 160, 0.36); }
+.k03-prc-cta:active { transform: scale(0.99); }
 .k03-prc-code { font-family: var(--k03-mono, ui-monospace, monospace); font-size: 10px; opacity: 0.88; }
 .k03-prc-note {
   margin-top: 7px;
@@ -234,7 +238,14 @@ const STYLES = `
 `;
 
 function formatRmb(num: number): string {
-  return `¥${num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+  const safe = Number.isFinite(num) ? num : 0;
+  return `¥${safe.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+}
+
+function clampIdx(v: number, len: number, fallback: number): number {
+  if (len <= 0) return 0;
+  const safeFallback = Math.max(0, Math.min(len - 1, fallback));
+  return Number.isFinite(v) ? Math.max(0, Math.min(len - 1, Math.trunc(v))) : safeFallback;
 }
 
 export function PricingSkuCard({
@@ -247,15 +258,49 @@ export function PricingSkuCard({
 }: PricingSkuCardProps) {
   const safeTiers = tiers.length > 0 ? tiers : DEFAULT_TIERS;
   const safeBands = bands.length > 0 ? bands : DEFAULT_BANDS;
-  const [tierIdx, setTierIdx] = useState<number>(Math.min(defaultTierIndex, safeTiers.length - 1));
-  const [bandIdx, setBandIdx] = useState<number>(Math.min(defaultBandIndex, safeBands.length - 1));
+  const [tierIdx, setTierIdx] = useState<number>(() => clampIdx(defaultTierIndex, safeTiers.length, 1));
+  const [bandIdx, setBandIdx] = useState<number>(() => clampIdx(defaultBandIndex, safeBands.length, 0));
   const [confirmed, setConfirmed] = useState<string>('');
+  const tierRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const bandRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const activeTier = safeTiers[tierIdx] ?? safeTiers[0]!;
-  const activeBand = safeBands[bandIdx] ?? safeBands[0]!;
-  const total = activeTier.price + activeBand.delta;
+  const safeTierIdx = clampIdx(tierIdx, safeTiers.length, 1);
+  const safeBandIdx = clampIdx(bandIdx, safeBands.length, 0);
+  const activeTier = safeTiers[safeTierIdx] ?? safeTiers[0]!;
+  const activeBand = safeBands[safeBandIdx] ?? safeBands[0]!;
+  const total =
+    (Number.isFinite(activeTier.price) ? activeTier.price : 0) +
+    (Number.isFinite(activeBand.delta) ? activeBand.delta : 0);
   const sku = `ABY-${activeTier.code}-${activeBand.code}`;
   const formatted = formatRmb(total);
+
+  const handleTierKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % safeTiers.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + safeTiers.length) % safeTiers.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = safeTiers.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      setTierIdx(next);
+      setConfirmed('');
+      tierRefs.current[next]?.focus({ preventScroll: true });
+    }
+  };
+
+  const handleBandKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % safeBands.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + safeBands.length) % safeBands.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = safeBands.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      setBandIdx(next);
+      setConfirmed('');
+      bandRefs.current[next]?.focus({ preventScroll: true });
+    }
+  };
 
   return (
     <>
@@ -277,43 +322,59 @@ export function PricingSkuCard({
 
         <div className="k03-prc-label">阵列规模 TIER</div>
         <div className="k03-prc-tiers" role="radiogroup" aria-label="阵列规格">
-          {safeTiers.map((t, idx) => (
-            <button
-              key={t.id}
-              type="button"
-              role="radio"
-              className="k03-prc-tier"
-              aria-checked={idx === tierIdx}
-              onClick={() => {
-                setTierIdx(idx);
-                setConfirmed('');
-              }}
-            >
-              {t.recommended ? <span className="k03-prc-tier-tag">推荐</span> : null}
-              <span className="k03-prc-tier-name">{t.name}</span>
-              <span className="k03-prc-tier-sub">{formatRmb(t.price)}</span>
-            </button>
-          ))}
+          {safeTiers.map((t, idx) => {
+            const checked = idx === safeTierIdx;
+            return (
+              <button
+                key={t.id}
+                ref={(el) => {
+                  tierRefs.current[idx] = el;
+                }}
+                type="button"
+                role="radio"
+                className="k03-prc-tier"
+                aria-checked={checked}
+                tabIndex={checked ? 0 : -1}
+                onClick={() => {
+                  setTierIdx(idx);
+                  setConfirmed('');
+                }}
+                onKeyDown={(e) => handleTierKeyDown(idx, e)}
+              >
+                {t.recommended ? <span className="k03-prc-tier-tag">推荐</span> : null}
+                <span className="k03-prc-tier-name">{t.name}</span>
+                <span className="k03-prc-tier-sub">{formatRmb(t.price)}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="k03-prc-label">工作频段 BAND</div>
         <div className="k03-prc-bands" role="radiogroup" aria-label="声学频段">
-          {safeBands.map((b, idx) => (
-            <button
-              key={b.id}
-              type="button"
-              role="radio"
-              className="k03-prc-band"
-              aria-checked={idx === bandIdx}
-              onClick={() => {
-                setBandIdx(idx);
-                setConfirmed('');
-              }}
-            >
-              <span>{b.label}</span>
-              <span>+{formatRmb(b.delta)}</span>
-            </button>
-          ))}
+          {safeBands.map((b, idx) => {
+            const checked = idx === safeBandIdx;
+            return (
+              <button
+                key={b.id}
+                ref={(el) => {
+                  bandRefs.current[idx] = el;
+                }}
+                type="button"
+                role="radio"
+                className="k03-prc-band"
+                aria-checked={checked}
+                tabIndex={checked ? 0 : -1}
+                onClick={() => {
+                  setBandIdx(idx);
+                  setConfirmed('');
+                }}
+                onKeyDown={(e) => handleBandKeyDown(idx, e)}
+              >
+                <span>{b.label}</span>
+                <span>+{formatRmb(b.delta)}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="k03-prc-specs">

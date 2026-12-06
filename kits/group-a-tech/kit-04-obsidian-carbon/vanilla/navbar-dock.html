@@ -119,12 +119,16 @@
   background: var(--k04-accent, #f97316);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   box-shadow: 0 0 14px rgba(249, 115, 22, 0.35);
-  transform: translateX(0);
-  width: 0;
+  transform: translateX(3px);
+  width: calc((100% - 18px) / 4);
+  transition: none;
+  pointer-events: none;
+}
+
+.k04-pit-thumb[data-ready="1"] {
   transition:
     transform 0.22s var(--k04-ease, cubic-bezier(0.2, 0.9, 0.25, 1)),
     width 0.22s var(--k04-ease, cubic-bezier(0.2, 0.9, 0.25, 1));
-  pointer-events: none;
 }
 
 .k04-pit-gear {
@@ -158,10 +162,21 @@
   color: var(--k04-ink-on-accent, #0a0a0c);
 }
 
-.k04-pit-gear:focus-visible,
-.k04-pit-rocker:focus-visible {
+.k04-pit-gear:focus-visible {
   outline: 2px solid var(--k04-accent, #f97316);
   outline-offset: 2px;
+}
+
+.k04-pit-rocker:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+
+.k04-pit-rocker[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
 }
 
 .k04-pit-foot {
@@ -222,12 +237,12 @@
     <button type="button" class="k04-pit-rocker" aria-pressed="false">MODE: STREET</button>
   </div>
   <div class="k04-pit-rail-wrap">
-    <div class="k04-pit-rail" role="list">
+    <div class="k04-pit-rail">
       <div class="k04-pit-thumb" aria-hidden="true"></div>
-      <button type="button" class="k04-pit-gear" role="listitem" aria-current="page" data-spec="G1 · 240km/h 下压力 186kg">空气动力</button>
-      <button type="button" class="k04-pit-gear" role="listitem" data-spec="G2 · 阻尼回弹 12 档可调">底盘调校</button>
-      <button type="button" class="k04-pit-gear" role="listitem" data-spec="G3 · CAN-BUS 100Hz 采样">遥测套件</button>
-      <button type="button" class="k04-pit-gear" role="listitem" data-spec="G4 · 热压罐 T1100G 预浸料">碳纤选配</button>
+      <button type="button" class="k04-pit-gear" aria-current="page" data-spec="G1 · 240km/h 下压力 186kg">空气动力</button>
+      <button type="button" class="k04-pit-gear" data-spec="G2 · 阻尼回弹 12 档可调">底盘调校</button>
+      <button type="button" class="k04-pit-gear" data-spec="G3 · CAN-BUS 100Hz 采样">遥测套件</button>
+      <button type="button" class="k04-pit-gear" data-spec="G4 · 热压罐 T1100G 预浸料">碳纤选配</button>
     </div>
   </div>
   <div class="k04-pit-foot" aria-live="polite">
@@ -311,7 +326,14 @@
       ro.observe(rail);
     }
 
-    requestAnimationFrame(syncThumb);
+    syncThumb();
+    requestAnimationFrame(function () {
+      syncThumb();
+      if (thumb) {
+        void thumb.offsetWidth;
+        thumb.setAttribute('data-ready', '1');
+      }
+    });
   });
 })();
 </script>

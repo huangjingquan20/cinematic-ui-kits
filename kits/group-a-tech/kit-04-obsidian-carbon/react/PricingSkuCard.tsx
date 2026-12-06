@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 
 export interface CarbonEditionOption {
   id: string;
@@ -93,6 +94,7 @@ const STYLES = `
   display: flex;
   flex-direction: column;
   gap: 2px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 .k04-sku-ed:hover { border-color: rgba(249, 115, 22, 0.65); }
 .k04-sku-ed[aria-checked="true"] { border-color: var(--k04-accent, #f97316); background: rgba(249, 115, 22, 0.14); }
@@ -122,6 +124,7 @@ const STYLES = `
   flex-direction: column;
   gap: 4px;
   text-align: left;
+  transition: border-color 0.16s ease, color 0.16s ease;
 }
 .k04-sku-fin[aria-checked="true"] { border-color: var(--k04-accent, #f97316); color: var(--k04-text, #f4f4f6); }
 .k04-sku-swatch { display: block; width: 100%; height: 12px; border: 1px solid rgba(255, 255, 255, 0.12); }
@@ -162,13 +165,18 @@ const STYLES = `
   justify-content: space-between;
   gap: 8px;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: transform 0.12s ease;
 }
 .k04-sku-cta:active { transform: translateY(1.5px); }
 .k04-sku-serial { font-family: var(--k04-mono, ui-monospace, monospace); font-size: 10px; }
 .k04-sku-echo { margin-top: 7px; font-family: var(--k04-mono, ui-monospace, monospace); font-size: 10px; color: var(--k04-accent-alt, #fb923c); min-height: 14px; }
 .k04-sku-ed:focus-visible,
-.k04-sku-fin:focus-visible,
-.k04-sku-cta:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-sku-fin:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-sku-cta:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 @media (prefers-reduced-motion: reduce) {
   .k04-sku-root, .k04-sku-root *, .k04-sku-root *::before, .k04-sku-root *::after {
     animation-duration: 0s !important;
@@ -182,7 +190,14 @@ const STYLES = `
 `;
 
 function fmtNum(n: number): string {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const safe = Number.isFinite(n) ? n : 0;
+  return safe.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function clampIdx(v: number, len: number, fallback: number): number {
+  if (len <= 0) return 0;
+  const safeFallback = Math.max(0, Math.min(len - 1, fallback));
+  return Number.isFinite(v) ? Math.max(0, Math.min(len - 1, Math.trunc(v))) : safeFallback;
 }
 
 export function PricingSkuCard({
@@ -195,16 +210,52 @@ export function PricingSkuCard({
 }: PricingSkuCardProps) {
   const safeEditions = editions.length > 0 ? editions : DEFAULT_EDITIONS;
   const safeFinishes = finishes.length > 0 ? finishes : DEFAULT_FINISHES;
-  const [edIdx, setEdIdx] = useState<number>(Math.min(defaultEditionIndex, safeEditions.length - 1));
-  const [finIdx, setFinIdx] = useState<number>(Math.min(defaultFinishIndex, safeFinishes.length - 1));
+  const [edIdx, setEdIdx] = useState<number>(() => clampIdx(defaultEditionIndex, safeEditions.length, 1));
+  const [finIdx, setFinIdx] = useState<number>(() => clampIdx(defaultFinishIndex, safeFinishes.length, 0));
   const [echo, setEcho] = useState<string>('');
+  const edRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const finRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const ed = safeEditions[edIdx] ?? safeEditions[0]!;
-  const fin = safeFinishes[finIdx] ?? safeFinishes[0]!;
-  const total = ed.price + fin.priceDelta;
-  const mass = ed.mass + fin.massDelta;
+  const safeEdIdx = clampIdx(edIdx, safeEditions.length, 1);
+  const safeFinIdx = clampIdx(finIdx, safeFinishes.length, 0);
+  const ed = safeEditions[safeEdIdx] ?? safeEditions[0]!;
+  const fin = safeFinishes[safeFinIdx] ?? safeFinishes[0]!;
+  const total =
+    (Number.isFinite(ed.price) ? ed.price : 0) +
+    (Number.isFinite(fin.priceDelta) ? fin.priceDelta : 0);
+  const mass =
+    (Number.isFinite(ed.mass) ? ed.mass : 0) +
+    (Number.isFinite(fin.massDelta) ? fin.massDelta : 0);
   const serial = `APX-${ed.code}-${fin.code}`;
   const priceStr = `¥${fmtNum(total)}`;
+
+  const handleEdKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % safeEditions.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + safeEditions.length) % safeEditions.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = safeEditions.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      setEdIdx(next);
+      setEcho('');
+      edRefs.current[next]?.focus({ preventScroll: true });
+    }
+  };
+
+  const handleFinKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % safeFinishes.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + safeFinishes.length) % safeFinishes.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = safeFinishes.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      setFinIdx(next);
+      setEcho('');
+      finRefs.current[next]?.focus({ preventScroll: true });
+    }
+  };
 
   return (
     <>
@@ -223,44 +274,60 @@ export function PricingSkuCard({
 
         <div className="k04-sku-lbl">套件版本 EDITION</div>
         <div className="k04-sku-editions" role="radiogroup" aria-label="套件版本">
-          {safeEditions.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              role="radio"
-              className="k04-sku-ed"
-              aria-checked={idx === edIdx}
-              onClick={() => {
-                setEdIdx(idx);
-                setEcho('');
-              }}
-            >
-              {item.recommended ? <span className="k04-sku-ed-tag">推荐</span> : null}
-              <span className="k04-sku-ed-name">{item.name}</span>
-              <span className="k04-sku-ed-price">¥{fmtNum(item.price)}</span>
-            </button>
-          ))}
+          {safeEditions.map((item, idx) => {
+            const checked = idx === safeEdIdx;
+            return (
+              <button
+                key={item.id}
+                ref={(el) => {
+                  edRefs.current[idx] = el;
+                }}
+                type="button"
+                role="radio"
+                className="k04-sku-ed"
+                aria-checked={checked}
+                tabIndex={checked ? 0 : -1}
+                onClick={() => {
+                  setEdIdx(idx);
+                  setEcho('');
+                }}
+                onKeyDown={(e) => handleEdKeyDown(idx, e)}
+              >
+                {item.recommended ? <span className="k04-sku-ed-tag">推荐</span> : null}
+                <span className="k04-sku-ed-name">{item.name}</span>
+                <span className="k04-sku-ed-price">¥{fmtNum(item.price)}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="k04-sku-lbl">碳纤纹路 FINISH</div>
         <div className="k04-sku-finishes" role="radiogroup" aria-label="碳纤纹路">
-          {safeFinishes.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              role="radio"
-              className="k04-sku-fin"
-              aria-checked={idx === finIdx}
-              onClick={() => {
-                setFinIdx(idx);
-                setEcho('');
-              }}
-            >
-              <span className={`k04-sku-swatch ${item.swatchClass}`} aria-hidden="true" />
-              <span className="k04-sku-fin-name">{item.name}</span>
-              <span className="k04-sku-fin-add">+¥{fmtNum(item.priceDelta)}</span>
-            </button>
-          ))}
+          {safeFinishes.map((item, idx) => {
+            const checked = idx === safeFinIdx;
+            return (
+              <button
+                key={item.id}
+                ref={(el) => {
+                  finRefs.current[idx] = el;
+                }}
+                type="button"
+                role="radio"
+                className="k04-sku-fin"
+                aria-checked={checked}
+                tabIndex={checked ? 0 : -1}
+                onClick={() => {
+                  setFinIdx(idx);
+                  setEcho('');
+                }}
+                onKeyDown={(e) => handleFinKeyDown(idx, e)}
+              >
+                <span className={`k04-sku-swatch ${item.swatchClass}`} aria-hidden="true" />
+                <span className="k04-sku-fin-name">{item.name}</span>
+                <span className="k04-sku-fin-add">+¥{fmtNum(item.priceDelta)}</span>
+              </button>
+            );
+          })}
         </div>
 
         <button

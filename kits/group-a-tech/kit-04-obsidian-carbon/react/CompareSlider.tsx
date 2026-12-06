@@ -121,8 +121,21 @@ const STYLES = `
   clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
 }
-.k04-xry-caliper:focus-visible,
-.k04-xry-layer-btn:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-xry-caliper:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
+.k04-xry-layer-btn:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+.k04-xry-layer-btn[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 .k04-xry-foot {
   margin-top: 8px;
   display: flex;
@@ -146,6 +159,10 @@ const STYLES = `
 }
 `;
 
+function clampPct(v: number, fallback = 52): number {
+  return Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : fallback;
+}
+
 export function CompareSlider({
   defaultPosition = 52,
   defaultLayer = 'stress',
@@ -153,8 +170,10 @@ export function CompareSlider({
   className = '',
 }: CompareSliderProps) {
   const uid = useId().replace(/:/g, '');
-  const [pct, setPct] = useState<number>(Math.max(0, Math.min(100, Math.round(defaultPosition))));
-  const [layer, setLayer] = useState<CarbonXrayLayer>(defaultLayer);
+  const [pct, setPct] = useState<number>(() => clampPct(defaultPosition, 52));
+  const [layer, setLayer] = useState<CarbonXrayLayer>(
+    defaultLayer === 'honeycomb' ? 'honeycomb' : 'stress'
+  );
   const draggingRef = useRef<boolean>(false);
 
   const stressGradId = `${uid}-sg`;
@@ -162,7 +181,7 @@ export function CompareSlider({
   const twillPatId = `${uid}-tp`;
 
   const applyPct = (next: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(next)));
+    const clamped = clampPct(next, 52);
     setPct(clamped);
     onChangePosition?.(clamped);
   };

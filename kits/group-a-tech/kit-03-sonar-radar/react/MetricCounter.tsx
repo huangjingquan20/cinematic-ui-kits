@@ -83,6 +83,7 @@ const STYLES = `
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 .k03-met-replay:hover {
   background: var(--k03-accent, #10f5a0);
@@ -231,8 +232,14 @@ export function MetricCounter({
         </div>
         <div className="k03-met-grid">
           {safeMetrics.map((m) => {
-            const curVal = m.target * eased;
-            const curPct = m.pct * eased;
+            const safeTarget = Number.isFinite(m.target) ? m.target : 0;
+            const safePct = Number.isFinite(m.pct) ? Math.max(0, Math.min(100, m.pct)) : 0;
+            const safeDecimals =
+              typeof m.decimals === 'number' && Number.isFinite(m.decimals)
+                ? Math.max(0, Math.min(6, Math.trunc(m.decimals)))
+                : 0;
+            const curVal = safeTarget * eased;
+            const curPct = safePct * eased;
             const dashOffset = CIRC * (1 - curPct / 100);
             return (
               <article key={m.id} className="k03-met-card" data-tone={m.tone ?? 'primary'}>
@@ -251,7 +258,7 @@ export function MetricCounter({
                   <span className="k03-met-pct">{Math.round(curPct)}%</span>
                 </div>
                 <div className="k03-met-val">
-                  {formatMetric(curVal, m.decimals ?? 0, m.prefix ?? '', m.suffix ?? '')}
+                  {formatMetric(curVal, safeDecimals, m.prefix ?? '', m.suffix ?? '')}
                 </div>
                 <div className="k03-met-lbl">{m.label}</div>
               </article>

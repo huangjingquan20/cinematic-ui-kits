@@ -266,7 +266,9 @@ export function InteractiveTabs({
                     <div className="k04-nch-track">
                       <div
                         className="k04-nch-fill"
-                        style={{ transform: `scaleX(${b.scale})` }}
+                        style={{
+                          transform: `scaleX(${Number.isFinite(b.scale) ? Math.max(0, Math.min(1, b.scale)) : 0})`,
+                        }}
                       />
                     </div>
                   </div>

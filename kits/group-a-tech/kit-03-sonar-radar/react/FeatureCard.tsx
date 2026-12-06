@@ -144,15 +144,18 @@ const STYLES = `
   padding: 6px 8px;
   border-radius: 3px;
   cursor: pointer;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .k03-rad-root[data-mode="passive"] .k03-rad-target-btn {
   border-color: rgba(56, 232, 255, 0.4);
   background: rgba(56, 232, 255, 0.09);
 }
+.k03-rad-target-btn:hover { background: rgba(16, 245, 160, 0.16); }
 .k03-rad-mode-btn:focus-visible,
 .k03-rad-target-btn:focus-visible { outline: 2px solid var(--k03-accent, #10f5a0); outline-offset: 2px; }
 @media (max-width: 420px) {
@@ -183,7 +186,7 @@ export function FeatureCard({
 }: FeatureCardProps) {
   const uid = useId().replace(/:/g, '');
   const safeContacts = contacts.length > 0 ? contacts : DEFAULT_CONTACTS;
-  const [mode, setMode] = useState<SonarScopeMode>(defaultMode);
+  const [mode, setMode] = useState<SonarScopeMode>(defaultMode === 'passive' ? 'passive' : 'active');
   const [targetIdx, setTargetIdx] = useState<number>(0);
   const currentTarget = safeContacts[targetIdx % safeContacts.length] ?? safeContacts[0]!;
   const [hoverPoint, setHoverPoint] = useState<{ x: number; y: number; azm: string; rng: string } | null>(null);
@@ -245,6 +248,7 @@ export function FeatureCard({
         <div className="k03-rad-body">
           <div
             className="k03-rad-scope-box"
+            role="img"
             aria-label="极坐标雷达示波屏"
             onPointerMove={handlePointerMove}
             onPointerLeave={() => setHoverPoint(null)}

@@ -144,6 +144,10 @@ const STYLES = `
 }
 `;
 
+function clampPct(v: number, fallback = 54): number {
+  return Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : fallback;
+}
+
 export function CompareSlider({
   defaultPosition = 54,
   leftLabel = '降噪地形 CLEAN',
@@ -152,7 +156,7 @@ export function CompareSlider({
   className = '',
 }: CompareSliderProps) {
   const uid = useId().replace(/:/g, '');
-  const [pct, setPct] = useState<number>(Math.max(0, Math.min(100, Math.round(defaultPosition))));
+  const [pct, setPct] = useState<number>(() => clampPct(defaultPosition, 54));
   const draggingRef = useRef<boolean>(false);
 
   const rawGradId = `${uid}-raw`;
@@ -160,7 +164,7 @@ export function CompareSlider({
   const ridgeGradId = `${uid}-rdg`;
 
   const applyPct = (next: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(next)));
+    const clamped = clampPct(next, 54);
     setPct(clamped);
     onChangePosition?.(clamped);
   };

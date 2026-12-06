@@ -296,16 +296,16 @@
 
   <div class="k03-prc-label">阵列规模 TIER</div>
   <div class="k03-prc-tiers" role="radiogroup" aria-label="阵列规格">
-    <button type="button" class="k03-prc-tier" role="radio" aria-checked="false" data-price="2980" data-code="S1" data-ch="16 阵元">
+    <button type="button" class="k03-prc-tier" role="radio" aria-checked="false" tabindex="-1" data-price="2980" data-code="S1" data-ch="16 阵元">
       <span class="k03-prc-tier-name">单阵节点</span>
       <span class="k03-prc-tier-sub">¥2,980</span>
     </button>
-    <button type="button" class="k03-prc-tier" role="radio" aria-checked="true" data-price="6800" data-code="M2" data-ch="64 阵元">
+    <button type="button" class="k03-prc-tier" role="radio" aria-checked="true" tabindex="0" data-price="6800" data-code="M2" data-ch="64 阵元">
       <span class="k03-prc-tier-tag">推荐</span>
       <span class="k03-prc-tier-name">多波束阵列</span>
       <span class="k03-prc-tier-sub">¥6,800</span>
     </button>
-    <button type="button" class="k03-prc-tier" role="radio" aria-checked="false" data-price="14800" data-code="L4" data-ch="256 阵元">
+    <button type="button" class="k03-prc-tier" role="radio" aria-checked="false" tabindex="-1" data-price="14800" data-code="L4" data-ch="256 阵元">
       <span class="k03-prc-tier-name">深海科考站</span>
       <span class="k03-prc-tier-sub">¥14,800</span>
     </button>
@@ -313,11 +313,11 @@
 
   <div class="k03-prc-label">工作频段 BAND</div>
   <div class="k03-prc-bands" role="radiogroup" aria-label="声学频段">
-    <button type="button" class="k03-prc-band" role="radio" aria-checked="true" data-delta="0" data-bcode="14K">
+    <button type="button" class="k03-prc-band" role="radio" aria-checked="true" tabindex="0" data-delta="0" data-bcode="14K">
       <span>中频 14kHz</span>
       <span>+¥0</span>
     </button>
-    <button type="button" class="k03-prc-band" role="radio" aria-checked="false" data-delta="1200" data-bcode="80K">
+    <button type="button" class="k03-prc-band" role="radio" aria-checked="false" tabindex="-1" data-delta="1200" data-bcode="80K">
       <span>全谱 80kHz</span>
       <span>+¥1,200</span>
     </button>
@@ -367,10 +367,14 @@
       var sku = 'ABY-' + (t.getAttribute('data-code') || 'M2') + '-' + (b.getAttribute('data-bcode') || '14K');
 
       tiers.forEach(function (el, i) {
-        el.setAttribute('aria-checked', i === tierIdx ? 'true' : 'false');
+        var checked = i === tierIdx;
+        el.setAttribute('aria-checked', checked ? 'true' : 'false');
+        el.setAttribute('tabindex', checked ? '0' : '-1');
       });
       bands.forEach(function (el, i) {
-        el.setAttribute('aria-checked', i === bandIdx ? 'true' : 'false');
+        var checked = i === bandIdx;
+        el.setAttribute('aria-checked', checked ? 'true' : 'false');
+        el.setAttribute('tabindex', checked ? '0' : '-1');
       });
 
       var formatted = formatRmb(total);
@@ -380,20 +384,42 @@
       if (codeEl) codeEl.textContent = sku;
     }
 
-    tiers.forEach(function (el, i) {
-      el.addEventListener('click', function () {
-        tierIdx = i;
-        if (noteEl) noteEl.textContent = '';
-        sync();
+    function bindRadioGroup(list, onSelect) {
+      list.forEach(function (el, i) {
+        el.addEventListener('click', function () {
+          onSelect(i, false);
+        });
+        el.addEventListener('keydown', function (e) {
+          var next = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            next = (i + 1) % list.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            next = (i - 1 + list.length) % list.length;
+          } else if (e.key === 'Home') {
+            next = 0;
+          } else if (e.key === 'End') {
+            next = list.length - 1;
+          }
+          if (next >= 0) {
+            e.preventDefault();
+            onSelect(next, true);
+          }
+        });
       });
+    }
+
+    bindRadioGroup(tiers, function (idx, moveFocus) {
+      tierIdx = idx;
+      if (noteEl) noteEl.textContent = '';
+      sync();
+      if (moveFocus && tiers[idx]) tiers[idx].focus({ preventScroll: true });
     });
 
-    bands.forEach(function (el, i) {
-      el.addEventListener('click', function () {
-        bandIdx = i;
-        if (noteEl) noteEl.textContent = '';
-        sync();
-      });
+    bindRadioGroup(bands, function (idx, moveFocus) {
+      bandIdx = idx;
+      if (noteEl) noteEl.textContent = '';
+      sync();
+      if (moveFocus && bands[idx]) bands[idx].focus({ preventScroll: true });
     });
 
     if (ctaBtn) {

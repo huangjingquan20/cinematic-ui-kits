@@ -73,6 +73,7 @@ const STYLES = `
   gap: 6px;
   overflow: hidden;
   overflow: clip;
+  transition: transform 0.12s var(--k04-ease, cubic-bezier(0.2, 0.9, 0.25, 1)), filter 0.16s ease;
 }
 .k04-swg-ignite::after {
   content: "";
@@ -111,6 +112,7 @@ const STYLES = `
   align-items: center;
   justify-content: center;
   gap: 6px;
+  transition: border-color 0.16s ease, transform 0.12s ease;
 }
 .k04-swg-detent:hover { border-color: var(--k04-accent-alt, #fb923c); }
 .k04-swg-detent:active { transform: translateY(1.5px); }
@@ -179,6 +181,7 @@ const STYLES = `
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
 .k04-swg-torque[aria-pressed="true"] {
   border-color: var(--k04-accent, #f97316);
@@ -204,7 +207,11 @@ const STYLES = `
   font-variant-numeric: tabular-nums;
 }
 .k04-swg-echo { color: var(--k04-text, #f4f4f6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.k04-swg-ignite:focus-visible,
+.k04-swg-ignite:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 .k04-swg-detent:focus-visible,
 .k04-swg-switch:focus-visible,
 .k04-swg-torque:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }

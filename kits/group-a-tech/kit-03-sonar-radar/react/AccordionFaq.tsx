@@ -154,14 +154,22 @@ export function AccordionFaq({
   const uid = useId().replace(/:/g, '');
   const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;
   const [openSet, setOpenSet] = useState<number[]>(() =>
-    defaultOpenIndices.filter((i) => i >= 0 && i < safeItems.length)
+    Array.from(
+      new Set(
+        defaultOpenIndices.filter((i) => Number.isInteger(i) && i >= 0 && i < safeItems.length)
+      )
+    )
   );
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const allOpen = safeItems.length > 0 && openSet.length === safeItems.length;
+  const validOpenSet = openSet.filter((i) => Number.isInteger(i) && i >= 0 && i < safeItems.length);
+  const allOpen = safeItems.length > 0 && safeItems.every((_, i) => validOpenSet.includes(i));
 
   const toggleItem = (idx: number) => {
-    setOpenSet((prev) => (prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]));
+    setOpenSet((prev) => {
+      const clean = prev.filter((i) => Number.isInteger(i) && i >= 0 && i < safeItems.length);
+      return clean.includes(idx) ? clean.filter((i) => i !== idx) : [...clean, idx];
+    });
   };
 
   const toggleAll = () => {
@@ -192,7 +200,7 @@ export function AccordionFaq({
         </div>
         <div className="k03-acc-list">
           {safeItems.map((item, idx) => {
-            const isOpen = openSet.includes(idx);
+            const isOpen = validOpenSet.includes(idx);
             const btnId = `${uid}-b-${idx}`;
             const panelId = `${uid}-p-${idx}`;
             return (

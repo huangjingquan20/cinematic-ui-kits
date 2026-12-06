@@ -81,7 +81,16 @@ const STYLES = `
   border-color: var(--k04-accent, #f97316);
   color: var(--k04-ink-on-accent, #0a0a0c);
 }
-.k04-pdk-pause:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-pdk-pause:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+.k04-pdk-pause[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 .k04-pdk-lanes { display: flex; flex-direction: column; gap: 8px; }
 .k04-pdk-lane {
   width: 100%;

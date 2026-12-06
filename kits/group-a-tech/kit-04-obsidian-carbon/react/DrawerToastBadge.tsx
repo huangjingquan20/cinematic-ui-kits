@@ -81,6 +81,7 @@ const STYLES = `
   overflow: hidden;
   text-overflow: ellipsis;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  transition: transform 0.12s ease, border-color 0.16s ease;
 }
 .k04-sht-btn:active { transform: translateY(1.5px); }
 .k04-sht-btn-primary {
@@ -89,9 +90,23 @@ const STYLES = `
   color: var(--k04-ink-on-accent, #0a0a0c);
 }
 .k04-sht-btn-alert { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.14); color: #fecaca; }
-.k04-sht-btn:focus-visible,
+.k04-sht-btn:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+.k04-sht-btn-primary:focus-visible,
+.k04-sht-limit-btn:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
+.k04-sht-limit-btn[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
 .k04-sht-close:focus-visible,
-.k04-sht-limit-btn:focus-visible,
 .k04-sht-tx:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
 .k04-sht-backdrop { position: absolute; inset: 0; z-index: 15; background: rgba(6, 6, 8, 0.62); }
 .k04-sht-backdrop[hidden],

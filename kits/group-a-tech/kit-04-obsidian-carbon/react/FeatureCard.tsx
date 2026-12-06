@@ -119,13 +119,23 @@ const STYLES = `
   cursor: pointer;
   white-space: nowrap;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 .k04-aer-lbtn[aria-pressed="true"] {
   background: var(--k04-accent, #f97316);
   border-color: var(--k04-accent, #f97316);
   color: var(--k04-ink-on-accent, #0a0a0c);
 }
-.k04-aer-lbtn:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-aer-lbtn:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+.k04-aer-lbtn[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 .k04-aer-bars { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .k04-aer-stat { background: rgba(10, 10, 12, 0.9); border: 1px solid var(--k04-border, #2c2f38); padding: 7px 8px; }
 .k04-aer-stat-row {
@@ -167,7 +177,9 @@ export function FeatureCard({
   onLayupChange,
   className = '',
 }: FeatureCardProps) {
-  const [layup, setLayup] = useState<CarbonLayupKey>(defaultLayup);
+  const [layup, setLayup] = useState<CarbonLayupKey>(() =>
+    LAYUP_KEYS.includes(defaultLayup) ? defaultLayup : 'twill'
+  );
   const [motion, setMotion] = useState<{ sx: string; sy: string; rx: string; ry: string }>({
     sx: '72%',
     sy: '24%',
@@ -175,7 +187,8 @@ export function FeatureCard({
     ry: '0deg',
   });
 
-  const info = LAYUP_MAP[layup];
+  const safeLayup: CarbonLayupKey = LAYUP_KEYS.includes(layup) ? layup : 'twill';
+  const info = LAYUP_MAP[safeLayup] ?? LAYUP_MAP.twill;
 
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -206,7 +219,7 @@ export function FeatureCard({
       <style>{STYLES}</style>
       <article
         className={`k04-aer-root ${className}`.trim()}
-        data-layup={layup}
+        data-layup={safeLayup}
         style={rootStyle}
         aria-label="锻造碳纤气动特性卡"
         onPointerMove={handlePointerMove}
@@ -225,7 +238,7 @@ export function FeatureCard({
               key={key}
               type="button"
               className="k04-aer-lbtn"
-              aria-pressed={layup === key}
+              aria-pressed={safeLayup === key}
               onClick={() => {
                 setLayup(key);
                 onLayupChange?.(key);

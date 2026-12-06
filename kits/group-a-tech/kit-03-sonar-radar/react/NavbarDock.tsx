@@ -239,7 +239,8 @@ const STYLES = `
 `;
 
 function formatAzm(azm: number): string {
-  const n = Math.max(0, Math.min(360, Math.round(azm)));
+  const safe = Number.isFinite(azm) ? azm : 0;
+  const n = Math.max(0, Math.min(360, Math.round(safe)));
   return String(n).padStart(3, '0');
 }
 
@@ -265,7 +266,7 @@ export function NavbarDock({
   const rulerRef = useRef<HTMLDivElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const clampedIdx = Math.min(activeIdx, safeChannels.length - 1);
+  const clampedIdx = Math.max(0, Math.min(activeIdx, safeChannels.length - 1));
   const activeChannel = safeChannels[clampedIdx] ?? safeChannels[0]!;
 
   const syncGeometry = useCallback(() => {
@@ -276,7 +277,10 @@ export function NavbarDock({
     const ruler = rulerRef.current;
     if (ruler) {
       const span = Math.max(0, ruler.clientWidth - 28);
-      setPinX(10 + (activeChannel.azimuth / 360) * span);
+      const safeAzm = Number.isFinite(activeChannel.azimuth)
+        ? Math.max(0, Math.min(360, activeChannel.azimuth))
+        : 0;
+      setPinX(10 + (safeAzm / 360) * span);
     }
   }, [activeChannel.azimuth, clampedIdx]);
 
@@ -345,7 +349,7 @@ export function NavbarDock({
             <span className="k03-nav-dot" aria-hidden="true" />
             <span className="k03-nav-brand-code">{brandCode}</span>
           </div>
-          <div className="k03-nav-track" ref={trackRef} role="list">
+          <div className="k03-nav-track" ref={trackRef}>
             <div
               className="k03-nav-reticle"
               aria-hidden="true"
@@ -361,7 +365,6 @@ export function NavbarDock({
                   btnRefs.current[idx] = el;
                 }}
                 type="button"
-                role="listitem"
                 className="k03-nav-item"
                 aria-current={idx === clampedIdx ? 'page' : undefined}
                 onClick={() => selectIndex(idx, false)}

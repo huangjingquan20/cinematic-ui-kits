@@ -253,10 +253,15 @@
 }
 
 .k04-sku-ed:focus-visible,
-.k04-sku-fin:focus-visible,
-.k04-sku-cta:focus-visible {
+.k04-sku-fin:focus-visible {
   outline: 2px solid var(--k04-accent, #f97316);
   outline-offset: 2px;
+}
+
+.k04-sku-cta:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -288,16 +293,16 @@
 
   <div class="k04-sku-lbl">套件版本 EDITION</div>
   <div class="k04-sku-editions" role="radiogroup" aria-label="套件版本">
-    <button type="button" class="k04-sku-ed" role="radio" aria-checked="false" data-price="3299" data-mass="1260" data-code="GT">
+    <button type="button" class="k04-sku-ed" role="radio" aria-checked="false" tabindex="-1" data-price="3299" data-mass="1260" data-code="GT">
       <span class="k04-sku-ed-name">GT 轻量版</span>
       <span class="k04-sku-ed-price">¥3,299</span>
     </button>
-    <button type="button" class="k04-sku-ed" role="radio" aria-checked="true" data-price="5499" data-mass="1180" data-code="PRO">
+    <button type="button" class="k04-sku-ed" role="radio" aria-checked="true" tabindex="0" data-price="5499" data-mass="1180" data-code="PRO">
       <span class="k04-sku-ed-tag">推荐</span>
       <span class="k04-sku-ed-name">PRO 竞赛版</span>
       <span class="k04-sku-ed-price">¥5,499</span>
     </button>
-    <button type="button" class="k04-sku-ed" role="radio" aria-checked="false" data-price="8999" data-mass="980" data-code="WRK">
+    <button type="button" class="k04-sku-ed" role="radio" aria-checked="false" tabindex="-1" data-price="8999" data-mass="980" data-code="WRK">
       <span class="k04-sku-ed-name">WORKS 厂队版</span>
       <span class="k04-sku-ed-price">¥8,999</span>
     </button>
@@ -305,17 +310,17 @@
 
   <div class="k04-sku-lbl">碳纤纹路 FINISH</div>
   <div class="k04-sku-finishes" role="radiogroup" aria-label="碳纤纹路">
-    <button type="button" class="k04-sku-fin" role="radio" aria-checked="true" data-delta="0" data-mdelta="0" data-fcode="3K">
+    <button type="button" class="k04-sku-fin" role="radio" aria-checked="true" tabindex="0" data-delta="0" data-mdelta="0" data-fcode="3K">
       <span class="k04-sku-swatch k04-sku-sw-3k" aria-hidden="true"></span>
       <span class="k04-sku-fin-name">3K 哑光碳</span>
       <span class="k04-sku-fin-add">+¥0</span>
     </button>
-    <button type="button" class="k04-sku-fin" role="radio" aria-checked="false" data-delta="400" data-mdelta="-60" data-fcode="FG">
+    <button type="button" class="k04-sku-fin" role="radio" aria-checked="false" tabindex="-1" data-delta="400" data-mdelta="-60" data-fcode="FG">
       <span class="k04-sku-swatch k04-sku-sw-fg" aria-hidden="true"></span>
       <span class="k04-sku-fin-name">锻造碳</span>
       <span class="k04-sku-fin-add">+¥400</span>
     </button>
-    <button type="button" class="k04-sku-fin" role="radio" aria-checked="false" data-delta="800" data-mdelta="-20" data-fcode="LV">
+    <button type="button" class="k04-sku-fin" role="radio" aria-checked="false" tabindex="-1" data-delta="800" data-mdelta="-20" data-fcode="LV">
       <span class="k04-sku-swatch k04-sku-sw-lv" aria-hidden="true"></span>
       <span class="k04-sku-fin-name">熔岩橙混编</span>
       <span class="k04-sku-fin-add">+¥800</span>
@@ -358,8 +363,16 @@
       var mass = parseInt(ed.getAttribute('data-mass') || '0', 10) + parseInt(fin.getAttribute('data-mdelta') || '0', 10);
       var serial = 'APX-' + (ed.getAttribute('data-code') || 'PRO') + '-' + (fin.getAttribute('data-fcode') || '3K');
 
-      eds.forEach(function (el, i) { el.setAttribute('aria-checked', i === edIdx ? 'true' : 'false'); });
-      fins.forEach(function (el, i) { el.setAttribute('aria-checked', i === finIdx ? 'true' : 'false'); });
+      eds.forEach(function (el, i) {
+        var checked = i === edIdx;
+        el.setAttribute('aria-checked', checked ? 'true' : 'false');
+        el.setAttribute('tabindex', checked ? '0' : '-1');
+      });
+      fins.forEach(function (el, i) {
+        var checked = i === finIdx;
+        el.setAttribute('aria-checked', checked ? 'true' : 'false');
+        el.setAttribute('tabindex', checked ? '0' : '-1');
+      });
 
       var priceStr = '¥' + fmtNum(total);
       if (priceEl) priceEl.textContent = priceStr;
@@ -368,20 +381,42 @@
       if (serialEl) serialEl.textContent = serial;
     }
 
-    eds.forEach(function (el, i) {
-      el.addEventListener('click', function () {
-        edIdx = i;
-        if (echoEl) echoEl.textContent = '';
-        sync();
+    function bindRadioGroup(list, onSelect) {
+      list.forEach(function (el, i) {
+        el.addEventListener('click', function () {
+          onSelect(i, false);
+        });
+        el.addEventListener('keydown', function (e) {
+          var next = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            next = (i + 1) % list.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            next = (i - 1 + list.length) % list.length;
+          } else if (e.key === 'Home') {
+            next = 0;
+          } else if (e.key === 'End') {
+            next = list.length - 1;
+          }
+          if (next >= 0) {
+            e.preventDefault();
+            onSelect(next, true);
+          }
+        });
       });
+    }
+
+    bindRadioGroup(eds, function (idx, moveFocus) {
+      edIdx = idx;
+      if (echoEl) echoEl.textContent = '';
+      sync();
+      if (moveFocus && eds[idx]) eds[idx].focus({ preventScroll: true });
     });
 
-    fins.forEach(function (el, i) {
-      el.addEventListener('click', function () {
-        finIdx = i;
-        if (echoEl) echoEl.textContent = '';
-        sync();
-      });
+    bindRadioGroup(fins, function (idx, moveFocus) {
+      finIdx = idx;
+      if (echoEl) echoEl.textContent = '';
+      sync();
+      if (moveFocus && fins[idx]) fins[idx].focus({ preventScroll: true });
     });
 
     if (ctaBtn) {

@@ -293,7 +293,10 @@ export function ActionButtons({
   const [pings, setPings] = useState<number>(0);
   const [scans, setScans] = useState<number>(0);
   const [locked, setLocked] = useState<boolean>(false);
-  const [gain, setGain] = useState<number>(Math.max(-12, Math.min(24, initialGainDb)));
+  const safeInitGain = Number.isFinite(initialGainDb)
+    ? Math.max(-12, Math.min(24, Math.round(initialGainDb)))
+    : 12;
+  const [gain, setGain] = useState<number>(safeInitGain);
   const [pulsing, setPulsing] = useState<boolean>(false);
   const [sweeping, setSweeping] = useState<boolean>(false);
   const [log, setLog] = useState<string>('系统待命 · 准备发射声呐脉冲');
@@ -359,7 +362,7 @@ export function ActionButtons({
             data-pulsing={pulsing ? '1' : '0'}
             onClick={handlePing}
           >
-            <span className="k03-btn-ripple" aria-hidden="true" />
+            <span key={pings} className="k03-btn-ripple" aria-hidden="true" />
             <span>主动发射</span>
           </button>
           <button

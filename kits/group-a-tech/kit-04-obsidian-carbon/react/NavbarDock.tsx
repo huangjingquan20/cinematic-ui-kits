@@ -94,6 +94,7 @@ const STYLES = `
   gap: 6px;
   white-space: nowrap;
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
 }
 .k04-pit-rocker:active { transform: translateY(1.5px); }
 .k04-pit-rocker[aria-pressed="true"] {
@@ -120,10 +121,13 @@ const STYLES = `
   background: var(--k04-accent, #f97316);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   box-shadow: 0 0 14px rgba(249, 115, 22, 0.35);
+  transition: none;
+  pointer-events: none;
+}
+.k04-pit-thumb[data-ready="1"] {
   transition:
     transform 0.22s var(--k04-ease, cubic-bezier(0.2, 0.9, 0.25, 1)),
     width 0.22s var(--k04-ease, cubic-bezier(0.2, 0.9, 0.25, 1));
-  pointer-events: none;
 }
 .k04-pit-gear {
   position: relative;
@@ -140,12 +144,22 @@ const STYLES = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 0.16s ease;
 }
 .k04-pit-root[data-drive="track"] .k04-pit-gear { padding: 5px 3px; font-size: 11px; }
 .k04-pit-gear:hover { color: var(--k04-text, #f4f4f6); }
 .k04-pit-gear[aria-current="page"] { color: var(--k04-ink-on-accent, #0a0a0c); }
-.k04-pit-gear:focus-visible,
-.k04-pit-rocker:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-pit-gear:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-pit-rocker:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+.k04-pit-rocker[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 .k04-pit-foot {
   display: flex;
   align-items: center;
@@ -187,10 +201,11 @@ export function NavbarDock({
   const [activeIdx, setActiveIdx] = useState<number>(initIdx);
   const [trackMode, setTrackMode] = useState<boolean>(defaultTrackMode);
   const [thumb, setThumb] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
+  const [thumbReady, setThumbReady] = useState<boolean>(false);
 
   const railRef = useRef<HTMLDivElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const clampedIdx = Math.min(activeIdx, safeGears.length - 1);
+  const clampedIdx = Math.max(0, Math.min(activeIdx, safeGears.length - 1));
   const activeGear = safeGears[clampedIdx] ?? safeGears[0]!;
 
   const syncThumb = useCallback(() => {
@@ -201,7 +216,13 @@ export function NavbarDock({
   }, [clampedIdx]);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(syncThumb);
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      syncThumb();
+      raf2 = requestAnimationFrame(() => {
+        setThumbReady(true);
+      });
+    });
     const rail = railRef.current;
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined' && rail) {
@@ -209,7 +230,8 @@ export function NavbarDock({
       ro.observe(rail);
     }
     return () => {
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
       if (ro) ro.disconnect();
     };
   }, [syncThumb, trackMode]);
@@ -263,11 +285,27 @@ export function NavbarDock({
           </button>
         </div>
         <div className="k04-pit-rail-wrap">
-          <div className="k04-pit-rail" ref={railRef} role="list">
+          <div
+            className="k04-pit-rail"
+            ref={railRef}
+            style={
+              safeGears.length !== 4
+                ? { gridTemplateColumns: `repeat(${safeGears.length}, minmax(0, 1fr))` }
+                : undefined
+            }
+          >
             <div
               className="k04-pit-thumb"
               aria-hidden="true"
-              style={{ width: `${thumb.width}px`, transform: `translateX(${thumb.left}px)` }}
+              data-ready={thumbReady ? '1' : '0'}
+              style={
+                thumb.width > 0
+                  ? { width: `${thumb.width}px`, transform: `translateX(${thumb.left}px)` }
+                  : {
+                      width: `calc((100% - ${6 + (safeGears.length - 1) * 4}px) / ${safeGears.length})`,
+                      transform: 'translateX(3px)',
+                    }
+              }
             />
             {safeGears.map((g, idx) => (
               <button
@@ -276,7 +314,6 @@ export function NavbarDock({
                   btnRefs.current[idx] = el;
                 }}
                 type="button"
-                role="listitem"
                 className="k04-pit-gear"
                 aria-current={idx === clampedIdx ? 'page' : undefined}
                 onClick={() => selectGear(idx, false)}

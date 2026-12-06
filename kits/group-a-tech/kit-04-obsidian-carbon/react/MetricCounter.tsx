@@ -80,9 +80,19 @@ const STYLES = `
   white-space: nowrap;
   flex-shrink: 0;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 .k04-tch-replay:hover { background: var(--k04-accent, #f97316); color: var(--k04-ink-on-accent, #0a0a0c); }
-.k04-tch-replay:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: 2px; }
+.k04-tch-replay:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+.k04-tch-replay:hover:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 .k04-tch-hero { background: #0c0d11; border: 1px solid var(--k04-border, #2c2f38); padding: 10px 11px; margin-bottom: 8px; }
 .k04-tch-hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .k04-tch-hero-lbl { font-size: 11px; color: var(--k04-muted, #a1a5b0); }
@@ -120,7 +130,9 @@ const STYLES = `
 `;
 
 function fmtVal(val: number, decimals: number, suffix: string): string {
-  const fixed = val.toFixed(decimals);
+  const safeVal = Number.isFinite(val) ? val : 0;
+  const safeDec = Number.isFinite(decimals) ? Math.max(0, Math.min(6, Math.trunc(decimals))) : 0;
+  const fixed = safeVal.toFixed(safeDec);
   const parts = fixed.split('.');
   const whole = (parts[0] ?? '0').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return parts.length > 1 ? `${whole}.${parts[1]}${suffix}` : `${whole}${suffix}`;
@@ -184,7 +196,11 @@ export function MetricCounter({
   }, [play]);
 
   const eased = 1 - Math.pow(1 - progress, 3);
-  const litCount = Math.round(Math.max(0, Math.min(12, targetLitLeds)) * eased);
+  const safeTargetLeds = Number.isFinite(targetLitLeds)
+    ? Math.max(0, Math.min(12, Math.round(targetLitLeds)))
+    : 11;
+  const litCount = Math.round(safeTargetLeds * eased);
+  const safeHeroTarget = Number.isFinite(heroMetric.target) ? heroMetric.target : 0;
 
   return (
     <>
@@ -201,7 +217,7 @@ export function MetricCounter({
           <div className="k04-tch-hero-top">
             <span className="k04-tch-hero-lbl">{heroMetric.label}</span>
             <span className="k04-tch-hero-val">
-              {fmtVal(heroMetric.target * eased, heroMetric.decimals, heroMetric.suffix)}
+              {fmtVal(safeHeroTarget * eased, heroMetric.decimals, heroMetric.suffix)}
             </span>
           </div>
           <div className="k04-tch-leds" aria-hidden="true">
@@ -217,12 +233,15 @@ export function MetricCounter({
         </div>
 
         <div className="k04-tch-pair">
-          {pairMetrics.map((m) => (
-            <div key={m.label} className="k04-tch-box">
-              <div className="k04-tch-k">{m.label}</div>
-              <div className="k04-tch-v">{fmtVal(m.target * eased, m.decimals, m.suffix)}</div>
-            </div>
-          ))}
+          {pairMetrics.map((m) => {
+            const safeTarget = Number.isFinite(m.target) ? m.target : 0;
+            return (
+              <div key={m.label} className="k04-tch-box">
+                <div className="k04-tch-k">{m.label}</div>
+                <div className="k04-tch-v">{fmtVal(safeTarget * eased, m.decimals, m.suffix)}</div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="k04-tch-foot">

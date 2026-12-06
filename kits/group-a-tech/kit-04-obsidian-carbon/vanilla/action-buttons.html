@@ -247,7 +247,12 @@
   text-overflow: ellipsis;
 }
 
-.k04-swg-ignite:focus-visible,
+.k04-swg-ignite:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
+
 .k04-swg-detent:focus-visible,
 .k04-swg-switch:focus-visible,
 .k04-swg-torque:focus-visible {

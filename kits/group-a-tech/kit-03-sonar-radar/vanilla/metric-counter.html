@@ -250,6 +250,7 @@
     var cycleEl = root.querySelector('.k03-met-cycle');
     var rafId = 0;
     var scanCount = 0;
+    var started = false;
     var durationMs = 900;
 
     function formatValue(val, decimals, prefix, suffix) {
@@ -284,6 +285,7 @@
     }
 
     function runScan() {
+      started = true;
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
@@ -319,12 +321,10 @@
     }
 
     if (typeof IntersectionObserver !== 'undefined') {
-      var started = false;
       var io = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting && !started) {
-              started = true;
               runScan();
               io.disconnect();
             }

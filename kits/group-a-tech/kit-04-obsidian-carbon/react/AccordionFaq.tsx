@@ -115,8 +115,17 @@ const STYLES = `
   justify-content: space-between;
   gap: 8px;
 }
-.k04-spc-btn:focus-visible,
-.k04-spc-mode:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: -2px; }
+.k04-spc-btn:focus-visible { outline: 2px solid var(--k04-accent, #f97316); outline-offset: -2px; }
+.k04-spc-mode:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+.k04-spc-mode[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
 .k04-spc-qline { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
 .k04-spc-num { font-family: var(--k04-mono, ui-monospace, monospace); font-size: 10px; color: var(--k04-accent, #f97316); flex-shrink: 0; }
 .k04-spc-bolt {
@@ -153,16 +162,25 @@ export function AccordionFaq({
   const uid = useId().replace(/:/g, '');
   const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;
   const [multi, setMulti] = useState<boolean>(defaultMultiMode);
-  const [openIndices, setOpenIndices] = useState<number[]>(() =>
-    defaultOpenIndices.filter((i) => i >= 0 && i < safeItems.length)
-  );
+  const [openIndices, setOpenIndices] = useState<number[]>(() => {
+    const deduped = Array.from(
+      new Set(
+        defaultOpenIndices.filter((i) => Number.isInteger(i) && i >= 0 && i < safeItems.length)
+      )
+    );
+    return defaultMultiMode ? deduped : deduped.slice(0, 1);
+  });
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const validOpenIndices = openIndices.filter(
+    (i) => Number.isInteger(i) && i >= 0 && i < safeItems.length
+  );
 
   const togglePlate = (idx: number) => {
     setOpenIndices((prev) => {
-      const isOpen = prev.includes(idx);
-      if (isOpen) return prev.filter((i) => i !== idx);
-      return multi ? [...prev, idx] : [idx];
+      const clean = prev.filter((i) => Number.isInteger(i) && i >= 0 && i < safeItems.length);
+      const isOpen = clean.includes(idx);
+      if (isOpen) return clean.filter((i) => i !== idx);
+      return multi ? [...clean, idx] : [idx];
     });
   };
 
@@ -199,7 +217,7 @@ export function AccordionFaq({
         </div>
         <div className="k04-spc-stack">
           {safeItems.map((item, idx) => {
-            const isOpen = openIndices.includes(idx);
+            const isOpen = validOpenIndices.includes(idx);
             const btnId = `${uid}-b-${idx}`;
             const panelId = `${uid}-p-${idx}`;
             return (
