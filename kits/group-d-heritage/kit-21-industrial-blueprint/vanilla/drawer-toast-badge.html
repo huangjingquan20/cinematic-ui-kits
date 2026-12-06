@@ -37,6 +37,7 @@
       box-shadow: 0 14px 32px rgba(3, 12, 26, 0.45);
       overflow: hidden;
       overflow: clip;
+      contain: layout paint;
     }
 
     .k21-fb-top {
@@ -164,13 +165,21 @@
       pointer-events: auto;
     }
 
+    .k21-fb-drawer-clip {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
     .k21-fb-drawer {
+      pointer-events: auto;
       position: absolute;
       top: 0;
       right: 0;
       bottom: 0;
       width: min(272px, 86%);
-      z-index: 20;
       background: var(--k21-surface-deep, #071930);
       border-left: 1.5px solid var(--k21-accent, #67e8f9);
       padding: 12px;
@@ -404,33 +413,35 @@
 
   <div class="k21-fb-backdrop" hidden data-k21-fb-backdrop></div>
 
-  <aside class="k21-fb-drawer" role="dialog" aria-modal="true" aria-hidden="true" hidden inert data-k21-fb-drawer>
-    <div class="k21-fb-drawer-head">
-      <h4 class="k21-fb-drawer-title" data-k21-fb-drawer-title>CAD 图层核对清单</h4>
-      <button type="button" class="k21-fb-close" aria-label="关闭图层抽屉" data-k21-fb-close>×</button>
-    </div>
-    <button type="button" class="k21-fb-drawer-cta" data-k21-fb-archive>签发 REV 05 归档</button>
-    <ul class="k21-fb-checklist">
-      <li>
-        <label class="k21-fb-check">
-          <span><input type="checkbox" checked data-k21-fb-chk /> 轮廓主层</span>
-          <span class="k21-fb-check-code">L-01</span>
-        </label>
-      </li>
-      <li>
-        <label class="k21-fb-check">
-          <span><input type="checkbox" checked data-k21-fb-chk /> 尺寸标注</span>
-          <span class="k21-fb-check-code">L-02</span>
-        </label>
-      </li>
-      <li>
-        <label class="k21-fb-check">
-          <span><input type="checkbox" checked data-k21-fb-chk /> 剖面填充</span>
-          <span class="k21-fb-check-code">L-03</span>
-        </label>
-      </li>
-    </ul>
-  </aside>
+  <div class="k21-fb-drawer-clip">
+    <aside class="k21-fb-drawer" role="dialog" aria-modal="true" aria-hidden="true" hidden inert data-k21-fb-drawer>
+      <div class="k21-fb-drawer-head">
+        <h4 class="k21-fb-drawer-title" data-k21-fb-drawer-title>CAD 图层核对清单</h4>
+        <button type="button" class="k21-fb-close" aria-label="关闭图层抽屉" data-k21-fb-close>×</button>
+      </div>
+      <button type="button" class="k21-fb-drawer-cta" data-k21-fb-archive>签发 REV 05 归档</button>
+      <ul class="k21-fb-checklist">
+        <li>
+          <label class="k21-fb-check">
+            <span><input type="checkbox" checked data-k21-fb-chk /> 轮廓主层</span>
+            <span class="k21-fb-check-code">L-01</span>
+          </label>
+        </li>
+        <li>
+          <label class="k21-fb-check">
+            <span><input type="checkbox" checked data-k21-fb-chk /> 尺寸标注</span>
+            <span class="k21-fb-check-code">L-02</span>
+          </label>
+        </li>
+        <li>
+          <label class="k21-fb-check">
+            <span><input type="checkbox" checked data-k21-fb-chk /> 剖面填充</span>
+            <span class="k21-fb-check-code">L-03</span>
+          </label>
+        </li>
+      </ul>
+    </aside>
+  </div>
 
   <div class="k21-fb-toasts" aria-live="polite" data-k21-fb-toasts></div>
 
@@ -442,6 +453,8 @@
         var uid = Number(document.documentElement.dataset.k21Uid || '0') + 1;
         document.documentElement.dataset.k21Uid = String(uid);
 
+        var topBar = root.querySelector('.k21-fb-top');
+        var consolePanel = root.querySelector('.k21-fb-console');
         var openBtn = root.querySelector('[data-k21-fb-open]');
         var closeBtn = root.querySelector('[data-k21-fb-close]');
         var drawer = root.querySelector('[data-k21-fb-drawer]');
@@ -467,6 +480,19 @@
         var closeTimer = null;
         var toastSeq = 0;
         var archiveSeq = 0;
+        var toastTimers = new Map();
+
+        function setBackgroundInert(state) {
+          [topBar, consolePanel].forEach(function (el) {
+            if (!el) return;
+            el.inert = state;
+            if (state) {
+              el.setAttribute('aria-hidden', 'true');
+            } else {
+              el.removeAttribute('aria-hidden');
+            }
+          });
+        }
 
         function isReduced() {
           return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -484,10 +510,21 @@
           if (layerBadge) layerBadge.textContent = count + ' 图层就绪';
         }
 
+        function removeToastNode(node) {
+          var t = toastTimers.get(node);
+          if (t !== undefined) {
+            window.clearTimeout(t);
+            toastTimers.delete(node);
+          }
+          if (node.parentNode === toastHost) toastHost.removeChild(node);
+        }
+
         function pushToast(text, kind) {
           if (!toastHost) return;
           while (toastHost.children.length >= 3) {
-            toastHost.removeChild(toastHost.firstElementChild);
+            var oldest = toastHost.firstElementChild;
+            if (!oldest) break;
+            removeToastNode(oldest);
           }
           var item = document.createElement('div');
           item.className = 'k21-fb-toast' + (kind === 'warn' ? ' k21-fb-toast-warn' : '');
@@ -504,12 +541,12 @@
           xBtn.textContent = '×';
 
           var timer = window.setTimeout(function () {
-            if (item.parentNode === toastHost) toastHost.removeChild(item);
+            removeToastNode(item);
           }, 5200);
+          toastTimers.set(item, timer);
 
           xBtn.addEventListener('click', function () {
-            window.clearTimeout(timer);
-            if (item.parentNode === toastHost) toastHost.removeChild(item);
+            removeToastNode(item);
           });
 
           item.appendChild(msg);
@@ -527,6 +564,7 @@
           backdrop.hidden = false;
           drawer.hidden = false;
           void drawer.offsetWidth;
+          setBackgroundInert(true);
           drawer.inert = false;
           drawer.setAttribute('aria-hidden', 'false');
           if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
@@ -536,8 +574,18 @@
 
         function closeDrawer() {
           if (!drawer || !backdrop || !isOpen) return;
+          if (closeTimer !== null) {
+            window.clearTimeout(closeTimer);
+            closeTimer = null;
+          }
           isOpen = false;
-          if (openBtn && drawer.contains(document.activeElement)) {
+          setBackgroundInert(false);
+          if (
+            openBtn &&
+            (drawer.contains(document.activeElement) ||
+              !document.activeElement ||
+              document.activeElement === document.body)
+          ) {
             openBtn.focus({ preventScroll: true });
           }
           drawer.setAttribute('aria-hidden', 'true');
@@ -597,6 +645,11 @@
             if (!focusables.length) return;
             var first = focusables[0];
             var last = focusables[focusables.length - 1];
+            if (!drawer.contains(document.activeElement)) {
+              e.preventDefault();
+              (e.shiftKey ? last : first).focus({ preventScroll: true });
+              return;
+            }
             if (e.shiftKey && document.activeElement === first) {
               e.preventDefault();
               last.focus({ preventScroll: true });

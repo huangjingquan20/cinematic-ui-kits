@@ -56,6 +56,7 @@ const STYLES = `
   box-shadow: 0 14px 32px rgba(3, 12, 26, 0.45);
   overflow: hidden;
   overflow: clip;
+  contain: layout paint;
 }
 .k21-fb-top {
   display: flex;
@@ -104,13 +105,20 @@ const STYLES = `
 .k21-fb-btn-primary:hover { background: rgba(103, 232, 249, 0.34); }
 .k21-fb-backdrop { position: absolute; inset: 0; z-index: 15; background: rgba(4, 14, 29, 0.62); opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
 .k21-fb-root.k21-fb-open .k21-fb-backdrop { opacity: 1; pointer-events: auto; }
+.k21-fb-drawer-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
 .k21-fb-drawer {
+  pointer-events: auto;
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   width: min(272px, 86%);
-  z-index: 20;
   background: var(--k21-surface-deep, #071930);
   border-left: 1.5px solid var(--k21-accent, #67e8f9);
   padding: 12px;
@@ -218,11 +226,16 @@ export function DrawerToastBadge({
   const [archiveCount, setArchiveCount] = useState<number>(0);
   const [toasts, setToasts] = useState<readonly ToastItem[]>([]);
 
+  const topRef = useRef<HTMLDivElement | null>(null);
+  const consoleRef = useRef<HTMLDivElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
+  const isOpenRef = useRef<boolean>(false);
+  const openRafRef = useRef<number | null>(null);
   const closeTimerRef = useRef<number | null>(null);
-  const toastSeqRef = useRef<number>(0);
+  const toastIdRef = useRef<number>(0);
+  const manualToastSeqRef = useRef<number>(0);
   const toastTimersRef = useRef<Map<number, number>>(new Map());
 
   const dismissToast = useCallback((id: number) => {
@@ -234,42 +247,96 @@ export function DrawerToastBadge({
     setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
-  const pushToast = useCallback(
-    (text: string, kind: 'info' | 'warn') => {
-      toastSeqRef.current += 1;
-      const id = toastSeqRef.current;
-      const timer = window.setTimeout(() => {
-        toastTimersRef.current.delete(id);
-        setToasts((prev) => prev.filter((item) => item.id !== id));
-      }, 5200);
-      toastTimersRef.current.set(id, timer);
-      setToasts((prev) => {
-        const trimmed = prev.length >= 3 ? prev.slice(prev.length - 2) : prev;
-        return [...trimmed, { id, text, kind }];
-      });
-    },
-    []
-  );
+  const pushToast = useCallback((text: string, kind: 'info' | 'warn') => {
+    toastIdRef.current += 1;
+    const id = toastIdRef.current;
+    const timer = window.setTimeout(() => {
+      toastTimersRef.current.delete(id);
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+    }, 5200);
+    toastTimersRef.current.set(id, timer);
+    setToasts((prev) => {
+      const merged = [...prev, { id, text, kind }];
+      if (merged.length > 3) {
+        const evicted = merged.slice(0, merged.length - 3);
+        for (const oldToast of evicted) {
+          const oldTimer = toastTimersRef.current.get(oldToast.id);
+          if (oldTimer !== undefined) {
+            window.clearTimeout(oldTimer);
+            toastTimersRef.current.delete(oldToast.id);
+          }
+        }
+        return merged.slice(merged.length - 3);
+      }
+      return merged;
+    });
+  }, []);
+
+  const setBackgroundInert = useCallback((state: boolean) => {
+    const targets = [topRef.current, consoleRef.current];
+    for (const el of targets) {
+      if (!el) continue;
+      el.inert = state;
+      if (state) {
+        el.setAttribute('aria-hidden', 'true');
+      } else {
+        el.removeAttribute('aria-hidden');
+      }
+    }
+  }, []);
 
   const openDrawer = () => {
+    if (isOpenRef.current) return;
     if (closeTimerRef.current !== null) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
+    if (openRafRef.current !== null) {
+      window.cancelAnimationFrame(openRafRef.current);
+      openRafRef.current = null;
+    }
+    const reduced = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    isOpenRef.current = true;
+    setBackgroundInert(true);
     setIsVisible(true);
-    setIsOpen(true);
+    if (reduced) {
+      setIsOpen(true);
+    } else {
+      openRafRef.current = window.requestAnimationFrame(() => {
+        openRafRef.current = null;
+        void drawerRef.current?.offsetWidth;
+        setIsOpen(true);
+      });
+    }
   };
 
   const closeDrawer = useCallback(() => {
+    if (!isOpenRef.current) return;
+    if (openRafRef.current !== null) {
+      window.cancelAnimationFrame(openRafRef.current);
+      openRafRef.current = null;
+    }
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    isOpenRef.current = false;
+    setBackgroundInert(false);
     const drawerEl = drawerRef.current;
-    if (drawerEl && drawerEl.contains(document.activeElement)) {
+    if (
+      !drawerEl ||
+      drawerEl.contains(document.activeElement) ||
+      !document.activeElement ||
+      document.activeElement === document.body
+    ) {
       openBtnRef.current?.focus({ preventScroll: true });
     }
     if (drawerEl) {
+      drawerEl.setAttribute('aria-hidden', 'true');
       drawerEl.inert = true;
     }
     setIsOpen(false);
-    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduced = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
     if (reduced) {
       setIsVisible(false);
     } else {
@@ -278,16 +345,17 @@ export function DrawerToastBadge({
         closeTimerRef.current = null;
       }, 220);
     }
-  }, []);
+  }, [setBackgroundInert]);
 
   useEffect(() => {
+    setBackgroundInert(isOpen);
     const drawerEl = drawerRef.current;
     if (!drawerEl) return;
     drawerEl.inert = !isOpen;
     if (isOpen) {
       closeBtnRef.current?.focus({ preventScroll: true });
     }
-  }, [isOpen]);
+  }, [isOpen, isVisible, setBackgroundInert]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -306,6 +374,11 @@ export function DrawerToastBadge({
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
         if (!first || !last) return;
+        if (!drawerEl.contains(document.activeElement)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus({ preventScroll: true });
+          return;
+        }
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus({ preventScroll: true });
@@ -322,8 +395,13 @@ export function DrawerToastBadge({
   useEffect(() => {
     const timersMap = toastTimersRef.current;
     return () => {
+      if (openRafRef.current !== null) {
+        window.cancelAnimationFrame(openRafRef.current);
+        openRafRef.current = null;
+      }
       if (closeTimerRef.current !== null) {
         window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
       }
       timersMap.forEach((timerId) => window.clearTimeout(timerId));
       timersMap.clear();
@@ -338,7 +416,8 @@ export function DrawerToastBadge({
   };
 
   const handleTriggerToast = (kind: 'info' | 'warn') => {
-    const nextNum = toastSeqRef.current + 1;
+    manualToastSeqRef.current += 1;
+    const nextNum = manualToastSeqRef.current;
     const msg =
       kind === 'warn'
         ? `CMM #${String(nextNum).padStart(2, '0')} · 轴承孔公差 IT6 复核通过`
@@ -355,7 +434,7 @@ export function DrawerToastBadge({
   return (
     <div className={`k21-fb-root${isOpen ? ' k21-fb-open' : ''}${className ? ` ${className}` : ''}`}>
       <style>{STYLES}</style>
-      <div className="k21-fb-top">
+      <div ref={topRef} className="k21-fb-top">
         <span className="k21-fb-kicker">REV-CONSOLE · DIN A4</span>
         <div className="k21-fb-badges">
           <span className="k21-fb-badge">
@@ -366,7 +445,7 @@ export function DrawerToastBadge({
         </div>
       </div>
 
-      <div className="k21-fb-console">
+      <div ref={consoleRef} className="k21-fb-console">
         <div className="k21-fb-console-title">
           <span>蓝图修订与图层派发台</span>
           <span className="k21-fb-count">已归档 {archiveCount} 次</span>
@@ -393,42 +472,44 @@ export function DrawerToastBadge({
 
       <div className="k21-fb-backdrop" hidden={!isVisible} onClick={closeDrawer} />
 
-      <aside
-        ref={drawerRef}
-        id={drawerId}
-        className="k21-fb-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-hidden={!isOpen}
-        hidden={!isVisible}
-      >
-        <div className="k21-fb-drawer-head">
-          <h4 id={titleId} className="k21-fb-drawer-title">
-            CAD 图层核对清单
-          </h4>
-          <button ref={closeBtnRef} type="button" className="k21-fb-close" aria-label="关闭图层抽屉" onClick={closeDrawer}>
-            ×
+      <div className="k21-fb-drawer-clip">
+        <aside
+          ref={drawerRef}
+          id={drawerId}
+          className="k21-fb-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+          aria-hidden={!isOpen}
+          hidden={!isVisible}
+        >
+          <div className="k21-fb-drawer-head">
+            <h4 id={titleId} className="k21-fb-drawer-title">
+              CAD 图层核对清单
+            </h4>
+            <button ref={closeBtnRef} type="button" className="k21-fb-close" aria-label="关闭图层抽屉" onClick={closeDrawer}>
+              ×
+            </button>
+          </div>
+
+          <button type="button" className="k21-fb-drawer-cta" onClick={handleArchive}>
+            签发 REV 05 归档
           </button>
-        </div>
 
-        <button type="button" className="k21-fb-drawer-cta" onClick={handleArchive}>
-          签发 REV 05 归档
-        </button>
-
-        <ul className="k21-fb-checklist">
-          {layers.map((layer) => (
-            <li key={layer.id}>
-              <label className="k21-fb-check">
-                <span>
-                  <input type="checkbox" checked={layer.checked} onChange={() => toggleLayer(layer.id)} /> {layer.label}
-                </span>
-                <span className="k21-fb-check-code">{layer.code}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      </aside>
+          <ul className="k21-fb-checklist">
+            {layers.map((layer) => (
+              <li key={layer.id}>
+                <label className="k21-fb-check">
+                  <span>
+                    <input type="checkbox" checked={layer.checked} onChange={() => toggleLayer(layer.id)} /> {layer.label}
+                  </span>
+                  <span className="k21-fb-check-code">{layer.code}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
 
       <div className="k21-fb-toasts" aria-live="polite">
         {toasts.map((toast) => (

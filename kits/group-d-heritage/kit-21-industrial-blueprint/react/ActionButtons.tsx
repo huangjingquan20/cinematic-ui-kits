@@ -68,10 +68,10 @@ const STYLES = `
 .k21-btn-primary {
   position: relative;
   appearance: none;
-  border: 1px solid var(--k21-accent, #67e8f9);
-  background: linear-gradient(180deg, rgba(103, 232, 249, 0.22), rgba(14, 45, 84, 0.92));
+  border: 0;
+  background: transparent;
   color: var(--k21-text, #eef8ff);
-  padding: 11px 12px;
+  padding: 12px 13px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -81,22 +81,38 @@ const STYLES = `
   align-items: center;
   justify-content: center;
   gap: 8px;
+  transition: transform 140ms ease;
+}
+.k21-btn-primary-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--k21-accent, #67e8f9);
+  background: linear-gradient(180deg, rgba(103, 232, 249, 0.22), rgba(14, 45, 84, 0.92));
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  transition: transform 140ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+.k21-btn-primary > svg,
+.k21-btn-primary > span:not(.k21-btn-primary-bg) {
+  position: relative;
+  z-index: 1;
 }
 .k21-btn-primary::before,
 .k21-btn-primary::after {
   content: '';
   position: absolute;
+  z-index: 2;
   width: 10px;
   height: 1px;
   background: var(--k21-warn, #facc15);
   opacity: 0;
+  pointer-events: none;
   transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .k21-btn-primary::before { top: 4px; right: 6px; transform: translateX(6px); }
 .k21-btn-primary::after { bottom: 4px; left: 6px; transform: translateX(-6px); }
-.k21-btn-primary:hover {
+.k21-btn-primary:hover .k21-btn-primary-bg {
   background: linear-gradient(180deg, rgba(103, 232, 249, 0.34), rgba(14, 45, 84, 0.96));
   box-shadow: inset 0 0 18px rgba(103, 232, 249, 0.26);
 }
@@ -134,8 +150,8 @@ const STYLES = `
   opacity: 0;
   transition: opacity 160ms ease;
 }
-.k21-btn-cross::before { top: 0; bottom: 0; left: var(--k21-btn-cx); width: 1px; }
-.k21-btn-cross::after { left: 0; right: 0; top: var(--k21-btn-cy); height: 1px; }
+.k21-btn-cross::before { top: 0; bottom: 0; left: var(--k21-btn-cx, 50%); width: 1px; }
+.k21-btn-cross::after { left: 0; right: 0; top: var(--k21-btn-cy, 50%); height: 1px; }
 .k21-btn-cross:hover { border-color: var(--k21-accent, #67e8f9); color: var(--k21-text, #eef8ff); }
 .k21-btn-cross:hover::before,
 .k21-btn-cross:hover::after { opacity: 1; }
@@ -290,6 +306,7 @@ export function ActionButtons({
 
       <div className="k21-btn-grid">
         <button type="button" className="k21-btn-primary" onClick={handleExport}>
+          <span className="k21-btn-primary-bg" aria-hidden="true" />
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M2 11.5H12M7 2V9M4.5 6.5L7 9L9.5 6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
           </svg>

@@ -46,6 +46,7 @@ const STYLES = `
 .k21-cmp-title { color: var(--k21-accent, #67e8f9); font-weight: 700; letter-spacing: 0.05em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k21-cmp-readout { padding: 2px 7px; background: var(--k21-surface-deep, #071930); border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.36)); color: var(--k21-warn, #facc15); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .k21-cmp-stage {
+  --k21-cmp-pos: 52%;
   position: relative;
   width: 100%;
   height: 204px;
@@ -58,7 +59,7 @@ const STYLES = `
   cursor: ew-resize;
 }
 .k21-cmp-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-.k21-cmp-layer-before { z-index: 2; clip-path: inset(0 calc(100% - var(--k21-cmp-pos)) 0 0); background: #06172d; }
+.k21-cmp-layer-before { z-index: 2; clip-path: inset(0 calc(100% - var(--k21-cmp-pos, 52%)) 0 0); background: #06172d; }
 .k21-cmp-layer-after { z-index: 1; background: #0d2c54; }
 .k21-cmp-svg { width: 100%; height: 100%; display: block; }
 .k21-cmp-tag {
@@ -75,11 +76,11 @@ const STYLES = `
 }
 .k21-cmp-tag-l { left: 8px; color: var(--k21-text-muted, #9bc3e4); }
 .k21-cmp-tag-r { right: 8px; color: var(--k21-accent, #67e8f9); }
-.k21-cmp-divider { position: absolute; top: 0; bottom: 0; left: var(--k21-cmp-pos); width: 2px; margin-left: -1px; background: var(--k21-warn, #facc15); z-index: 5; pointer-events: none; }
+.k21-cmp-divider { position: absolute; top: 0; bottom: 0; left: var(--k21-cmp-pos, 52%); width: 2px; margin-left: -1px; background: var(--k21-warn, #facc15); z-index: 5; pointer-events: none; }
 .k21-cmp-handle {
   position: absolute;
   top: 50%;
-  left: var(--k21-cmp-pos);
+  left: var(--k21-cmp-pos, 52%);
   transform: translate(-50%, -50%);
   z-index: 6;
   appearance: none;
@@ -124,11 +125,22 @@ export function CompareSlider({
 }: CompareSliderProps = {}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const hatchId = `k21-cmp-hatch-${uid}`;
-  const safeMin = Math.max(0, Math.min(45, min));
-  const safeMax = Math.max(55, Math.min(100, max));
-  const clamp = (v: number) => Math.max(safeMin, Math.min(safeMax, Math.round(v)));
+  const DEFAULT_POS = 52;
+  const rawMin = Number.isFinite(min) ? Math.max(0, Math.min(45, Math.round(min))) : 5;
+  const rawMax = Number.isFinite(max) ? Math.max(55, Math.min(100, Math.round(max))) : 95;
+  const safeMin = rawMin < rawMax ? rawMin : 5;
+  const safeMax = rawMin < rawMax ? rawMax : 95;
+  const clamp = (v: number): number => {
+    if (!Number.isFinite(v)) {
+      if (v === Infinity) return safeMax;
+      if (v === -Infinity) return safeMin;
+      return Math.max(safeMin, Math.min(safeMax, DEFAULT_POS));
+    }
+    return Math.max(safeMin, Math.min(safeMax, Math.round(v)));
+  };
 
   const [pos, setPos] = useState<number>(() => clamp(initialPosition));
+  const clampedPos = clamp(pos);
   const draggingRef = useRef<boolean>(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
@@ -175,10 +187,10 @@ export function CompareSlider({
     const step = e.shiftKey ? 10 : 2;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      commitPos(pos - step);
+      commitPos(clampedPos - step);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      commitPos(pos + step);
+      commitPos(clampedPos + step);
     } else if (e.key === 'Home') {
       e.preventDefault();
       commitPos(safeMin);
@@ -188,14 +200,14 @@ export function CompareSlider({
     }
   };
 
-  const stageStyle = { '--k21-cmp-pos': `${pos}%` } as CSSProperties;
+  const stageStyle = { '--k21-cmp-pos': `${clampedPos}%` } as CSSProperties;
 
   return (
     <div className={`k21-cmp-root${className ? ` ${className}` : ''}`}>
       <style>{STYLES}</style>
       <div className="k21-cmp-head">
         <span className="k21-cmp-title">VERNIER COMPARE · 线框构图 / 剖视蓝图</span>
-        <span className="k21-cmp-readout">X = {pos}%</span>
+        <span className="k21-cmp-readout">X = {clampedPos}%</span>
       </div>
 
       <div
@@ -258,7 +270,7 @@ export function CompareSlider({
           aria-label="拖动或使用左右方向键对比线框构图与剖视蓝图"
           aria-valuemin={safeMin}
           aria-valuemax={safeMax}
-          aria-valuenow={pos}
+          aria-valuenow={clampedPos}
           onKeyDown={handleKeyDown}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

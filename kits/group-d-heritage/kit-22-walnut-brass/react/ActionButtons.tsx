@@ -60,7 +60,7 @@ const STYLES = `
   border: 1px solid #f0d494;
   border-radius: 7px;
   padding: 11px 12px;
-  background: linear-gradient(180deg, #ecd08d 0%, #cc9b3f 54%, #9e7223 100%);
+  background: linear-gradient(180deg, #ecd08d 0%, #cc9b3f 54%, #a87b29 100%);
   color: #1b1109;
   font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
   font-size: 13.5px;
@@ -96,7 +96,7 @@ const STYLES = `
   border-radius: 7px;
   padding: 11px 12px;
   background-color: var(--k22-surface-deep, #150e0a);
-  background-image: radial-gradient(circle 68px at var(--k22-btn-fx) var(--k22-btn-fy), rgba(245, 158, 11, 0.24), transparent 72%);
+  background-image: radial-gradient(circle 68px at var(--k22-btn-fx, 50%) var(--k22-btn-fy, 50%), rgba(245, 158, 11, 0.24), transparent 72%);
   color: var(--k22-text, #f5ecdf);
   font-family: inherit;
   font-size: 13px;

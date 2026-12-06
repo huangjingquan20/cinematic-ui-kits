@@ -168,7 +168,14 @@ export function AccordionFaq({
   className = '',
 }: AccordionFaqProps = {}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const [openIndex, setOpenIndex] = useState<number | null>(initialOpenIndex);
+  const safeOpenIndex =
+    initialOpenIndex !== null && Number.isFinite(initialOpenIndex) && items.length > 0
+      ? (() => {
+          const idx = Math.trunc(initialOpenIndex);
+          return idx >= 0 && idx < items.length ? idx : null;
+        })()
+      : null;
+  const [openIndex, setOpenIndex] = useState<number | null>(safeOpenIndex);
 
   return (
     <div className={`k21-acc-root${className ? ` ${className}` : ''}`}>

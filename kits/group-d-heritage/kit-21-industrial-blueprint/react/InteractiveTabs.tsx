@@ -131,7 +131,8 @@ const STYLES = `
   border-color: var(--k21-line, rgba(103, 232, 249, 0.42));
   color: var(--k21-accent, #67e8f9);
 }
-.k21-tab-btn:focus-visible { outline: 2px solid var(--k21-warn, #facc15); outline-offset: 2px; }
+.k21-tab-btn:focus-visible,
+.k21-tab-panel:focus-visible { outline: 2px solid var(--k21-warn, #facc15); outline-offset: 2px; }
 .k21-tab-num { font-family: var(--k21-font-mono, ui-monospace, monospace); font-size: 9.5px; opacity: 0.85; }
 .k21-tab-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .k21-tab-panel { background: var(--k21-surface, #0e2d54); border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.28)); padding: 12px; }
@@ -207,7 +208,10 @@ export function InteractiveTabs({
   onChange,
 }: InteractiveTabsProps = {}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const safeInit = tabs.length > 0 ? Math.max(0, Math.min(tabs.length - 1, initialIndex)) : 0;
+  const safeInit =
+    tabs.length > 0 && Number.isFinite(initialIndex)
+      ? Math.max(0, Math.min(tabs.length - 1, Math.trunc(initialIndex)))
+      : 0;
   const [active, setActive] = useState<number>(safeInit);
   const [slider, setSlider] = useState<{ x: number; w: number }>({ x: 0, w: 0 });
   const barRef = useRef<HTMLDivElement | null>(null);

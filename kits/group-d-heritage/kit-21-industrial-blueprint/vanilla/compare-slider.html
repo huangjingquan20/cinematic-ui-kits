@@ -79,7 +79,7 @@
 
     .k21-cmp-layer-before {
       z-index: 2;
-      clip-path: inset(0 calc(100% - var(--k21-cmp-pos)) 0 0);
+      clip-path: inset(0 calc(100% - var(--k21-cmp-pos, 52%)) 0 0);
       background: #06172d;
     }
 
@@ -121,7 +121,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: var(--k21-cmp-pos);
+      left: var(--k21-cmp-pos, 52%);
       width: 2px;
       margin-left: -1px;
       background: var(--k21-warn, #facc15);
@@ -132,7 +132,7 @@
     .k21-cmp-handle {
       position: absolute;
       top: 50%;
-      left: var(--k21-cmp-pos);
+      left: var(--k21-cmp-pos, 52%);
       transform: translate(-50%, -50%);
       z-index: 6;
       appearance: none;

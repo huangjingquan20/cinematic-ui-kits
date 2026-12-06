@@ -263,7 +263,10 @@ export function NavbarDock({
   className = '',
   onSelect,
 }: NavbarDockProps = {}) {
-  const safeInitial = items.length > 0 ? Math.max(0, Math.min(items.length - 1, initialIndex)) : 0;
+  const safeInitial =
+    items.length > 0 && Number.isFinite(initialIndex)
+      ? Math.max(0, Math.min(items.length - 1, Math.trunc(initialIndex)))
+      : 0;
   const [activeIndex, setActiveIndex] = useState<number>(safeInitial);
   const [compact, setCompact] = useState<boolean>(false);
   const [indicator, setIndicator] = useState<{ x: number; w: number }>({ x: 0, w: 0 });

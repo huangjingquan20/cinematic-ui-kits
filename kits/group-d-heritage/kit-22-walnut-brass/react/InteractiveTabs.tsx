@@ -104,7 +104,7 @@ const STYLES = `
   bottom: 4px;
   left: 0;
   border-radius: 6px;
-  background: linear-gradient(180deg, #ecd08d 0%, #c69538 56%, #94691e 100%);
+  background: linear-gradient(180deg, #ecd08d 0%, #c69538 56%, #a87b29 100%);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   transition: transform 240ms cubic-bezier(0.25, 0.9, 0.3, 1), width 240ms cubic-bezier(0.25, 0.9, 0.3, 1);
@@ -129,7 +129,8 @@ const STYLES = `
 }
 .k22-tab-btn:hover { color: var(--k22-text, #f5ecdf); }
 .k22-tab-btn[aria-selected="true"] { color: #1c1209; }
-.k22-tab-btn:focus-visible { outline: 2px solid var(--k22-amber, #f59e0b); outline-offset: 2px; }
+.k22-tab-btn:focus-visible,
+.k22-tab-panel:focus-visible { outline: 2px solid var(--k22-amber, #f59e0b); outline-offset: 2px; }
 .k22-tab-panel { background: rgba(21, 14, 10, 0.72); border: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.28)); border-radius: 8px; padding: 11px; }
 .k22-tab-panel[hidden] { display: none; }
 .k22-tab-scope { border-radius: 6px; background: #120c08; border: 1px solid rgba(212, 168, 83, 0.3); padding: 6px 8px; margin-bottom: 10px; }
@@ -203,7 +204,10 @@ export function InteractiveTabs({
   onChange,
 }: InteractiveTabsProps = {}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const safeInit = tabs.length > 0 ? Math.max(0, Math.min(tabs.length - 1, initialIndex)) : 0;
+  const safeInit =
+    tabs.length > 0 && Number.isFinite(initialIndex)
+      ? Math.max(0, Math.min(tabs.length - 1, Math.trunc(initialIndex)))
+      : 0;
   const [active, setActive] = useState<number>(safeInit);
   const [detent, setDetent] = useState<{ x: number; w: number }>({ x: 0, w: 0 });
   const barRef = useRef<HTMLDivElement | null>(null);

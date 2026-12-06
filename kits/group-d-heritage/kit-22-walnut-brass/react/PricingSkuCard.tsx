@@ -145,7 +145,7 @@ const STYLES = `
   flex: 1 1 auto;
   border: 1px solid #f2d798;
   border-radius: 7px;
-  background: linear-gradient(180deg, #ecd08d 0%, #c8973a 56%, #986d20 100%);
+  background: linear-gradient(180deg, #ecd08d 0%, #c8973a 56%, #a87b29 100%);
   color: #1c1209;
   padding: 9px 12px;
   font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
@@ -159,6 +159,7 @@ const STYLES = `
 .k22-sku-root button:focus-visible { outline: 2px solid var(--k22-amber, #f59e0b); outline-offset: 2px; }
 @media (max-width: 390px) {
   .k22-sku-root { padding: 11px; }
+  .k22-sku-card { padding-top: 17px; }
   .k22-sku-price { font-size: 17px; }
   .k22-sku-tube { font-size: 9.5px; padding: 5px 4px; }
   .k22-sku-foot { flex-direction: column; align-items: stretch; }
@@ -205,15 +206,15 @@ export function PricingSkuCard({
 }: PricingSkuCardProps = {}) {
   const [editionKey, setEditionKey] = useState<AcousticEditionKey>(initialEdition);
   const [tubeKey, setTubeKey] = useState<VacuumTubeKey>(initialTube);
-  const [count, setCount] = useState<number>(0);
+  const [reserveNote, setReserveNote] = useState<{ count: number; tubeLabel: string } | null>(null);
 
   const activeEd = EDITIONS.find((e) => e.key === editionKey) ?? DEFAULT_EDITION;
   const activeTube = TUBES.find((t) => t.key === tubeKey) ?? DEFAULT_TUBE;
   const total = activeEd.base + activeTube.delta;
 
   const handleReserve = () => {
-    const next = count + 1;
-    setCount(next);
+    const next = (reserveNote?.count ?? 0) + 1;
+    setReserveNote({ count: next, tubeLabel: activeTube.label });
     onReserve?.({ edition: activeEd.key, tube: activeTube.key, totalRmb: total });
   };
 
@@ -286,7 +287,7 @@ export function PricingSkuCard({
           预订私人试听机位
         </button>
         <span className="k22-sku-note" aria-live="polite">
-          {count > 0 ? `已登记 #${String(count).padStart(2, '0')} · ${activeTube.label}` : '现货工坊手工装配'}
+          {reserveNote ? `已登记 #${String(reserveNote.count).padStart(2, '0')} · ${reserveNote.tubeLabel}` : '现货工坊手工装配'}
         </span>
       </div>
     </div>

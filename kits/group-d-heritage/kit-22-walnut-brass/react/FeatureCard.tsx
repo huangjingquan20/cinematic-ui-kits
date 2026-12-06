@@ -168,20 +168,20 @@ export function FeatureCard({
         <div className="k22-fc-vu-window">
           <svg className="k22-fc-vu-svg" viewBox="0 0 340 122" fill="none" role="img" aria-label="胡桃木奶油背光模拟 VU 电平表">
             <path d="M58 92 A124 124 0 0 1 242 64" stroke="#2c2016" strokeWidth="2.2" />
-            <path d="M242 64 A124 124 0 0 1 286 92" stroke="#b91c1c" strokeWidth="3.2" />
+            <path d="M242 64 A124 124 0 0 1 286 92" stroke="#991b1b" strokeWidth="3.2" />
             <g stroke="#2c2016" strokeWidth="1.4" fontFamily="monospace" fontSize="9.5" fill="#2c2016">
               <line x1="65" y1="86" x2="72" y2="92" />
-              <text x="58" y="80" textAnchor="middle">-20</text>
+              <text x="58" y="80" textAnchor="middle" stroke="none">-20</text>
               <line x1="104" y1="62" x2="109" y2="70" />
-              <text x="98" y="55" textAnchor="middle">-10</text>
+              <text x="98" y="55" textAnchor="middle" stroke="none">-10</text>
               <line x1="146" y1="49" x2="148" y2="58" />
-              <text x="145" y="42" textAnchor="middle">-5</text>
+              <text x="145" y="42" textAnchor="middle" stroke="none">-5</text>
               <line x1="194" y1="49" x2="192" y2="58" />
-              <text x="195" y="42" textAnchor="middle">-2</text>
+              <text x="195" y="42" textAnchor="middle" stroke="none">-2</text>
               <line x1="238" y1="61" x2="233" y2="69" />
-              <text x="241" y="54" textAnchor="middle">0</text>
-              <line x1="274" y1="84" x2="268" y2="91" stroke="#b91c1c" />
-              <text x="281" y="79" textAnchor="middle" fill="#b91c1c">+3</text>
+              <text x="241" y="54" textAnchor="middle" stroke="none">0</text>
+              <line x1="274" y1="84" x2="268" y2="91" stroke="#991b1b" />
+              <text x="281" y="79" textAnchor="middle" stroke="none" fill="#991b1b">+3</text>
             </g>
             <text x="170" y="88" textAnchor="middle" fill="#5e4326" fontFamily="Georgia, serif" fontSize="14" fontWeight="700" letterSpacing="2">
               VU

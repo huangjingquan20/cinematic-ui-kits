@@ -218,7 +218,10 @@ export function NavbarDock({
   className = '',
   onSelect,
 }: NavbarDockProps = {}) {
-  const safeInit = sources.length > 0 ? Math.max(0, Math.min(sources.length - 1, initialIndex)) : 0;
+  const safeInit =
+    sources.length > 0 && Number.isFinite(initialIndex)
+      ? Math.max(0, Math.min(sources.length - 1, Math.trunc(initialIndex)))
+      : 0;
   const [activeIndex, setActiveIndex] = useState<number>(safeInit);
   const [compact, setCompact] = useState<boolean>(false);
   const [needle, setNeedle] = useState<{ x: number; w: number }>({ x: 0, w: 0 });

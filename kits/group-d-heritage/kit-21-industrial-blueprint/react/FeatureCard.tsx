@@ -93,8 +93,8 @@ const STYLES = `
   opacity: 0;
   transition: opacity 150ms ease;
 }
-.k21-fc-hair-x { top: 0; bottom: 0; left: var(--k21-fc-px); width: 1px; }
-.k21-fc-hair-y { left: 0; right: 0; top: var(--k21-fc-py); height: 1px; }
+.k21-fc-hair-x { top: 0; bottom: 0; left: var(--k21-fc-px, 50%); width: 1px; }
+.k21-fc-hair-y { left: 0; right: 0; top: var(--k21-fc-py, 50%); height: 1px; }
 .k21-fc-stage:hover .k21-fc-hair-x,
 .k21-fc-stage:hover .k21-fc-hair-y { opacity: 1; }
 .k21-fc-svg { width: 100%; max-width: 340px; height: 152px; display: block; }

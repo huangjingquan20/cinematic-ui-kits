@@ -214,15 +214,15 @@ export function PricingSkuCard({
 }: PricingSkuCardProps = {}) {
   const [gradeKey, setGradeKey] = useState<MachiningGradeKey>(initialGrade);
   const [matKey, setMatKey] = useState<MaterialKey>(initialMaterial);
-  const [seq, setSeq] = useState<number>(0);
+  const [dispatchNote, setDispatchNote] = useState<{ seq: number; matLabel: string } | null>(null);
 
   const activeGrade = GRADES.find((g) => g.key === gradeKey) ?? DEFAULT_GRADE;
   const activeMat = MATERIALS.find((m) => m.key === matKey) ?? DEFAULT_MAT;
   const total = activeGrade.base + activeMat.delta;
 
   const handleDispatch = () => {
-    const nextSeq = seq + 1;
-    setSeq(nextSeq);
+    const nextSeq = (dispatchNote?.seq ?? 0) + 1;
+    setDispatchNote({ seq: nextSeq, matLabel: activeMat.label });
     onQuoteDispatch?.({ grade: activeGrade.key, material: activeMat.key, totalRmb: total });
   };
 
@@ -295,7 +295,7 @@ export function PricingSkuCard({
           生成工艺报价单
         </button>
         <span className="k21-sku-note" aria-live="polite">
-          {seq > 0 ? `已签发 #Q${String(seq).padStart(2, '0')} · ${activeMat.label}` : '待签发 BOM'}
+          {dispatchNote ? `已签发 #Q${String(dispatchNote.seq).padStart(2, '0')} · ${dispatchNote.matLabel}` : '待签发 BOM'}
         </span>
       </div>
     </div>

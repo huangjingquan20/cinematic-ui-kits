@@ -126,6 +126,8 @@ export function MetricCounter({
   const rafRef = useRef<number | null>(null);
   const fallbackRef = useRef<number | null>(null);
   const startedRef = useRef<boolean>(false);
+  const durationRef = useRef<number>(durationMs);
+  durationRef.current = durationMs;
 
   const runAnimation = useCallback(() => {
     if (rafRef.current !== null) {
@@ -137,7 +139,7 @@ export function MetricCounter({
       setProgress(1);
       return;
     }
-    const safeDuration = Number.isFinite(durationMs) ? Math.max(1, durationMs) : 980;
+    const safeDuration = Number.isFinite(durationRef.current) ? Math.max(1, durationRef.current) : 980;
     const start = performance.now();
     setProgress(0);
     const tick = (now: number) => {
@@ -152,7 +154,7 @@ export function MetricCounter({
       }
     };
     rafRef.current = window.requestAnimationFrame(tick);
-  }, [durationMs]);
+  }, []);
 
   useEffect(() => {
     const node = rootRef.current;
@@ -190,6 +192,7 @@ export function MetricCounter({
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
+        startedRef.current = false;
       }
     };
   }, [runAnimation]);

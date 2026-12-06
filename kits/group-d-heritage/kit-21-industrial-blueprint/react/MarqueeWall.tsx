@@ -83,20 +83,23 @@ const STYLES = `
 }
 .k21-mq-pause:hover { background: rgba(103, 232, 249, 0.16); border-color: var(--k21-accent, #67e8f9); color: var(--k21-accent, #67e8f9); }
 .k21-mq-pause[aria-pressed="true"] { background: var(--k21-warn, #facc15); border-color: var(--k21-warn, #facc15); color: #06182e; font-weight: 700; }
-.k21-mq-pause:focus-visible,
-.k21-mq-card:focus-visible { outline: 2px solid var(--k21-warn, #facc15); outline-offset: 2px; }
+.k21-mq-pause:focus-visible { outline: 2px solid var(--k21-warn, #facc15); outline-offset: 2px; }
+.k21-mq-card:focus-visible { outline: 2px solid var(--k21-warn, #facc15); outline-offset: -2px; }
 .k21-mq-viewport {
   position: relative;
   width: 100%;
+  padding: 4px 0;
   overflow: hidden;
   overflow: clip;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
 }
+.k21-mq-viewport:focus-within { -webkit-mask-image: none; mask-image: none; }
 .k21-mq-track { display: flex; width: max-content; will-change: transform; animation: k21-mq-scroll 24s linear infinite; }
 .k21-mq-viewport:hover .k21-mq-track,
 .k21-mq-viewport:focus-within .k21-mq-track,
 .k21-mq-root.k21-mq-is-paused .k21-mq-track { animation-play-state: paused; }
+.k21-mq-viewport:focus-within .k21-mq-track { transform: translate3d(0, 0, 0) !important; }
 .k21-mq-group { display: flex; gap: 10px; padding-right: 10px; flex-shrink: 0; }
 .k21-mq-card {
   position: relative;
