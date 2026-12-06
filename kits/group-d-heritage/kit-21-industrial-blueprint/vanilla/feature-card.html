@@ -1,0 +1,394 @@
+<div class="k21-fc-root" data-k21-fc>
+  <style>
+    .k21-fc-root,
+    .k21-fc-root *,
+    .k21-fc-root *::before,
+    .k21-fc-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k21-fc-root {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background-color: var(--k21-bg, #0a2240);
+      background-image:
+        linear-gradient(rgba(103, 232, 249, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.14) 1px, transparent 1px),
+        linear-gradient(rgba(103, 232, 249, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.38));
+      border-radius: var(--k21-radius, 2px);
+      color: var(--k21-text, #eef8ff);
+      font-family: var(--k21-font-sans, 'DIN Alternate', 'Helvetica Neue', 'PingFang SC', sans-serif);
+      box-shadow: 0 14px 32px rgba(3, 12, 26, 0.45);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k21-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--k21-surface-deep, #071930);
+      border-bottom: 1px solid var(--k21-line, rgba(103, 232, 249, 0.32));
+    }
+
+    .k21-fc-id {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--k21-accent, #67e8f9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k21-fc-layers {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .k21-fc-chip {
+      appearance: none;
+      border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.32));
+      background: transparent;
+      color: var(--k21-text-muted, #9bc3e4);
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      padding: 2px 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .k21-fc-chip[aria-pressed="true"] {
+      background: rgba(103, 232, 249, 0.18);
+      border-color: var(--k21-accent, #67e8f9);
+      color: var(--k21-text, #eef8ff);
+    }
+
+    .k21-fc-chip:focus-visible {
+      outline: 2px solid var(--k21-warn, #facc15);
+      outline-offset: 2px;
+    }
+
+    .k21-fc-stage {
+      --k21-fc-px: 50%;
+      --k21-fc-py: 50%;
+      position: relative;
+      height: 172px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      overflow: clip;
+      cursor: crosshair;
+    }
+
+    .k21-fc-hair-x,
+    .k21-fc-hair-y {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(103, 232, 249, 0.42);
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    .k21-fc-hair-x {
+      top: 0;
+      bottom: 0;
+      left: var(--k21-fc-px);
+      width: 1px;
+    }
+
+    .k21-fc-hair-y {
+      left: 0;
+      right: 0;
+      top: var(--k21-fc-py);
+      height: 1px;
+    }
+
+    .k21-fc-stage:hover .k21-fc-hair-x,
+    .k21-fc-stage:hover .k21-fc-hair-y {
+      opacity: 1;
+    }
+
+    .k21-fc-svg {
+      width: 100%;
+      max-width: 340px;
+      height: 152px;
+      display: block;
+    }
+
+    .k21-fc-coord-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      padding: 2px 6px;
+      background: rgba(7, 25, 48, 0.9);
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.36));
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k21-warn, #facc15);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .k21-fc-body {
+      padding: 10px 12px 12px;
+      background: var(--k21-surface, #0e2d54);
+      border-top: 1px solid var(--k21-line, rgba(103, 232, 249, 0.32));
+    }
+
+    .k21-fc-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .k21-fc-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--k21-text, #eef8ff);
+    }
+
+    .k21-fc-rev {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k21-accent, #67e8f9);
+      flex-shrink: 0;
+    }
+
+    .k21-fc-desc {
+      margin: 0 0 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--k21-text-muted, #9bc3e4);
+    }
+
+    .k21-fc-titleblock {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.28));
+      background: var(--k21-surface-deep, #071930);
+    }
+
+    .k21-fc-cell {
+      padding: 5px 7px;
+      min-width: 0;
+      border-right: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.24));
+    }
+
+    .k21-fc-cell:last-child {
+      border-right: 0;
+    }
+
+    .k21-fc-cell-k {
+      display: block;
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 9px;
+      color: var(--k21-text-muted, #9bc3e4);
+      letter-spacing: 0.05em;
+    }
+
+    .k21-fc-cell-v {
+      display: block;
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--k21-text, #eef8ff);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k21-fc-root *,
+      .k21-fc-root *::before,
+      .k21-fc-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k21-fc-top">
+    <span class="k21-fc-id">DWG · W21-TRB-04 · 1:2</span>
+    <div class="k21-fc-layers" role="group" aria-label="图纸显示图层">
+      <button type="button" class="k21-fc-chip" data-k21-fc-layer="dims" aria-pressed="true">尺寸线</button>
+      <button type="button" class="k21-fc-chip" data-k21-fc-layer="hatch" aria-pressed="true">剖面纹</button>
+    </div>
+  </div>
+
+  <div class="k21-fc-stage" data-k21-fc-stage>
+    <div class="k21-fc-hair-x" aria-hidden="true"></div>
+    <div class="k21-fc-hair-y" aria-hidden="true"></div>
+
+    <svg class="k21-fc-svg" viewBox="0 0 340 152" fill="none" role="img" aria-label="行星减速涡轮正交工程蓝图">
+      <defs>
+        <pattern id="k21-fc-hatch-pat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#67e8f9" stroke-opacity="0.38" stroke-width="1.2" />
+        </pattern>
+      </defs>
+
+      <!-- Centerlines -->
+      <line x1="18" y1="76" x2="322" y2="76" stroke="#67e8f9" stroke-opacity="0.32" stroke-dasharray="10 4 2 4" stroke-width="1" />
+      <line x1="110" y1="12" x2="110" y2="140" stroke="#67e8f9" stroke-opacity="0.32" stroke-dasharray="10 4 2 4" stroke-width="1" />
+
+      <!-- Hatch Layer -->
+      <g data-k21-fc-g="hatch">
+        <path d="M196 34 H284 V52 H250 V100 H284 V118 H196 Z" fill="url(#k21-fc-hatch-pat)" />
+        <circle cx="110" cy="76" r="46" fill="url(#k21-fc-hatch-pat)" fill-opacity="0.55" />
+      </g>
+
+      <!-- Main Orthographic Front View (Gear & Housing) -->
+      <circle cx="110" cy="76" r="52" stroke="#eef8ff" stroke-width="1.5" />
+      <circle cx="110" cy="76" r="44" stroke="#67e8f9" stroke-width="1" stroke-dasharray="4 3" />
+      <circle cx="110" cy="76" r="24" fill="#0a2240" stroke="#eef8ff" stroke-width="1.5" />
+      <circle cx="110" cy="76" r="10" stroke="#67e8f9" stroke-width="1.3" />
+      <!-- Keyway -->
+      <rect x="106" y="61" width="8" height="6" fill="#0a2240" stroke="#eef8ff" stroke-width="1.2" />
+      <!-- Bolt circle holes -->
+      <circle cx="110" cy="40" r="4" fill="#0a2240" stroke="#67e8f9" stroke-width="1.2" />
+      <circle cx="141" cy="58" r="4" fill="#0a2240" stroke="#67e8f9" stroke-width="1.2" />
+      <circle cx="141" cy="94" r="4" fill="#0a2240" stroke="#67e8f9" stroke-width="1.2" />
+      <circle cx="110" cy="112" r="4" fill="#0a2240" stroke="#67e8f9" stroke-width="1.2" />
+      <circle cx="79" cy="94" r="4" fill="#0a2240" stroke="#67e8f9" stroke-width="1.2" />
+      <circle cx="79" cy="58" r="4" fill="#0a2240" stroke="#67e8f9" stroke-width="1.2" />
+
+      <!-- Side Cutaway Section View -->
+      <path d="M196 34 H284 V52 H250 V100 H284 V118 H196 V34 Z" stroke="#eef8ff" stroke-width="1.5" />
+      <rect x="210" y="54" width="40" height="44" fill="#0a2240" stroke="#67e8f9" stroke-width="1.2" />
+      <line x1="250" y1="64" x2="296" y2="64" stroke="#eef8ff" stroke-width="1.3" />
+      <line x1="250" y1="88" x2="296" y2="88" stroke="#eef8ff" stroke-width="1.3" />
+      <line x1="296" y1="64" x2="296" y2="88" stroke="#eef8ff" stroke-width="1.3" />
+
+      <!-- Dimension Lines Layer -->
+      <g data-k21-fc-g="dims" stroke="#facc15" fill="#facc15" font-family="monospace" font-size="9">
+        <line x1="58" y1="16" x2="162" y2="16" stroke-width="1" />
+        <line x1="58" y1="12" x2="58" y2="70" stroke-width="0.8" stroke-opacity="0.6" />
+        <line x1="162" y1="12" x2="162" y2="70" stroke-width="0.8" stroke-opacity="0.6" />
+        <polygon points="58,16 64,13.5 64,18.5" stroke="none" />
+        <polygon points="162,16 156,13.5 156,18.5" stroke="none" />
+        <text x="110" y="13" text-anchor="middle" stroke="none">Ø128.00 ±0.02</text>
+
+        <line x1="196" y1="136" x2="284" y2="136" stroke-width="1" />
+        <line x1="196" y1="120" x2="196" y2="140" stroke-width="0.8" stroke-opacity="0.6" />
+        <line x1="284" y1="120" x2="284" y2="140" stroke-width="0.8" stroke-opacity="0.6" />
+        <polygon points="196,136 202,133.5 202,138.5" stroke="none" />
+        <polygon points="284,136 278,133.5 278,138.5" stroke="none" />
+        <text x="240" y="147" text-anchor="middle" stroke="none">88.0 mm</text>
+      </g>
+    </svg>
+
+    <span class="k21-fc-coord-tag" data-k21-fc-coord>ΔX +0.0 · ΔY +0.0 mm</span>
+  </div>
+
+  <div class="k21-fc-body">
+    <div class="k21-fc-title-row">
+      <h3 class="k21-fc-title">行星减速涡轮壳体 · A-A 阶梯剖视</h3>
+      <span class="k21-fc-rev">DIN ISO 128</span>
+    </div>
+    <p class="k21-fc-desc">鼠标滑过图纸可实时追踪正交十字标尺与毫米偏移量，支持独立显隐尺寸标注层与 45° 剖面填充纹。</p>
+    <div class="k21-fc-titleblock">
+      <div class="k21-fc-cell">
+        <span class="k21-fc-cell-k">图号 CODE</span>
+        <span class="k21-fc-cell-v">W21-TRB-04</span>
+      </div>
+      <div class="k21-fc-cell">
+        <span class="k21-fc-cell-k">材料 MAT</span>
+        <span class="k21-fc-cell-v">42CrMo4</span>
+      </div>
+      <div class="k21-fc-cell">
+        <span class="k21-fc-cell-k">热处理 HT</span>
+        <span class="k21-fc-cell-v">HRC 58±1</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k21-fc]:not([data-k21-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k21-init', '1');
+        var uid = Number(document.documentElement.dataset.k21Uid || '0') + 1;
+        document.documentElement.dataset.k21Uid = String(uid);
+
+        var defsEls = root.querySelectorAll('svg defs [id]');
+        if (defsEls.length) {
+          var idMap = {};
+          defsEls.forEach(function (el) {
+            var oldId = el.getAttribute('id');
+            if (!oldId) return;
+            var newId = oldId + '-' + uid;
+            idMap[oldId] = newId;
+            el.setAttribute('id', newId);
+          });
+          root.querySelectorAll('svg *').forEach(function (el) {
+            ['fill', 'stroke', 'filter', 'clip-path', 'mask'].forEach(function (attr) {
+              var val = el.getAttribute(attr);
+              if (!val || val.indexOf('url(#') === -1) return;
+              Object.keys(idMap).forEach(function (oldId) {
+                var tok = 'url(#' + oldId + ')';
+                if (val.indexOf(tok) !== -1) {
+                  val = val.split(tok).join('url(#' + idMap[oldId] + ')');
+                }
+              });
+              el.setAttribute(attr, val);
+            });
+          });
+        }
+
+        var stage = root.querySelector('[data-k21-fc-stage]');
+        var coordEl = root.querySelector('[data-k21-fc-coord]');
+        var chips = Array.prototype.slice.call(root.querySelectorAll('[data-k21-fc-layer]'));
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (stage) {
+          stage.addEventListener('pointermove', function (e) {
+            var rect = stage.getBoundingClientRect();
+            var rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            var ry = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+            if (!reduced) {
+              stage.style.setProperty('--k21-fc-px', (rx * 100).toFixed(1) + '%');
+              stage.style.setProperty('--k21-fc-py', (ry * 100).toFixed(1) + '%');
+            }
+            if (coordEl) {
+              var dx = ((rx - 0.5) * 160).toFixed(1);
+              var dy = ((0.5 - ry) * 90).toFixed(1);
+              coordEl.textContent = 'ΔX ' + (Number(dx) >= 0 ? '+' : '') + dx + ' · ΔY ' + (Number(dy) >= 0 ? '+' : '') + dy + ' mm';
+            }
+          });
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var key = chip.getAttribute('data-k21-fc-layer');
+            var on = chip.getAttribute('aria-pressed') !== 'true';
+            chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+            var grp = root.querySelector('[data-k21-fc-g="' + key + '"]');
+            if (grp) {
+              grp.style.display = on ? '' : 'none';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</div>

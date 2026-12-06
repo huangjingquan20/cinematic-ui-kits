@@ -1,0 +1,369 @@
+<div class="k22-mq-root" data-k22-mq>
+  <style>
+    .k22-mq-root,
+    .k22-mq-root *,
+    .k22-mq-root *::before,
+    .k22-mq-root *::after {
+      box-sizing: border-box;
+    }
+
+    @keyframes k22-mq-glide {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .k22-mq-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+      background-color: var(--k22-bg, #1d140f);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(212, 168, 83, 0.025) 0,
+          rgba(212, 168, 83, 0.025) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(155deg, #2d2018 0%, #1a120d 72%, #130c08 100%);
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.4));
+      border-radius: var(--k22-radius, 10px);
+      color: var(--k22-text, #f5ecdf);
+      font-family: var(--k22-font-sans, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+      box-shadow: 0 16px 34px rgba(10, 6, 3, 0.52);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k22-mq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.24));
+    }
+
+    .k22-mq-title {
+      font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--k22-accent-bright, #efd08d);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .k22-mq-pause {
+      appearance: none;
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.42));
+      border-radius: 6px;
+      background: var(--k22-surface-deep, #150e0a);
+      color: var(--k22-text, #f5ecdf);
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      padding: 4px 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .k22-mq-pause[aria-pressed="true"] {
+      background: linear-gradient(180deg, #ecd08d, #b8852b);
+      border-color: #f5dea4;
+      color: #1c1209;
+      font-weight: 700;
+    }
+
+    .k22-mq-pause:focus-visible,
+    .k22-mq-card:focus-visible {
+      outline: 2px solid var(--k22-amber, #f59e0b);
+      outline-offset: 2px;
+    }
+
+    .k22-mq-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      overflow: clip;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    }
+
+    .k22-mq-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: k22-mq-glide 26s linear infinite;
+    }
+
+    .k22-mq-viewport:hover .k22-mq-track,
+    .k22-mq-viewport:focus-within .k22-mq-track,
+    .k22-mq-root.k22-mq-paused .k22-mq-track {
+      animation-play-state: paused;
+    }
+
+    .k22-mq-group {
+      display: flex;
+      gap: 10px;
+      padding-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .k22-mq-card {
+      width: 196px;
+      flex-shrink: 0;
+      padding: 10px 11px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #2d2018, #19110c);
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.36));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .k22-mq-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .k22-mq-vinyl {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .k22-mq-author {
+      font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--k22-accent-bright, #efd08d);
+      line-height: 1.2;
+    }
+
+    .k22-mq-role {
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 9px;
+      color: var(--k22-text-muted, #c2ab8f);
+    }
+
+    .k22-mq-quote {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.44;
+      color: var(--k22-text, #f5ecdf);
+    }
+
+    .k22-mq-foot {
+      margin-top: 9px;
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k22-text-muted, #c2ab8f);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k22-mq-root *,
+      .k22-mq-root *::before,
+      .k22-mq-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .k22-mq-viewport {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .k22-mq-track {
+        animation: none !important;
+        transform: none !important;
+      }
+      .k22-mq-clone {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <div class="k22-mq-head">
+    <span class="k22-mq-title">黑胶聆听手记 · 母带师铭牌墙</span>
+    <button type="button" class="k22-mq-pause" data-k22-mq-pause aria-pressed="false">暂停滚动</button>
+  </div>
+
+  <div class="k22-mq-viewport" aria-label="声学工坊聆听评价流">
+    <div class="k22-mq-track">
+      <div class="k22-mq-group">
+        <article class="k22-mq-card" tabindex="0">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#d4a853" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">林叙白</div>
+              <div class="k22-mq-role">黑胶母带混音师</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">300B 推书架监听箱时，大提琴松香味与木质共鸣极度克制而松弛。</p>
+        </article>
+
+        <article class="k22-mq-card" tabindex="0">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#f59e0b" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">陈砚青</div>
+              <div class="k22-mq-role">古典唱片藏家</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">深夜开到 -14dB 微声聆听，依然能清晰分辨大厅堂残响与换气细节。</p>
+        </article>
+
+        <article class="k22-mq-card" tabindex="0">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#d4a853" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">周致远</div>
+              <div class="k22-mq-role">声学空间建筑师</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">北美黑胡桃实木障板配实心黄铜旋钮，不开机也是一件家具艺术品。</p>
+        </article>
+
+        <article class="k22-mq-card" tabindex="0">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#f59e0b" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">陆知音</div>
+              <div class="k22-mq-role">爵士乐录音棚主理</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">模拟 VU 表针随爵士萨克斯呼吸起落，人声厚度让人一听难忘。</p>
+        </article>
+      </div>
+
+      <div class="k22-mq-group k22-mq-clone" aria-hidden="true">
+        <article class="k22-mq-card">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#d4a853" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">林叙白</div>
+              <div class="k22-mq-role">黑胶母带混音师</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">300B 推书架监听箱时，大提琴松香味与木质共鸣极度克制而松弛。</p>
+        </article>
+
+        <article class="k22-mq-card">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#f59e0b" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">陈砚青</div>
+              <div class="k22-mq-role">古典唱片藏家</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">深夜开到 -14dB 微声聆听，依然能清晰分辨大厅堂残响与换气细节。</p>
+        </article>
+
+        <article class="k22-mq-card">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#d4a853" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">周致远</div>
+              <div class="k22-mq-role">声学空间建筑师</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">北美黑胡桃实木障板配实心黄铜旋钮，不开机也是一件家具艺术品。</p>
+        </article>
+
+        <article class="k22-mq-card">
+          <div class="k22-mq-card-top">
+            <svg class="k22-mq-vinyl" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10.5" fill="#120c08" stroke="#d4a853" stroke-width="1" />
+              <circle cx="12" cy="12" r="7.5" stroke="#5b432c" stroke-width="0.8" />
+              <circle cx="12" cy="12" r="4" fill="#f59e0b" />
+              <circle cx="12" cy="12" r="1.2" fill="#1b120b" />
+            </svg>
+            <div>
+              <div class="k22-mq-author">陆知音</div>
+              <div class="k22-mq-role">爵士乐录音棚主理</div>
+            </div>
+          </div>
+          <p class="k22-mq-quote">模拟 VU 表针随爵士萨克斯呼吸起落，人声厚度让人一听难忘。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="k22-mq-foot">
+    <span>悬停或键盘聚焦铭牌轨道自动缓停</span>
+    <span data-k22-mq-state>33⅓ RPM · 顺滑运行</span>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k22-mq]:not([data-k22-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k22-init', '1');
+        var pauseBtn = root.querySelector('[data-k22-mq-pause]');
+        var stateEl = root.querySelector('[data-k22-mq-state]');
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener('click', function () {
+            var paused = root.classList.toggle('k22-mq-paused');
+            pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+            pauseBtn.textContent = paused ? '继续滚动' : '暂停滚动';
+            if (stateEl) {
+              stateEl.textContent = paused ? '唱针已抬起 · 暂停' : '33⅓ RPM · 顺滑运行';
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</div>

@@ -1,0 +1,89 @@
+{
+  "id": "kit-21-industrial-blueprint",
+  "name": "硬核德系工业蓝图套装",
+  "nameEn": "German Industrial Blueprint Kit",
+  "group": "group-d-heritage",
+  "cssPrefix": "k21",
+  "mode": "dark",
+  "scenes": ["showcase"],
+  "styleTags": ["blueprint", "industrial", "german", "cad", "dark"],
+  "description": "灵感源自德国 DIN 精密机械蓝图室与工程晒图规范：双尺度毫米方格底纹、正交尺寸延伸线、45° 剖面斜纹、DIN A4 标题签章与零拖泥带水的机械微交互。",
+  "palette": {
+    "bg": "#0a2240",
+    "surface": "#0e2d54",
+    "accent": "#67e8f9",
+    "text": "#eef8ff"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "CAD 视口坐标导航栏",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "CNC 工程指令操作组",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "正交机械蓝图解析卡",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "CNC 批量加工报价单",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "DIN 工程图纸分页器",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "精密加工遥测指标盘",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "DIN 质检签章认证带",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "线框构图与剖视蓝图对比尺",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "DIN 技术规范手风琴",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "蓝图修订控制抽屉与播报",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

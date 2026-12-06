@@ -1,0 +1,349 @@
+<div class="k22-acc-root" data-k22-acc>
+  <style>
+    .k22-acc-root,
+    .k22-acc-root *,
+    .k22-acc-root *::before,
+    .k22-acc-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k22-acc-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+      background-color: var(--k22-bg, #1d140f);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(212, 168, 83, 0.025) 0,
+          rgba(212, 168, 83, 0.025) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(155deg, #2d2018 0%, #1a120d 72%, #130c08 100%);
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.4));
+      border-radius: var(--k22-radius, 10px);
+      color: var(--k22-text, #f5ecdf);
+      font-family: var(--k22-font-sans, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+      box-shadow: 0 16px 34px rgba(10, 6, 3, 0.52);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k22-acc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.24));
+    }
+
+    .k22-acc-title {
+      font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--k22-accent-bright, #efd08d);
+    }
+
+    .k22-acc-sub {
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k22-text-muted, #c2ab8f);
+    }
+
+    .k22-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .k22-acc-item {
+      border-radius: 8px;
+      border: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.26));
+      background: var(--k22-surface-deep, #150e0a);
+      border-left: 3px solid rgba(212, 168, 83, 0.35);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .k22-acc-item.k22-acc-open {
+      border-color: var(--k22-border, rgba(212, 168, 83, 0.48));
+      border-left-color: var(--k22-amber, #f59e0b);
+      background: #221711;
+    }
+
+    .k22-acc-trigger {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--k22-text, #f5ecdf);
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--k22-font-serif, Georgia, 'Songti SC', serif);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .k22-acc-trigger:hover {
+      color: var(--k22-accent-bright, #efd08d);
+    }
+
+    .k22-acc-trigger:focus-visible {
+      outline: 2px solid var(--k22-amber, #f59e0b);
+      outline-offset: -2px;
+    }
+
+    .k22-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .k22-acc-ch {
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(212, 168, 83, 0.22), rgba(150, 108, 35, 0.14));
+      border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.38));
+      color: var(--k22-accent-bright, #efd08d);
+      flex-shrink: 0;
+    }
+
+    .k22-acc-q {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .k22-acc-knob {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: transform 240ms var(--k22-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k22-acc-item.k22-acc-open .k22-acc-knob {
+      transform: rotate(135deg);
+    }
+
+    .k22-acc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 240ms var(--k22-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k22-acc-item.k22-acc-open .k22-acc-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .k22-acc-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .k22-acc-body {
+      padding: 0 12px 11px;
+      font-family: var(--k22-font-sans, 'PingFang SC', sans-serif);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--k22-text-muted, #c2ab8f);
+    }
+
+    .k22-acc-body p {
+      margin: 0 0 8px;
+    }
+
+    .k22-acc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .k22-acc-tag {
+      font-family: var(--k22-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(212, 168, 83, 0.1);
+      border: 1px solid var(--k22-border-soft, rgba(212, 168, 83, 0.28));
+      color: var(--k22-accent-bright, #efd08d);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k22-acc-root *,
+      .k22-acc-root *::before,
+      .k22-acc-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .k22-acc-panel,
+      .k22-acc-knob {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <div class="k22-acc-head">
+    <span class="k22-acc-title">黄铜铭牌声学参数问答</span>
+    <span class="k22-acc-sub">ACOUSTIC GUIDE</span>
+  </div>
+
+  <div class="k22-acc-list">
+    <div class="k22-acc-item k22-acc-open" data-k22-acc-item>
+      <button type="button" class="k22-acc-trigger" aria-expanded="true" data-k22-acc-trigger>
+        <span class="k22-acc-left">
+          <span class="k22-acc-ch">CH-01</span>
+          <span class="k22-acc-q">300B 真空管需要开机预热多久？</span>
+        </span>
+        <span class="k22-acc-knob" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8.5" fill="#2a1d16" stroke="#d4a853" stroke-width="1.3" />
+            <line x1="10" y1="3.5" x2="10" y2="8.5" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+      <div class="k22-acc-panel" role="region" data-k22-acc-panel>
+        <div class="k22-acc-inner">
+          <div class="k22-acc-body">
+            <p>内置 45 秒高压延时软启动保护电路，开机 15 分钟后灯丝热平衡，中频厚度与空间密度进入最佳状态。</p>
+            <div class="k22-acc-tags">
+              <span class="k22-acc-tag">45s 软启动</span>
+              <span class="k22-acc-tag">寿命 8,000+ 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k22-acc-item" data-k22-acc-item>
+      <button type="button" class="k22-acc-trigger" aria-expanded="false" data-k22-acc-trigger>
+        <span class="k22-acc-left">
+          <span class="k22-acc-ch">CH-02</span>
+          <span class="k22-acc-q">实木黑胡桃箱体是否会受湿度开裂？</span>
+        </span>
+        <span class="k22-acc-knob" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8.5" fill="#2a1d16" stroke="#d4a853" stroke-width="1.3" />
+            <line x1="10" y1="3.5" x2="10" y2="8.5" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+      <div class="k22-acc-panel" role="region" data-k22-acc-panel>
+        <div class="k22-acc-inner">
+          <div class="k22-acc-body">
+            <p>选用含水率控干至 9% 的北美黑胡桃板材，经三遍开放式木蜡油渗透封孔，南北方四季均稳固无变形。</p>
+            <div class="k22-acc-tags">
+              <span class="k22-acc-tag">9% 含水率窑干</span>
+              <span class="k22-acc-tag">天然木蜡油</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k22-acc-item" data-k22-acc-item>
+      <button type="button" class="k22-acc-trigger" aria-expanded="false" data-k22-acc-trigger>
+        <span class="k22-acc-left">
+          <span class="k22-acc-ch">CH-03</span>
+          <span class="k22-acc-q">如何为黑胶唱头匹配 MM / MC 阻抗？</span>
+        </span>
+        <span class="k22-acc-knob" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8.5" fill="#2a1d16" stroke="#d4a853" stroke-width="1.3" />
+            <line x1="10" y1="3.5" x2="10" y2="8.5" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+      <div class="k22-acc-panel" role="region" data-k22-acc-panel>
+        <div class="k22-acc-inner">
+          <div class="k22-acc-body">
+            <p>背板设有实心黄铜拨档：MM 唱头直选 47kΩ，MC 动圈唱头支持 100Ω / 220Ω / 470Ω 三段无感切换。</p>
+            <div class="k22-acc-tags">
+              <span class="k22-acc-tag">RIAA ±0.2dB</span>
+              <span class="k22-acc-tag">独立升压牛</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k22-acc-item" data-k22-acc-item>
+      <button type="button" class="k22-acc-trigger" aria-expanded="false" data-k22-acc-trigger>
+        <span class="k22-acc-left">
+          <span class="k22-acc-ch">CH-04</span>
+          <span class="k22-acc-q">支持携自带黑胶预约试听室体验吗？</span>
+        </span>
+        <span class="k22-acc-knob" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8.5" fill="#2a1d16" stroke="#d4a853" stroke-width="1.3" />
+            <line x1="10" y1="3.5" x2="10" y2="8.5" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+      <div class="k22-acc-panel" role="region" data-k22-acc-panel>
+        <div class="k22-acc-inner">
+          <div class="k22-acc-body">
+            <p>上海与苏州工坊开放每日三场 90 分钟一对一私人试听，提供超声波洗碟与现场房间声学摆位咨询。</p>
+            <div class="k22-acc-tags">
+              <span class="k22-acc-tag">90 分钟私享</span>
+              <span class="k22-acc-tag">上门调音服务</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k22-acc]:not([data-k22-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k22-init', '1');
+        var uid = Number(document.documentElement.dataset.k22Uid || '0') + 1;
+        document.documentElement.dataset.k22Uid = String(uid);
+
+        var items = Array.prototype.slice.call(root.querySelectorAll('[data-k22-acc-item]'));
+        items.forEach(function (item, idx) {
+          var btn = item.querySelector('[data-k22-acc-trigger]');
+          var panel = item.querySelector('[data-k22-acc-panel]');
+          if (!btn || !panel) return;
+          var btnId = 'k22-acc-btn-' + uid + '-' + idx;
+          var panelId = 'k22-acc-panel-' + uid + '-' + idx;
+          btn.setAttribute('id', btnId);
+          btn.setAttribute('aria-controls', panelId);
+          panel.setAttribute('id', panelId);
+          panel.setAttribute('aria-labelledby', btnId);
+
+          btn.addEventListener('click', function () {
+            var willOpen = !item.classList.contains('k22-acc-open');
+            items.forEach(function (other) {
+              var ob = other.querySelector('[data-k22-acc-trigger]');
+              var isTarget = other === item && willOpen;
+              other.classList.toggle('k22-acc-open', isTarget);
+              if (ob) ob.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</div>

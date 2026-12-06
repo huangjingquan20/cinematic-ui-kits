@@ -1,0 +1,381 @@
+<div class="k21-tab-root" data-k21-tab>
+  <style>
+    .k21-tab-root,
+    .k21-tab-root *,
+    .k21-tab-root *::before,
+    .k21-tab-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k21-tab-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 13px;
+      background-color: var(--k21-bg, #0a2240);
+      background-image:
+        linear-gradient(rgba(103, 232, 249, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.14) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.36));
+      border-radius: var(--k21-radius, 2px);
+      color: var(--k21-text, #eef8ff);
+      font-family: var(--k21-font-sans, 'DIN Alternate', 'Helvetica Neue', 'PingFang SC', sans-serif);
+      box-shadow: 0 12px 28px rgba(3, 12, 26, 0.42);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k21-tab-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--k21-surface-deep, #071930);
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.32));
+      padding: 4px;
+      margin-bottom: 10px;
+    }
+
+    .k21-tab-slider {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--k21-warn, #facc15);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 220ms var(--k21-ease, cubic-bezier(0.22, 1, 0.36, 1)), width 220ms var(--k21-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    .k21-tab-btn {
+      position: relative;
+      appearance: none;
+      min-width: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--k21-text-muted, #9bc3e4);
+      padding: 7px 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .k21-tab-btn:hover {
+      color: var(--k21-text, #eef8ff);
+    }
+
+    .k21-tab-btn[aria-selected="true"] {
+      background: rgba(103, 232, 249, 0.14);
+      border-color: var(--k21-line, rgba(103, 232, 249, 0.42));
+      color: var(--k21-accent, #67e8f9);
+    }
+
+    .k21-tab-btn:focus-visible {
+      outline: 2px solid var(--k21-warn, #facc15);
+      outline-offset: 2px;
+    }
+
+    .k21-tab-num {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      opacity: 0.85;
+    }
+
+    .k21-tab-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k21-tab-panel {
+      background: var(--k21-surface, #0e2d54);
+      border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.28));
+      padding: 12px;
+    }
+
+    .k21-tab-panel[hidden] {
+      display: none;
+    }
+
+    .k21-tab-sheet-top {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .k21-tab-diagram {
+      width: 92px;
+      height: 68px;
+      background: var(--k21-surface-deep, #071930);
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.34));
+      display: grid;
+      place-items: center;
+    }
+
+    .k21-tab-info {
+      min-width: 0;
+    }
+
+    .k21-tab-code {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k21-warn, #facc15);
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .k21-tab-heading {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--k21-text, #eef8ff);
+    }
+
+    .k21-tab-copy {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--k21-text-muted, #9bc3e4);
+    }
+
+    .k21-tab-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .k21-tab-spec {
+      padding: 6px 7px;
+      background: var(--k21-surface-deep, #071930);
+      border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.24));
+      min-width: 0;
+    }
+
+    .k21-tab-spec-k {
+      display: block;
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 9px;
+      color: var(--k21-text-muted, #9bc3e4);
+    }
+
+    .k21-tab-spec-v {
+      display: block;
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--k21-accent, #67e8f9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 390px) {
+      .k21-tab-num {
+        display: none;
+      }
+      .k21-tab-sheet-top {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 9px;
+      }
+      .k21-tab-diagram {
+        width: 76px;
+        height: 60px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k21-tab-root *,
+      .k21-tab-root *::before,
+      .k21-tab-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .k21-tab-slider {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <div class="k21-tab-bar" role="tablist" aria-label="DIN 工程技术图纸分页" data-k21-tab-bar>
+    <div class="k21-tab-slider" aria-hidden="true" data-k21-tab-slider></div>
+    <button type="button" class="k21-tab-btn" role="tab" aria-selected="true" tabindex="0" data-k21-tab-btn="0">
+      <span class="k21-tab-num">01</span>
+      <span class="k21-tab-label">几何公差</span>
+    </button>
+    <button type="button" class="k21-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k21-tab-btn="1">
+      <span class="k21-tab-num">02</span>
+      <span class="k21-tab-label">表面工艺</span>
+    </button>
+    <button type="button" class="k21-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k21-tab-btn="2">
+      <span class="k21-tab-num">03</span>
+      <span class="k21-tab-label">装配规范</span>
+    </button>
+  </div>
+
+  <div class="k21-tab-panel" role="tabpanel" tabindex="0" data-k21-tab-panel="0">
+    <div class="k21-tab-sheet-top">
+      <div class="k21-tab-diagram" aria-hidden="true">
+        <svg width="74" height="54" viewBox="0 0 74 54" fill="none">
+          <circle cx="37" cy="27" r="20" stroke="#67e8f9" stroke-width="1.2" stroke-dasharray="3 2" />
+          <circle cx="37" cy="27" r="12" stroke="#eef8ff" stroke-width="1.4" />
+          <path d="M9 27H65M37 4V50" stroke="#67e8f9" stroke-opacity="0.45" stroke-width="1" />
+          <rect x="49" y="6" width="20" height="11" stroke="#facc15" stroke-width="1" fill="#071930" />
+          <text x="59" y="14" text-anchor="middle" fill="#facc15" font-family="monospace" font-size="7.5">◎0.01</text>
+        </svg>
+      </div>
+      <div class="k21-tab-info">
+        <div class="k21-tab-code">SHEET 01 · DIN EN ISO 1101</div>
+        <h4 class="k21-tab-heading">同轴度与基准面形位约束</h4>
+        <p class="k21-tab-copy">以主轴端面 A 与内孔 B 构成双基准体系，全检同轴跳动与端面垂直度。</p>
+      </div>
+    </div>
+    <div class="k21-tab-matrix">
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">同轴度</span><span class="k21-tab-spec-v">Ø 0.010 mm</span></div>
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">平面度</span><span class="k21-tab-spec-v">0.006 mm</span></div>
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">基准系</span><span class="k21-tab-spec-v">DATUM A-B</span></div>
+    </div>
+  </div>
+
+  <div class="k21-tab-panel" role="tabpanel" tabindex="0" hidden data-k21-tab-panel="1">
+    <div class="k21-tab-sheet-top">
+      <div class="k21-tab-diagram" aria-hidden="true">
+        <svg width="74" height="54" viewBox="0 0 74 54" fill="none">
+          <path d="M8 38 L18 28 L25 35 L35 24 L43 34 L54 22 L66 36" stroke="#67e8f9" stroke-width="1.4" />
+          <line x1="8" y1="42" x2="66" y2="42" stroke="#eef8ff" stroke-width="1.2" />
+          <path d="M22 10 L30 22 L42 6 H58" stroke="#facc15" stroke-width="1.2" />
+          <text x="49" y="15" text-anchor="middle" fill="#facc15" font-family="monospace" font-size="7.5">Ra0.4</text>
+        </svg>
+      </div>
+      <div class="k21-tab-info">
+        <div class="k21-tab-code">SHEET 02 · DIN ISO 1302</div>
+        <h4 class="k21-tab-heading">精密磨削与硬质阳极氧化</h4>
+        <p class="k21-tab-copy">配合面采用无心外圆精磨，非配合面经 25 μm 硬质阳极膜层盐雾防护。</p>
+      </div>
+    </div>
+    <div class="k21-tab-matrix">
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">粗糙度</span><span class="k21-tab-spec-v">Ra 0.4 μm</span></div>
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">氧化膜</span><span class="k21-tab-spec-v">25±3 μm</span></div>
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">盐雾</span><span class="k21-tab-spec-v">720 H 无蚀</span></div>
+    </div>
+  </div>
+
+  <div class="k21-tab-panel" role="tabpanel" tabindex="0" hidden data-k21-tab-panel="2">
+    <div class="k21-tab-sheet-top">
+      <div class="k21-tab-diagram" aria-hidden="true">
+        <svg width="74" height="54" viewBox="0 0 74 54" fill="none">
+          <rect x="14" y="10" width="46" height="34" stroke="#eef8ff" stroke-width="1.2" />
+          <circle cx="24" cy="19" r="3.5" stroke="#67e8f9" stroke-width="1.2" />
+          <circle cx="50" cy="35" r="3.5" stroke="#67e8f9" stroke-width="1.2" />
+          <circle cx="50" cy="19" r="3.5" stroke="#facc15" stroke-width="1.2" />
+          <circle cx="24" cy="35" r="3.5" stroke="#facc15" stroke-width="1.2" />
+          <path d="M24 19L50 35M50 19L24 35" stroke="#67e8f9" stroke-opacity="0.55" stroke-dasharray="3 2" stroke-width="1" />
+        </svg>
+      </div>
+      <div class="k21-tab-info">
+        <div class="k21-tab-code">SHEET 03 · VDI 2230 紧固</div>
+        <h4 class="k21-tab-heading">交叉预紧扭矩与防松封胶</h4>
+        <p class="k21-tab-copy">12.9 级内六角螺栓按对角三阶递增拧紧，涂覆中强度厌氧螺纹锁固剂。</p>
+      </div>
+    </div>
+    <div class="k21-tab-matrix">
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">预紧矩</span><span class="k21-tab-spec-v">48.5 N·m</span></div>
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">螺栓级</span><span class="k21-tab-spec-v">DIN 912 12.9</span></div>
+      <div class="k21-tab-spec"><span class="k21-tab-spec-k">锁固序</span><span class="k21-tab-spec-v">对角三阶</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k21-tab]:not([data-k21-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k21-init', '1');
+        var uid = Number(document.documentElement.dataset.k21Uid || '0') + 1;
+        document.documentElement.dataset.k21Uid = String(uid);
+
+        var bar = root.querySelector('[data-k21-tab-bar]');
+        var slider = root.querySelector('[data-k21-tab-slider]');
+        var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-k21-tab-btn]'));
+        var panels = Array.prototype.slice.call(root.querySelectorAll('[data-k21-tab-panel]'));
+        var active = 0;
+
+        tabs.forEach(function (tab, idx) {
+          var tId = 'k21-tab-' + uid + '-' + idx;
+          var pId = 'k21-panel-' + uid + '-' + idx;
+          tab.setAttribute('id', tId);
+          tab.setAttribute('aria-controls', pId);
+          if (panels[idx]) {
+            panels[idx].setAttribute('id', pId);
+            panels[idx].setAttribute('aria-labelledby', tId);
+          }
+        });
+
+        function syncSlider() {
+          var btn = tabs[active];
+          if (!bar || !slider || !btn) return;
+          var barRect = bar.getBoundingClientRect();
+          var btnRect = btn.getBoundingClientRect();
+          var x = Math.round((btnRect.left - barRect.left - bar.clientLeft) * 10) / 10;
+          var w = Math.round(btnRect.width * 10) / 10;
+          slider.style.width = w + 'px';
+          slider.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+        }
+
+        function activate(index, shouldFocus) {
+          active = index;
+          tabs.forEach(function (t, i) {
+            var sel = i === index;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.setAttribute('tabindex', sel ? '0' : '-1');
+          });
+          panels.forEach(function (p, i) {
+            p.hidden = i !== index;
+          });
+          syncSlider();
+          if (shouldFocus && tabs[index]) {
+            tabs[index].focus({ preventScroll: true });
+          }
+        }
+
+        tabs.forEach(function (tab, idx) {
+          tab.addEventListener('click', function () {
+            activate(idx, false);
+          });
+          tab.addEventListener('keydown', function (e) {
+            var next = -1;
+            if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = tabs.length - 1;
+            if (next >= 0) {
+              e.preventDefault();
+              activate(next, true);
+            }
+          });
+        });
+
+        if (bar && typeof ResizeObserver === 'function') {
+          var ro = new ResizeObserver(syncSlider);
+          ro.observe(bar);
+        }
+        window.addEventListener('resize', syncSlider);
+        activate(0, false);
+        window.requestAnimationFrame(syncSlider);
+      });
+    })();
+  </script>
+</div>

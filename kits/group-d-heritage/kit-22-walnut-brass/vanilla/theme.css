@@ -1,0 +1,72 @@
+/* kit-22-walnut-brass · Mid-Century Walnut & Satin Brass Hi-Fi Theme Tokens */
+:root {
+  --k22-bg: #1d140f;
+  --k22-surface: #2a1d16;
+  --k22-surface-deep: #150e0a;
+  --k22-surface-hi: #38271e;
+  --k22-accent: #d4a853;
+  --k22-accent-bright: #efd08d;
+  --k22-accent-deep: #966c23;
+  --k22-amber: #f59e0b;
+  --k22-olive: #84cc16;
+  --k22-peak: #ef4444;
+  --k22-vu-cream: #f3e7cf;
+  --k22-text: #f5ecdf;
+  --k22-text-muted: #c2ab8f;
+  --k22-border: rgba(212, 168, 83, 0.34);
+  --k22-border-soft: rgba(212, 168, 83, 0.18);
+  --k22-radius: 10px;
+  --k22-font-serif: 'Georgia', 'Songti SC', 'Noto Serif SC', 'Times New Roman', serif;
+  --k22-font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
+  --k22-font-mono: 'SFMono-Regular', 'Consolas', 'JetBrains Mono', ui-monospace, monospace;
+  --k22-ease: cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+
+.k22-theme-cabinet {
+  box-sizing: border-box;
+  background-color: var(--k22-bg, #1d140f);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(212, 168, 83, 0.03) 0,
+      rgba(212, 168, 83, 0.03) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(160deg, rgba(60, 41, 30, 0.55) 0%, rgba(21, 14, 10, 0.9) 100%);
+  color: var(--k22-text, #f5ecdf);
+  font-family: var(--k22-font-sans, sans-serif);
+  border: 1px solid var(--k22-border, rgba(212, 168, 83, 0.34));
+  border-radius: var(--k22-radius, 10px);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k22-theme-cabinet *,
+.k22-theme-cabinet *::before,
+.k22-theme-cabinet *::after {
+  box-sizing: border-box;
+}
+
+.k22-theme-brass {
+  background-image: linear-gradient(180deg, #ebd08f 0%, #cf9f43 52%, #9a6e22 100%);
+  color: #1c120b;
+}
+
+.k22-theme-cabinet :focus-visible {
+  outline: 2px solid var(--k22-amber, #f59e0b);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k22-theme-cabinet *,
+  .k22-theme-cabinet *::before,
+  .k22-theme-cabinet *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
