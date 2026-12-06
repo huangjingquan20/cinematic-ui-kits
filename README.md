@@ -28,8 +28,15 @@
 
 ## 套件总览表
 
-> 随开发推进由总管在此自动维护已上线套装清单：
+> 随开发推进由总管在此自动维护已上线套装清单（当前进度：**Wave 1 已交付 8 套 · 共 80 个双版本组件**，目标 24 套 / 240+ 组件）：
 
 | 编号 | 套装名称 | 所属派系 | 明暗调 | 适用场景 | 组件数 |
 | --- | --- | --- | --- | --- | --- |
-| — | *待第一轮交付填充* | — | — | — | — |
+| `kit-01-cyber-pulse` | 赛博脉冲流光套装（Cyber Pulse Kit） | `group-a-tech`（科技暗夜派） | 暗夜（`dark`） | 电商 / 宣传（`ecommerce`、`showcase`） | 10 |
+| `kit-02-linear-dark` | Linear 极细微边框暗夜套装（Linear Hairline Dark Kit） | `group-a-tech`（科技暗夜派） | 暗夜（`dark`） | 宣传（`showcase`） | 10 |
+| `kit-07-swiss-grid` | 瑞士冷白精密刻度套装（Swiss Precision Grid Kit） | `group-b-editorial`（极简高奢派） | 明亮（`light`） | 宣传（`showcase`） | 10 |
+| `kit-08-noir-gold` | 黑金高奢微光套装（Noir Gold Atelier Kit） | `group-b-editorial`（极简高奢派） | 暗夜（`dark`） | 电商 / 宣传（`ecommerce`、`showcase`） | 10 |
+| `kit-13-neo-brutalism` | 新粗野撞色硬描边套装（Neo-Brutalism Clash Kit） | `group-c-playful`（潮酷多巴胺派） | 明亮（`light`） | 电商（`ecommerce`） | 10 |
+| `kit-14-liquid-glass` | 苹果液态毛玻璃套装（Liquid Glass Frost Kit） | `group-c-playful`（潮酷多巴胺派） | 明亮（`light`） | 电商 / 宣传（`ecommerce`、`showcase`） | 10 |
+| `kit-19-rice-paper-ink` | 东方宣纸印章水墨套装（Rice Paper & Seal Ink Kit） | `group-d-heritage`（东方复古工业派） | 明亮（`light`） | 电商 / 宣传（`ecommerce`、`showcase`） | 10 |
+| `kit-20-vintage-film-35mm` | 35mm 暖调复古胶片套装（35mm Warm Film Kit） | `group-d-heritage`（东方复古工业派） | 暗夜（`dark`） | 宣传（`showcase`） | 10 |
