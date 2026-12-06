@@ -1,0 +1,446 @@
+<style>
+  .k05-wav-root {
+    color-scheme: dark;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 1.5px;
+    border-radius: 20px;
+    background-color: var(--k05-surface, #15112a);
+    background-image: linear-gradient(135deg, rgba(192, 132, 252, 0.7), rgba(56, 242, 230, 0.45), rgba(246, 207, 87, 0.45), rgba(242, 107, 184, 0.65));
+    color: var(--k05-text, #f3eeff);
+    box-shadow: 0 22px 46px -18px rgba(5, 3, 18, 0.92);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k05-wav-root,
+  .k05-wav-root *,
+  .k05-wav-root *::before,
+  .k05-wav-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k05-wav-card {
+    border-radius: 18.5px;
+    padding: 16px;
+    background-color: var(--k05-surface, #15112a);
+    background-image:
+      radial-gradient(circle at 92% 8%, rgba(56, 242, 230, 0.14), transparent 44%),
+      linear-gradient(180deg, #1b1536 0%, var(--k05-bg, #0b0918) 100%);
+    color: var(--k05-text, #f3eeff);
+    font-family: var(--k05-font-sans, "Inter", "PingFang SC", system-ui, sans-serif);
+    box-shadow: inset 0 1px 0 rgba(243, 238, 255, 0.22);
+  }
+
+  .k05-wav-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .k05-wav-name {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-wav-sku {
+    margin-top: 3px;
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    color: var(--k05-muted, #b4a9d6);
+  }
+
+  .k05-wav-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0b0918;
+    background: linear-gradient(115deg, var(--k05-accent, #c084fc), var(--k05-accent-alt, #38f2e6) 55%, var(--k05-prism-gold, #f6cf57));
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .k05-wav-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--k05-border, #2c2452);
+  }
+
+  .k05-wav-price {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-wav-fov {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11px;
+    color: var(--k05-accent-alt, #38f2e6);
+    white-space: nowrap;
+  }
+
+  .k05-wav-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--k05-muted, #b4a9d6);
+    margin-bottom: 6px;
+  }
+
+  .k05-wav-editions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .k05-wav-ed {
+    position: relative;
+    appearance: none;
+    border: 1px solid var(--k05-border, #2c2452);
+    border-radius: 11px;
+    padding: 8px 6px;
+    background: var(--k05-surface-2, #1d173a);
+    color: var(--k05-muted, #b4a9d6);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  }
+
+  .k05-wav-ed:hover {
+    border-color: rgba(192, 132, 252, 0.52);
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-wav-ed[aria-checked="true"] {
+    border-color: var(--k05-accent, #c084fc);
+    background: linear-gradient(145deg, rgba(192, 132, 252, 0.22), rgba(56, 242, 230, 0.12));
+    color: var(--k05-text, #f3eeff);
+    box-shadow: inset 0 1px 0 rgba(243, 238, 255, 0.25);
+  }
+
+  .k05-wav-ed-title {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k05-wav-ed-sub {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    color: var(--k05-muted, #b4a9d6);
+  }
+
+  .k05-wav-ed[aria-checked="true"] .k05-wav-ed-sub {
+    color: var(--k05-accent-alt, #38f2e6);
+  }
+
+  .k05-wav-coatings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .k05-wav-coat {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--k05-border, #2c2452);
+    border-radius: 999px;
+    padding: 6px 8px;
+    background: var(--k05-bg, #0b0918);
+    color: var(--k05-muted, #b4a9d6);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 0;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .k05-wav-coat[aria-checked="true"] {
+    border-color: var(--k05-accent-alt, #38f2e6);
+    color: var(--k05-text, #f3eeff);
+    background: var(--k05-surface-2, #1d173a);
+  }
+
+  .k05-wav-gem {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(243, 238, 255, 0.35);
+  }
+
+  .k05-wav-gem-a {
+    background: conic-gradient(from 40deg, #c084fc, #38f2e6, #c084fc);
+  }
+
+  .k05-wav-gem-b {
+    background: conic-gradient(from 90deg, #38f2e6, #f6cf57, #f26bb8, #38f2e6);
+  }
+
+  .k05-wav-gem-c {
+    background: conic-gradient(from 180deg, #f26bb8, #c084fc, #f6cf57, #f26bb8);
+  }
+
+  .k05-wav-coat-txt {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k05-wav-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .k05-wav-cta {
+    appearance: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(115deg, var(--k05-accent, #c084fc), var(--k05-accent-alt, #38f2e6));
+    color: #0b0918;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
+  }
+
+  .k05-wav-cta:hover {
+    filter: brightness(1.08);
+  }
+
+  .k05-wav-cta:active {
+    transform: scale(0.985);
+  }
+
+  .k05-wav-note {
+    margin-top: 8px;
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    color: var(--k05-muted, #b4a9d6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k05-wav-ed:focus-visible,
+  .k05-wav-coat:focus-visible,
+  .k05-wav-cta:focus-visible {
+    outline: 2px solid var(--k05-accent-alt, #38f2e6);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k05-wav-root,
+    .k05-wav-root *,
+    .k05-wav-root *::before,
+    .k05-wav-root *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k05-wav-root" aria-label="全息光学模组 SKU 选配卡">
+  <div class="k05-wav-card">
+    <div class="k05-wav-header">
+      <div>
+        <h3 class="k05-wav-name">LYRA-H5 空间全息衍射投影仪</h3>
+        <div class="k05-wav-sku" data-k05-wav-sku>SKU: LYR-H5-PRO-AR1</div>
+      </div>
+      <span class="k05-wav-rec" data-k05-wav-rec>推荐 · 实验室旗舰</span>
+    </div>
+
+    <div class="k05-wav-price-row">
+      <div class="k05-wav-price" data-k05-wav-price>¥7,899</div>
+      <div class="k05-wav-fov" data-k05-wav-fov>FOV 72° · 532nm 零鬼影</div>
+    </div>
+
+    <div class="k05-wav-label">波导版本</div>
+    <div class="k05-wav-editions" role="radiogroup" aria-label="波导版本" data-k05-wav-ed-group>
+      <button type="button" class="k05-wav-ed" role="radio" aria-checked="false" tabindex="-1" data-k05-wav-ed="0">
+        <span class="k05-wav-ed-title">开发版 LITE</span>
+        <span class="k05-wav-ed-sub">¥4,299</span>
+      </button>
+      <button type="button" class="k05-wav-ed" role="radio" aria-checked="true" tabindex="0" data-k05-wav-ed="1">
+        <span class="k05-wav-ed-title">旗舰波导 PRO</span>
+        <span class="k05-wav-ed-sub">¥7,899 · 推荐</span>
+      </button>
+      <button type="button" class="k05-wav-ed" role="radio" aria-checked="false" tabindex="-1" data-k05-wav-ed="2">
+        <span class="k05-wav-ed-title">双目科研 LAB</span>
+        <span class="k05-wav-ed-sub">¥12,699</span>
+      </button>
+    </div>
+
+    <div class="k05-wav-label">光学镀膜方案</div>
+    <div class="k05-wav-coatings" role="radiogroup" aria-label="光学镀膜方案" data-k05-wav-coat-group>
+      <button type="button" class="k05-wav-coat" role="radio" aria-checked="true" tabindex="0" data-k05-wav-coat="0">
+        <span class="k05-wav-gem k05-wav-gem-a" aria-hidden="true"></span>
+        <span class="k05-wav-coat-txt">极光紫 +¥0</span>
+      </button>
+      <button type="button" class="k05-wav-coat" role="radio" aria-checked="false" tabindex="-1" data-k05-wav-coat="1">
+        <span class="k05-wav-gem k05-wav-gem-b" aria-hidden="true"></span>
+        <span class="k05-wav-coat-txt">消色差 +¥600</span>
+      </button>
+      <button type="button" class="k05-wav-coat" role="radio" aria-checked="false" tabindex="-1" data-k05-wav-coat="2">
+        <span class="k05-wav-gem k05-wav-gem-c" aria-hidden="true"></span>
+        <span class="k05-wav-coat-txt">纳米定制 +¥1,400</span>
+      </button>
+    </div>
+
+    <div class="k05-wav-footer">
+      <button type="button" class="k05-wav-cta" data-k05-wav-cta>锁定光学配置 · ¥7,899</button>
+    </div>
+    <div class="k05-wav-note" data-k05-wav-note aria-live="polite">
+      含出厂干涉仪波前报告与 36 个月无尘室光路保修
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var EDITIONS = [
+      { code: 'LITE', name: '开发版 LITE', price: 4299, fov: 'FOV 54° · 单目衍射波导', badge: '入门科研' },
+      { code: 'PRO', name: '旗舰波导 PRO', price: 7899, fov: 'FOV 72° · 532nm 零鬼影', badge: '推荐 · 实验室旗舰' },
+      { code: 'LAB', name: '双目科研 LAB', price: 12699, fov: 'FOV 90° · 双目亚微米校准', badge: '双目光学台' }
+    ];
+    var COATINGS = [
+      { code: 'AR1', name: '极光紫镀膜', delta: 0 },
+      { code: 'ACH', name: '全光谱消色差', delta: 600 },
+      { code: 'NANO', name: '纳米衍射定制', delta: 1400 }
+    ];
+
+    function fmtRmb(n) {
+      return '¥' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    var roots = document.querySelectorAll('.k05-wav-root:not([data-k05-init])');
+    for (var r = 0; r < roots.length; r++) {
+      (function (root) {
+        root.setAttribute('data-k05-init', '1');
+        var edBtns = root.querySelectorAll('[data-k05-wav-ed]');
+        var coatBtns = root.querySelectorAll('[data-k05-wav-coat]');
+        var priceEl = root.querySelector('[data-k05-wav-price]');
+        var skuEl = root.querySelector('[data-k05-wav-sku]');
+        var fovEl = root.querySelector('[data-k05-wav-fov]');
+        var recEl = root.querySelector('[data-k05-wav-rec]');
+        var ctaEl = root.querySelector('[data-k05-wav-cta]');
+        var noteEl = root.querySelector('[data-k05-wav-note]');
+
+        var edIdx = 1;
+        var coatIdx = 0;
+
+        function sync() {
+          var ed = EDITIONS[edIdx] || EDITIONS[0];
+          var ct = COATINGS[coatIdx] || COATINGS[0];
+          var total = ed.price + ct.delta;
+          var priceText = fmtRmb(total);
+
+          for (var i = 0; i < edBtns.length; i++) {
+            var active = i === edIdx;
+            edBtns[i].setAttribute('aria-checked', active ? 'true' : 'false');
+            edBtns[i].setAttribute('tabindex', active ? '0' : '-1');
+          }
+          for (var j = 0; j < coatBtns.length; j++) {
+            var cActive = j === coatIdx;
+            coatBtns[j].setAttribute('aria-checked', cActive ? 'true' : 'false');
+            coatBtns[j].setAttribute('tabindex', cActive ? '0' : '-1');
+          }
+
+          if (priceEl) priceEl.textContent = priceText;
+          if (skuEl) skuEl.textContent = 'SKU: LYR-H5-' + ed.code + '-' + ct.code;
+          if (fovEl) fovEl.textContent = ed.fov;
+          if (recEl) recEl.textContent = ed.badge;
+          if (ctaEl) ctaEl.textContent = '锁定光学配置 · ' + priceText;
+        }
+
+        function bindRadioGroup(btns, getIdx, setIdx) {
+          for (var i = 0; i < btns.length; i++) {
+            (function (idx) {
+              btns[idx].addEventListener('click', function () {
+                setIdx(idx);
+                sync();
+              });
+              btns[idx].addEventListener('keydown', function (e) {
+                var next = getIdx();
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  next = (idx + 1) % btns.length;
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  next = (idx + btns.length - 1) % btns.length;
+                } else if (e.key === 'Home') {
+                  e.preventDefault();
+                  next = 0;
+                } else if (e.key === 'End') {
+                  e.preventDefault();
+                  next = btns.length - 1;
+                } else {
+                  return;
+                }
+                setIdx(next);
+                sync();
+                if (btns[next]) btns[next].focus({ preventScroll: true });
+              });
+            })(i);
+          }
+        }
+
+        bindRadioGroup(edBtns, function () { return edIdx; }, function (v) { edIdx = v; });
+        bindRadioGroup(coatBtns, function () { return coatIdx; }, function (v) { coatIdx = v; });
+
+        if (ctaEl) {
+          ctaEl.addEventListener('click', function () {
+            var ed = EDITIONS[edIdx] || EDITIONS[0];
+            var ct = COATINGS[coatIdx] || COATINGS[0];
+            var total = fmtRmb(ed.price + ct.delta);
+            if (noteEl) {
+              noteEl.textContent = '已生成预约单 · ' + ed.name + ' / ' + ct.name + ' (' + total + ')';
+            }
+          });
+        }
+
+        sync();
+      })(roots[r]);
+    }
+  })();
+</script>

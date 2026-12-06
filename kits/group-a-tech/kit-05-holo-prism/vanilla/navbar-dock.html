@@ -1,0 +1,375 @@
+<style>
+  .k05-orb-root {
+    --k05-angle: 128deg;
+    --k05-ray-tint: #c084fc;
+    color-scheme: dark;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 20px;
+    background-color: var(--k05-bg, #0b0918);
+    background-image:
+      radial-gradient(circle at 14% 12%, rgba(192, 132, 252, 0.16), transparent 46%),
+      radial-gradient(circle at 88% 90%, rgba(56, 242, 230, 0.14), transparent 44%);
+    color: var(--k05-text, #f3eeff);
+    font-family: var(--k05-font-sans, "Inter", "PingFang SC", system-ui, sans-serif);
+    border: 1px solid var(--k05-border, #2c2452);
+    box-shadow: 0 20px 44px -18px rgba(4, 2, 14, 0.9), inset 0 1px 0 rgba(243, 238, 255, 0.16);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k05-orb-root,
+  .k05-orb-root *,
+  .k05-orb-root *::before,
+  .k05-orb-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k05-orb-shell {
+    position: relative;
+    padding: 1.5px;
+    border-radius: 999px;
+    background: conic-gradient(
+      from var(--k05-angle, 128deg),
+      var(--k05-accent, #c084fc) 0deg,
+      var(--k05-accent-alt, #38f2e6) 95deg,
+      var(--k05-prism-gold, #f6cf57) 185deg,
+      var(--k05-prism-rose, #f26bb8) 275deg,
+      var(--k05-accent, #c084fc) 360deg
+    );
+    box-shadow: 0 10px 26px -12px rgba(192, 132, 252, 0.42);
+  }
+
+  .k05-orb-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1b1536 0%, var(--k05-surface, #15112a) 100%);
+    box-shadow: inset 0 1px 0 rgba(243, 238, 255, 0.2);
+    min-width: 0;
+  }
+
+  .k05-orb-emblem {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px 4px 6px;
+    border-radius: 999px;
+    background: rgba(11, 9, 24, 0.65);
+    border: 1px solid rgba(192, 132, 252, 0.24);
+    flex-shrink: 0;
+  }
+
+  .k05-orb-gem {
+    width: 14px;
+    height: 14px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .k05-orb-brand {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--k05-text, #f3eeff);
+    white-space: nowrap;
+  }
+
+  .k05-orb-track {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(11, 9, 24, 0.52);
+  }
+
+  .k05-orb-lens {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    height: calc(100% - 4px);
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(192, 132, 252, 0.28), rgba(56, 242, 230, 0.2));
+    border: 1px solid var(--k05-ray-tint, #c084fc);
+    box-shadow:
+      0 0 14px -3px var(--k05-ray-tint, #c084fc),
+      inset 0 1px 0 rgba(243, 238, 255, 0.36);
+    transform: translateX(0);
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+    pointer-events: none;
+  }
+
+  .k05-orb-item {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--k05-muted, #b4a9d6);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 8px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    transition: color 200ms ease;
+  }
+
+  .k05-orb-item:hover {
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-orb-item[aria-current="page"] {
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-orb-item:focus-visible,
+  .k05-orb-nd:focus-visible {
+    outline: 2px solid var(--k05-accent-alt, #38f2e6);
+    outline-offset: 2px;
+  }
+
+  .k05-orb-nd {
+    appearance: none;
+    flex-shrink: 0;
+    border: 1px solid rgba(56, 242, 230, 0.38);
+    background: var(--k05-surface-2, #1d173a);
+    color: var(--k05-accent-alt, #38f2e6);
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(243, 238, 255, 0.18);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+  }
+
+  .k05-orb-nd:hover {
+    background: #271f4d;
+  }
+
+  .k05-orb-nd:active {
+    transform: scale(0.96);
+  }
+
+  .k05-orb-readout {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--k05-surface, #15112a);
+    border: 1px solid var(--k05-border, #2c2452);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .k05-orb-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .k05-orb-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--k05-ray-tint, #c084fc);
+    box-shadow: 0 0 10px var(--k05-ray-tint, #c084fc);
+  }
+
+  .k05-orb-status {
+    font-size: 12px;
+    color: var(--k05-text, #f3eeff);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k05-orb-spec {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11px;
+    color: var(--k05-muted, #b4a9d6);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 440px) {
+    .k05-orb-brand {
+      display: none;
+    }
+
+    .k05-orb-emblem {
+      padding: 5px;
+    }
+
+    .k05-orb-item {
+      font-size: 11px;
+      padding: 7px 3px;
+    }
+
+    .k05-orb-nd {
+      padding: 6px 8px;
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k05-orb-root,
+    .k05-orb-root *,
+    .k05-orb-root *::before,
+    .k05-orb-root *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k05-orb-root" aria-label="棱镜光谱浮岛导航">
+  <div class="k05-orb-shell">
+    <nav class="k05-orb-bar" aria-label="LYRA 光学频道导航">
+      <div class="k05-orb-emblem" aria-hidden="true">
+        <svg class="k05-orb-gem" viewBox="0 0 16 16" fill="none">
+          <polygon points="8,1 14.5,12.5 1.5,12.5" stroke="#c084fc" stroke-width="1.3" fill="rgba(56,242,230,0.16)" />
+          <line x1="8" y1="1.6" x2="8" y2="12.2" stroke="#f6cf57" stroke-width="0.9" />
+        </svg>
+        <span class="k05-orb-brand">LYRA</span>
+      </div>
+
+      <div class="k05-orb-track" data-k05-orb-track>
+        <span class="k05-orb-lens" data-k05-orb-lens aria-hidden="true"></span>
+        <button type="button" class="k05-orb-item" data-k05-orb-btn data-wave="450nm" data-color="#c084fc" data-desc="紫外光栅校准台" aria-current="page">波导</button>
+        <button type="button" class="k05-orb-item" data-k05-orb-btn data-wave="532nm" data-color="#38f2e6" data-desc="绿光相干干涉腔">干涉</button>
+        <button type="button" class="k05-orb-item" data-k05-orb-btn data-wave="589nm" data-color="#f6cf57" data-desc="钠线色散分光室">色散</button>
+        <button type="button" class="k05-orb-item" data-k05-orb-btn data-wave="638nm" data-color="#f26bb8" data-desc="全息薄膜镀层舱">镀膜</button>
+      </div>
+
+      <button type="button" class="k05-orb-nd" data-k05-orb-nd aria-label="切换折射率档位">nD 1.52</button>
+    </nav>
+  </div>
+
+  <div class="k05-orb-readout" aria-live="polite">
+    <span class="k05-orb-channel">
+      <span class="k05-orb-dot" aria-hidden="true"></span>
+      <span class="k05-orb-status" data-k05-orb-status>当前光路 · 紫外光栅校准台</span>
+    </span>
+    <span class="k05-orb-spec" data-k05-orb-spec>λ 450nm · nD 1.52</span>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var ND_MODES = [
+      { label: 'nD 1.52', angle: '128deg' },
+      { label: 'nD 1.78', angle: '218deg' },
+      { label: 'nD 1.92', angle: '312deg' }
+    ];
+
+    var roots = document.querySelectorAll('.k05-orb-root:not([data-k05-init])');
+    for (var r = 0; r < roots.length; r++) {
+      (function (root) {
+        root.setAttribute('data-k05-init', '1');
+        var track = root.querySelector('[data-k05-orb-track]');
+        var lens = root.querySelector('[data-k05-orb-lens]');
+        var btns = root.querySelectorAll('[data-k05-orb-btn]');
+        var ndBtn = root.querySelector('[data-k05-orb-nd]');
+        var statusEl = root.querySelector('[data-k05-orb-status]');
+        var specEl = root.querySelector('[data-k05-orb-spec]');
+        if (!track || !lens || !btns.length) return;
+
+        var activeIndex = 0;
+        var ndIndex = 0;
+
+        function positionLens() {
+          var current = btns[activeIndex];
+          if (!current) return;
+          lens.style.width = current.offsetWidth + 'px';
+          lens.style.transform = 'translateX(' + current.offsetLeft + 'px)';
+        }
+
+        function syncReadout() {
+          var current = btns[activeIndex];
+          var nd = ND_MODES[ndIndex] || ND_MODES[0];
+          if (!current) return;
+          var wave = current.getAttribute('data-wave') || '450nm';
+          var color = current.getAttribute('data-color') || '#c084fc';
+          var desc = current.getAttribute('data-desc') || current.textContent;
+          root.style.setProperty('--k05-ray-tint', color);
+          root.style.setProperty('--k05-angle', nd.angle);
+          if (statusEl) statusEl.textContent = '当前光路 · ' + desc;
+          if (specEl) specEl.textContent = 'λ ' + wave + ' · ' + nd.label;
+          if (ndBtn) ndBtn.textContent = nd.label;
+        }
+
+        function activate(idx) {
+          activeIndex = idx;
+          for (var i = 0; i < btns.length; i++) {
+            if (i === idx) {
+              btns[i].setAttribute('aria-current', 'page');
+            } else {
+              btns[i].removeAttribute('aria-current');
+            }
+          }
+          syncReadout();
+          positionLens();
+        }
+
+        for (var j = 0; j < btns.length; j++) {
+          (function (idx) {
+            btns[idx].addEventListener('click', function () {
+              activate(idx);
+            });
+          })(j);
+        }
+
+        if (ndBtn) {
+          ndBtn.addEventListener('click', function () {
+            ndIndex = (ndIndex + 1) % ND_MODES.length;
+            syncReadout();
+          });
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+          var ro = new ResizeObserver(function () {
+            positionLens();
+          });
+          ro.observe(track);
+        } else {
+          window.addEventListener('resize', positionLens);
+        }
+
+        syncReadout();
+        requestAnimationFrame(positionLens);
+      })(roots[r]);
+    }
+  })();
+</script>

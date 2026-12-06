@@ -1,0 +1,294 @@
+<style>
+  @keyframes k06-tty-blink {
+    0%, 49% {
+      opacity: 1;
+    }
+    50%, 100% {
+      opacity: 0;
+    }
+  }
+
+  .k06-tty-root {
+    color-scheme: dark;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 12px;
+    border-radius: 2px;
+    background-color: var(--k06-surface, #0b160c);
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(57, 255, 20, 0.035) 0px,
+      rgba(57, 255, 20, 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    color: var(--k06-text, #dcfce2);
+    font-family: var(--k06-font-term, "IBM Plex Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace);
+    border: 1px solid var(--k06-border, #19381d);
+    box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.7), 0 14px 30px -14px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k06-tty-root[data-scan="raw"] {
+    background-image: none;
+  }
+
+  .k06-tty-root,
+  .k06-tty-root *,
+  .k06-tty-root *::before,
+  .k06-tty-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k06-tty-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed var(--k06-border, #19381d);
+    font-size: 11px;
+  }
+
+  .k06-tty-host {
+    color: var(--k06-accent, #39ff14);
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.32);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k06-tty-scan {
+    appearance: none;
+    flex-shrink: 0;
+    border: 1px solid var(--k06-border, #19381d);
+    background: var(--k06-surface-2, #102112);
+    color: var(--k06-accent-alt, #ffb000);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .k06-tty-scan:hover {
+    border-color: var(--k06-accent-alt, #ffb000);
+  }
+
+  .k06-tty-nav {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding-bottom: 6px;
+    background: var(--k06-bg, #050a05);
+    border: 1px solid var(--k06-border, #19381d);
+    padding: 4px 4px 7px;
+  }
+
+  .k06-tty-rail {
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    height: 2px;
+    width: 0;
+    background: var(--k06-accent, #39ff14);
+    box-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+    transform: translateX(0);
+    transition: transform 160ms steps(6, end), width 160ms steps(6, end);
+    pointer-events: none;
+  }
+
+  .k06-tty-link {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--k06-muted, #7ec989);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 4px;
+    border-radius: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .k06-tty-link:hover {
+    color: var(--k06-text, #dcfce2);
+    border-color: var(--k06-border, #19381d);
+  }
+
+  .k06-tty-link[aria-current="page"] {
+    background: var(--k06-accent, #39ff14);
+    color: var(--k06-bg, #050a05);
+    border-color: var(--k06-accent, #39ff14);
+  }
+
+  .k06-tty-prompt {
+    margin-top: 9px;
+    padding: 7px 9px;
+    background: var(--k06-bg, #050a05);
+    border: 1px solid var(--k06-border, #19381d);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    min-width: 0;
+  }
+
+  .k06-tty-cmd {
+    color: var(--k06-text, #dcfce2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .k06-tty-cursor {
+    display: inline-block;
+    color: var(--k06-accent, #39ff14);
+    animation: k06-tty-blink 1s step-end infinite;
+  }
+
+  .k06-tty-pid {
+    color: var(--k06-muted, #7ec989);
+    font-size: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .k06-tty-link:focus-visible,
+  .k06-tty-scan:focus-visible {
+    outline: 2px solid var(--k06-accent-alt, #ffb000);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k06-tty-root,
+    .k06-tty-root *,
+    .k06-tty-root *::before,
+    .k06-tty-root *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+
+    .k06-tty-cursor {
+      animation: none !important;
+      opacity: 1;
+    }
+  }
+</style>
+
+<section class="k06-tty-root" data-scan="on" aria-label="终端命令提示导航栏">
+  <div class="k06-tty-top">
+    <span class="k06-tty-host">TTY-06://MAINFRAME [ONLINE]</span>
+    <button type="button" class="k06-tty-scan" data-k06-tty-scan aria-pressed="true">CRT SCAN: ON</button>
+  </div>
+
+  <nav class="k06-tty-nav" aria-label="主机子系统导航" data-k06-tty-nav>
+    <span class="k06-tty-rail" data-k06-tty-rail aria-hidden="true"></span>
+    <button type="button" class="k06-tty-link" data-k06-tty-btn data-path="/sys" data-cmd="uname -a && uptime" data-pid="PID 0001" aria-current="page">[1:SYS]</button>
+    <button type="button" class="k06-tty-link" data-k06-tty-btn data-path="/mem" data-cmd="vmstat -s 64K" data-pid="PID 0142">[2:MEM]</button>
+    <button type="button" class="k06-tty-link" data-k06-tty-btn data-path="/net" data-cmd="netstat -rn ttyS0" data-pid="PID 0208">[3:NET]</button>
+    <button type="button" class="k06-tty-link" data-k06-tty-btn data-path="/dev" data-cmd="ls -l /dev/vt906" data-pid="PID 0419">[4:DEV]</button>
+  </nav>
+
+  <div class="k06-tty-prompt" aria-live="polite">
+    <span class="k06-tty-cmd">
+      <span data-k06-tty-cmd>root@tty06:/sys# uname -a &amp;&amp; uptime</span><span class="k06-tty-cursor" aria-hidden="true">█</span>
+    </span>
+    <span class="k06-tty-pid" data-k06-tty-pid>PID 0001</span>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var roots = document.querySelectorAll('.k06-tty-root:not([data-k06-init])');
+    for (var r = 0; r < roots.length; r++) {
+      (function (root) {
+        root.setAttribute('data-k06-init', '1');
+        var nav = root.querySelector('[data-k06-tty-nav]');
+        var rail = root.querySelector('[data-k06-tty-rail]');
+        var btns = root.querySelectorAll('[data-k06-tty-btn]');
+        var scanBtn = root.querySelector('[data-k06-tty-scan]');
+        var cmdEl = root.querySelector('[data-k06-tty-cmd]');
+        var pidEl = root.querySelector('[data-k06-tty-pid]');
+        if (!nav || !rail || !btns.length) return;
+
+        var activeIdx = 0;
+        var scanOn = true;
+
+        function moveRail() {
+          var cur = btns[activeIdx];
+          if (!cur) return;
+          rail.style.width = cur.offsetWidth + 'px';
+          rail.style.transform = 'translateX(' + cur.offsetLeft + 'px)';
+        }
+
+        function activate(idx) {
+          activeIdx = idx;
+          for (var i = 0; i < btns.length; i++) {
+            if (i === idx) {
+              btns[i].setAttribute('aria-current', 'page');
+            } else {
+              btns[i].removeAttribute('aria-current');
+            }
+          }
+          var cur = btns[idx];
+          if (cur) {
+            var path = cur.getAttribute('data-path') || '/sys';
+            var cmd = cur.getAttribute('data-cmd') || 'status';
+            var pid = cur.getAttribute('data-pid') || 'PID 0001';
+            if (cmdEl) cmdEl.textContent = 'root@tty06:' + path + '# ' + cmd;
+            if (pidEl) pidEl.textContent = pid;
+          }
+          moveRail();
+        }
+
+        for (var j = 0; j < btns.length; j++) {
+          (function (idx) {
+            btns[idx].addEventListener('click', function () {
+              activate(idx);
+            });
+          })(j);
+        }
+
+        if (scanBtn) {
+          scanBtn.addEventListener('click', function () {
+            scanOn = !scanOn;
+            root.setAttribute('data-scan', scanOn ? 'on' : 'raw');
+            scanBtn.setAttribute('aria-pressed', scanOn ? 'true' : 'false');
+            scanBtn.textContent = scanOn ? 'CRT SCAN: ON' : 'CRT SCAN: RAW';
+          });
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+          var ro = new ResizeObserver(function () {
+            moveRail();
+          });
+          ro.observe(nav);
+        } else {
+          window.addEventListener('resize', moveRail);
+        }
+
+        activate(0);
+        requestAnimationFrame(moveRail);
+      })(roots[r]);
+    }
+  })();
+</script>

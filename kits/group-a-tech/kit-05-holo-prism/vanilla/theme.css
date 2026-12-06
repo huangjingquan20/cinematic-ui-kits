@@ -1,0 +1,87 @@
+/* ==========================================================================
+   kit-05-holo-prism · LYRA-OPTICS Spectral Waveguide Design Tokens
+   Namespace: --k05-* / .k05-* (Strictly isolated; zero global selectors)
+   ========================================================================== */
+
+:root {
+  --k05-bg: #0b0918;
+  --k05-surface: #15112a;
+  --k05-surface-2: #1d173a;
+  --k05-accent: #c084fc;
+  --k05-accent-alt: #38f2e6;
+  --k05-prism-rose: #f26bb8;
+  --k05-prism-gold: #f6cf57;
+  --k05-danger: #fb6f92;
+  --k05-text: #f3eeff;
+  --k05-muted: #b4a9d6;
+  --k05-border: #2c2452;
+
+  --k05-spectrum: linear-gradient(120deg, #c084fc 0%, #38f2e6 34%, #f6cf57 68%, #f26bb8 100%);
+  --k05-ring-conic: conic-gradient(from 135deg, #c084fc, #38f2e6, #f6cf57, #f26bb8, #c084fc);
+  --k05-bevel-top: inset 0 1px 0 rgba(243, 238, 255, 0.22);
+  --k05-shadow-lens: 0 16px 36px -14px rgba(5, 3, 18, 0.85), 0 0 0 1px rgba(192, 132, 252, 0.14);
+
+  --k05-radius-pill: 999px;
+  --k05-radius-shell: 18px;
+  --k05-radius-tile: 12px;
+  --k05-ease-optic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --k05-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --k05-font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.k05-prism-surface {
+  color-scheme: dark;
+  font-family: var(--k05-font-sans, system-ui, sans-serif);
+  background-color: var(--k05-surface, #15112a);
+  color: var(--k05-text, #f3eeff);
+  border: 1px solid var(--k05-border, #2c2452);
+  border-radius: var(--k05-radius-shell, 18px);
+  box-shadow: var(--k05-bevel-top, inset 0 1px 0 rgba(243, 238, 255, 0.22)), var(--k05-shadow-lens, 0 16px 36px -14px rgba(5, 3, 18, 0.85));
+}
+
+.k05-prism-surface *,
+.k05-prism-surface *::before,
+.k05-prism-surface *::after {
+  box-sizing: border-box;
+}
+
+.k05-prism-surface :focus-visible {
+  outline: 2px solid var(--k05-accent-alt, #38f2e6);
+  outline-offset: 2px;
+}
+
+.k05-prism-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--k05-radius-pill, 999px);
+  font-family: var(--k05-font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  background: var(--k05-surface-2, #1d173a);
+  border: 1px solid rgba(192, 132, 252, 0.36);
+  color: var(--k05-text, #f3eeff);
+}
+
+.k05-prism-divider {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.45), rgba(56, 242, 230, 0.45), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k05-prism-surface,
+  .k05-prism-surface *,
+  .k05-prism-surface *::before,
+  .k05-prism-surface *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
