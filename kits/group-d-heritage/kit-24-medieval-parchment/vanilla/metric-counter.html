@@ -1,0 +1,278 @@
+<div class="k24-codex-root k24-ledger-root" data-k24-metrics>
+  <style>
+    .k24-ledger-root,
+    .k24-ledger-root *,
+    .k24-ledger-root *::before,
+    .k24-ledger-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k24-ledger-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 6px;
+      background-color: var(--k24-bg, #efe4c8);
+      background-image:
+        radial-gradient(ellipse at 14% 12%, rgba(255, 250, 236, 0.72), transparent 55%),
+        radial-gradient(ellipse at 88% 90%, rgba(180, 146, 88, 0.24), transparent 54%);
+      border: 1px solid var(--k24-border, #ccb98e);
+      box-shadow:
+        inset 0 0 0 3px var(--k24-surface, #f8f0dc),
+        inset 0 0 0 4px var(--k24-border, #ccb98e),
+        0 14px 28px -16px rgba(35, 26, 18, 0.36),
+        0 2px 6px rgba(35, 26, 18, 0.1);
+      color: var(--k24-text, #231a12);
+      font-family: var(--k24-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k24-ledger-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--k24-border, #ccb98e);
+      margin-bottom: 12px;
+    }
+
+    .k24-ledger-title {
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--k24-text, #231a12);
+    }
+
+    .k24-ledger-sub {
+      font-family: var(--k24-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k24-gold-ink, #75520e);
+      margin-top: 2px;
+    }
+
+    .k24-ledger-replay {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--k24-accent, #8f251b);
+      background-color: var(--k24-surface, #f8f0dc);
+      color: var(--k24-accent, #8f251b);
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .k24-ledger-replay:hover {
+      background-color: var(--k24-accent, #8f251b);
+      color: #ffffff;
+    }
+
+    .k24-ledger-replay:focus-visible {
+      outline: 2px solid var(--k24-lapis, #243b6b);
+      outline-offset: 2px;
+    }
+
+    .k24-ledger-banner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background-color: var(--k24-surface, #f8f0dc);
+      border: 1px solid var(--k24-border, #ccb98e);
+      border-radius: 4px;
+    }
+
+    .k24-ledger-col {
+      padding: 13px 10px 12px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .k24-ledger-col + .k24-ledger-col {
+      border-left: 1px solid var(--k24-border, #ccb98e);
+    }
+
+    .k24-ledger-roman {
+      font-family: var(--k24-font-serif, Palatino, Georgia, serif);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--k24-gold-ink, #75520e);
+    }
+
+    .k24-ledger-num {
+      font-family: var(--k24-font-serif, Palatino, Georgia, serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--k24-text, #231a12);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .k24-ledger-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--k24-muted, #574636);
+    }
+
+    .k24-ledger-flourish {
+      width: 100%;
+      height: 14px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    @media (max-width: 420px) {
+      .k24-ledger-root {
+        padding: 12px 10px;
+      }
+
+      .k24-ledger-col {
+        padding: 10px 6px;
+      }
+
+      .k24-ledger-num {
+        font-size: 16.5px;
+      }
+
+      .k24-ledger-label {
+        font-size: 10.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k24-ledger-root,
+      .k24-ledger-root *,
+      .k24-ledger-root *::before,
+      .k24-ledger-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k24-ledger-head">
+    <div>
+      <div class="k24-ledger-title">典藏书库 · 编目统计卷</div>
+      <div class="k24-ledger-sub">INDEX CODICUM · ARCHIVUM</div>
+    </div>
+    <button type="button" class="k24-ledger-replay" data-k24-replay>重校卷目</button>
+  </div>
+
+  <div class="k24-ledger-banner">
+    <div class="k24-ledger-col" data-k24-col data-target="1348" data-decimals="0" data-prefix="AD " data-suffix="" data-ratio="0.86">
+      <span class="k24-ledger-roman">CAPUT I</span>
+      <span class="k24-ledger-num" data-k24-num>AD 0</span>
+      <span class="k24-ledger-label">成书年代考证</span>
+      <svg class="k24-ledger-flourish" viewBox="0 0 120 14" fill="none" aria-hidden="true">
+        <path d="M4 7h112" stroke="#e3d3ad" stroke-width="3" stroke-linecap="round" />
+        <path d="M4 7h112" stroke="#8f251b" stroke-width="3" stroke-linecap="round" stroke-dasharray="112" stroke-dashoffset="112" data-k24-rule />
+        <path d="M112 3l4 4-4 4-4-4 4-4Z" fill="#c49a38" />
+      </svg>
+    </div>
+
+    <div class="k24-ledger-col" data-k24-col data-target="428" data-decimals="0" data-prefix="" data-suffix=" 叶" data-ratio="0.78">
+      <span class="k24-ledger-roman">CAPUT II</span>
+      <span class="k24-ledger-num" data-k24-num>0 叶</span>
+      <span class="k24-ledger-label">对开小牛皮页</span>
+      <svg class="k24-ledger-flourish" viewBox="0 0 120 14" fill="none" aria-hidden="true">
+        <path d="M4 7h112" stroke="#e3d3ad" stroke-width="3" stroke-linecap="round" />
+        <path d="M4 7h112" stroke="#243b6b" stroke-width="3" stroke-linecap="round" stroke-dasharray="112" stroke-dashoffset="112" data-k24-rule />
+        <path d="M112 3l4 4-4 4-4-4 4-4Z" fill="#c49a38" />
+      </svg>
+    </div>
+
+    <div class="k24-ledger-col" data-k24-col data-target="98.6" data-decimals="1" data-prefix="" data-suffix="%" data-ratio="0.95">
+      <span class="k24-ledger-roman">CAPUT III</span>
+      <span class="k24-ledger-num" data-k24-num>0.0%</span>
+      <span class="k24-ledger-label">矿物金彩留存</span>
+      <svg class="k24-ledger-flourish" viewBox="0 0 120 14" fill="none" aria-hidden="true">
+        <path d="M4 7h112" stroke="#e3d3ad" stroke-width="3" stroke-linecap="round" />
+        <path d="M4 7h112" stroke="#75520e" stroke-width="3" stroke-linecap="round" stroke-dasharray="112" stroke-dashoffset="112" data-k24-rule />
+        <path d="M112 3l4 4-4 4-4-4 4-4Z" fill="#c49a38" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var LINE_LEN = 112;
+      var roots = document.querySelectorAll('[data-k24-metrics]:not([data-k24-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k24-init', '1');
+        var cols = Array.prototype.slice.call(root.querySelectorAll('[data-k24-col]'));
+        var replayBtn = root.querySelector('[data-k24-replay]');
+        var rafId = null;
+
+        var items = cols.map(function (col) {
+          return {
+            target: parseFloat(col.getAttribute('data-target') || '0') || 0,
+            decimals: parseInt(col.getAttribute('data-decimals') || '0', 10) || 0,
+            prefix: col.getAttribute('data-prefix') || '',
+            suffix: col.getAttribute('data-suffix') || '',
+            ratio: parseFloat(col.getAttribute('data-ratio') || '0.8') || 0.8,
+            numEl: col.querySelector('[data-k24-num]'),
+            ruleEl: col.querySelector('[data-k24-rule]')
+          };
+        });
+
+        function fmt(val, dec, pre, suf) {
+          if (dec > 0) return pre + val.toFixed(dec) + suf;
+          return pre + String(Math.round(val)) + suf;
+        }
+
+        function draw(p) {
+          items.forEach(function (it) {
+            if (it.numEl) it.numEl.textContent = fmt(it.target * p, it.decimals, it.prefix, it.suffix);
+            if (it.ruleEl) {
+              var offset = LINE_LEN * (1 - it.ratio * p);
+              it.ruleEl.setAttribute('stroke-dashoffset', offset.toFixed(2));
+            }
+          });
+        }
+
+        function recount() {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) {
+            draw(1);
+            return;
+          }
+          draw(0);
+          var duration = 920;
+          var start = performance.now();
+
+          function frame(now) {
+            var elapsed = Math.max(0, now - start);
+            var t = Math.min(1, elapsed / duration);
+            var eased = 1 - Math.pow(1 - t, 3);
+            draw(eased);
+            if (t < 1) {
+              rafId = window.requestAnimationFrame(frame);
+            } else {
+              rafId = null;
+            }
+          }
+          rafId = window.requestAnimationFrame(frame);
+        }
+
+        if (replayBtn) replayBtn.addEventListener('click', recount);
+        recount();
+      });
+    })();
+  </script>
+</div>

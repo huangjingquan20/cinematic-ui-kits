@@ -1,0 +1,63 @@
+/* kit-23-wabi-terracotta · SUYAO KILN (素窑) Shared Theme Tokens */
+:root,
+.k23-theme {
+  --k23-bg: #f2ebe3;
+  --k23-surface: #faf5ee;
+  --k23-surface-deep: #e6dcd0;
+  --k23-accent: #b85d3b;
+  --k23-accent-deep: #964628;
+  --k23-btn-top: #a44d2d;
+  --k23-btn-bot: #8a3d20;
+  --k23-accent-alt: #526348;
+  --k23-sand: #c79a6b;
+  --k23-text: #2c221d;
+  --k23-muted: #5e4e44;
+  --k23-border: #d4c5b5;
+  --k23-shadow: 0 14px 30px -16px rgba(44, 34, 29, 0.28), 0 2px 6px rgba(44, 34, 29, 0.08);
+  --k23-radius-organic: 18px 12px 20px 14px;
+  --k23-radius-pebble: 14px 10px 16px 12px;
+  --k23-ease: cubic-bezier(0.24, 0.82, 0.34, 1);
+  --k23-font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --k23-font-sans: "PingFang SC", "Hiragino Sans GB", "Optima", system-ui, -apple-system, sans-serif;
+  --k23-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.k23-kiln-root,
+.k23-kiln-root *,
+.k23-kiln-root *::before,
+.k23-kiln-root *::after {
+  box-sizing: border-box;
+}
+
+.k23-kiln-root {
+  color-scheme: light;
+  color: var(--k23-text, #2c221d);
+  background-color: var(--k23-bg, #f2ebe3);
+  background-image:
+    radial-gradient(rgba(150, 70, 40, 0.07) 1px, transparent 1px),
+    radial-gradient(rgba(82, 99, 72, 0.05) 1px, transparent 1px),
+    linear-gradient(155deg, rgba(250, 245, 238, 0.72) 0%, rgba(230, 220, 208, 0.35) 100%);
+  background-size: 22px 22px, 31px 31px, 100% 100%;
+  background-position: 0 0, 11px 9px, 0 0;
+  font-family: var(--k23-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.k23-kiln-root :focus-visible {
+  outline: 2px solid var(--k23-accent-deep, #964628);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k23-kiln-root,
+  .k23-kiln-root *,
+  .k23-kiln-root *::before,
+  .k23-kiln-root *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,58 @@
+/* kit-24-medieval-parchment · SCRIPTORIUM AUREUM Shared Theme Tokens */
+:root,
+.k24-theme {
+  --k24-bg: #efe4c8;
+  --k24-surface: #f8f0dc;
+  --k24-surface-deep: #e3d3ad;
+  --k24-accent: #8f251b;
+  --k24-accent-deep: #6e1b13;
+  --k24-gold-ink: #75520e;
+  --k24-gold-leaf: #c49a38;
+  --k24-lapis: #243b6b;
+  --k24-text: #231a12;
+  --k24-muted: #574636;
+  --k24-border: #ccb98e;
+  --k24-shadow: 0 16px 32px -18px rgba(35, 26, 18, 0.34), 0 2px 6px rgba(35, 26, 18, 0.1);
+  --k24-ease: cubic-bezier(0.22, 0.8, 0.32, 1);
+  --k24-font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Songti SC", "Noto Serif SC", serif;
+  --k24-font-sans: "PingFang SC", "Hiragino Sans GB", "Segoe UI", system-ui, sans-serif;
+  --k24-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.k24-codex-root,
+.k24-codex-root *,
+.k24-codex-root *::before,
+.k24-codex-root *::after {
+  box-sizing: border-box;
+}
+
+.k24-codex-root {
+  color-scheme: light;
+  color: var(--k24-text, #231a12);
+  background-color: var(--k24-bg, #efe4c8);
+  background-image:
+    radial-gradient(ellipse at 12% 10%, rgba(255, 250, 236, 0.72), transparent 55%),
+    radial-gradient(ellipse at 90% 92%, rgba(180, 146, 88, 0.22), transparent 54%),
+    repeating-linear-gradient(90deg, rgba(117, 82, 14, 0.03) 0 1px, transparent 1px 18px);
+  font-family: var(--k24-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.k24-codex-root :focus-visible {
+  outline: 2px solid var(--k24-lapis, #243b6b);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k24-codex-root,
+  .k24-codex-root *,
+  .k24-codex-root *::before,
+  .k24-codex-root *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

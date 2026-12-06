@@ -1,0 +1,593 @@
+<div class="k24-codex-root k24-clasp-root" data-k24-feedback>
+  <style>
+    .k24-clasp-root,
+    .k24-clasp-root *,
+    .k24-clasp-root *::before,
+    .k24-clasp-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k24-clasp-root {
+      color-scheme: light;
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      min-height: 332px;
+      margin: 0 auto;
+      padding: 14px 16px 128px;
+      border-radius: 6px;
+      background-color: var(--k24-bg, #efe4c8);
+      background-image:
+        radial-gradient(ellipse at 14% 12%, rgba(255, 250, 236, 0.72), transparent 55%),
+        radial-gradient(ellipse at 88% 90%, rgba(180, 146, 88, 0.24), transparent 54%);
+      border: 1px solid var(--k24-border, #ccb98e);
+      box-shadow:
+        inset 0 0 0 3px var(--k24-surface, #f8f0dc),
+        inset 0 0 0 4px var(--k24-border, #ccb98e),
+        0 14px 28px -16px rgba(35, 26, 18, 0.36),
+        0 2px 6px rgba(35, 26, 18, 0.1);
+      color: var(--k24-text, #231a12);
+      font-family: var(--k24-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+      contain: layout paint;
+    }
+
+    .k24-clasp-bg {
+      position: relative;
+      z-index: 1;
+    }
+
+    .k24-clasp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .k24-clasp-title {
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--k24-text, #231a12);
+    }
+
+    .k24-clasp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .k24-clasp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--k24-surface, #f8f0dc);
+      border: 1px solid var(--k24-border, #ccb98e);
+      color: var(--k24-text, #231a12);
+    }
+
+    .k24-clasp-badge-gold {
+      background-color: var(--k24-gold-leaf, #c49a38);
+      border-color: var(--k24-gold-ink, #75520e);
+      color: var(--k24-text, #231a12);
+    }
+
+    .k24-clasp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--k24-accent, #8f251b);
+    }
+
+    .k24-clasp-dot-lapis {
+      background-color: var(--k24-lapis, #243b6b);
+    }
+
+    .k24-clasp-console {
+      padding: 11px 12px;
+      background-color: var(--k24-surface, #f8f0dc);
+      border: 1px solid var(--k24-border, #ccb98e);
+      border-radius: 4px;
+    }
+
+    .k24-clasp-note {
+      margin: 0 0 9px;
+      font-size: 12px;
+      color: var(--k24-muted, #574636);
+    }
+
+    .k24-clasp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .k24-clasp-btn {
+      appearance: none;
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .k24-clasp-btn-open {
+      border: 1px solid var(--k24-accent-deep, #6e1b13);
+      background-color: var(--k24-accent, #8f251b);
+      color: #ffffff;
+    }
+
+    .k24-clasp-btn-lapis {
+      border: 1px solid var(--k24-lapis, #243b6b);
+      background-color: var(--k24-lapis, #243b6b);
+      color: #ffffff;
+    }
+
+    .k24-clasp-btn-gold {
+      border: 1px solid var(--k24-gold-ink, #75520e);
+      background-color: var(--k24-bg, #efe4c8);
+      color: var(--k24-gold-ink, #75520e);
+    }
+
+    .k24-clasp-btn:focus-visible,
+    .k24-clasp-close:focus-visible,
+    .k24-clasp-toast-x:focus-visible,
+    .k24-clasp-check:focus-visible {
+      outline: 2px solid var(--k24-lapis, #243b6b);
+      outline-offset: 2px;
+    }
+
+    .k24-clasp-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background-color: rgba(35, 26, 18, 0.36);
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    .k24-clasp-root.k24-clasp-open .k24-clasp-backdrop {
+      opacity: 1;
+    }
+
+    .k24-clasp-drawer-clip {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .k24-clasp-drawer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(272px, 86%);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 13px 118px;
+      background-color: var(--k24-surface, #f8f0dc);
+      border-right: 2px solid var(--k24-accent, #8f251b);
+      box-shadow: 10px 0 24px -10px rgba(35, 26, 18, 0.4);
+      transform: translate3d(-100%, 0, 0);
+      transition: transform 220ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1));
+    }
+
+    .k24-clasp-root.k24-clasp-open .k24-clasp-drawer {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .k24-clasp-drawer[hidden],
+    .k24-clasp-backdrop[hidden] {
+      display: none;
+    }
+
+    .k24-clasp-dhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--k24-border, #ccb98e);
+    }
+
+    .k24-clasp-dtitle {
+      margin: 0;
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--k24-accent, #8f251b);
+    }
+
+    .k24-clasp-close {
+      appearance: none;
+      border: 1px solid var(--k24-border, #ccb98e);
+      background-color: var(--k24-bg, #efe4c8);
+      color: var(--k24-text, #231a12);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .k24-clasp-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .k24-clasp-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 3px;
+      background-color: var(--k24-bg, #efe4c8);
+      border: 1px solid var(--k24-border, #ccb98e);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .k24-clasp-check {
+      accent-color: var(--k24-accent, #8f251b);
+      margin: 0;
+    }
+
+    .k24-clasp-stat {
+      font-family: var(--k24-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      color: var(--k24-muted, #574636);
+    }
+
+    .k24-clasp-toasts {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 8px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    .k24-clasp-toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 3px;
+      background-color: var(--k24-surface, #f8f0dc);
+      border: 1px solid var(--k24-border, #ccb98e);
+      border-left: 3px solid var(--k24-accent, #8f251b);
+      box-shadow: 0 6px 14px -8px rgba(35, 26, 18, 0.36);
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--k24-text, #231a12);
+    }
+
+    .k24-clasp-toast[data-tone="lapis"] {
+      border-left-color: var(--k24-lapis, #243b6b);
+    }
+
+    .k24-clasp-toast-msg {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .k24-clasp-toast-x {
+      flex-shrink: 0;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--k24-muted, #574636);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .k24-clasp-toast-x:hover {
+      color: var(--k24-accent, #8f251b);
+    }
+
+    @media (max-width: 420px) {
+      .k24-clasp-root {
+        min-height: 324px;
+        padding: 10px 10px 124px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k24-clasp-root,
+      .k24-clasp-root *,
+      .k24-clasp-root *::before,
+      .k24-clasp-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+
+      .k24-clasp-drawer,
+      .k24-clasp-backdrop,
+      .k24-clasp-toast {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <div class="k24-clasp-bg" data-k24-bg>
+    <div class="k24-clasp-head">
+      <span class="k24-clasp-title">圣咏珍本库 · 卷宗封存台</span>
+    </div>
+
+    <div class="k24-clasp-badges">
+      <span class="k24-clasp-badge"><span class="k24-clasp-dot k24-clasp-dot-lapis" aria-hidden="true"></span>恒湿 48%RH</span>
+      <span class="k24-clasp-badge"><span class="k24-clasp-dot" aria-hidden="true"></span>火漆完好</span>
+      <span class="k24-clasp-badge k24-clasp-badge-gold">泥金特展</span>
+    </div>
+
+    <div class="k24-clasp-console">
+      <p class="k24-clasp-note">左侧可拉出活页封存卷宗核查借阅单，底部预留朱砂通告跑道。</p>
+      <div class="k24-clasp-actions">
+        <button type="button" class="k24-clasp-btn k24-clasp-btn-open" aria-expanded="false" data-k24-open-btn>启封卷宗抽屉</button>
+        <button type="button" class="k24-clasp-btn k24-clasp-btn-lapis" data-k24-toast-btn="lapis">馆长恒湿通告</button>
+        <button type="button" class="k24-clasp-btn k24-clasp-btn-gold" data-k24-toast-btn="wax">钤印校验回执</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="k24-clasp-backdrop" hidden data-k24-backdrop></div>
+
+  <div class="k24-clasp-drawer-clip">
+    <aside class="k24-clasp-drawer" role="dialog" aria-modal="true" aria-hidden="true" hidden inert data-k24-drawer>
+      <div class="k24-clasp-dhead">
+        <h3 class="k24-clasp-dtitle" data-k24-dtitle>MS. LAT. 1348 借阅卷宗</h3>
+        <button type="button" class="k24-clasp-close" data-k24-close-btn>合卷</button>
+      </div>
+      <button type="button" class="k24-clasp-btn k24-clasp-btn-open" data-k24-seal-submit>签署火漆借阅单</button>
+      <div class="k24-clasp-checks">
+        <label class="k24-clasp-item">
+          <input type="checkbox" class="k24-clasp-check" checked data-k24-check />
+          <span>核验 48%RH 恒湿书匣</span>
+        </label>
+        <label class="k24-clasp-item">
+          <input type="checkbox" class="k24-clasp-check" checked data-k24-check />
+          <span>确认绯红火漆无裂纹</span>
+        </label>
+      </div>
+      <span class="k24-clasp-stat" data-k24-stat>已复核 2 / 2 项馆藏要件</span>
+    </aside>
+  </div>
+
+  <div class="k24-clasp-toasts" role="region" aria-label="抄本馆通告栏" aria-live="polite" data-k24-toasts></div>
+
+  <script>
+    (function () {
+      'use strict';
+      var roots = document.querySelectorAll('[data-k24-feedback]:not([data-k24-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k24-init', '1');
+        var uid = (parseInt(document.documentElement.dataset.k24Uid || '0', 10) || 0) + 1;
+        document.documentElement.dataset.k24Uid = String(uid);
+
+        var bg = root.querySelector('[data-k24-bg]');
+        var toastsEl = root.querySelector('[data-k24-toasts]');
+        var openBtn = root.querySelector('[data-k24-open-btn]');
+        var backdrop = root.querySelector('[data-k24-backdrop]');
+        var drawer = root.querySelector('[data-k24-drawer]');
+        var dtitle = root.querySelector('[data-k24-dtitle]');
+        var closeBtn = root.querySelector('[data-k24-close-btn]');
+        var submitBtn = root.querySelector('[data-k24-seal-submit]');
+        var statEl = root.querySelector('[data-k24-stat]');
+        var checks = Array.prototype.slice.call(root.querySelectorAll('[data-k24-check]'));
+        var toastBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k24-toast-btn]'));
+        if (!bg || !toastsEl || !openBtn || !backdrop || !drawer || !closeBtn) return;
+
+        var titleId = 'k24-clasp-title-' + uid;
+        if (dtitle) {
+          dtitle.setAttribute('id', titleId);
+          drawer.setAttribute('aria-labelledby', titleId);
+        }
+
+        var isOpen = false;
+        var closeTimer = null;
+        var toastSeq = 0;
+        var activeToasts = [];
+
+        function isReduced() {
+          return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        }
+
+        function setBgInert(state) {
+          bg.inert = state;
+          if (state) {
+            bg.setAttribute('aria-hidden', 'true');
+          } else {
+            bg.removeAttribute('aria-hidden');
+          }
+        }
+
+        function syncStat() {
+          if (!statEl) return;
+          var count = checks.filter(function (c) { return c.checked; }).length;
+          statEl.textContent = '已复核 ' + count + ' / ' + checks.length + ' 项馆藏要件';
+        }
+
+        function removeToast(entry) {
+          if (entry.timer !== null) {
+            window.clearTimeout(entry.timer);
+            entry.timer = null;
+          }
+          if (entry.el.parentNode) entry.el.parentNode.removeChild(entry.el);
+          activeToasts = activeToasts.filter(function (t) { return t !== entry; });
+        }
+
+        function pushToast(text, tone) {
+          toastSeq += 1;
+          while (activeToasts.length >= 3) {
+            removeToast(activeToasts[0]);
+          }
+          var row = document.createElement('div');
+          row.className = 'k24-clasp-toast';
+          row.setAttribute('data-tone', tone || 'wax');
+
+          var msg = document.createElement('span');
+          msg.className = 'k24-clasp-toast-msg';
+          msg.textContent = '通告 #' + toastSeq + ' · ' + text;
+
+          var xBtn = document.createElement('button');
+          xBtn.type = 'button';
+          xBtn.className = 'k24-clasp-toast-x';
+          xBtn.setAttribute('aria-label', '关闭通告');
+          xBtn.textContent = '×';
+
+          row.appendChild(msg);
+          row.appendChild(xBtn);
+          toastsEl.appendChild(row);
+
+          var entry = { el: row, timer: null };
+          xBtn.addEventListener('click', function () {
+            removeToast(entry);
+          });
+          entry.timer = window.setTimeout(function () {
+            removeToast(entry);
+          }, 4200);
+          activeToasts.push(entry);
+        }
+
+        function getFocusables() {
+          return Array.prototype.slice.call(
+            drawer.querySelectorAll('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          );
+        }
+
+        function openDrawer() {
+          if (closeTimer !== null) {
+            window.clearTimeout(closeTimer);
+            closeTimer = null;
+          }
+          isOpen = true;
+          backdrop.hidden = false;
+          drawer.hidden = false;
+          void drawer.offsetWidth;
+          setBgInert(true);
+          drawer.inert = false;
+          drawer.setAttribute('aria-hidden', 'false');
+          openBtn.setAttribute('aria-expanded', 'true');
+          root.classList.add('k24-clasp-open');
+          closeBtn.focus({ preventScroll: true });
+        }
+
+        function closeDrawer() {
+          if (closeTimer !== null) {
+            window.clearTimeout(closeTimer);
+            closeTimer = null;
+          }
+          isOpen = false;
+          setBgInert(false);
+          if (drawer.contains(document.activeElement) || !document.activeElement || document.activeElement === document.body) {
+            openBtn.focus({ preventScroll: true });
+          }
+          drawer.setAttribute('aria-hidden', 'true');
+          drawer.inert = true;
+          openBtn.setAttribute('aria-expanded', 'false');
+          root.classList.remove('k24-clasp-open');
+          if (isReduced()) {
+            drawer.hidden = true;
+            backdrop.hidden = true;
+          } else {
+            closeTimer = window.setTimeout(function () {
+              if (!isOpen) {
+                drawer.hidden = true;
+                backdrop.hidden = true;
+              }
+              closeTimer = null;
+            }, 220);
+          }
+        }
+
+        openBtn.addEventListener('click', openDrawer);
+        closeBtn.addEventListener('click', closeDrawer);
+        backdrop.addEventListener('click', closeDrawer);
+
+        if (submitBtn) {
+          submitBtn.addEventListener('click', function () {
+            var count = checks.filter(function (c) { return c.checked; }).length;
+            pushToast('卷宗已复核 ' + count + ' 项并钤红蜡借出', 'wax');
+            closeDrawer();
+          });
+        }
+
+        checks.forEach(function (c) {
+          c.addEventListener('change', syncStat);
+        });
+
+        toastBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tone = btn.getAttribute('data-k24-toast-btn');
+            if (tone === 'lapis') {
+              pushToast('珍本库恒湿 48%RH · 照度 45 Lux', 'lapis');
+            } else {
+              pushToast('MS. LAT. 1348 火漆纹章核验无误', 'wax');
+            }
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (!isOpen || !root.isConnected) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeDrawer();
+            return;
+          }
+          if (e.key === 'Tab') {
+            var list = getFocusables();
+            if (!list.length) return;
+            var first = list[0];
+            var last = list[list.length - 1];
+            if (!drawer.contains(document.activeElement)) {
+              e.preventDefault();
+              (e.shiftKey ? last : first).focus({ preventScroll: true });
+              return;
+            }
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus({ preventScroll: true });
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus({ preventScroll: true });
+            }
+          }
+        });
+
+        syncStat();
+      });
+    })();
+  </script>
+</div>

@@ -1,0 +1,113 @@
+{
+  "id": "kit-24-medieval-parchment",
+  "name": "中世纪典藏羊皮卷套装",
+  "nameEn": "Illuminated Parchment Kit",
+  "group": "group-d-heritage",
+  "mode": "light",
+  "cssPrefix": "k24",
+  "description": "SCRIPTORIUM AUREUM 圣咏典藏抄本馆微交互套装，融合双线羊皮卷页框、绯红锯齿火漆印章、泥金首字母细密画与青金石典藏质感。",
+  "scenes": ["showcase"],
+  "styleTags": ["medieval", "parchment", "manuscript", "wax-seal", "light", "中世纪羊皮卷"],
+  "palette": {
+    "bg": "#efe4c8",
+    "surface": "#f8f0dc",
+    "accent": "#8f251b",
+    "text": "#231a12",
+    "goldInk": "#75520e",
+    "lapis": "#243b6b",
+    "muted": "#574636",
+    "border": "#ccb98e"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "抄本卷帙书签导览栏",
+      "nameEn": "Codex Ribbon Bookmark Bar",
+      "category": "navbar",
+      "description": "双线羊皮卷首书签导览栏，配备罗马卷号章节与滑动绯红丝带书签指示器，支持紧凑卷目切换。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "火漆印章与鹅毛笔动作组",
+      "nameEn": "Wax Seal & Quill Action Group",
+      "category": "buttons",
+      "description": "含锯齿火漆钤印主按钮（实时记录封缄次数）、青金石双框卷宗封存切换与朱砂边注鹅毛笔划扫按钮。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "泥金首字母抄本展品卡",
+      "nameEn": "Illuminated Drop-Cap Folio Card",
+      "category": "card",
+      "description": "十四世纪泥金首字母手抄本展品卡，支持光标烛光扫金反光及烛光鉴赏/紫外考据边注显隐切换。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "羊皮卷复刻典藏选配卡",
+      "nameEn": "Codex Edition Tariff Ledger",
+      "category": "pricing",
+      "description": "双框抄本目録式复刻版本与装帧扣饰选配卡，支持人民币 ¥ 实时算价、泥金推荐徽章与馆藏定单回执。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "古籍装帧分卷活页卡",
+      "nameEn": "Quire Index Ledger Tabs",
+      "category": "tabs",
+      "description": "四卷切口古籍索引活页卡配朱砂底框滑标，展示硝制羊皮、铁胆制墨、矿物泥金与缝线装订图谱。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "典藏书库编目统计卷",
+      "nameEn": "Scriptorium Catalog Telemetry",
+      "category": "metrics",
+      "description": "竖饰分隔典藏编目横卷，支持 RAF 数字递增与鹅毛笔花饰刻度条同步绘制，一键重校卷目。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "中世纪手抄本馆藏题记带",
+      "nameEn": "Cathedral Provenance Scroll",
+      "category": "marquee",
+      "description": "双线缝缀羊皮卷馆藏题记无缝跑马灯，带泥金菱饰分隔、研读语速切换与暂停展卷控制。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "褪色残卷 / 泥金修复滑块",
+      "nameEn": "Faded Folio vs Illuminated Slider",
+      "category": "compare",
+      "description": "锯齿绯红火漆手柄对比滑块，支持触屏拖拽与键盘微调，直观呈现氧化残卷与馆藏泥金修复状态。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "典藏手稿考据问答录",
+      "nameEn": "Codex Catechism Accordion",
+      "category": "accordion",
+      "description": "罗马序号考据问答手风琴，支持全卷一键展收、旋转纹章指南饰标与平滑高度展开动效。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "火漆封存卷宗抽屉与通告",
+      "nameEn": "Folio Clasp Drawer & Seal Toasts",
+      "category": "feedback",
+      "description": "左侧活页锁扣卷宗抽屉、底部零遮挡朱砂通告条（上限 3 条）与恒湿纹章馆藏状态徽章组合。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

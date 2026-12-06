@@ -1,0 +1,339 @@
+<div class="k23-kiln-root k23-slab-root" data-k23-tabs>
+  <style>
+    .k23-slab-root,
+    .k23-slab-root *,
+    .k23-slab-root *::before,
+    .k23-slab-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k23-slab-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 20px 14px 22px 15px;
+      background-color: var(--k23-bg, #f2ebe3);
+      background-image:
+        radial-gradient(rgba(150, 70, 40, 0.07) 1px, transparent 1px),
+        linear-gradient(155deg, rgba(250, 245, 238, 0.88) 0%, rgba(230, 220, 208, 0.42) 100%);
+      background-size: 20px 20px, 100% 100%;
+      border: 1px solid var(--k23-border, #d4c5b5);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 14px 28px -16px rgba(44, 34, 29, 0.34),
+        0 2px 6px rgba(44, 34, 29, 0.08);
+      color: var(--k23-text, #2c221d);
+      font-family: var(--k23-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k23-slab-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px 10px 16px 12px;
+      background-color: var(--k23-surface-deep, #e6dcd0);
+      border: 1px solid var(--k23-border, #d4c5b5);
+      margin-bottom: 13px;
+    }
+
+    .k23-slab-glaze {
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: 11px 8px 12px 9px;
+      background-color: var(--k23-surface, #faf5ee);
+      border: 1px solid var(--k23-accent, #b85d3b);
+      box-shadow:
+        inset 0 -3px 0 var(--k23-accent, #b85d3b),
+        0 4px 10px -6px rgba(44, 34, 29, 0.28);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition:
+        transform 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1)),
+        width 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1));
+    }
+
+    .k23-slab-tab {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--k23-muted, #5e4e44);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 180ms ease;
+    }
+
+    .k23-slab-tab[aria-selected="true"] {
+      color: var(--k23-accent-deep, #964628);
+      font-weight: 700;
+    }
+
+    .k23-slab-tab:focus-visible {
+      outline: 2px solid var(--k23-accent-deep, #964628);
+      outline-offset: 2px;
+    }
+
+    .k23-slab-panel {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 13px;
+      border-radius: 15px 11px 17px 12px;
+      background-color: var(--k23-surface, #faf5ee);
+      border: 1px solid var(--k23-border, #d4c5b5);
+    }
+
+    .k23-slab-panel[hidden] {
+      display: none;
+    }
+
+    .k23-slab-diagram {
+      width: 112px;
+      height: 92px;
+      border-radius: 12px 9px 14px 10px;
+      background-color: var(--k23-surface-deep, #e6dcd0);
+      border: 1px solid var(--k23-border, #d4c5b5);
+      display: grid;
+      place-items: center;
+    }
+
+    .k23-slab-copy {
+      min-width: 0;
+    }
+
+    .k23-slab-step {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--k23-accent-deep, #964628);
+      margin-bottom: 3px;
+    }
+
+    .k23-slab-heading {
+      margin: 0 0 5px;
+      font-family: var(--k23-font-serif, "Songti SC", Georgia, serif);
+      font-size: 15.5px;
+      color: var(--k23-text, #2c221d);
+    }
+
+    .k23-slab-text {
+      margin: 0 0 9px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--k23-muted, #5e4e44);
+    }
+
+    .k23-slab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .k23-slab-chip {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--k23-bg, #f2ebe3);
+      border: 1px solid var(--k23-border, #d4c5b5);
+      color: var(--k23-text, #2c221d);
+    }
+
+    @media (max-width: 420px) {
+      .k23-slab-root {
+        padding: 12px 10px;
+      }
+
+      .k23-slab-panel {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .k23-slab-diagram {
+        width: 100%;
+        height: 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k23-slab-root,
+      .k23-slab-root *,
+      .k23-slab-root *::before,
+      .k23-slab-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k23-slab-strip" role="tablist" aria-label="素窑拉坯与柴烧工序" data-k23-tablist>
+    <span class="k23-slab-glaze" aria-hidden="true" data-k23-glaze></span>
+    <button type="button" class="k23-slab-tab" role="tab" aria-selected="true" data-k23-tab="0">炼泥揉土</button>
+    <button type="button" class="k23-slab-tab" role="tab" aria-selected="false" data-k23-tab="1">手拉成型</button>
+    <button type="button" class="k23-slab-tab" role="tab" aria-selected="false" data-k23-tab="2">柴烧落灰</button>
+  </div>
+
+  <div class="k23-slab-panel" role="tabpanel" data-k23-panel="0">
+    <div class="k23-slab-diagram" aria-hidden="true">
+      <svg width="86" height="66" viewBox="0 0 86 66" fill="none">
+        <path d="M18 46c0-14 11-26 25-26 11 0 20 8 20 18 0 8-6 14-14 14-6 0-11-4-11-10 0-4 3-7 7-7 3 0 5 2 5 5" stroke="#964628" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="24" cy="24" r="2.2" fill="#b85d3b" />
+        <circle cx="64" cy="20" r="1.8" fill="#526348" />
+        <circle cx="67" cy="48" r="2.2" fill="#b85d3b" />
+      </svg>
+    </div>
+    <div class="k23-slab-copy">
+      <div class="k23-slab-step">STEP 01 · CLAY WEDGING</div>
+      <h3 class="k23-slab-heading">菊花揉泥 · 排尽坯中微气</h3>
+      <p class="k23-slab-text">将山坡红砂原土掺入 18% 粗熟料陈腐三十日，手工螺旋揉泥使粗砂颗粒均匀咬合。</p>
+      <div class="k23-slab-chips">
+        <span class="k23-slab-chip">陈腐 30d</span>
+        <span class="k23-slab-chip">目数 40# 粗砂</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="k23-slab-panel" role="tabpanel" data-k23-panel="1" hidden>
+    <div class="k23-slab-diagram" aria-hidden="true">
+      <svg width="86" height="66" viewBox="0 0 86 66" fill="none">
+        <ellipse cx="43" cy="52" rx="28" ry="6" fill="#d4c5b5" stroke="#964628" stroke-width="1.5" />
+        <path d="M32 16h22l-2 9c7 6 9 14 7 25H27c-2-11 0-19 7-25l-2-9Z" fill="#b85d3b" fill-opacity="0.22" stroke="#964628" stroke-width="2" stroke-linejoin="round" />
+        <path d="M31 33h24M30 41h26" stroke="#b85d3b" stroke-width="1.4" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="k23-slab-copy">
+      <div class="k23-slab-step">STEP 02 · WHEEL THROWING</div>
+      <h3 class="k23-slab-heading">慢轮拉坯 · 留存掌纹弦痕</h3>
+      <p class="k23-slab-text">不追求机压的绝对对称，以竹刀削出微斜圈足，保留湿坯旋转时手指提拉的自然弦纹。</p>
+      <div class="k23-slab-chips">
+        <span class="k23-slab-chip">壁厚 5.5mm</span>
+        <span class="k23-slab-chip">阴干 7d</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="k23-slab-panel" role="tabpanel" data-k23-panel="2" hidden>
+    <div class="k23-slab-diagram" aria-hidden="true">
+      <svg width="86" height="66" viewBox="0 0 86 66" fill="none">
+        <path d="M12 52h62" stroke="#5e4e44" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M16 52C22 30 32 16 48 16c12 0 20 12 22 36" stroke="#964628" stroke-width="2" fill="#b85d3b" fill-opacity="0.14" />
+        <path d="M30 46c4-9 10-16 18-16 6 0 11 6 13 16" stroke="#526348" stroke-width="1.8" stroke-dasharray="3 3" />
+        <circle cx="48" cy="24" r="3" fill="#b85d3b" />
+      </svg>
+    </div>
+    <div class="k23-slab-copy">
+      <div class="k23-slab-step">STEP 03 · WOOD FIRING</div>
+      <h3 class="k23-slab-heading">三昼夜投松柴 · 自然落灰成釉</h3>
+      <p class="k23-slab-text">1260°C 高温下松木飞灰熔融附着于赤陶肩部，形成不可复制的橄榄灰与暖铁红窑变。</p>
+      <div class="k23-slab-chips">
+        <span class="k23-slab-chip">峰值 1260°C</span>
+        <span class="k23-slab-chip">闷窑冷却 5d</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var roots = document.querySelectorAll('[data-k23-tabs]:not([data-k23-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k23-init', '1');
+        var uid = (parseInt(document.documentElement.dataset.k23Uid || '0', 10) || 0) + 1;
+        document.documentElement.dataset.k23Uid = String(uid);
+
+        var tablist = root.querySelector('[data-k23-tablist]');
+        var glaze = root.querySelector('[data-k23-glaze]');
+        var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-k23-tab]'));
+        var panels = Array.prototype.slice.call(root.querySelectorAll('[data-k23-panel]'));
+        if (!tablist || !glaze || !tabs.length) return;
+
+        var active = 0;
+
+        tabs.forEach(function (tab, i) {
+          var tId = 'k23-slab-tab-' + uid + '-' + i;
+          var pId = 'k23-slab-panel-' + uid + '-' + i;
+          tab.setAttribute('id', tId);
+          tab.setAttribute('aria-controls', pId);
+          if (panels[i]) {
+            panels[i].setAttribute('id', pId);
+            panels[i].setAttribute('aria-labelledby', tId);
+          }
+        });
+
+        function moveGlaze() {
+          var btn = tabs[active];
+          if (!btn) return;
+          var listRect = tablist.getBoundingClientRect();
+          var btnRect = btn.getBoundingClientRect();
+          glaze.style.width = btnRect.width + 'px';
+          glaze.style.transform = 'translate3d(' + (btnRect.left - listRect.left) + 'px, 0, 0)';
+        }
+
+        function activate(idx, shouldFocus) {
+          active = ((idx % tabs.length) + tabs.length) % tabs.length;
+          tabs.forEach(function (t, i) {
+            var sel = i === active;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.setAttribute('tabindex', sel ? '0' : '-1');
+            if (panels[i]) panels[i].hidden = !sel;
+          });
+          moveGlaze();
+          if (shouldFocus && tabs[active]) {
+            tabs[active].focus({ preventScroll: true });
+          }
+        }
+
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            activate(i, false);
+          });
+          t.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              activate(active + 1, true);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              activate(active - 1, true);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              activate(0, true);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              activate(tabs.length - 1, true);
+            }
+          });
+        });
+
+        if (typeof ResizeObserver === 'function') {
+          var ro = new ResizeObserver(moveGlaze);
+          ro.observe(tablist);
+        }
+        window.addEventListener('resize', moveGlaze);
+        activate(0, false);
+        window.requestAnimationFrame(moveGlaze);
+      });
+    })();
+  </script>
+</div>
