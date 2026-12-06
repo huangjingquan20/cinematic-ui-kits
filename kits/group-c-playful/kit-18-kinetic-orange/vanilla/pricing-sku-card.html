@@ -1,0 +1,365 @@
+<div class="k18-gear-root">
+  <style>
+    .k18-gear-root,
+    .k18-gear-root *,
+    .k18-gear-root *::before,
+    .k18-gear-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k18-gear-root {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-width: 0;
+      overflow: hidden;
+      overflow: clip;
+      padding: 14px;
+      border-radius: 12px;
+      color: var(--k18-text, #f3f5f7);
+      font-family: var(--k18-font, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 18px, transparent 18px 34px),
+        linear-gradient(180deg, var(--k18-surface, #1a1e22) 0%, var(--k18-bg, #111315) 100%);
+      border: 1px solid var(--k18-border, #303740);
+      box-shadow: 0 16px 34px rgba(17, 19, 21, 0.28);
+    }
+
+    [data-canvas-theme="dark"] .k18-gear-root {
+      box-shadow: 0 0 0 1px rgba(255, 85, 0, 0.24), 0 18px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    .k18-gear-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .k18-gear-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .k18-gear-sub {
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--k18-muted, #9aa4b2);
+      margin-top: 2px;
+    }
+
+    .k18-gear-ribbon {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--k18-accent, #ff5500);
+      color: var(--k18-ink-on-accent, #0e1012);
+      font-size: 10px;
+      font-weight: 900;
+      transform: skewX(-10deg);
+    }
+
+    .k18-gear-ribbon span {
+      display: inline-block;
+      transform: skewX(10deg);
+    }
+
+    .k18-gear-price-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--k18-bg, #111315);
+      border: 1px solid var(--k18-border, #303740);
+      margin-bottom: 9px;
+    }
+
+    .k18-gear-price {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--k18-volt-lime, #bef264);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .k18-gear-stock {
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--k18-accent-bright, #ff7a33);
+      white-space: nowrap;
+    }
+
+    .k18-gear-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--k18-muted, #9aa4b2);
+      margin-bottom: 4px;
+    }
+
+    .k18-gear-editions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .k18-gear-radio {
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--k18-border, #303740);
+      background: var(--k18-surface-alt, #23282e);
+      color: var(--k18-text, #f3f5f7);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .k18-gear-radio[aria-checked="true"] {
+      background: var(--k18-accent, #ff5500);
+      border-color: var(--k18-accent, #ff5500);
+      color: var(--k18-ink-on-accent, #0e1012);
+    }
+
+    .k18-gear-radio-price {
+      display: block;
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 10px;
+      opacity: 0.88;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .k18-gear-split-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .k18-gear-sizes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .k18-gear-size-btn {
+      appearance: none;
+      padding: 5px 2px;
+      border-radius: 6px;
+      border: 1px solid var(--k18-border, #303740);
+      background: var(--k18-bg, #111315);
+      color: var(--k18-muted, #9aa4b2);
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .k18-gear-size-btn[aria-checked="true"] {
+      background: var(--k18-volt-lime, #bef264);
+      border-color: var(--k18-volt-lime, #bef264);
+      color: var(--k18-ink-on-accent, #0e1012);
+    }
+
+    .k18-gear-colors {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .k18-gear-color-btn {
+      appearance: none;
+      padding: 5px 3px;
+      border-radius: 6px;
+      border: 1px solid var(--k18-border, #303740);
+      background: var(--k18-bg, #111315);
+      color: var(--k18-text, #f3f5f7);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k18-gear-color-btn[aria-checked="true"] {
+      border-color: var(--k18-accent, #ff5500);
+      background: rgba(255, 85, 0, 0.18);
+      color: var(--k18-accent-bright, #ff7a33);
+    }
+
+    .k18-gear-cta {
+      appearance: none;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--k18-accent-deep, #c93e00);
+      background: var(--k18-accent, #ff5500);
+      color: var(--k18-ink-on-accent, #0e1012);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--k18-accent-deep, #c93e00);
+      transition: transform 180ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1)), box-shadow 160ms ease;
+    }
+
+    .k18-gear-cta:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    .k18-gear-root :focus-visible {
+      outline: 2px solid var(--k18-volt-lime, #bef264);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .k18-gear-split-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .k18-gear-radio {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k18-gear-root,
+      .k18-gear-root * {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+      }
+    }
+  </style>
+
+  <div class="k18-gear-head">
+    <div>
+      <h3 class="k18-gear-title">NITRO-STRIDE 碳板竞速战靴</h3>
+      <div class="k18-gear-sub">K18 LAB · MARATHON SERIES</div>
+    </div>
+    <span class="k18-gear-ribbon"><span>竞速推荐</span></span>
+  </div>
+
+  <div class="k18-gear-price-bar" aria-live="polite">
+    <span class="k18-gear-price" data-k18-total>¥1,299</span>
+    <span class="k18-gear-stock" data-k18-stock>EU 42 · 能量橙 · 现货速发</span>
+  </div>
+
+  <div class="k18-gear-label">赛事版本</div>
+  <div class="k18-gear-editions" role="radiogroup" aria-label="赛事版本">
+    <button type="button" class="k18-gear-radio" role="radio" aria-checked="false" tabindex="-1" data-k18-ed="0" data-price="899" data-name="日常训练版">
+      日常训练版
+      <span class="k18-gear-radio-price">¥899</span>
+    </button>
+    <button type="button" class="k18-gear-radio" role="radio" aria-checked="true" tabindex="0" data-k18-ed="1" data-price="1299" data-name="破三竞速版">
+      破三竞速版
+      <span class="k18-gear-radio-price">¥1,299·推荐</span>
+    </button>
+    <button type="button" class="k18-gear-radio" role="radio" aria-checked="false" tabindex="-1" data-k18-ed="2" data-price="1699" data-name="全马赛事礼盒">
+      全马礼盒
+      <span class="k18-gear-radio-price">¥1,699</span>
+    </button>
+  </div>
+
+  <div class="k18-gear-split-row">
+    <div>
+      <div class="k18-gear-label">EU 尺码</div>
+      <div class="k18-gear-sizes" role="radiogroup" aria-label="EU 鞋码">
+        <button type="button" class="k18-gear-size-btn" role="radio" aria-checked="false" tabindex="-1" data-k18-size="0" data-eu="40">40</button>
+        <button type="button" class="k18-gear-size-btn" role="radio" aria-checked="false" tabindex="-1" data-k18-size="1" data-eu="41">41</button>
+        <button type="button" class="k18-gear-size-btn" role="radio" aria-checked="true" tabindex="0" data-k18-size="2" data-eu="42">42</button>
+        <button type="button" class="k18-gear-size-btn" role="radio" aria-checked="false" tabindex="-1" data-k18-size="3" data-eu="43">43</button>
+        <button type="button" class="k18-gear-size-btn" role="radio" aria-checked="false" tabindex="-1" data-k18-size="4" data-eu="44">44</button>
+      </div>
+    </div>
+    <div>
+      <div class="k18-gear-label">赛道配色</div>
+      <div class="k18-gear-colors" role="radiogroup" aria-label="赛道配色">
+        <button type="button" class="k18-gear-color-btn" role="radio" aria-checked="true" tabindex="0" data-k18-color="0" data-delta="0" data-cname="能量橙">能量橙</button>
+        <button type="button" class="k18-gear-color-btn" role="radio" aria-checked="false" tabindex="-1" data-k18-color="1" data-delta="50" data-cname="电光青柠">青柠+50</button>
+        <button type="button" class="k18-gear-color-btn" role="radio" aria-checked="false" tabindex="-1" data-k18-color="2" data-delta="0" data-cname="夜跑黑银">黑银</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="k18-gear-cta" data-k18-cta>立即锁码出发 · ¥1,299</button>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('.k18-gear-root:not([data-k18-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k18-init', '1');
+        var edBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k18-ed]'));
+        var sizeBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k18-size]'));
+        var colorBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k18-color]'));
+        var totalEl = root.querySelector('[data-k18-total]');
+        var stockEl = root.querySelector('[data-k18-stock]');
+        var ctaEl = root.querySelector('[data-k18-cta]');
+
+        var edIdx = 1;
+        var sizeIdx = 2;
+        var colorIdx = 0;
+
+        function fmt(n) {
+          return '¥' + n.toLocaleString('en-US');
+        }
+
+        function sync() {
+          var ed = edBtns[edIdx];
+          var sz = sizeBtns[sizeIdx];
+          var col = colorBtns[colorIdx];
+          if (!ed || !sz || !col) return;
+          var total = Number(ed.getAttribute('data-price') || 0) + Number(col.getAttribute('data-delta') || 0);
+          var eu = sz.getAttribute('data-eu') || '42';
+          var cname = col.getAttribute('data-cname') || '能量橙';
+
+          if (totalEl) totalEl.textContent = fmt(total);
+          if (stockEl) stockEl.textContent = 'EU ' + eu + ' · ' + cname + ' · ' + (eu === '44' ? '仅余 3 双' : '现货速发');
+          if (ctaEl) ctaEl.textContent = '立即锁码出发 · ' + fmt(total);
+
+          edBtns.forEach(function (b, i) { b.setAttribute('aria-checked', String(i === edIdx)); b.tabIndex = i === edIdx ? 0 : -1; });
+          sizeBtns.forEach(function (b, i) { b.setAttribute('aria-checked', String(i === sizeIdx)); b.tabIndex = i === sizeIdx ? 0 : -1; });
+          colorBtns.forEach(function (b, i) { b.setAttribute('aria-checked', String(i === colorIdx)); b.tabIndex = i === colorIdx ? 0 : -1; });
+        }
+
+        function wireGroup(list, onChange) {
+          list.forEach(function (btn, idx) {
+            btn.addEventListener('click', function () { onChange(idx, false); });
+            btn.addEventListener('keydown', function (e) {
+              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); onChange((idx + 1) % list.length, true); }
+              else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); onChange((idx - 1 + list.length) % list.length, true); }
+              else if (e.key === 'Home') { e.preventDefault(); onChange(0, true); }
+              else if (e.key === 'End') { e.preventDefault(); onChange(list.length - 1, true); }
+            });
+          });
+        }
+
+        wireGroup(edBtns, function (n, focus) { edIdx = n; sync(); if (focus && edBtns[n]) edBtns[n].focus({ preventScroll: true }); });
+        wireGroup(sizeBtns, function (n, focus) { sizeIdx = n; sync(); if (focus && sizeBtns[n]) sizeBtns[n].focus({ preventScroll: true }); });
+        wireGroup(colorBtns, function (n, focus) { colorIdx = n; sync(); if (focus && colorBtns[n]) colorBtns[n].focus({ preventScroll: true }); });
+
+        if (ctaEl) {
+          ctaEl.addEventListener('click', function () {
+            var cur = totalEl ? totalEl.textContent : '';
+            ctaEl.textContent = '已锁定战靴 · ' + cur;
+            window.setTimeout(sync, 1200);
+          });
+        }
+
+        sync();
+      });
+    })();
+  </script>
+</div>

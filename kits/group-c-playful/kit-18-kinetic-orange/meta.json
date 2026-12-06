@@ -1,0 +1,109 @@
+{
+  "id": "kit-18-kinetic-orange",
+  "name": "活力运动能量橙套装",
+  "nameEn": "Kinetic Energy Orange Kit",
+  "group": "group-c-playful",
+  "mode": "dark",
+  "scenes": ["ecommerce", "showcase"],
+  "cssPrefix": ".k18-",
+  "styleTags": ["kinetic", "sportswear", "athletic", "energy", "chevron", "活力运动橙"],
+  "description": "面向极速能量跑研所与碳板竞速运动装备的暗底高能套装：哑光沥青赛道底板结合 -10° 前倾竞速折角标、信号橙 #ff5500 与电光青柠 #bef264 破纪录撞色，搭载强回弹动效阻尼与高对比分段计时遥测交互。",
+  "palette": {
+    "bg": "#111315",
+    "surface": "#1a1e22",
+    "accent": "#ff5500",
+    "text": "#f3f5f7"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "能量橙赛道配速导航栏",
+      "nameEn": "Kinetic Pace Track Dock",
+      "category": "navbar",
+      "description": "沥青赛道单轨导航配 -10° 前倾能量橙滑块，支持训练态/竞速态一键切换至电光青柠配速紧凑条。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "弹射回弹运动按钮组",
+      "nameEn": "Kinetic Rebound Sprint Buttons",
+      "category": "buttons",
+      "description": "信号橙斜切全宽弹射主 CTA（高对比黑字）、交互式计圈打点按钮、电光青柠 PB 加速自锁钮与快选鞋袋键。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "氮气碳板中底回弹特性卡",
+      "nameEn": "Nitro Carbon Midsole Cutaway Card",
+      "category": "card",
+      "description": "K18 NITRO-STRIDE 碳板跑鞋中底矢量剖面与三档步态模式切换，实时联动能量回馈率与推进弧线。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "竞速跑鞋尺码与版本选配卡",
+      "nameEn": "Marathon Footwear SKU Configurator",
+      "category": "pricing",
+      "description": "人民币 ¥ 实时算价，覆盖三款赛事版本、EU 40–44 尺码矩阵、三种赛道配色与斜切竞速推荐飘带。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "赛道分段数据切换板",
+      "nameEn": "Skewed Split Telemetry Tabs",
+      "category": "tabs",
+      "description": "前倾竞速选项卡配滑移信号橙导轨，双栏非对称呈现中底回弹曲线、湿滑抓地齿纹与网纱风道矢量图。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "耐力分段计时遥测面板",
+      "nameEn": "Endurance Split Telemetry Metrics",
+      "category": "metrics",
+      "description": "2×2 分段计时遥测卡配斜纹推进条与视口递增动画，展示能量回馈、单只鞋重、黄金步频与全马标定。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "赛事号码布与跑者口碑墙",
+      "nameEn": "Race Bib & Runner PB Marquee",
+      "category": "marquee",
+      "description": "上轨高频滚动赛事速度播报带，下轨展示带号码布与电光青柠 PB 成绩标签的马拉松跑者实测口碑。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "常规发泡与氮气碳板对比尺",
+      "nameEn": "EVA vs Nitro Carbon Compare Slider",
+      "category": "compare",
+      "description": "支持触屏拖拽、方向键微调与 20%/50%/80% 快捷档位，直观对比普通 EVA 压缩与 K18 氮气碳板推进力线。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "跑鞋养护与尺码规范手风琴",
+      "nameEn": "Runner Gear & Sizing Accordion",
+      "category": "accordion",
+      "description": "KM-01..KM-04 赛道编号折叠板配斜切橙标、旋转 +/× 图标、0fr→1fr 平滑展开与高亮提示标签。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "赛前装备包抽屉与配速播报",
+      "nameEn": "Race Locker Drawer & Pace Toasts",
+      "category": "feedback",
+      "description": "左侧滑出赛前装备抽屉（支持能量胶与鞋带锁扣核验）、顶部配速脉冲徽章与底部三层零遮挡播报轨。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

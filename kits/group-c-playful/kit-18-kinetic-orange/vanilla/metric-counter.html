@@ -1,0 +1,284 @@
+<div class="k18-timer-root">
+  <style>
+    .k18-timer-root,
+    .k18-timer-root *,
+    .k18-timer-root *::before,
+    .k18-timer-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k18-timer-root {
+      width: 100%;
+      max-width: 520px;
+      min-width: 0;
+      overflow: hidden;
+      overflow: clip;
+      padding: 14px;
+      border-radius: 12px;
+      color: var(--k18-text, #f3f5f7);
+      font-family: var(--k18-font, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 18px, transparent 18px 34px),
+        linear-gradient(180deg, var(--k18-surface, #1a1e22) 0%, var(--k18-bg, #111315) 100%);
+      border: 1px solid var(--k18-border, #303740);
+      box-shadow: 0 16px 34px rgba(17, 19, 21, 0.28);
+    }
+
+    [data-canvas-theme="dark"] .k18-timer-root {
+      box-shadow: 0 0 0 1px rgba(255, 85, 0, 0.24), 0 18px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    .k18-timer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .k18-timer-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .k18-timer-replay {
+      appearance: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--k18-accent, #ff5500);
+      background: var(--k18-accent, #ff5500);
+      color: var(--k18-ink-on-accent, #0e1012);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 180ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1));
+    }
+
+    .k18-timer-replay:active {
+      transform: scale(0.94);
+    }
+
+    .k18-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .k18-timer-tile {
+      padding: 10px;
+      border-radius: 9px;
+      background: var(--k18-surface-alt, #23282e);
+      border: 1px solid var(--k18-border, #303740);
+      min-width: 0;
+    }
+
+    .k18-timer-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .k18-timer-val {
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--k18-text, #f3f5f7);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .k18-timer-unit {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--k18-accent-bright, #ff7a33);
+      margin-left: 2px;
+    }
+
+    .k18-timer-tag {
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--k18-volt-lime, #bef264);
+    }
+
+    .k18-timer-label {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--k18-muted, #9aa4b2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k18-timer-track {
+      margin-top: 7px;
+      height: 6px;
+      border-radius: 4px;
+      background: var(--k18-bg, #111315);
+      overflow: hidden;
+    }
+
+    .k18-timer-bar {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        -55deg,
+        var(--k18-accent, #ff5500) 0 8px,
+        var(--k18-accent-bright, #ff7a33) 8px 13px
+      );
+      transition: width 620ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1));
+    }
+
+    .k18-timer-bar-lime {
+      background: repeating-linear-gradient(
+        -55deg,
+        var(--k18-volt-lime, #bef264) 0 8px,
+        #d9f99d 8px 13px
+      );
+    }
+
+    .k18-timer-root :focus-visible {
+      outline: 2px solid var(--k18-volt-lime, #bef264);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 390px) {
+      .k18-timer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k18-timer-root,
+      .k18-timer-root * {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+      }
+    }
+  </style>
+
+  <div class="k18-timer-head">
+    <span class="k18-timer-title">耐力分段计时遥测面板</span>
+    <button type="button" class="k18-timer-replay" data-k18-replay>重新冲刺</button>
+  </div>
+
+  <div class="k18-timer-grid" aria-live="polite">
+    <div class="k18-timer-tile">
+      <div class="k18-timer-row">
+        <div class="k18-timer-val"><span data-k18-num data-target="89.2" data-decimals="1">0.0</span><span class="k18-timer-unit">%</span></div>
+        <span class="k18-timer-tag">PB +4.1%</span>
+      </div>
+      <div class="k18-timer-label">中底能量回馈</div>
+      <div class="k18-timer-track"><div class="k18-timer-bar" data-k18-bar="89"></div></div>
+    </div>
+
+    <div class="k18-timer-tile">
+      <div class="k18-timer-row">
+        <div class="k18-timer-val"><span data-k18-num data-target="186" data-decimals="0">0</span><span class="k18-timer-unit">g</span></div>
+        <span class="k18-timer-tag">EU 42</span>
+      </div>
+      <div class="k18-timer-label">单只竞赛鞋重</div>
+      <div class="k18-timer-track"><div class="k18-timer-bar k18-timer-bar-lime" data-k18-bar="92"></div></div>
+    </div>
+
+    <div class="k18-timer-tile">
+      <div class="k18-timer-row">
+        <div class="k18-timer-val"><span data-k18-num data-target="184" data-decimals="0">0</span><span class="k18-timer-unit">spm</span></div>
+        <span class="k18-timer-tag">ZONE 4</span>
+      </div>
+      <div class="k18-timer-label">黄金步频标定</div>
+      <div class="k18-timer-track"><div class="k18-timer-bar" data-k18-bar="84"></div></div>
+    </div>
+
+    <div class="k18-timer-tile">
+      <div class="k18-timer-row">
+        <div class="k18-timer-val"><span data-k18-num data-target="42.195" data-decimals="3">0.000</span><span class="k18-timer-unit">km</span></div>
+        <span class="k18-timer-tag">SUB-3</span>
+      </div>
+      <div class="k18-timer-label">全马实测标定</div>
+      <div class="k18-timer-track"><div class="k18-timer-bar k18-timer-bar-lime" data-k18-bar="96"></div></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('.k18-timer-root:not([data-k18-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k18-init', '1');
+        var nums = Array.prototype.slice.call(root.querySelectorAll('[data-k18-num]'));
+        var bars = Array.prototype.slice.call(root.querySelectorAll('[data-k18-bar]'));
+        var replayBtn = root.querySelector('[data-k18-replay]');
+        var rafId = 0;
+        var started = false;
+        var durationMs = 740;
+
+        function isReduced() {
+          return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function setFinal() {
+          nums.forEach(function (el) {
+            var target = Number(el.getAttribute('data-target') || 0);
+            var dec = Number(el.getAttribute('data-decimals') || 0);
+            el.textContent = target.toFixed(dec);
+          });
+          bars.forEach(function (bar) {
+            bar.style.width = (bar.getAttribute('data-k18-bar') || '0') + '%';
+          });
+        }
+
+        function startRun() {
+          started = true;
+          if (rafId) window.cancelAnimationFrame(rafId);
+          if (isReduced() || !Number.isFinite(durationMs) || durationMs <= 0) {
+            setFinal();
+            return;
+          }
+          bars.forEach(function (bar) { bar.style.width = '0%'; });
+          var t0 = performance.now();
+          window.requestAnimationFrame(function () {
+            bars.forEach(function (bar) {
+              bar.style.width = (bar.getAttribute('data-k18-bar') || '0') + '%';
+            });
+          });
+          function step(now) {
+            var p = Math.min(1, (now - t0) / durationMs);
+            var ease = 1 - Math.pow(1 - p, 3);
+            nums.forEach(function (el) {
+              var target = Number(el.getAttribute('data-target') || 0);
+              var dec = Number(el.getAttribute('data-decimals') || 0);
+              el.textContent = (target * ease).toFixed(dec);
+            });
+            if (p < 1) {
+              rafId = window.requestAnimationFrame(step);
+            } else {
+              rafId = 0;
+              setFinal();
+            }
+          }
+          rafId = window.requestAnimationFrame(step);
+        }
+
+        if (replayBtn) replayBtn.addEventListener('click', startRun);
+
+        if (typeof IntersectionObserver === 'function') {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && !started) {
+                startRun();
+                io.disconnect();
+              }
+            });
+          }, { threshold: 0.15 });
+          io.observe(root);
+        }
+
+        window.setTimeout(function () {
+          if (!started) startRun();
+        }, 200);
+      });
+    })();
+  </script>
+</div>

@@ -1,0 +1,274 @@
+<div class="k18-bib-root" data-k18-paused="0">
+  <style>
+    .k18-bib-root,
+    .k18-bib-root *,
+    .k18-bib-root *::before,
+    .k18-bib-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k18-bib-root {
+      width: 100%;
+      max-width: 540px;
+      min-width: 0;
+      overflow: hidden;
+      overflow: clip;
+      padding: 14px;
+      border-radius: 12px;
+      color: var(--k18-text, #f3f5f7);
+      font-family: var(--k18-font, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 18px, transparent 18px 34px),
+        linear-gradient(180deg, var(--k18-surface, #1a1e22) 0%, var(--k18-bg, #111315) 100%);
+      border: 1px solid var(--k18-border, #303740);
+      box-shadow: 0 16px 34px rgba(17, 19, 21, 0.28);
+    }
+
+    [data-canvas-theme="dark"] .k18-bib-root {
+      box-shadow: 0 0 0 1px rgba(255, 85, 0, 0.24), 0 18px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    .k18-bib-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .k18-bib-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .k18-bib-pause {
+      appearance: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--k18-border, #303740);
+      background: var(--k18-surface-alt, #23282e);
+      color: var(--k18-volt-lime, #bef264);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .k18-bib-lane {
+      width: 100%;
+      overflow: hidden;
+      overflow: clip;
+      padding: 3px 0;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .k18-bib-lane + .k18-bib-lane {
+      margin-top: 8px;
+    }
+
+    .k18-bib-belt {
+      display: flex;
+      width: max-content;
+      gap: 8px;
+      animation: k18-race-left 18s linear infinite;
+    }
+
+    .k18-bib-belt-rev {
+      animation: k18-race-right 25s linear infinite;
+    }
+
+    .k18-bib-root:hover .k18-bib-belt,
+    .k18-bib-root:focus-within .k18-bib-belt,
+    .k18-bib-root[data-k18-paused="1"] .k18-bib-belt {
+      animation-play-state: paused;
+    }
+
+    .k18-bib-group {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .k18-bib-ticker {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: var(--k18-accent, #ff5500);
+      color: var(--k18-ink-on-accent, #0e1012);
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 900;
+      transform: skewX(-10deg);
+      white-space: nowrap;
+    }
+
+    .k18-bib-ticker span {
+      display: inline-block;
+      transform: skewX(10deg);
+    }
+
+    .k18-bib-card {
+      width: 215px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--k18-surface-alt, #23282e);
+      border: 1px solid var(--k18-border, #303740);
+      flex-shrink: 0;
+    }
+
+    .k18-bib-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .k18-bib-num {
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--k18-accent-bright, #ff7a33);
+    }
+
+    .k18-bib-pb {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--k18-volt-lime, #bef264);
+      color: var(--k18-ink-on-accent, #0e1012);
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .k18-bib-quote {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--k18-text, #f3f5f7);
+    }
+
+    @keyframes k18-race-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes k18-race-right {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    .k18-bib-root :focus-visible {
+      outline: 2px solid var(--k18-volt-lime, #bef264);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k18-bib-lane {
+        overflow-x: auto;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+      .k18-bib-belt,
+      .k18-bib-belt-rev {
+        animation: none !important;
+        width: auto;
+      }
+      .k18-bib-group[aria-hidden="true"] {
+        display: none;
+      }
+    }
+  </style>
+
+  <div class="k18-bib-head">
+    <span class="k18-bib-title">赛事号码布与破三跑者口碑墙</span>
+    <button type="button" class="k18-bib-pause" data-k18-pause aria-pressed="false">暂停播报</button>
+  </div>
+
+  <div class="k18-bib-lane">
+    <div class="k18-bib-belt">
+      <div class="k18-bib-group">
+        <span class="k18-bib-ticker"><span>SUB-3 PACE 4&apos;12&quot;/KM &gt;&gt;&gt;</span></span>
+        <span class="k18-bib-ticker"><span>NITRO-PEBAX 89.2% &gt;&gt;&gt;</span></span>
+        <span class="k18-bib-ticker"><span>186G ULTRA LIGHT &gt;&gt;&gt;</span></span>
+        <span class="k18-bib-ticker"><span>WET-GRIP CPU LUGS &gt;&gt;&gt;</span></span>
+      </div>
+      <div class="k18-bib-group" aria-hidden="true">
+        <span class="k18-bib-ticker"><span>SUB-3 PACE 4&apos;12&quot;/KM &gt;&gt;&gt;</span></span>
+        <span class="k18-bib-ticker"><span>NITRO-PEBAX 89.2% &gt;&gt;&gt;</span></span>
+        <span class="k18-bib-ticker"><span>186G ULTRA LIGHT &gt;&gt;&gt;</span></span>
+        <span class="k18-bib-ticker"><span>WET-GRIP CPU LUGS &gt;&gt;&gt;</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="k18-bib-lane">
+    <div class="k18-bib-belt k18-bib-belt-rev">
+      <div class="k18-bib-group">
+        <article class="k18-bib-card">
+          <div class="k18-bib-card-top">
+            <span class="k18-bib-num">#A0412 · 陆明川</span>
+            <span class="k18-bib-pb">-04:12 PB</span>
+          </div>
+          <div class="k18-bib-quote">“35 公里后碳板推进依旧干脆，上马直接跑进 256！”</div>
+        </article>
+        <article class="k18-bib-card">
+          <div class="k18-bib-card-top">
+            <span class="k18-bib-num">#B1188 · 沈星河</span>
+            <span class="k18-bib-pb">-03:05 PB</span>
+          </div>
+          <div class="k18-bib-quote">“雨战过补给站积水区丝毫不打滑，大底抓地给满分。”</div>
+        </article>
+        <article class="k18-bib-card">
+          <div class="k18-bib-card-top">
+            <span class="k18-bib-num">#C0735 · 许南风</span>
+            <span class="k18-bib-pb">2:58:19</span>
+          </div>
+          <div class="k18-bib-quote">“186g 上脚几乎无感，后程步频稳稳锁在 184。”</div>
+        </article>
+      </div>
+      <div class="k18-bib-group" aria-hidden="true">
+        <article class="k18-bib-card">
+          <div class="k18-bib-card-top">
+            <span class="k18-bib-num">#A0412 · 陆明川</span>
+            <span class="k18-bib-pb">-04:12 PB</span>
+          </div>
+          <div class="k18-bib-quote">“35 公里后碳板推进依旧干脆，上马直接跑进 256！”</div>
+        </article>
+        <article class="k18-bib-card">
+          <div class="k18-bib-card-top">
+            <span class="k18-bib-num">#B1188 · 沈星河</span>
+            <span class="k18-bib-pb">-03:05 PB</span>
+          </div>
+          <div class="k18-bib-quote">“雨战过补给站积水区丝毫不打滑，大底抓地给满分。”</div>
+        </article>
+        <article class="k18-bib-card">
+          <div class="k18-bib-card-top">
+            <span class="k18-bib-num">#C0735 · 许南风</span>
+            <span class="k18-bib-pb">2:58:19</span>
+          </div>
+          <div class="k18-bib-quote">“186g 上脚几乎无感，后程步频稳稳锁在 184。”</div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('.k18-bib-root:not([data-k18-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k18-init', '1');
+        var btn = root.querySelector('[data-k18-pause]');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var paused = root.getAttribute('data-k18-paused') !== '1';
+          root.setAttribute('data-k18-paused', paused ? '1' : '0');
+          btn.setAttribute('aria-pressed', String(paused));
+          btn.textContent = paused ? '恢复播报' : '暂停播报';
+        });
+      });
+    })();
+  </script>
+</div>
