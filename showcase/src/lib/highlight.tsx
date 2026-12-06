@@ -9,12 +9,15 @@ const TSX_TOKEN_RE =
 const CSS_TOKEN_RE =
   /(\/\*[\s\S]*?(?:\*\/|$))|("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')|(?:\\[\s\S])+|(@[a-zA-Z-]+)|(--[a-zA-Z0-9-]+)|((?<![a-zA-Z-])[a-zA-Z-]+(?![a-zA-Z-])(?=\s*:))|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|ms|s|deg|vh|vw|fr)?\b)/g;
 
-const HTML_MARKUP_RE =
-  /(<!--[\s\S]*?(?:-->|$))|(<\/?[A-Za-z][A-Za-z0-9:-]*|\/>|>)|((?<=\s)[A-Za-z_:][A-Za-z0-9_.:-]*(?![A-Za-z0-9_.:-])(?=\s*=))|("[^"]*"|'[^']*')/g;
+const HTML_TAG_INNER_RE =
+  /((?<=\s)[A-Za-z_:][A-Za-z0-9_.:-]*(?![A-Za-z0-9_.:-])(?=\s*=))|("[^"]*"|'[^']*')/g;
+const HTML_TAG_DELIM_RE = /["'<>]/g;
 
 const EMBEDDED_BOTH_OPEN_RE = /<(style|script)(?=[\s/>])/gi;
 const EMBEDDED_STYLE_OPEN_RE = /<(style)(?=[\s/>])/gi;
 const EMBEDDED_SCRIPT_OPEN_RE = /<(script)(?=[\s/>])/gi;
+const EMBEDDED_STYLE_CLOSE_RE = /<\/style\s*>/gi;
+const EMBEDDED_SCRIPT_CLOSE_RE = /<\/script\s*>/gi;
 
 interface HtmlEmbeddedSection {
   kind: 'style' | 'script';
@@ -24,17 +27,133 @@ interface HtmlEmbeddedSection {
   closeEnd: number;
 }
 
+interface QuoteScanState {
+  noDouble: boolean;
+  noSingle: boolean;
+}
+
+function isAsciiLetter(code: number): boolean {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function isHtmlTagNameChar(code: number): boolean {
+  return (
+    (code >= 65 && code <= 90) ||
+    (code >= 97 && code <= 122) ||
+    (code >= 48 && code <= 57) ||
+    code === 58 ||
+    code === 45
+  );
+}
+
+function isHtmlTagAfterNameChar(code: number): boolean {
+  return (
+    code === 62 || // >
+    code === 47 || // /
+    code === 32 || // space
+    code === 9 || // \t
+    code === 10 || // \n
+    code === 13 || // \r
+    code === 12 // \f
+  );
+}
+
+// Strict O(N) quote-aware scan for an HTML tag's closing '>'.
+// Returns:
+//   >= 0  : index of matching '>'
+//   -1    : passed lastGt without finding unquoted '>' or '<'
+//   <= -2 : aborted at unquoted '<' at index (-result - 2)
+function scanHtmlTagEnd(
+  text: string,
+  startPos: number,
+  lastGt: number,
+  state: QuoteScanState
+): number {
+  let p = startPos;
+  while (p <= lastGt) {
+    const inlineEnd = p + 16 < lastGt ? p + 16 : lastGt;
+    let pos = -1;
+    while (p <= inlineEnd) {
+      const c = text.charCodeAt(p);
+      if (c === 62 || c === 60 || c === 34 || c === 39) {
+        pos = p;
+        break;
+      }
+      p += 1;
+    }
+
+    if (pos === -1) {
+      if (p > lastGt) {
+        return -1;
+      }
+      HTML_TAG_DELIM_RE.lastIndex = p;
+      if (!HTML_TAG_DELIM_RE.test(text)) {
+        return -1;
+      }
+      pos = HTML_TAG_DELIM_RE.lastIndex - 1;
+      if (pos > lastGt) {
+        return -1;
+      }
+    }
+
+    const ch = text.charCodeAt(pos);
+    if (ch === 62 /* > */) {
+      return pos;
+    }
+    if (ch === 60 /* < */) {
+      return -pos - 2;
+    }
+    if (ch === 34 /* " */) {
+      if (!state.noDouble) {
+        const closeQ = text.indexOf('"', pos + 1);
+        if (closeQ === -1) {
+          state.noDouble = true;
+          p = pos + 1;
+        } else {
+          p = closeQ + 1;
+        }
+      } else {
+        p = pos + 1;
+      }
+      continue;
+    }
+
+    // ch === 39 (')
+    if (!state.noSingle) {
+      const closeQ = text.indexOf("'", pos + 1);
+      if (closeQ === -1) {
+        state.noSingle = true;
+        p = pos + 1;
+      } else {
+        p = closeQ + 1;
+      }
+    } else {
+      p = pos + 1;
+    }
+  }
+
+  return -1;
+}
+
 function findHtmlEmbeddedSections(code: string): HtmlEmbeddedSection[] {
   const sections: HtmlEmbeddedSection[] = [];
-  const lower = code.toLowerCase();
 
-  let noCloseStyle = lower.indexOf('</style>') === -1;
-  let noCloseScript = lower.indexOf('</script>') === -1;
+  EMBEDDED_STYLE_CLOSE_RE.lastIndex = 0;
+  let noCloseStyle = !EMBEDDED_STYLE_CLOSE_RE.test(code);
+  EMBEDDED_SCRIPT_CLOSE_RE.lastIndex = 0;
+  let noCloseScript = !EMBEDDED_SCRIPT_CLOSE_RE.test(code);
   if (noCloseStyle && noCloseScript) {
     return sections;
   }
 
-  const openRe = noCloseStyle
+  const lastGt = code.lastIndexOf('>');
+  if (lastGt === -1) {
+    return sections;
+  }
+
+  const quoteState: QuoteScanState = { noDouble: false, noSingle: false };
+
+  let openRe = noCloseStyle
     ? EMBEDDED_SCRIPT_OPEN_RE
     : noCloseScript
       ? EMBEDDED_STYLE_OPEN_RE
@@ -49,20 +168,30 @@ function findHtmlEmbeddedSections(code: string): HtmlEmbeddedSection[] {
     }
 
     const openStart = match.index;
-    const gtIdx = code.indexOf('>', openRe.lastIndex);
-    if (gtIdx === -1) {
+    if (openRe.lastIndex > lastGt) {
       break;
     }
 
+    const scanRes = scanHtmlTagEnd(code, openRe.lastIndex, lastGt, quoteState);
+    if (scanRes <= -2) {
+      openRe.lastIndex = -scanRes - 2;
+      continue;
+    }
+    if (scanRes === -1) {
+      break;
+    }
+
+    const gtIdx = scanRes;
     const openEnd = gtIdx + 1;
-    if (code[gtIdx - 1] === '/') {
+    if (gtIdx - 1 >= openRe.lastIndex && code.charCodeAt(gtIdx - 1) === 47 /* / */) {
       openRe.lastIndex = openEnd;
       continue;
     }
 
-    const closeTag = kind === 'style' ? '</style>' : '</script>';
-    const closeStart = lower.indexOf(closeTag, openEnd);
-    if (closeStart === -1) {
+    const closeRe = kind === 'style' ? EMBEDDED_STYLE_CLOSE_RE : EMBEDDED_SCRIPT_CLOSE_RE;
+    closeRe.lastIndex = openEnd;
+    const closeMatch = closeRe.exec(code);
+    if (!closeMatch) {
       if (kind === 'style') {
         noCloseStyle = true;
       } else {
@@ -71,11 +200,13 @@ function findHtmlEmbeddedSections(code: string): HtmlEmbeddedSection[] {
       if (noCloseStyle && noCloseScript) {
         break;
       }
+      openRe = noCloseStyle ? EMBEDDED_SCRIPT_OPEN_RE : EMBEDDED_STYLE_OPEN_RE;
       openRe.lastIndex = openEnd;
       continue;
     }
 
-    const closeEnd = closeStart + closeTag.length;
+    const closeStart = closeMatch.index;
+    const closeEnd = closeStart + closeMatch[0].length;
     sections.push({ kind, openStart, openEnd, closeStart, closeEnd });
     openRe.lastIndex = closeEnd;
   }
@@ -172,39 +303,185 @@ export function highlightCss(css: string, keyPrefix = 'css'): ReactNode[] {
 
 function highlightHtmlMarkup(chunk: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
-  HTML_MARKUP_RE.lastIndex = 0;
-  let lastIndex = 0;
-  let idx = 0;
-  let match: RegExpExecArray | null;
+  const len = chunk.length;
+  if (len === 0) {
+    return nodes;
+  }
 
-  while ((match = HTML_MARKUP_RE.exec(chunk)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(chunk.slice(lastIndex, match.index));
+  const lastGt = chunk.lastIndexOf('>');
+  const lastComment = chunk.lastIndexOf('<!--');
+  if (lastGt === -1 && lastComment === -1) {
+    return [chunk];
+  }
+
+  let noCommentClose = false;
+  const quoteState: QuoteScanState = { noDouble: false, noSingle: false };
+  let i = 0;
+  let plainStart = 0;
+  let idx = 0;
+
+  while (i < len) {
+    const lt = chunk.indexOf('<', i);
+    if (lt === -1) {
+      break;
     }
 
-    const token = match[0];
-    let cls = '';
-    if (match[1]) cls = 'tok-comment';
-    else if (match[2]) cls = 'tok-tag';
-    else if (match[3]) cls = 'tok-attr';
-    else if (match[4]) cls = 'tok-string';
-
-    if (cls) {
+    // 1. HTML comment: <!-- ... --> (or unclosed to end)
+    if (
+      lt + 3 < len &&
+      chunk.charCodeAt(lt + 1) === 33 /* ! */ &&
+      chunk.charCodeAt(lt + 2) === 45 /* - */ &&
+      chunk.charCodeAt(lt + 3) === 45 /* - */
+    ) {
+      if (lt > plainStart) {
+        nodes.push(chunk.slice(plainStart, lt));
+      }
+      const closeIdx = noCommentClose ? -1 : chunk.indexOf('-->', lt + 4);
+      if (closeIdx === -1) {
+        noCommentClose = true;
+        nodes.push(
+          <span key={`${keyPrefix}-${idx++}`} className="tok-comment">
+            {chunk.slice(lt)}
+          </span>
+        );
+        plainStart = len;
+        break;
+      }
+      const commentEnd = closeIdx + 3;
       nodes.push(
-        <span key={`${keyPrefix}-${idx++}`} className={cls}>
-          {token}
+        <span key={`${keyPrefix}-${idx++}`} className="tok-comment">
+          {chunk.slice(lt, commentEnd)}
         </span>
       );
-    } else {
-      nodes.push(token);
+      i = commentEnd;
+      plainStart = commentEnd;
+      continue;
     }
 
-    lastIndex = HTML_MARKUP_RE.lastIndex;
+    // No '>' remains after lt: jump directly to next comment (if any) or exit in O(1)
+    if (lt >= lastGt) {
+      if (lastComment === -1 || lt > lastComment) {
+        break;
+      }
+      const nextComment = chunk.indexOf('<!--', lt + 1);
+      if (nextComment === -1) {
+        break;
+      }
+      i = nextComment;
+      continue;
+    }
+
+    // 2. HTML opening / closing tag (or <!DOCTYPE ...>)
+    let nameEnd = -1;
+    if (lt + 1 < len) {
+      const c1 = chunk.charCodeAt(lt + 1);
+      if (c1 === 47 /* / */) {
+        if (lt + 2 < len && isAsciiLetter(chunk.charCodeAt(lt + 2))) {
+          nameEnd = lt + 3;
+          while (nameEnd < len && isHtmlTagNameChar(chunk.charCodeAt(nameEnd))) {
+            nameEnd += 1;
+          }
+        }
+      } else if (isAsciiLetter(c1)) {
+        nameEnd = lt + 2;
+        while (nameEnd < len && isHtmlTagNameChar(chunk.charCodeAt(nameEnd))) {
+          nameEnd += 1;
+        }
+      } else if (
+        c1 === 33 /* ! */ &&
+        lt + 9 <= len &&
+        chunk.slice(lt + 2, lt + 9).toLowerCase() === 'doctype'
+      ) {
+        nameEnd = lt + 9;
+      }
+    }
+
+    if (nameEnd !== -1 && nameEnd < len && isHtmlTagAfterNameChar(chunk.charCodeAt(nameEnd))) {
+      if (nameEnd > lastGt) {
+        if (lastComment === -1 || nameEnd > lastComment) {
+          break;
+        }
+        const nextComment = chunk.indexOf('<!--', nameEnd);
+        if (nextComment === -1) {
+          break;
+        }
+        i = nextComment;
+        continue;
+      }
+
+      const scanRes = scanHtmlTagEnd(chunk, nameEnd, lastGt, quoteState);
+      if (scanRes <= -2) {
+        // Malformed unclosed tag before next '<': jump directly to that '<' (strict O(N), zero backtracking)
+        i = -scanRes - 2;
+        continue;
+      }
+      if (scanRes === -1) {
+        if (lastComment === -1 || lastGt + 1 > lastComment) {
+          break;
+        }
+        const nextComment = chunk.indexOf('<!--', lastGt + 1);
+        if (nextComment === -1) {
+          break;
+        }
+        i = nextComment;
+        continue;
+      }
+
+      const gt = scanRes;
+      if (lt > plainStart) {
+        nodes.push(chunk.slice(plainStart, lt));
+      }
+
+      nodes.push(
+        <span key={`${keyPrefix}-${idx++}`} className="tok-tag">
+          {chunk.slice(lt, nameEnd)}
+        </span>
+      );
+
+      const isSelfClosing = gt - 1 >= nameEnd && chunk.charCodeAt(gt - 1) === 47 /* / */;
+      const closeStart = isSelfClosing ? gt - 1 : gt;
+
+      if (closeStart > nameEnd) {
+        const inner = chunk.slice(nameEnd, closeStart);
+        HTML_TAG_INNER_RE.lastIndex = 0;
+        let innerLast = 0;
+        let match: RegExpExecArray | null;
+        while ((match = HTML_TAG_INNER_RE.exec(inner)) !== null) {
+          if (match.index > innerLast) {
+            nodes.push(inner.slice(innerLast, match.index));
+          }
+          const cls = match[1] ? 'tok-attr' : 'tok-string';
+          nodes.push(
+            <span key={`${keyPrefix}-${idx++}`} className={cls}>
+              {match[0]}
+            </span>
+          );
+          innerLast = HTML_TAG_INNER_RE.lastIndex;
+        }
+        if (innerLast < inner.length) {
+          nodes.push(inner.slice(innerLast));
+        }
+      }
+
+      nodes.push(
+        <span key={`${keyPrefix}-${idx++}`} className="tok-tag">
+          {chunk.slice(closeStart, gt + 1)}
+        </span>
+      );
+
+      i = gt + 1;
+      plainStart = gt + 1;
+      continue;
+    }
+
+    // 3. Bare '<' in plain text (e.g., a < b) — keep coalesced in plain text
+    i = lt + 1;
   }
 
-  if (lastIndex < chunk.length) {
-    nodes.push(chunk.slice(lastIndex));
+  if (plainStart < len) {
+    nodes.push(chunk.slice(plainStart));
   }
+
   return nodes;
 }
 
