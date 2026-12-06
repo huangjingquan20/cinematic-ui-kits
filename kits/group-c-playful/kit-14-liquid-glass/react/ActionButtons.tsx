@@ -43,12 +43,12 @@ const STYLES = `
   gap: 14px;
 }
 .k14-btn-mesh { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.k14-btn-orb { position: absolute; border-radius: 999px; }
-.k14-btn-orb-1 {
+.k14-btn-mesh-orb { position: absolute; border-radius: 999px; }
+.k14-btn-mesh-orb-1 {
   width: 230px; height: 230px; top: -65px; left: -35px;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.52) 0%, rgba(96, 165, 250, 0.16) 46%, transparent 72%);
 }
-.k14-btn-orb-2 {
+.k14-btn-mesh-orb-2 {
   width: 210px; height: 210px; bottom: -75px; right: -35px;
   background: radial-gradient(circle, rgba(196, 181, 253, 0.5) 0%, rgba(249, 168, 212, 0.18) 48%, transparent 74%);
 }
@@ -77,7 +77,7 @@ const STYLES = `
   padding: 11px 20px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.44);
-  background: linear-gradient(180deg, #1c8cff 0%, #0071e3 100%);
+  background: linear-gradient(180deg, #0a74df 0%, #005ec4 100%);
   color: #ffffff;
   font-family: inherit;
   font-size: 13.5px;
@@ -177,6 +177,7 @@ const STYLES = `
   transform: translateY(-1px);
 }
 .k14-btn-orb {
+  position: relative;
   width: 44px; height: 44px; padding: 0; border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.88);
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 248, 255, 0.62) 100%);
@@ -245,6 +246,7 @@ export function ActionButtons({
   const [ripples, setRipples] = useState<RippleItem[]>([]);
 
   const primaryRef = useRef<HTMLButtonElement | null>(null);
+  const hitsRef = useRef<number>(0);
   const nextRippleIdRef = useRef<number>(1);
   const timersRef = useRef<Map<number, number>>(new Map());
 
@@ -257,11 +259,10 @@ export function ActionButtons({
   }, []);
 
   const report = (msg: string) => {
-    setHits((prev) => {
-      const next = prev + 1;
-      setStatusMsg(`最近交互：${msg} · 折射响应 ${next} 次`);
-      return next;
-    });
+    const next = hitsRef.current + 1;
+    hitsRef.current = next;
+    setHits(next);
+    setStatusMsg(`最近交互：${msg} · 折射响应 ${next} 次`);
   };
 
   const prefersReduced = () =>
@@ -307,20 +308,18 @@ export function ActionButtons({
   };
 
   const handleFavorite = () => {
-    setFavorited((prev) => {
-      const next = !prev;
-      report(next ? '已收藏 Aura Glass 空间声学系列' : '已取消收藏');
-      onFavoriteChange?.(next);
-      return next;
-    });
+    const next = !favorited;
+    setFavorited(next);
+    report(next ? '已收藏 Aura Glass 空间声学系列' : '已取消收藏');
+    onFavoriteChange?.(next);
   };
 
   return (
     <div className={`k14-stage k14-btn-stage ${className}`.trim()}>
       <style>{STYLES}</style>
       <div className="k14-btn-mesh" aria-hidden="true">
-        <span className="k14-btn-orb k14-btn-orb-1" />
-        <span className="k14-btn-orb k14-btn-orb-2" />
+        <span className="k14-btn-mesh-orb k14-btn-mesh-orb-1" />
+        <span className="k14-btn-mesh-orb k14-btn-mesh-orb-2" />
       </div>
 
       <div className="k14-btn-tray">

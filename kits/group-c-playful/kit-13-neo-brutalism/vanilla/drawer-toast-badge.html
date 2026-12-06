@@ -195,11 +195,18 @@
     justify-content: space-between;
     gap: 10px;
     transform: translateX(104%);
-    transition: transform 240ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 240ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0ms linear 240ms;
   }
 
   .k13-fb-stage[data-k13-drawer="open"] .k13-fb-drawer {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 240ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0ms linear 0ms;
   }
 
   .k13-fb-drawer-head {
@@ -409,6 +416,7 @@
     aria-modal="true"
     aria-hidden="true"
     aria-labelledby="k13-drawer-heading"
+    inert
     data-k13-drawer-panel
   >
     <div>
@@ -496,13 +504,21 @@
         if (openBtn) openBtn.textContent = '打开购物袋抽屉 (' + count + ')';
       };
 
+      if (drawerPanel) {
+        drawerPanel.inert = true;
+      }
+
       const setDrawer = (open, restoreFocus) => {
+        if (!open && restoreFocus && openBtn) {
+          openBtn.focus();
+        }
         root.dataset.k13Drawer = open ? 'open' : 'closed';
-        if (drawerPanel) drawerPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (drawerPanel) {
+          drawerPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+          drawerPanel.inert = !open;
+        }
         if (open && closeBtn) {
           closeBtn.focus();
-        } else if (!open && restoreFocus && openBtn) {
-          openBtn.focus();
         }
       };
 

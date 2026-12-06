@@ -193,11 +193,9 @@ export function FeatureCard({
   };
 
   const toggleMode = () => {
-    setEnhanced((prev) => {
-      const next = !prev;
-      onModeChange?.(next);
-      return next;
-    });
+    const next = !enhanced;
+    setEnhanced(next);
+    onModeChange?.(next);
   };
 
   return (

@@ -131,7 +131,7 @@ const STYLES = `
 .k14-met-delta {
   padding: 2px 7px; border-radius: 999px;
   background: rgba(0, 113, 227, 0.1);
-  color: var(--k14-accent, #0071e3);
+  color: var(--k14-accent-deep, #0058b0);
   font-size: 10.5px; font-weight: 600;
 }
 .k14-met-label { font-size: 11.5px; color: var(--k14-text-secondary, #515158); }
@@ -183,10 +183,11 @@ export function MetricCounter({
       setRatio(1);
       return;
     }
+    const safeDuration = Math.max(1, durationMs);
     const start = performance.now();
     setRatio(0);
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / durationMs);
+      const t = Math.min(1, (now - start) / safeDuration);
       const eased = 1 - Math.pow(1 - t, 4);
       setRatio(eased);
       if (t < 1) {

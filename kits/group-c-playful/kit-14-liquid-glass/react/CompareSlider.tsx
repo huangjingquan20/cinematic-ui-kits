@@ -48,7 +48,7 @@ const STYLES = `
 .k14-cmp-preset:hover { background: rgba(255, 255, 255, 0.96); color: var(--k14-accent, #0071e3); }
 .k14-cmp-readout {
   padding: 3px 9px; border-radius: 999px;
-  background: rgba(0, 113, 227, 0.12); color: var(--k14-accent, #0071e3);
+  background: rgba(0, 113, 227, 0.12); color: var(--k14-accent-deep, #0058b0);
   font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .k14-cmp-viewport {
@@ -289,6 +289,7 @@ export function CompareSlider({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={pos}
+          aria-valuetext={`HDR 覆盖 ${100 - pos}%`}
           onKeyDown={handleKeyDown}
         >
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">

@@ -209,11 +209,9 @@ export function ActionButtons({
 
   const handlePrimary = () => {
     if (primaryTimerRef.current !== null) window.clearTimeout(primaryTimerRef.current);
-    setGrabCount((prev) => {
-      const next = prev + 1;
-      setLog(`已触发：${primaryLabel} · 锁定名额 x${next}`);
-      return next;
-    });
+    const next = grabCount + 1;
+    setGrabCount(next);
+    setLog(`已触发：${primaryLabel} · 锁定名额 x${next}`);
     setLocked(true);
     onPrimaryClick?.();
     primaryTimerRef.current = window.setTimeout(() => {
@@ -222,11 +220,9 @@ export function ActionButtons({
   };
 
   const handleFavorite = () => {
-    setFavorited((prev) => {
-      const next = !prev;
-      setLog(next ? '已收藏 NOISE POP #09 联名系列' : '已取消收藏本季联名');
-      return next;
-    });
+    const next = !favorited;
+    setFavorited(next);
+    setLog(next ? '已收藏 NOISE POP #09 联名系列' : '已取消收藏本季联名');
   };
 
   const handleCopy = () => {

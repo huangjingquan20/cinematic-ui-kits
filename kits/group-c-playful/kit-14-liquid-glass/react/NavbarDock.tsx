@@ -219,7 +219,7 @@ const STYLES = `
   border-radius: 999px;
   background: rgba(0, 113, 227, 0.1);
   border: 1px solid rgba(0, 113, 227, 0.22);
-  color: var(--k14-accent, #0071e3);
+  color: var(--k14-accent-deep, #0058b0);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;

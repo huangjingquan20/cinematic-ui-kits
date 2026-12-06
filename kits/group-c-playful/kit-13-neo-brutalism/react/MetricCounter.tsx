@@ -180,10 +180,11 @@ export function MetricCounter({
       setProgress(1);
       return;
     }
+    const safeDuration = Math.max(1, durationMs);
     const start = performance.now();
     setProgress(0);
     const step = (now: number) => {
-      const t = Math.min(1, (now - start) / durationMs);
+      const t = Math.min(1, (now - start) / safeDuration);
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(eased);
       if (t < 1) {

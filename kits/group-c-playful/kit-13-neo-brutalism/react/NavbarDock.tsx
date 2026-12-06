@@ -233,8 +233,8 @@ const STYLES = `
   outline: 3px solid var(--k13-accent-blue, #2563eb);
   outline-offset: 2px;
 }
-@media (max-width: 440px) {
-  .k13-nav-dock { flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .k13-nav-dock { flex-wrap: wrap; justify-content: space-between; }
   .k13-nav-rail { order: 3; flex: 1 0 100%; margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -320,11 +320,9 @@ export function NavbarDock({
   };
 
   const handleBagClick = () => {
-    setBagCount((prev) => {
-      const next = prev >= 99 ? 1 : prev + 1;
-      setTickerText(`已加购至快闪袋 · 当前共 ${next} 件限定单品`);
-      return next;
-    });
+    const next = bagCount >= 99 ? 1 : bagCount + 1;
+    setBagCount(next);
+    setTickerText(`已加购至快闪袋 · 当前共 ${next} 件限定单品`);
     triggerBagFlash();
   };
 

@@ -289,6 +289,16 @@
     if (!root || root.dataset.k14Init === '1') return;
     root.dataset.k14Init = '1';
 
+    const uid = Math.random().toString(36).slice(2, 10);
+    const lensGrad = root.querySelector('radialGradient[id="k14-fc-lens-grad"]');
+    if (lensGrad) {
+      const nextGradId = 'k14-fc-lens-grad-' + uid;
+      lensGrad.id = nextGradId;
+      root.querySelectorAll('[fill="url(#k14-fc-lens-grad)"]').forEach((node) => {
+        node.setAttribute('fill', 'url(#' + nextGradId + ')');
+      });
+    }
+
     const card = root.querySelector('[data-k14-card]');
     const modeBtn = root.querySelector('[data-k14-mode]');
     const desc = root.querySelector('[data-k14-desc]');

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 export interface DrawerToastBadgeProps {
   className?: string;
@@ -73,7 +73,7 @@ const STYLES = `
   padding: 5px 11px; border-radius: 999px;
   background: linear-gradient(135deg, rgba(0, 113, 227, 0.14), rgba(196, 181, 253, 0.34), rgba(249, 168, 212, 0.24));
   border: 1px solid rgba(255, 255, 255, 0.9);
-  font-size: 11.5px; font-weight: 600; color: var(--k14-accent, #0071e3);
+  font-size: 11.5px; font-weight: 600; color: var(--k14-accent-deep, #0058b0);
 }
 .k14-badge-ver {
   padding: 5px 10px; border-radius: 999px;
@@ -93,7 +93,7 @@ const STYLES = `
 .k14-fb-btns { display: flex; flex-wrap: wrap; gap: 9px; }
 .k14-fb-btn-primary {
   padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45);
-  background: linear-gradient(180deg, #1c8cff 0%, #0071e3 100%);
+  background: linear-gradient(180deg, #0a74df 0%, #005ec4 100%);
   color: #ffffff; font-family: inherit; font-size: 12.5px; font-weight: 600;
   box-shadow: var(--k14-shadow-accent, inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48), 0 10px 22px -6px rgba(0, 113, 227, 0.4));
   cursor: pointer; transition: transform 240ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
@@ -130,9 +130,18 @@ const STYLES = `
   box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 1), -12px 16px 36px -8px rgba(15, 42, 86, 0.2);
   display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
   transform: translate3d(114%, 0, 0);
-  transition: transform 400ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 400ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0ms linear 400ms;
 }
-.k14-fb-stage[data-k14-drawer="open"] .k14-drawer-sheet { transform: translate3d(0, 0, 0); }
+.k14-fb-stage[data-k14-drawer="open"] .k14-drawer-sheet {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 400ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0ms linear 0ms;
+}
 .k14-drawer-head { display: flex; align-items: center; justify-content: space-between; }
 .k14-drawer-title { margin: 0; font-size: 14.5px; font-weight: 700; }
 .k14-drawer-close {
@@ -211,10 +220,14 @@ export function DrawerToastBadge({
   const [opticalAnc, setOpticalAnc] = useState<boolean>(true);
   const [toasts, setToasts] = useState<GlassToast[]>([]);
 
+  const titleId = useId();
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const prevOpenRef = useRef<boolean>(defaultDrawerOpen);
   const msgIdxRef = useRef<number>(0);
   const nextIdRef = useRef<number>(1);
+  const toastIdsRef = useRef<number[]>([]);
   const timersRef = useRef<Map<number, number>>(new Map());
 
   const dismissToast = useCallback((id: number) => {
@@ -223,28 +236,28 @@ export function DrawerToastBadge({
       window.clearTimeout(t);
       timersRef.current.delete(id);
     }
+    toastIdsRef.current = toastIdsRef.current.filter((existingId) => existingId !== id);
     setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   const pushToast = useCallback(
     (text: string) => {
       const id = nextIdRef.current++;
-      setToasts((prev) => {
-        const nextList = [...prev, { id, text }];
-        while (nextList.length > 3) {
-          const evicted = nextList.shift();
-          if (evicted) {
-            const oldTimer = timersRef.current.get(evicted.id);
-            if (oldTimer !== undefined) {
-              window.clearTimeout(oldTimer);
-              timersRef.current.delete(evicted.id);
-            }
+      const nextIds = [...toastIdsRef.current, id];
+      while (nextIds.length > 3) {
+        const evictedId = nextIds.shift();
+        if (evictedId !== undefined) {
+          const oldTimer = timersRef.current.get(evictedId);
+          if (oldTimer !== undefined) {
+            window.clearTimeout(oldTimer);
+            timersRef.current.delete(evictedId);
           }
         }
-        return nextList;
-      });
+      }
+      toastIdsRef.current = nextIds;
       const timer = window.setTimeout(() => dismissToast(id), toastDurationMs);
       timersRef.current.set(id, timer);
+      setToasts((prev) => [...prev, { id, text }].slice(-3));
     },
     [dismissToast, toastDurationMs]
   );
@@ -255,7 +268,14 @@ export function DrawerToastBadge({
   }, []);
 
   useEffect(() => {
-    if (drawerOpen) closeBtnRef.current?.focus();
+    const el = drawerRef.current as (HTMLElement & { inert?: boolean }) | null;
+    if (el) {
+      el.inert = !drawerOpen;
+    }
+    if (drawerOpen && !prevOpenRef.current) {
+      closeBtnRef.current?.focus();
+    }
+    prevOpenRef.current = drawerOpen;
   }, [drawerOpen]);
 
   useEffect(() => {
@@ -263,6 +283,7 @@ export function DrawerToastBadge({
     return () => {
       map.forEach((timerId) => window.clearTimeout(timerId));
       map.clear();
+      toastIdsRef.current = [];
     };
   }, []);
 
@@ -323,11 +344,9 @@ export function DrawerToastBadge({
             type="button"
             className="k14-fb-btn-ghost"
             onClick={() => {
-              setConnected((prev) => {
-                const next = !prev;
-                pushToast(next ? '已恢复 Aura Glass 空间连接' : '已切换至低功耗待机模式');
-                return next;
-              });
+              const next = !connected;
+              setConnected(next);
+              pushToast(next ? '已恢复 Aura Glass 空间连接' : '已切换至低功耗待机模式');
             }}
           >
             切换连接态
@@ -338,15 +357,18 @@ export function DrawerToastBadge({
       <div className="k14-drawer-scrim" onClick={() => closeDrawer(true)} />
 
       <aside
+        ref={drawerRef}
         className="k14-drawer-sheet"
         role="dialog"
         aria-modal="true"
         aria-hidden={!drawerOpen}
-        aria-label="空间声场设置抽屉"
+        aria-labelledby={titleId}
       >
         <div>
           <div className="k14-drawer-head">
-            <h3 className="k14-drawer-title">空间声场设置</h3>
+            <h3 className="k14-drawer-title" id={titleId}>
+              空间声场设置
+            </h3>
             <button
               ref={closeBtnRef}
               type="button"

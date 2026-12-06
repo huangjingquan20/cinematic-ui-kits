@@ -200,6 +200,7 @@ const STYLES = `
   .k13-mq-track,
   .k13-mq-tape-track { animation: none !important; width: auto; }
   .k13-mq-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .k13-mq-tape-wrap { overflow-x: auto; }
   .k13-mq-clone { display: none; }
 }
 `;

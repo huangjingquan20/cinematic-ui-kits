@@ -127,7 +127,7 @@
     border: 1px solid rgba(255, 255, 255, 0.9);
     font-size: 11.5px;
     font-weight: 600;
-    color: var(--k14-accent, #0071e3);
+    color: var(--k14-accent-deep, #0058b0);
   }
 
   .k14-badge-ver {
@@ -170,7 +170,7 @@
     padding: 9px 16px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.45);
-    background: linear-gradient(180deg, #1c8cff 0%, #0071e3 100%);
+    background: linear-gradient(180deg, #0a74df 0%, #005ec4 100%);
     color: #ffffff;
     font-family: inherit;
     font-size: 12.5px;
@@ -255,11 +255,18 @@
     justify-content: space-between;
     gap: 12px;
     transform: translate3d(114%, 0, 0);
-    transition: transform 400ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 400ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0ms linear 400ms;
   }
 
   .k14-fb-stage[data-k14-drawer="open"] .k14-drawer-sheet {
     transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 400ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0ms linear 0ms;
   }
 
   .k14-drawer-head {
@@ -464,11 +471,12 @@
     aria-modal="true"
     aria-hidden="true"
     aria-label="空间声场设置抽屉"
+    inert
     data-k14-sheet
   >
     <div>
       <div class="k14-drawer-head">
-        <h3 class="k14-drawer-title">空间声场设置</h3>
+        <h3 class="k14-drawer-title" data-k14-drawer-title>空间声场设置</h3>
         <button type="button" class="k14-drawer-close" data-k14-close aria-label="关闭声场设置抽屉">×</button>
       </div>
 
@@ -506,12 +514,23 @@
     const applyBtn = root.querySelector('[data-k14-apply]');
     const scrim = root.querySelector('[data-k14-scrim]');
     const sheet = root.querySelector('[data-k14-sheet]');
+    const drawerTitle = root.querySelector('[data-k14-drawer-title]');
     const toastBtn = root.querySelector('[data-k14-toast]');
     const connBtn = root.querySelector('[data-k14-conn]');
     const liveBadge = root.querySelector('[data-k14-live-badge]');
     const liveText = root.querySelector('[data-k14-live-text]');
     const toastStack = root.querySelector('[data-k14-toasts]');
     const switches = Array.from(root.querySelectorAll('[data-k14-sw]'));
+
+    const titleId = 'k14-dt-' + Math.random().toString(36).slice(2, 10);
+    if (drawerTitle && sheet) {
+      drawerTitle.id = titleId;
+      sheet.removeAttribute('aria-label');
+      sheet.setAttribute('aria-labelledby', titleId);
+    }
+    if (sheet) {
+      sheet.inert = true;
+    }
 
     const MESSAGES = [
       '已同步空间音频配置',
@@ -523,10 +542,13 @@
     const timers = new Map();
 
     const setDrawer = (open, restoreFocus) => {
-      root.dataset.k14Drawer = open ? 'open' : 'closed';
-      if (sheet) sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
-      if (open && closeBtn) closeBtn.focus();
       if (!open && restoreFocus && openBtn) openBtn.focus();
+      root.dataset.k14Drawer = open ? 'open' : 'closed';
+      if (sheet) {
+        sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+        sheet.inert = !open;
+      }
+      if (open && closeBtn) closeBtn.focus();
     };
 
     const dismissToast = (node) => {

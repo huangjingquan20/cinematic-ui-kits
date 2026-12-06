@@ -136,9 +136,18 @@ const STYLES = `
   justify-content: space-between;
   gap: 10px;
   transform: translateX(104%);
-  transition: transform 240ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 240ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0ms linear 240ms;
 }
-.k13-fb-stage[data-k13-drawer="open"] .k13-fb-drawer { transform: translateX(0); }
+.k13-fb-stage[data-k13-drawer="open"] .k13-fb-drawer {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 240ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    visibility 0ms linear 0ms;
+}
 .k13-fb-drawer-head {
   display: flex;
   align-items: center;
@@ -278,7 +287,10 @@ export function DrawerToastBadge({
   const titleId = useId();
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const prevOpenRef = useRef<boolean>(defaultDrawerOpen);
   const nextToastIdRef = useRef<number>(1);
+  const toastIdsRef = useRef<number[]>([]);
   const timersRef = useRef<Map<number, number>>(new Map());
 
   const dismissToast = useCallback((id: number) => {
@@ -287,28 +299,28 @@ export function DrawerToastBadge({
       window.clearTimeout(timer);
       timersRef.current.delete(id);
     }
+    toastIdsRef.current = toastIdsRef.current.filter((existingId) => existingId !== id);
     setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   const pushToast = useCallback(
     (text: string, bg: string, fg: string) => {
       const id = nextToastIdRef.current++;
-      setToasts((prev) => {
-        const nextList = [...prev, { id, text, bg, fg }];
-        while (nextList.length > 3) {
-          const evicted = nextList.shift();
-          if (evicted) {
-            const oldTimer = timersRef.current.get(evicted.id);
-            if (oldTimer !== undefined) {
-              window.clearTimeout(oldTimer);
-              timersRef.current.delete(evicted.id);
-            }
+      const nextIds = [...toastIdsRef.current, id];
+      while (nextIds.length > 3) {
+        const evictedId = nextIds.shift();
+        if (evictedId !== undefined) {
+          const oldTimer = timersRef.current.get(evictedId);
+          if (oldTimer !== undefined) {
+            window.clearTimeout(oldTimer);
+            timersRef.current.delete(evictedId);
           }
         }
-        return nextList;
-      });
+      }
+      toastIdsRef.current = nextIds;
       const timer = window.setTimeout(() => dismissToast(id), 3200);
       timersRef.current.set(id, timer);
+      setToasts((prev) => [...prev, { id, text, bg, fg }].slice(-3));
     },
     [dismissToast]
   );
@@ -321,9 +333,14 @@ export function DrawerToastBadge({
   }, []);
 
   useEffect(() => {
-    if (drawerOpen) {
+    const el = drawerRef.current as (HTMLElement & { inert?: boolean }) | null;
+    if (el) {
+      el.inert = !drawerOpen;
+    }
+    if (drawerOpen && !prevOpenRef.current) {
       closeBtnRef.current?.focus();
     }
+    prevOpenRef.current = drawerOpen;
   }, [drawerOpen]);
 
   useEffect(() => {
@@ -331,6 +348,7 @@ export function DrawerToastBadge({
     return () => {
       map.forEach((timerId) => window.clearTimeout(timerId));
       map.clear();
+      toastIdsRef.current = [];
     };
   }, []);
 
@@ -394,6 +412,7 @@ export function DrawerToastBadge({
       <div className="k13-fb-backdrop" onClick={() => closeDrawer(true)} />
 
       <aside
+        ref={drawerRef}
         className="k13-fb-drawer"
         role="dialog"
         aria-modal="true"
