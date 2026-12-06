@@ -265,12 +265,16 @@
 
 <script>
   (() => {
-    let uid = 0;
+    const nextSeq = () => {
+      const n = Number(document.documentElement.dataset.k08Uid || '0') + 1;
+      document.documentElement.dataset.k08Uid = String(n);
+      return n;
+    };
     const roots = document.querySelectorAll('[data-k08-tabs]:not([data-k08-bound])');
     roots.forEach((root) => {
       root.setAttribute('data-k08-bound', '1');
-      uid += 1;
-      const prefix = 'k08-tabs-' + uid + '-';
+      const seq = nextSeq();
+      const prefix = 'k08-tabs-' + seq + '-';
       const tablist = root.querySelector('[data-k08-tablist]');
       const indicator = root.querySelector('[data-k08-indicator]');
       const tabs = Array.from(root.querySelectorAll('[data-k08-tab]'));
@@ -289,14 +293,23 @@
       });
 
       let current = 0;
+      let rafId = null;
 
       const syncIndicator = () => {
         const active = tabs[current];
         if (!active || !tablist || !indicator) return;
         const listRect = tablist.getBoundingClientRect();
         const tabRect = active.getBoundingClientRect();
-        indicator.style.setProperty('--k08-tab-x', (tabRect.left - listRect.left).toFixed(1) + 'px');
-        indicator.style.setProperty('--k08-tab-w', tabRect.width.toFixed(1) + 'px');
+        indicator.style.setProperty('--k08-tab-x', (tabRect.left - listRect.left).toFixed(2) + 'px');
+        indicator.style.setProperty('--k08-tab-w', tabRect.width.toFixed(2) + 'px');
+      };
+
+      const scheduleSync = () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          syncIndicator();
+        });
       };
 
       const activate = (nextIdx, moveFocus) => {
@@ -312,7 +325,7 @@
           p.hidden = i !== current;
         });
         if (chapEl) chapEl.textContent = tabs[current].getAttribute('data-chap') || '';
-        window.requestAnimationFrame(syncIndicator);
+        scheduleSync();
         if (moveFocus && tabs[current]) tabs[current].focus();
       };
 
@@ -336,13 +349,13 @@
       });
 
       if (typeof ResizeObserver !== 'undefined' && tablist) {
-        const ro = new ResizeObserver(() => window.requestAnimationFrame(syncIndicator));
+        const ro = new ResizeObserver(scheduleSync);
         ro.observe(tablist);
       } else {
-        window.addEventListener('resize', syncIndicator);
+        window.addEventListener('resize', scheduleSync);
       }
 
-      window.requestAnimationFrame(syncIndicator);
+      scheduleSync();
     });
   })();
 </script>

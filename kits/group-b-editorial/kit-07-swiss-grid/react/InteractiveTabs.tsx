@@ -119,6 +119,7 @@ const STYLES = `
 .k07-tab[aria-selected="true"] .k07-tab-num { color: var(--k07-accent); font-weight: 700; }
 .k07-tab-rail { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--k07-accent); pointer-events: none; transition: transform 220ms var(--k07-ease); }
 .k07-tabpanel { padding: 14px; animation: k07-tab-enter 220ms var(--k07-ease); }
+.k07-tabpanel[hidden] { display: none; }
 @keyframes k07-tab-enter { from { opacity: 0; transform: translate3d(0, 5px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 .k07-panel-grid { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
 .k07-panel-num { font-family: var(--k07-font-mono); font-variant-numeric: tabular-nums; font-size: 30px; font-weight: 700; line-height: 1; color: var(--k07-text); border-right: 1px solid var(--k07-border); padding-right: 10px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -173,8 +174,6 @@ export function InteractiveTabs({
     }
   };
 
-  const activeTab = safeTabs[activeIdx] || safeTabs[0];
-
   return (
     <div className={['k07-root', 'k07-tabs-stage', className].filter(Boolean).join(' ')}>
       <style>{STYLES}</style>
@@ -225,32 +224,38 @@ export function InteractiveTabs({
           />
         </div>
 
-        <div
-          key={activeTab.id}
-          id={`${uid}-panel-${activeTab.id}`}
-          role="tabpanel"
-          aria-labelledby={`${uid}-tab-${activeTab.id}`}
-          className="k07-tabpanel"
-        >
-          <div className="k07-panel-grid">
-            <div className="k07-panel-num">
-              <span>{activeTab.num}</span>
-              <span className="k07-panel-code">{activeTab.code}</span>
-            </div>
-            <div>
-              <h3 className="k07-panel-title">{activeTab.title}</h3>
-              <p className="k07-panel-summary">{activeTab.summary}</p>
-            </div>
-          </div>
-          <div className="k07-panel-metrics">
-            {activeTab.metrics.map((metric) => (
-              <div key={metric.label} className="k07-panel-metric">
-                <span className="k07-panel-mk">{metric.label}</span>
-                <span className="k07-panel-mv">{metric.value}</span>
+        {safeTabs.map((tab, idx) => {
+          const isSelected = idx === activeIdx;
+          return (
+            <div
+              key={tab.id}
+              id={`${uid}-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`${uid}-tab-${tab.id}`}
+              hidden={!isSelected}
+              className="k07-tabpanel"
+            >
+              <div className="k07-panel-grid">
+                <div className="k07-panel-num">
+                  <span>{tab.num}</span>
+                  <span className="k07-panel-code">{tab.code}</span>
+                </div>
+                <div>
+                  <h3 className="k07-panel-title">{tab.title}</h3>
+                  <p className="k07-panel-summary">{tab.summary}</p>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="k07-panel-metrics">
+                {tab.metrics.map((metric) => (
+                  <div key={metric.label} className="k07-panel-metric">
+                    <span className="k07-panel-mk">{metric.label}</span>
+                    <span className="k07-panel-mv">{metric.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

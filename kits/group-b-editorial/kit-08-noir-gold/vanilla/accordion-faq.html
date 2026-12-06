@@ -261,12 +261,16 @@
 
 <script>
   (() => {
-    let uid = 0;
+    const nextSeq = () => {
+      const n = Number(document.documentElement.dataset.k08Uid || '0') + 1;
+      document.documentElement.dataset.k08Uid = String(n);
+      return n;
+    };
     const roots = document.querySelectorAll('[data-k08-accordion]:not([data-k08-bound])');
     roots.forEach((root) => {
       root.setAttribute('data-k08-bound', '1');
-      uid += 1;
-      const prefix = 'k08-acc-' + uid + '-';
+      const seq = nextSeq();
+      const prefix = 'k08-acc-' + seq + '-';
       const items = Array.from(root.querySelectorAll('[data-k08-acc-item]'));
 
       items.forEach((item, i) => {

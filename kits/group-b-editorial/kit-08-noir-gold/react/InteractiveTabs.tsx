@@ -88,6 +88,7 @@ const STYLES = `
 .k08-tab-btn[aria-selected="true"] { color: var(--k08-gold-soft); }
 .k08-tab-roman { font-size: 10.5px; color: var(--k08-accent); }
 .k08-tabpanel { padding: 16px; animation: k08-fade-up 380ms var(--k08-ease); }
+.k08-tabpanel[hidden] { display: none; }
 @keyframes k08-fade-up { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 .k08-panel-kicker { display: block; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--k08-accent); margin-bottom: 5px; }
 .k08-panel-title { margin: 0 0 8px; font-family: var(--k08-font-serif); font-size: 16px; font-weight: 600; color: var(--k08-text); letter-spacing: 0.03em; }
@@ -124,25 +125,39 @@ export function InteractiveTabs({
     if (!list || !btn) return;
     const listRect = list.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    setInd({ x: btnRect.left - listRect.left, w: btnRect.width });
+    const nextX = btnRect.left - listRect.left;
+    const nextW = btnRect.width;
+    setInd((prev) =>
+      Math.abs(prev.x - nextX) < 0.05 && Math.abs(prev.w - nextW) < 0.05
+        ? prev
+        : { x: nextX, w: nextW }
+    );
   }, [activeIdx]);
 
   useEffect(() => {
-    const raf = window.requestAnimationFrame(syncIndicator);
+    let rafId: number | null = null;
+    const scheduleSync = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        syncIndicator();
+      });
+    };
+    scheduleSync();
     const list = listRef.current;
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined' && list) {
-      ro = new ResizeObserver(() => window.requestAnimationFrame(syncIndicator));
+      ro = new ResizeObserver(scheduleSync);
       ro.observe(list);
     } else {
-      window.addEventListener('resize', syncIndicator);
+      window.addEventListener('resize', scheduleSync);
     }
     return () => {
-      window.cancelAnimationFrame(raf);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (ro) {
         ro.disconnect();
       } else {
-        window.removeEventListener('resize', syncIndicator);
+        window.removeEventListener('resize', scheduleSync);
       }
     };
   }, [syncIndicator, safeTabs.length]);
@@ -221,27 +236,33 @@ export function InteractiveTabs({
           })}
         </div>
 
-        <div
-          key={activeTab.id}
-          id={`${uid}-panel-${activeTab.id}`}
-          role="tabpanel"
-          aria-labelledby={`${uid}-tab-${activeTab.id}`}
-          className="k08-tabpanel"
-        >
-          <span className="k08-panel-kicker">{activeTab.kicker}</span>
-          <h3 className="k08-panel-title">{activeTab.title}</h3>
-          <p className="k08-panel-copy">{activeTab.copy}</p>
-          <div className="k08-panel-highlights">
-            {activeTab.highlights.map((hl) => (
-              <div key={hl} className="k08-panel-pill">
-                <span className="k08-panel-dot" aria-hidden="true">
-                  ◆
-                </span>
-                <span>{hl}</span>
+        {safeTabs.map((tab, idx) => {
+          const isSelected = idx === activeIdx;
+          return (
+            <div
+              key={tab.id}
+              id={`${uid}-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`${uid}-tab-${tab.id}`}
+              hidden={!isSelected}
+              className="k08-tabpanel"
+            >
+              <span className="k08-panel-kicker">{tab.kicker}</span>
+              <h3 className="k08-panel-title">{tab.title}</h3>
+              <p className="k08-panel-copy">{tab.copy}</p>
+              <div className="k08-panel-highlights">
+                {tab.highlights.map((hl) => (
+                  <div key={hl} className="k08-panel-pill">
+                    <span className="k08-panel-dot" aria-hidden="true">
+                      ◆
+                    </span>
+                    <span>{hl}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+          );
+        })}
       </section>
     </div>
   );

@@ -429,7 +429,10 @@
           }
         });
         const current = buttons[activeIndex];
-        if (idxEl) idxEl.textContent = 'IDX 0' + (activeIndex + 1) + '/0' + total;
+        if (idxEl) {
+          idxEl.textContent =
+            'IDX ' + String(activeIndex + 1).padStart(2, '0') + '/' + String(total).padStart(2, '0');
+        }
         if (codeEl) codeEl.textContent = current.getAttribute('data-code') || '';
         if (descEl) descEl.textContent = current.getAttribute('data-desc') || '';
         if (progressEl) {

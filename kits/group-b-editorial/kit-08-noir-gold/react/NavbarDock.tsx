@@ -60,7 +60,7 @@ const STYLES = `
 .k08-dock-indicator { position: absolute; left: 0; top: 0; bottom: 0; width: var(--k08-ind-w, 64px); transform: translate3d(var(--k08-ind-x, 0px), 0, 0); background: linear-gradient(180deg, rgba(212, 175, 55, 0.13) 0%, rgba(212, 175, 55, 0.04) 100%); border-radius: 2px; pointer-events: none; transition: transform 420ms var(--k08-ease), width 420ms var(--k08-ease); }
 .k08-dock-indicator::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 1.5px; background: var(--k08-gold-foil); }
 .k08-dock-diamond { position: absolute; left: 50%; bottom: -2.5px; width: 6px; height: 6px; background: var(--k08-gold-soft); transform: translateX(-50%) rotate(45deg); box-shadow: 0 0 8px rgba(243, 223, 155, 0.65); }
-.k08-dock-item { position: relative; z-index: 1; appearance: none; border: 0; background: transparent; color: var(--k08-muted); padding: 7px 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; font-family: var(--k08-font-sans); font-size: 11.5px; white-space: nowrap; flex-shrink: 0; transition: color 340ms var(--k08-ease), padding 380ms var(--k08-ease); }
+.k08-dock-item { position: relative; z-index: 1; appearance: none; border: 0; background: transparent; color: var(--k08-muted); padding: 7px 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; font-family: var(--k08-font-sans); font-size: 11.5px; white-space: nowrap; flex-shrink: 0; transition: color 340ms var(--k08-ease); }
 .k08-dock-item:hover { color: var(--k08-text); }
 .k08-dock-item.k08-is-active { color: var(--k08-gold-soft); }
 .k08-dock-roman { font-family: var(--k08-font-serif); font-size: 10.5px; letter-spacing: 0.06em; color: var(--k08-accent); }
@@ -74,14 +74,15 @@ const STYLES = `
 .k08-dock-epigraph { margin-top: 10px; padding: 10px 14px; background: linear-gradient(165deg, #161411 0%, #0b0a09 100%); border: 1px solid var(--k08-border); border-radius: 4px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(212, 175, 55, 0.1); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .k08-dock-epi-text { margin: 0; font-family: var(--k08-font-serif); font-size: 12px; color: var(--k08-text); letter-spacing: 0.03em; }
 .k08-dock-epi-tag { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--k08-accent); flex-shrink: 0; }
-@media (max-width: 470px) {
+@media (max-width: 500px) {
   .k08-dock-wordmark { display: none; }
   .k08-dock-crest { padding: 2px 5px 2px 2px; }
 }
-@media (max-width: 400px) {
+@media (max-width: 440px) {
   .k08-dock-roman { display: none; }
   .k08-nav-stage.k08-is-compact .k08-dock-roman { display: inline; }
   .k08-dock-item { padding: 6px 5px; font-size: 11px; }
+  .k08-nav-stage.k08-is-compact .k08-dock-item { padding: 7px 12px; }
   .k08-dock-toggle-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -107,6 +108,7 @@ export function NavbarDock({
   const [ind, setInd] = useState<{ x: number; w: number }>({ x: 0, w: 72 });
 
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const wordmarkRef = useRef<HTMLSpanElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const syncIndicator = useCallback(() => {
@@ -115,25 +117,50 @@ export function NavbarDock({
     if (!track || !btn) return;
     const trackRect = track.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    setInd({ x: btnRect.left - trackRect.left, w: btnRect.width });
+    const nextX = btnRect.left - trackRect.left;
+    const nextW = btnRect.width;
+    setInd((prev) =>
+      Math.abs(prev.x - nextX) < 0.05 && Math.abs(prev.w - nextW) < 0.05
+        ? prev
+        : { x: nextX, w: nextW }
+    );
   }, [activeIdx]);
 
   useEffect(() => {
-    const raf = window.requestAnimationFrame(syncIndicator);
+    let rafId: number | null = null;
+    const scheduleSync = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        syncIndicator();
+      });
+    };
+    scheduleSync();
     const track = trackRef.current;
+    const wordmark = wordmarkRef.current;
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined' && track) {
-      ro = new ResizeObserver(() => window.requestAnimationFrame(syncIndicator));
+      ro = new ResizeObserver(scheduleSync);
       ro.observe(track);
+      btnRefs.current.forEach((btn) => {
+        if (btn) ro?.observe(btn);
+      });
+      if (wordmark) ro.observe(wordmark);
     } else {
-      window.addEventListener('resize', syncIndicator);
+      window.addEventListener('resize', scheduleSync);
+    }
+    if (wordmark) {
+      wordmark.addEventListener('transitionend', scheduleSync);
     }
     return () => {
-      window.cancelAnimationFrame(raf);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (wordmark) {
+        wordmark.removeEventListener('transitionend', scheduleSync);
+      }
       if (ro) {
         ro.disconnect();
       } else {
-        window.removeEventListener('resize', syncIndicator);
+        window.removeEventListener('resize', scheduleSync);
       }
     };
   }, [syncIndicator, compact, safeItems.length]);
@@ -164,8 +191,8 @@ export function NavbarDock({
 
   const currentItem = safeItems[activeIdx] || safeItems[0];
   const indStyle: K08CssVars = {
-    '--k08-ind-x': `${ind.x.toFixed(1)}px`,
-    '--k08-ind-w': `${ind.w.toFixed(1)}px`,
+    '--k08-ind-x': `${ind.x.toFixed(2)}px`,
+    '--k08-ind-w': `${ind.w.toFixed(2)}px`,
   };
 
   return (
@@ -186,7 +213,7 @@ export function NavbarDock({
             />
             <circle cx="12" cy="12" r="2.2" fill="#f3df9b" />
           </svg>
-          <span className="k08-dock-wordmark">{brand}</span>
+          <span ref={wordmarkRef} className="k08-dock-wordmark">{brand}</span>
         </div>
 
         <div className="k08-dock-track" ref={trackRef}>

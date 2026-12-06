@@ -353,6 +353,13 @@
     transition: transform 220ms var(--k07-ease);
   }
 
+  .k07-btn-spec-note {
+    font-family: var(--k07-font-mono, ui-monospace, Menlo, Consolas, monospace);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    color: var(--k07-muted, #5a6270);
+  }
+
   .k07-btn-readout {
     display: flex;
     align-items: center;
@@ -436,7 +443,7 @@
         <span>复位</span>
       </button>
     </div>
-    <span class="k07-mono" style="font-size:10px;color:#5a6270;">DETENT 1.0PX · DIN 1451</span>
+    <span class="k07-btn-spec-note">DETENT 1.0PX · DIN 1451</span>
   </div>
 
   <div class="k07-btn-readout" aria-live="polite">

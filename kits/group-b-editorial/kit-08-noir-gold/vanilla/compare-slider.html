@@ -309,9 +309,38 @@
 
 <script>
   (() => {
+    const nextSeq = () => {
+      const n = Number(document.documentElement.dataset.k08Uid || '0') + 1;
+      document.documentElement.dataset.k08Uid = String(n);
+      return n;
+    };
+    const refAttrs = ['fill', 'stroke', 'filter', 'clip-path', 'mask'];
     const roots = document.querySelectorAll('[data-k08-compare]:not([data-k08-bound])');
     roots.forEach((root) => {
       root.setAttribute('data-k08-bound', '1');
+      const seq = nextSeq();
+      const defsNodes = Array.from(root.querySelectorAll('defs [id]'));
+      if (defsNodes.length) {
+        const idMap = new Map();
+        defsNodes.forEach((el) => {
+          const oldId = el.getAttribute('id');
+          if (!oldId) return;
+          const newId = oldId + '-' + seq;
+          el.setAttribute('id', newId);
+          idMap.set(oldId, newId);
+        });
+        root.querySelectorAll('*').forEach((node) => {
+          refAttrs.forEach((attr) => {
+            const val = node.getAttribute(attr);
+            if (!val || val.indexOf('url(#') === -1) return;
+            const nextVal = val.replace(/url\(#([^)]+)\)/g, (match, id) => {
+              const mapped = idMap.get(id);
+              return mapped ? 'url(#' + mapped + ')' : match;
+            });
+            if (nextVal !== val) node.setAttribute(attr, nextVal);
+          });
+        });
+      }
       const viewport = root.querySelector('[data-k08-viewport]');
       const handle = root.querySelector('[data-k08-handle]');
       const readout = root.querySelector('[data-k08-readout]');

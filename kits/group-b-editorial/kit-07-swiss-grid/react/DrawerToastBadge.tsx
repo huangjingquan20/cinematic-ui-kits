@@ -58,7 +58,8 @@ const STYLES = `
   border: 1px solid var(--k07-border);
   width: 100%;
   max-width: 560px;
-  height: 320px;
+  min-height: 296px;
+  height: 296px;
   margin: 0 auto;
   padding: 14px;
   line-height: 1.45;

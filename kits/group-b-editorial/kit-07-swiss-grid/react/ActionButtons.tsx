@@ -82,7 +82,7 @@ const STYLES = `
 .k07-btn-reset { appearance: none; border: 1px solid var(--k07-border); background: var(--k07-surface); color: var(--k07-muted); padding: 5px 9px; font-family: var(--k07-font-mono); font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color 160ms var(--k07-ease), border-color 160ms var(--k07-ease); }
 .k07-btn-reset:hover { color: var(--k07-text); border-color: var(--k07-border-strong); }
 .k07-btn-reset-icon { width: 12px; height: 12px; transition: transform 220ms var(--k07-ease); }
-.k07-btn-spec-note { font-family: var(--k07-font-mono); font-size: 10px; color: var(--k07-muted); }
+.k07-btn-spec-note { font-family: var(--k07-font-mono, ui-monospace, Menlo, Consolas, monospace); font-variant-numeric: tabular-nums; font-size: 10px; color: var(--k07-muted, #5a6270); }
 .k07-btn-readout { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; background: var(--k07-surface); border: 1px solid var(--k07-border); font-family: var(--k07-font-mono); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--k07-muted); }
 .k07-btn-readout-act { color: var(--k07-text); font-weight: 600; }
 .k07-btn-readout-cnt { color: var(--k07-accent); font-weight: 700; }

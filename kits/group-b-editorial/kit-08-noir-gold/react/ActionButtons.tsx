@@ -42,8 +42,8 @@ const STYLES = `
 .k08-btn-rule-gem { width: 6px; height: 6px; background: var(--k08-accent); transform: rotate(45deg); display: inline-block; }
 .k08-btn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
 .k08-btn-foil { position: relative; overflow: hidden; appearance: none; border: 0; background: var(--k08-gold-foil); color: #0b0a09; padding: 11px 20px; font-family: var(--k08-font-serif); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px); box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.65); transition: transform 340ms var(--k08-ease), filter 340ms var(--k08-ease); }
-.k08-btn-foil::after { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 48%; background: linear-gradient(90deg, transparent, rgba(255, 252, 236, 0.62), transparent); transform: translate3d(-160%, 0, 0) skewX(-22deg); pointer-events: none; }
-.k08-btn-foil:hover::after, .k08-btn-foil:focus-visible::after, .k08-btn-foil.k08-is-sheen::after { animation: k08-sheen 620ms var(--k08-ease); }
+.k08-btn-foil-sheen { position: absolute; top: -10%; bottom: -10%; left: 0; width: 48%; background: linear-gradient(90deg, transparent, rgba(255, 252, 236, 0.62), transparent); transform: translate3d(-160%, 0, 0) skewX(-22deg); pointer-events: none; }
+.k08-btn-foil:hover .k08-btn-foil-sheen, .k08-btn-foil:focus-visible .k08-btn-foil-sheen, .k08-btn-foil-sheen.k08-is-sheen { animation: k08-sheen 620ms var(--k08-ease); }
 @keyframes k08-sheen { from { transform: translate3d(-160%, 0, 0) skewX(-22deg); } to { transform: translate3d(280%, 0, 0) skewX(-22deg); } }
 .k08-btn-foil:hover { transform: translateY(-1px); filter: brightness(1.06); }
 .k08-btn-foil:active { transform: scale(0.985); }
@@ -81,6 +81,7 @@ export function ActionButtons({
   const [status, setStatus] = useState('曜金工坊静候垂询 · EST. 1894');
   const [seal, setSeal] = useState('ATELIER READY');
   const [sheenTick, setSheenTick] = useState(0);
+  const [sheenActive, setSheenActive] = useState(false);
 
   const timerRef = useRef<number | null>(null);
 
@@ -115,16 +116,22 @@ export function ActionButtons({
 
         <div className="k08-btn-row">
           <button
-            key={sheenTick}
             type="button"
-            className={sheenTick > 0 ? 'k08-btn-foil k08-is-sheen' : 'k08-btn-foil'}
+            className="k08-btn-foil"
             onClick={() => {
               setSheenTick((n) => n + 1);
+              setSheenActive(true);
               announce('已为您开启高定定制通道', 'BESPOKE ✓');
               onPrimaryClick?.();
             }}
           >
             {primaryLabel}
+            <span
+              key={sheenTick}
+              className={sheenActive ? 'k08-btn-foil-sheen k08-is-sheen' : 'k08-btn-foil-sheen'}
+              aria-hidden="true"
+              onAnimationEnd={() => setSheenActive(false)}
+            />
           </button>
 
           <button

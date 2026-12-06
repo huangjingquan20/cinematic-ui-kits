@@ -298,12 +298,16 @@
 
 <script>
   (() => {
-    let uidCounter = 0;
+    const nextSeq = () => {
+      const n = Number(document.documentElement.dataset.k07Uid || '0') + 1;
+      document.documentElement.dataset.k07Uid = String(n);
+      return n;
+    };
     const roots = document.querySelectorAll('[data-k07-accordion]:not([data-k07-init])');
     roots.forEach((root) => {
       root.setAttribute('data-k07-init', '1');
-      uidCounter += 1;
-      const prefix = 'k07-acc-' + uidCounter + '-';
+      const seq = nextSeq();
+      const prefix = 'k07-acc-' + seq + '-';
       const items = Array.from(root.querySelectorAll('[data-k07-acc-item]'));
       const openTag = root.querySelector('[data-k07-open-tag]');
 

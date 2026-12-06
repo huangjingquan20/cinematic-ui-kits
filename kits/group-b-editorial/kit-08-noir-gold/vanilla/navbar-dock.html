@@ -155,7 +155,7 @@
     font-size: 11.5px;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: color 340ms var(--k08-ease), padding 380ms var(--k08-ease);
+    transition: color 340ms var(--k08-ease);
   }
 
   .k08-dock-item:hover {
@@ -249,7 +249,7 @@
     flex-shrink: 0;
   }
 
-  @media (max-width: 470px) {
+  @media (max-width: 500px) {
     .k08-dock-wordmark {
       display: none;
     }
@@ -258,7 +258,7 @@
     }
   }
 
-  @media (max-width: 400px) {
+  @media (max-width: 440px) {
     .k08-dock-roman {
       display: none;
     }
@@ -268,6 +268,9 @@
     .k08-dock-item {
       padding: 6px 5px;
       font-size: 11px;
+    }
+    .k08-nav-stage.k08-is-compact .k08-dock-item {
+      padding: 7px 12px;
     }
     .k08-dock-toggle-text {
       display: none;
@@ -291,7 +294,7 @@
         <polygon points="12,1.5 14.3,9.7 22.5,12 14.3,14.3 12,22.5 9.7,14.3 1.5,12 9.7,9.7" stroke="currentColor" stroke-width="1.1" fill="rgba(212,175,55,0.16)" />
         <circle cx="12" cy="12" r="2.2" fill="#f3df9b" />
       </svg>
-      <span class="k08-dock-wordmark">AURELIA</span>
+      <span class="k08-dock-wordmark" data-k08-wordmark>AURELIA</span>
     </div>
 
     <div class="k08-dock-track" data-k08-track>
@@ -338,8 +341,10 @@
       const toggleText = root.querySelector('[data-k08-toggle-text]');
       const epiEl = root.querySelector('[data-k08-epigraph]');
       const chapEl = root.querySelector('[data-k08-chapter]');
+      const wordmark = root.querySelector('[data-k08-wordmark]');
 
       let activeIdx = 0;
+      let rafId = null;
 
       const syncIndicator = () => {
         const btn = items[activeIdx];
@@ -347,8 +352,16 @@
         const trackRect = track.getBoundingClientRect();
         const btnRect = btn.getBoundingClientRect();
         const x = btnRect.left - trackRect.left;
-        indicator.style.setProperty('--k08-ind-x', x.toFixed(1) + 'px');
-        indicator.style.setProperty('--k08-ind-w', btnRect.width.toFixed(1) + 'px');
+        indicator.style.setProperty('--k08-ind-x', x.toFixed(2) + 'px');
+        indicator.style.setProperty('--k08-ind-w', btnRect.width.toFixed(2) + 'px');
+      };
+
+      const scheduleSync = () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          syncIndicator();
+        });
       };
 
       const selectIdx = (nextIdx, moveFocus) => {
@@ -367,7 +380,7 @@
         const curr = items[activeIdx];
         if (epiEl) epiEl.textContent = curr.getAttribute('data-epigraph') || '';
         if (chapEl) chapEl.textContent = curr.getAttribute('data-chapter') || '';
-        window.requestAnimationFrame(syncIndicator);
+        scheduleSync();
         if (moveFocus) curr.focus();
       };
 
@@ -396,18 +409,24 @@
           root.classList.toggle('k08-is-compact', compact);
           toggleBtn.setAttribute('aria-pressed', compact ? 'true' : 'false');
           if (toggleText) toggleText.textContent = compact ? '展开' : '精简';
-          window.requestAnimationFrame(syncIndicator);
+          scheduleSync();
         });
       }
 
-      if (typeof ResizeObserver !== 'undefined' && track) {
-        const ro = new ResizeObserver(() => window.requestAnimationFrame(syncIndicator));
-        ro.observe(track);
-      } else {
-        window.addEventListener('resize', syncIndicator);
+      if (wordmark) {
+        wordmark.addEventListener('transitionend', scheduleSync);
       }
 
-      window.requestAnimationFrame(syncIndicator);
+      if (typeof ResizeObserver !== 'undefined' && track) {
+        const ro = new ResizeObserver(scheduleSync);
+        ro.observe(track);
+        items.forEach((item) => ro.observe(item));
+        if (wordmark) ro.observe(wordmark);
+      } else {
+        window.addEventListener('resize', scheduleSync);
+      }
+
+      scheduleSync();
     });
   })();
 </script>
