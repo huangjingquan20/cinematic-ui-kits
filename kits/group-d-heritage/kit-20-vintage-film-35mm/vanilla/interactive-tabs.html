@@ -1,0 +1,358 @@
+<style>
+  .k20-root,
+  .k20-root *,
+  .k20-root *::before,
+  .k20-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k20-root {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--k20-bg, #161311);
+    color: var(--k20-text, #f3e9dc);
+    font-family: var(--k20-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    border: 1px solid var(--k20-border, rgba(232, 156, 74, 0.24));
+    border-radius: var(--k20-radius-md, 8px);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+  }
+
+  .k20-tabs-ruler {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 14px;
+    background-color: var(--k20-bg-deep, #0d0b0a);
+    background-image: repeating-linear-gradient(90deg, rgba(143, 121, 101, 0.28) 0 1px, transparent 1px 10px);
+    background-size: 100% 5px;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid var(--k20-border, rgba(232, 156, 74, 0.18));
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--k20-sepia, #8f7965);
+  }
+
+  .k20-tabs-body {
+    padding: 14px;
+    background: var(--k20-surface, #211c18);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k20-tab-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px;
+    background: var(--k20-bg-deep, #0d0b0a);
+    border: 1px solid var(--k20-border, rgba(232, 156, 74, 0.22));
+    border-radius: var(--k20-radius-sm, 4px);
+  }
+
+  .k20-tab-gate {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    background: linear-gradient(180deg, rgba(232, 156, 74, 0.24), rgba(201, 64, 48, 0.12));
+    border: 1px solid var(--k20-accent, #e89c4a);
+    border-radius: 3px;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
+    transform: translate3d(0, 0, 0);
+    transition: transform 260ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1)),
+      width 260ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
+    pointer-events: none;
+  }
+
+  .k20-tab-btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 8px 4px;
+    color: var(--k20-text-muted, #b5a28f);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border-radius: 3px;
+    transition: color 180ms ease;
+  }
+
+  .k20-tab-btn:hover,
+  .k20-tab-btn[aria-selected="true"] {
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-tab-code {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 9.5px;
+    color: var(--k20-accent, #e89c4a);
+    letter-spacing: 0.08em;
+  }
+
+  .k20-tab-panel {
+    padding: 13px 14px;
+    background: var(--k20-bg-deep, #0d0b0a);
+    border: 1px solid var(--k20-border-subtle, rgba(243, 233, 220, 0.12));
+    border-radius: var(--k20-radius-sm, 4px);
+    animation: k20-panel-develop 240ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
+  }
+
+  .k20-tab-panel[hidden] {
+    display: none;
+  }
+
+  @keyframes k20-panel-develop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .k20-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .k20-panel-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-density-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+  }
+
+  .k20-density-bar {
+    width: 4px;
+    border-radius: 1px;
+    background: var(--k20-accent, #e89c4a);
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+  }
+
+  .k20-tele-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .k20-tele-cell {
+    padding: 7px 9px;
+    background: var(--k20-surface, #211c18);
+    border: 1px solid var(--k20-border-subtle, rgba(243, 233, 220, 0.08));
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .k20-tele-k {
+    font-size: 10.5px;
+    color: var(--k20-text-muted, #b5a28f);
+  }
+
+  .k20-tele-v {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--k20-text, #f3e9dc);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k20-root :focus-visible {
+    outline: 2px solid var(--k20-halation, #f59e0b);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k20-root *,
+    .k20-root *::before,
+    .k20-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k20-root" data-k20-tabs>
+  <div class="k20-tabs-ruler" aria-hidden="true">
+    <span>24mm</span>
+    <span>35mm</span>
+    <span>50mm</span>
+    <span>85mm</span>
+    <span>RANGEFINDER GATE</span>
+  </div>
+
+  <div class="k20-tabs-body">
+    <div class="k20-tab-rail" role="tablist" aria-label="暗房冲洗与扫描工艺" data-k20-tablist>
+      <span class="k20-tab-gate" data-k20-tab-gate aria-hidden="true"></span>
+      <button type="button" role="tab" id="k20-tab-ecn2" aria-controls="k20-panel-ecn2" aria-selected="true" tabindex="0" class="k20-tab-btn" data-k20-tab="ecn2">
+        <span class="k20-tab-code">01 · ECN-2</span>
+        <span>药水工艺</span>
+      </button>
+      <button type="button" role="tab" id="k20-tab-scan" aria-controls="k20-panel-scan" aria-selected="false" tabindex="-1" class="k20-tab-btn" data-k20-tab="scan">
+        <span class="k20-tab-code">02 · 6K</span>
+        <span>光学扫描</span>
+      </button>
+      <button type="button" role="tab" id="k20-tab-print" aria-controls="k20-panel-print" aria-selected="false" tabindex="-1" class="k20-tab-btn" data-k20-tab="print">
+        <span class="k20-tab-code">03 · ARCHIVE</span>
+        <span>银盐印相</span>
+      </button>
+    </div>
+
+    <div role="tabpanel" id="k20-panel-ecn2" aria-labelledby="k20-tab-ecn2" tabindex="0" class="k20-tab-panel" data-k20-panel="ecn2">
+      <div class="k20-panel-head">
+        <h3 class="k20-panel-title">原厂 ECN-2 除碳显影流程</h3>
+        <div class="k20-density-bars" aria-hidden="true">
+          <span class="k20-density-bar" style="height:6px;opacity:0.45"></span>
+          <span class="k20-density-bar" style="height:10px;opacity:0.65"></span>
+          <span class="k20-density-bar" style="height:15px"></span>
+          <span class="k20-density-bar" style="height:12px;opacity:0.8"></span>
+          <span class="k20-density-bar" style="height:9px;opacity:0.6"></span>
+        </div>
+      </div>
+      <div class="k20-tele-grid">
+        <div class="k20-tele-cell"><span class="k20-tele-k">药浴恒温</span><span class="k20-tele-v">41.1°C ±0.1</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">除碳工艺</span><span class="k20-tele-v">REMJET OFF</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">动态宽容度</span><span class="k20-tele-v">14 STOPS</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">标准显影</span><span class="k20-tele-v">3m 00s</span></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="k20-panel-scan" aria-labelledby="k20-tab-scan" tabindex="0" class="k20-tab-panel" data-k20-panel="scan" hidden>
+      <div class="k20-panel-head">
+        <h3 class="k20-panel-title">哈苏 Flextight 虚拟滚筒精扫</h3>
+        <div class="k20-density-bars" aria-hidden="true">
+          <span class="k20-density-bar" style="height:8px;opacity:0.55"></span>
+          <span class="k20-density-bar" style="height:13px;opacity:0.85"></span>
+          <span class="k20-density-bar" style="height:16px"></span>
+          <span class="k20-density-bar" style="height:15px"></span>
+          <span class="k20-density-bar" style="height:11px;opacity:0.7"></span>
+        </div>
+      </div>
+      <div class="k20-tele-grid">
+        <div class="k20-tele-cell"><span class="k20-tele-k">输出位深</span><span class="k20-tele-v">16-bit TIFF</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">光学分辨率</span><span class="k20-tele-v">6048×4032</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">色彩映射</span><span class="k20-tele-v">KODAK 2383</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">扫描镜头</span><span class="k20-tele-v">HASSELBLAD</span></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="k20-panel-print" aria-labelledby="k20-tab-print" tabindex="0" class="k20-tab-panel" data-k20-panel="print" hidden>
+      <div class="k20-panel-head">
+        <h3 class="k20-panel-title">暗房放大机手工银盐放相</h3>
+        <div class="k20-density-bars" aria-hidden="true">
+          <span class="k20-density-bar" style="height:5px;opacity:0.45"></span>
+          <span class="k20-density-bar" style="height:9px;opacity:0.7"></span>
+          <span class="k20-density-bar" style="height:12px;opacity:0.85"></span>
+          <span class="k20-density-bar" style="height:16px"></span>
+          <span class="k20-density-bar" style="height:14px"></span>
+        </div>
+      </div>
+      <div class="k20-tele-grid">
+        <div class="k20-tele-cell"><span class="k20-tele-k">博物馆相纸</span><span class="k20-tele-v">巴莱塔银盐</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">手工倍率</span><span class="k20-tele-v">8×10 IN</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">防酸保存</span><span class="k20-tele-v">100+ YEARS</span></div>
+        <div class="k20-tele-cell"><span class="k20-tele-k">印相签章</span><span class="k20-tele-v">LAB NUMBERED</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k20-tabs]:not([data-k20-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k20-init', '1');
+      var list = root.querySelector('[data-k20-tablist]');
+      var gate = root.querySelector('[data-k20-tab-gate]');
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-k20-tab]'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('[data-k20-panel]'));
+      var activeTab = tabs[0] || null;
+
+      function syncGate(tab) {
+        if (!gate || !tab) return;
+        gate.style.width = tab.offsetWidth + 'px';
+        gate.style.transform = 'translate3d(' + tab.offsetLeft + 'px, 0, 0)';
+      }
+
+      function activate(tab, shouldFocus) {
+        if (!tab) return;
+        activeTab = tab;
+        var key = tab.getAttribute('data-k20-tab');
+        tabs.forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        panels.forEach(function (p) {
+          if (p.getAttribute('data-k20-panel') === key) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+        syncGate(tab);
+        if (shouldFocus) tab.focus();
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activate(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(tabs[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+
+      if (typeof ResizeObserver !== 'undefined' && list) {
+        var ro = new ResizeObserver(function () {
+          syncGate(activeTab);
+        });
+        ro.observe(list);
+      }
+
+      requestAnimationFrame(function () {
+        syncGate(activeTab);
+      });
+    });
+  })();
+</script>

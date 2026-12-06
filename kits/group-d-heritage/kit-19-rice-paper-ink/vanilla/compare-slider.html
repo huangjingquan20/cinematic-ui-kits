@@ -1,0 +1,369 @@
+<style>
+  .k19-cmp-root,
+  .k19-cmp-root *,
+  .k19-cmp-root *::before,
+  .k19-cmp-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k19-cmp-root {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 14px 16px 16px;
+    color: var(--k19-text, #1c1917);
+    font-family: var(--k19-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    background-color: var(--k19-bg, #f6f1e7);
+    background-image:
+      radial-gradient(120% 90% at 12% 8%, rgba(255, 252, 245, 0.72), transparent 55%),
+      radial-gradient(90% 80% at 92% 94%, rgba(184, 155, 106, 0.14), transparent 60%),
+      repeating-linear-gradient(112deg, rgba(28, 25, 23, 0.016) 0 1px, transparent 1px 11px);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+    border-radius: var(--k19-radius-lg, 6px);
+    box-shadow: var(--k19-shadow, 0 10px 26px -14px rgba(28, 25, 23, 0.2), 0 1px 2px rgba(28, 25, 23, 0.06));
+    overflow: hidden;
+  }
+
+  .k19-cmp-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .k19-cmp-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .k19-cmp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k19-cmp-title {
+    margin: 0;
+    font-family: var(--k19-font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-cmp-readout {
+    font-family: var(--k19-font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    color: var(--k19-accent, #b83227);
+    font-variant-numeric: tabular-nums;
+    padding: 2px 8px;
+    background: var(--k19-surface, #fbf8f2);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.16));
+    border-radius: var(--k19-radius-sm, 2px);
+  }
+
+  .k19-cmp-stage {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: var(--k19-surface, #fbf8f2);
+    border: 1px solid var(--k19-border-strong, rgba(28, 25, 23, 0.26));
+    border-radius: var(--k19-radius-md, 4px);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    cursor: ew-resize;
+  }
+
+  .k19-cmp-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .k19-cmp-overlay {
+    clip-path: inset(0 calc((100 - var(--k19-pos, 52)) * 1%) 0 0);
+  }
+
+  .k19-cmp-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .k19-cmp-tag {
+    position: absolute;
+    top: 10px;
+    padding: 3px 8px;
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .k19-cmp-tag-left {
+    left: 10px;
+    background: rgba(28, 25, 23, 0.82);
+    color: var(--k19-surface, #fbf8f2);
+  }
+
+  .k19-cmp-tag-right {
+    right: 10px;
+    background: rgba(251, 248, 242, 0.9);
+    color: var(--k19-text, #1c1917);
+    border: 1px solid var(--k19-border-strong, rgba(28, 25, 23, 0.24));
+  }
+
+  .k19-cmp-axis {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--k19-pos, 52) * 1%);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--k19-text, #1c1917);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .k19-cmp-handle {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--k19-pos, 52) * 1%);
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--k19-surface, #fbf8f2);
+    border: 2px solid var(--k19-accent, #b83227);
+    color: var(--k19-accent, #b83227);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--k19-font-serif, serif);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(28, 25, 23, 0.28);
+    z-index: 5;
+    cursor: ew-resize;
+  }
+
+  .k19-cmp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--k19-muted, #625950);
+  }
+
+  .k19-cmp-root :focus-visible {
+    outline: 2px solid var(--k19-accent, #b83227);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(184, 50, 39, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k19-cmp-root *,
+    .k19-cmp-root *::before,
+    .k19-cmp-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k19-cmp-root" data-k19-compare style="--k19-pos: 52;">
+  <svg class="k19-cmp-grain" aria-hidden="true">
+    <defs>
+      <filter id="k19-grain-compare">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" filter="url(#k19-grain-compare)" />
+  </svg>
+
+  <div class="k19-cmp-wrap">
+    <div class="k19-cmp-head">
+      <h3 class="k19-cmp-title">画意对比 · 落墨前后</h3>
+      <span class="k19-cmp-readout" data-k19-compare-readout>水墨晕染 52%</span>
+    </div>
+
+    <div class="k19-cmp-stage" data-k19-compare-stage>
+      <!-- Underlay (Right): 工笔白描 Fine-Line Draft -->
+      <div class="k19-cmp-layer">
+        <svg class="k19-cmp-svg" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="480" height="220" fill="#fbf8f2" />
+          <circle cx="358" cy="54" r="20" fill="none" stroke="#b89b6a" stroke-width="1.2" stroke-dasharray="3 3" />
+          <path d="M0 148 Q58 76 122 108 T248 82 T372 102 T480 78" fill="none" stroke="#625950" stroke-width="1.2" />
+          <path d="M0 172 Q84 102 162 138 T316 106 T480 132" fill="none" stroke="#3b3530" stroke-width="1.35" />
+          <path d="M0 198 Q106 146 206 174 T404 152 L480 164" fill="none" stroke="#1c1917" stroke-width="1.4" />
+          <path d="M188 188 Q232 154 276 188" fill="none" stroke="#3b3530" stroke-width="1.4" />
+          <path d="M204 188 Q232 166 260 188" fill="none" stroke="#625950" stroke-width="1.1" />
+          <path d="M56 218 C64 166 74 128 94 74" fill="none" stroke="#3b3530" stroke-width="1.5" />
+          <path d="M78 124 C98 114 116 106 130 96" fill="none" stroke="#625950" stroke-width="1.2" />
+          <path d="M84 104 C64 96 50 94 36 98" fill="none" stroke="#625950" stroke-width="1.1" />
+          <path d="M294 64 Q300 58 306 64 Q312 58 318 64" fill="none" stroke="#3b3530" stroke-width="1.2" />
+          <path d="M322 76 Q326 72 330 76 Q334 72 338 76" fill="none" stroke="#625950" stroke-width="1.1" />
+          <rect x="424" y="156" width="26" height="44" rx="2" fill="none" stroke="#b83227" stroke-width="1.2" stroke-dasharray="3 2" />
+        </svg>
+        <span class="k19-cmp-tag k19-cmp-tag-right">工笔白描</span>
+      </div>
+
+      <!-- Overlay (Left): 水墨晕染 Sumi & Celadon Wash -->
+      <div class="k19-cmp-layer k19-cmp-overlay" data-k19-compare-overlay>
+        <svg class="k19-cmp-svg" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="k19-sky-wash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ece2ce" />
+              <stop offset="100%" stop-color="#f6f1e7" />
+            </linearGradient>
+            <linearGradient id="k19-peak-far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4b6358" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#4b6358" stop-opacity="0.06" />
+            </linearGradient>
+            <linearGradient id="k19-peak-mid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c2723" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#2c2723" stop-opacity="0.14" />
+            </linearGradient>
+            <linearGradient id="k19-peak-near" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1c1917" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#1c1917" stop-opacity="0.34" />
+            </linearGradient>
+          </defs>
+          <rect width="480" height="220" fill="url(#k19-sky-wash)" />
+          <circle cx="358" cy="54" r="20" fill="#b89b6a" fill-opacity="0.45" />
+          <path d="M0 148 Q58 76 122 108 T248 82 T372 102 T480 78 L480 220 L0 220 Z" fill="url(#k19-peak-far)" />
+          <ellipse cx="170" cy="136" rx="110" ry="14" fill="#fbf8f2" fill-opacity="0.52" />
+          <path d="M0 172 Q84 102 162 138 T316 106 T480 132 L480 220 L0 220 Z" fill="url(#k19-peak-mid)" />
+          <path d="M0 198 Q106 146 206 174 T404 152 L480 164 L480 220 L0 220 Z" fill="url(#k19-peak-near)" />
+          <path d="M188 188 Q232 154 276 188 L260 188 Q232 166 204 188 Z" fill="#1c1917" />
+          <path d="M56 218 C64 166 74 128 94 74" fill="none" stroke="#1c1917" stroke-width="3" stroke-linecap="round" />
+          <path d="M78 124 C98 114 116 106 130 96" fill="none" stroke="#4b6358" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M84 104 C64 96 50 94 36 98" fill="none" stroke="#4b6358" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M294 64 Q300 58 306 64 Q312 58 318 64" fill="none" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M322 76 Q326 72 330 76 Q334 72 338 76" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" />
+          <rect x="424" y="156" width="26" height="44" rx="2" fill="#b83227" />
+          <text x="437" y="174" text-anchor="middle" fill="#fbf8f2" font-size="11" font-family="serif" font-weight="700">山</text>
+          <text x="437" y="191" text-anchor="middle" fill="#fbf8f2" font-size="11" font-family="serif" font-weight="700">水</text>
+        </svg>
+        <span class="k19-cmp-tag k19-cmp-tag-left">水墨晕染</span>
+      </div>
+
+      <div class="k19-cmp-axis" aria-hidden="true"></div>
+      <div
+        class="k19-cmp-handle"
+        role="slider"
+        tabindex="0"
+        aria-label="拖拽对比水墨晕染与工笔白描"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="52"
+        data-k19-compare-handle
+      >
+        ‹ ›
+      </div>
+    </div>
+
+    <div class="k19-cmp-foot">
+      <span>拖拽或按左右方向键细调画卷对比</span>
+      <span>泾县生宣 · 泼墨对照</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k19-compare]:not([data-k19-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k19-init', '1');
+      var stage = root.querySelector('[data-k19-compare-stage]');
+      var handle = root.querySelector('[data-k19-compare-handle]');
+      var readout = root.querySelector('[data-k19-compare-readout]');
+      var pos = 52;
+      var dragging = false;
+
+      function setPos(next) {
+        pos = Math.max(0, Math.min(100, Math.round(next)));
+        root.style.setProperty('--k19-pos', String(pos));
+        if (handle) handle.setAttribute('aria-valuenow', String(pos));
+        if (readout) readout.textContent = '水墨晕染 ' + pos + '%';
+      }
+
+      function updateFromClientX(clientX) {
+        if (!stage) return;
+        var rect = stage.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        var pct = ((clientX - rect.left) / rect.width) * 100;
+        setPos(pct);
+      }
+
+      if (stage) {
+        stage.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          if (stage.setPointerCapture) {
+            try {
+              stage.setPointerCapture(e.pointerId);
+            } catch (_) {
+              /* ignore synthetic pointerId */
+            }
+          }
+          updateFromClientX(e.clientX);
+        });
+
+        stage.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          updateFromClientX(e.clientX);
+        });
+
+        stage.addEventListener('pointerup', function (e) {
+          dragging = false;
+          if (stage.releasePointerCapture) {
+            try {
+              stage.releasePointerCapture(e.pointerId);
+            } catch (_) {
+              /* ignore */
+            }
+          }
+        });
+
+        stage.addEventListener('pointercancel', function () {
+          dragging = false;
+        });
+      }
+
+      if (handle) {
+        handle.addEventListener('keydown', function (e) {
+          var step = e.shiftKey ? 1 : 5;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setPos(pos - step);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setPos(pos + step);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            setPos(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            setPos(100);
+          }
+        });
+      }
+
+      setPos(pos);
+    });
+  })();
+</script>

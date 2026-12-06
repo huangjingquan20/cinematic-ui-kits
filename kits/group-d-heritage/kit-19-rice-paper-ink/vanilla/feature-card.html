@@ -1,0 +1,345 @@
+<style>
+  .k19-card-root,
+  .k19-card-root *,
+  .k19-card-root *::before,
+  .k19-card-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k19-card-root {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 12px;
+    color: var(--k19-text, #1c1917);
+    font-family: var(--k19-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    background-color: var(--k19-bg, #f6f1e7);
+    background-image:
+      radial-gradient(120% 90% at 12% 8%, rgba(255, 252, 245, 0.72), transparent 55%),
+      radial-gradient(90% 80% at 92% 94%, rgba(184, 155, 106, 0.14), transparent 60%),
+      repeating-linear-gradient(112deg, rgba(28, 25, 23, 0.016) 0 1px, transparent 1px 11px);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+    border-radius: var(--k19-radius-lg, 6px);
+    perspective: 900px;
+    overflow: hidden;
+  }
+
+  .k19-card-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .k19-card-plate {
+    position: relative;
+    z-index: 1;
+    background: var(--k19-surface, #fbf8f2);
+    border: 1px solid var(--k19-border-strong, rgba(28, 25, 23, 0.24));
+    border-radius: var(--k19-radius-md, 4px);
+    box-shadow: var(--k19-shadow, 0 10px 26px -14px rgba(28, 25, 23, 0.2), 0 1px 2px rgba(28, 25, 23, 0.06));
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 300ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1)),
+      box-shadow 300ms ease;
+  }
+
+  .k19-card-bloom {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      240px circle at var(--k19-mx, 50%) var(--k19-my, 35%),
+      rgba(28, 25, 23, 0.1),
+      rgba(75, 99, 88, 0.06) 42%,
+      transparent 72%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease;
+    z-index: 2;
+  }
+
+  .k19-card-plate:hover .k19-card-bloom {
+    opacity: 1;
+  }
+
+  .k19-card-art {
+    position: relative;
+    height: 118px;
+    background: linear-gradient(180deg, #f0e8d8 0%, #fbf8f2 100%);
+    border-bottom: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+    overflow: hidden;
+  }
+
+  .k19-card-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .k19-card-vtag {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.18em;
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 11px;
+    color: var(--k19-ink-mid, #3b3530);
+    background: rgba(251, 248, 242, 0.86);
+    padding: 5px 4px;
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.18));
+    border-radius: 2px;
+  }
+
+  .k19-card-chop {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--k19-accent, #b83227);
+    color: var(--k19-surface, #fbf8f2);
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--k19-accent-deep, #94251c);
+    border-radius: 2px 1px 2px 1.5px;
+    box-shadow: inset 0 0 0 1px rgba(251, 248, 242, 0.4);
+    transform: rotate(-3deg);
+  }
+
+  .k19-card-body {
+    position: relative;
+    z-index: 3;
+    padding: 14px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .k19-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k19-card-title {
+    margin: 0;
+    font-family: var(--k19-font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-card-stamp-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--k19-surface, #fbf8f2);
+    color: var(--k19-accent, #b83227);
+    border: 1.5px solid var(--k19-accent, #b83227);
+    border-radius: var(--k19-radius-sm, 2px);
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--k19-ease-seal, cubic-bezier(0.34, 1.32, 0.64, 1));
+  }
+
+  .k19-card-stamp-btn[aria-pressed="true"] {
+    background: var(--k19-accent, #b83227);
+    color: var(--k19-surface, #fbf8f2);
+    transform: rotate(-2deg);
+    box-shadow: inset 0 0 0 1px rgba(251, 248, 242, 0.42);
+  }
+
+  .k19-card-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--k19-muted, #625950);
+  }
+
+  .k19-card-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--k19-border-strong, rgba(28, 25, 23, 0.22));
+    border-bottom: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+    background: rgba(246, 241, 231, 0.45);
+  }
+
+  .k19-card-cell {
+    padding: 8px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .k19-card-cell + .k19-card-cell {
+    border-left: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+  }
+
+  .k19-card-cell-label {
+    font-size: 10.5px;
+    color: var(--k19-muted, #625950);
+    letter-spacing: 0.08em;
+  }
+
+  .k19-card-cell-val {
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-card-root :focus-visible {
+    outline: 2px solid var(--k19-accent, #b83227);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(184, 50, 39, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k19-card-root *,
+    .k19-card-root *::before,
+    .k19-card-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .k19-card-plate {
+      transform: none !important;
+    }
+  }
+</style>
+
+<div class="k19-card-root" data-k19-feature-card>
+  <svg class="k19-card-grain" aria-hidden="true">
+    <defs>
+      <filter id="k19-grain-card">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" filter="url(#k19-grain-card)" />
+  </svg>
+
+  <article class="k19-card-plate" data-k19-plate>
+    <div class="k19-card-bloom" aria-hidden="true"></div>
+
+    <div class="k19-card-art">
+      <svg class="k19-card-svg" viewBox="0 0 440 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="k19-mtn-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4b6358" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#f6f1e7" stop-opacity="0.02" />
+          </linearGradient>
+          <linearGradient id="k19-mtn-mid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2e2925" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#2e2925" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="k19-mtn-near" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c1917" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#1c1917" stop-opacity="0.12" />
+          </linearGradient>
+        </defs>
+        <circle cx="310" cy="36" r="18" fill="#b89b6a" fill-opacity="0.22" />
+        <path d="M0 92 Q56 44 120 68 T242 50 T358 64 T440 46 L440 120 L0 120 Z" fill="url(#k19-mtn-far)" />
+        <path d="M0 104 Q76 58 148 80 T296 58 T440 78 L440 120 L0 120 Z" fill="url(#k19-mtn-mid)" />
+        <path d="M0 112 Q92 80 184 96 T364 84 L440 94 L440 120 L0 120 Z" fill="url(#k19-mtn-near)" />
+        <path d="M44 120 C52 90 60 66 74 34" stroke="#3b3530" stroke-width="1.4" fill="none" stroke-opacity="0.65" />
+        <path d="M62 68 C78 62 92 56 102 48" stroke="#4b6358" stroke-width="1.3" fill="none" stroke-linecap="round" />
+        <path d="M68 54 C54 48 44 46 34 48" stroke="#4b6358" stroke-width="1.2" fill="none" stroke-linecap="round" />
+        <path d="M72 42 C86 35 98 34 108 36" stroke="#4b6358" stroke-width="1.1" fill="none" stroke-linecap="round" />
+      </svg>
+      <span class="k19-card-chop" aria-hidden="true">雅</span>
+      <span class="k19-card-vtag">泾县古法</span>
+    </div>
+
+    <div class="k19-card-body">
+      <div class="k19-card-head">
+        <h3 class="k19-card-title">古法净皮四尺宣</h3>
+        <button type="button" class="k19-card-stamp-btn" data-k19-stamp-btn aria-pressed="false">
+          <span data-k19-stamp-text>钤印赏析</span>
+        </button>
+      </div>
+
+      <p class="k19-card-desc">
+        取三年陈檀皮与沙田稻草，百道捞帘晒纸，落墨五色分明，经百年而不脆。
+      </p>
+
+      <div class="k19-card-ledger" aria-label="工艺规格">
+        <div class="k19-card-cell">
+          <span class="k19-card-cell-label">克重</span>
+          <span class="k19-card-cell-val">42g/m²</span>
+        </div>
+        <div class="k19-card-cell">
+          <span class="k19-card-cell-label">润墨</span>
+          <span class="k19-card-cell-val">五色分明</span>
+        </div>
+        <div class="k19-card-cell">
+          <span class="k19-card-cell-label">陈化</span>
+          <span class="k19-card-cell-val">三年窖藏</span>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k19-feature-card]:not([data-k19-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k19-init', '1');
+      var plate = root.querySelector('[data-k19-plate]');
+      var stampBtn = root.querySelector('[data-k19-stamp-btn]');
+      var stampText = root.querySelector('[data-k19-stamp-text]');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (plate) {
+        plate.addEventListener('pointermove', function (e) {
+          var rect = plate.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+          plate.style.setProperty('--k19-mx', x.toFixed(1) + 'px');
+          plate.style.setProperty('--k19-my', y.toFixed(1) + 'px');
+          if (!reduceMotion && rect.width > 0 && rect.height > 0) {
+            var nx = (x / rect.width - 0.5) * 2;
+            var ny = (y / rect.height - 0.5) * 2;
+            var rotY = (nx * 3.5).toFixed(2);
+            var rotX = (-ny * 3.5).toFixed(2);
+            plate.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+          }
+        });
+
+        plate.addEventListener('pointerleave', function () {
+          plate.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      if (stampBtn) {
+        stampBtn.addEventListener('click', function () {
+          var pressed = stampBtn.getAttribute('aria-pressed') === 'true';
+          var next = !pressed;
+          stampBtn.setAttribute('aria-pressed', String(next));
+          if (stampText) stampText.textContent = next ? '已赏 · 雅' : '钤印赏析';
+        });
+      }
+    });
+  })();
+</script>

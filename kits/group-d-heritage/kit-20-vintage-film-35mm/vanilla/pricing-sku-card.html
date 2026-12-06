@@ -1,0 +1,433 @@
+<style>
+  .k20-root,
+  .k20-root *,
+  .k20-root *::before,
+  .k20-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k20-root {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    background: var(--k20-bg, #161311);
+    color: var(--k20-text, #f3e9dc);
+    font-family: var(--k20-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    border: 1px solid var(--k20-border, rgba(232, 156, 74, 0.28));
+    border-radius: var(--k20-radius-md, 8px);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.88);
+    overflow: hidden;
+  }
+
+  .k20-sku-sprocket {
+    height: 11px;
+    background-color: var(--k20-bg-deep, #0d0b0a);
+    background-image:
+      linear-gradient(180deg, #0d0b0a 0 2px, transparent 2px 9px, #0d0b0a 9px 11px),
+      repeating-linear-gradient(90deg, transparent 0 6px, #251f1a 6px 14px, transparent 14px 22px);
+    border-bottom: 1px solid rgba(232, 156, 74, 0.16);
+  }
+
+  .k20-sku-body {
+    padding: 12px 14px 13px;
+    background:
+      radial-gradient(110% 80% at 90% 0%, rgba(245, 158, 11, 0.1), transparent 58%),
+      var(--k20-surface, #211c18);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .k20-sku-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k20-sku-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .k20-sku-code {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--k20-accent, #e89c4a);
+  }
+
+  .k20-sku-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-stamp-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    background: rgba(232, 156, 74, 0.14);
+    color: var(--k20-halation, #f59e0b);
+    border: 1.5px solid var(--k20-brass, #c89b54);
+    border-radius: 3px;
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
+    transform: rotate(-3deg);
+    flex-shrink: 0;
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .k20-stamp-badge[data-recommended="false"] {
+    opacity: 0.42;
+    transform: rotate(0deg);
+    box-shadow: none;
+    color: var(--k20-text-muted, #b5a28f);
+    border-color: var(--k20-border-subtle, rgba(243, 233, 220, 0.18));
+  }
+
+  .k20-sku-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .k20-tier-btn {
+    appearance: none;
+    padding: 7px 6px;
+    background: var(--k20-bg-deep, #0d0b0a);
+    color: var(--k20-text-muted, #b5a28f);
+    border: 1px solid var(--k20-border-subtle, rgba(243, 233, 220, 0.14));
+    border-radius: var(--k20-radius-sm, 4px);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .k20-tier-btn:hover {
+    border-color: rgba(232, 156, 74, 0.5);
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-tier-btn[aria-checked="true"] {
+    background: rgba(232, 156, 74, 0.16);
+    border-color: var(--k20-accent, #e89c4a);
+    color: var(--k20-text, #f3e9dc);
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+  }
+
+  .k20-tier-name {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .k20-tier-iso {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 9.5px;
+    color: var(--k20-accent, #e89c4a);
+  }
+
+  .k20-price-stage {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    background: var(--k20-bg-deep, #0d0b0a);
+    border: 1px solid var(--k20-border, rgba(232, 156, 74, 0.2));
+    border-radius: var(--k20-radius-sm, 4px);
+  }
+
+  .k20-price-main {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .k20-price-val {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--k20-accent, #e89c4a);
+    text-shadow: 0 0 12px rgba(245, 158, 11, 0.34);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k20-price-orig {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 12px;
+    color: var(--k20-sepia, #8f7965);
+    text-decoration: line-through;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k20-price-unit {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11px;
+    color: var(--k20-text-muted, #b5a28f);
+  }
+
+  .k20-spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .k20-spec-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-spec-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--k20-accent, #e89c4a);
+    flex-shrink: 0;
+  }
+
+  .k20-cta-btn {
+    appearance: none;
+    width: 100%;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #e89c4a 0%, #c87b2d 100%);
+    color: #161311;
+    border: 1px solid #f5b96b;
+    border-radius: var(--k20-radius-sm, 4px);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -10px rgba(245, 158, 11, 0.55);
+    transition: transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1)),
+      filter 160ms ease;
+  }
+
+  .k20-cta-btn:hover {
+    filter: brightness(1.06);
+  }
+
+  .k20-cta-btn:active {
+    transform: translateY(1.5px) scale(0.99);
+  }
+
+  .k20-ticket-echo {
+    min-height: 15px;
+    text-align: center;
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11px;
+    color: var(--k20-halation, #f59e0b);
+  }
+
+  .k20-root :focus-visible {
+    outline: 2px solid var(--k20-halation, #f59e0b);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k20-root *,
+    .k20-root *::before,
+    .k20-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k20-root" data-k20-pricing>
+  <div class="k20-sku-sprocket" aria-hidden="true"></div>
+
+  <div class="k20-sku-body">
+    <div class="k20-sku-head">
+      <div class="k20-sku-meta">
+        <span class="k20-sku-code" data-k20-sku-code>5219 · ISO 500 · 108 EXP</span>
+        <h3 class="k20-sku-title" data-k20-sku-name>钨丝 500T · 三卷套组</h3>
+      </div>
+      <span class="k20-stamp-badge" data-k20-rec-badge data-recommended="true">推荐 · 暗房首选</span>
+    </div>
+
+    <div class="k20-sku-tiers" role="radiogroup" aria-label="选择 35mm 胶卷与冲扫套组">
+      <button
+        type="button"
+        role="radio"
+        class="k20-tier-btn"
+        aria-checked="false"
+        data-k20-tier="250d"
+        data-name="日光 250D · 单卷冲扫"
+        data-code="5207 · ISO 250 · 36 EXP"
+        data-ticket="35M-250D"
+        data-price="128"
+        data-orig="158"
+        data-per="约 ¥128 / 卷"
+        data-rec="false"
+        data-specs="ECN-2 原厂除碳|哈苏 4K 精扫|底片恒温回寄"
+      >
+        <span class="k20-tier-name">250D 单卷</span>
+        <span class="k20-tier-iso">¥128</span>
+      </button>
+
+      <button
+        type="button"
+        role="radio"
+        class="k20-tier-btn"
+        aria-checked="true"
+        data-k20-tier="500t"
+        data-name="钨丝 500T · 三卷套组"
+        data-code="5219 · ISO 500 · 108 EXP"
+        data-ticket="35M-500T"
+        data-price="349"
+        data-orig="418"
+        data-per="约 ¥116 / 卷"
+        data-rec="true"
+        data-specs="电影钨丝红晕|6K 16-bit 精扫|附暗房接触印相"
+      >
+        <span class="k20-tier-name">500T 三卷</span>
+        <span class="k20-tier-iso">¥349</span>
+      </button>
+
+      <button
+        type="button"
+        role="radio"
+        class="k20-tier-btn"
+        aria-checked="false"
+        data-k20-tier="master"
+        data-name="暗房大师 · 五卷手工放相"
+        data-code="MIX · 250D/500T · 180 EXP"
+        data-ticket="35M-MST5"
+        data-price="699"
+        data-orig="860"
+        data-per="约 ¥140 / 卷"
+        data-rec="false"
+        data-specs="ECN-2 恒温精冲|8×10 银盐手工放相|编号暗房档案盒"
+      >
+        <span class="k20-tier-name">大师五卷</span>
+        <span class="k20-tier-iso">¥699</span>
+      </button>
+    </div>
+
+    <div class="k20-price-stage" aria-live="polite">
+      <div class="k20-price-main">
+        <span class="k20-price-val" data-k20-price>¥349</span>
+        <span class="k20-price-orig" data-k20-orig>¥418</span>
+      </div>
+      <span class="k20-price-unit" data-k20-per>约 ¥116 / 卷</span>
+    </div>
+
+    <ul class="k20-spec-list" data-k20-spec-list>
+      <li class="k20-spec-item"><span class="k20-spec-dot" aria-hidden="true"></span><span>电影钨丝红晕</span></li>
+      <li class="k20-spec-item"><span class="k20-spec-dot" aria-hidden="true"></span><span>6K 16-bit 精扫</span></li>
+      <li class="k20-spec-item"><span class="k20-spec-dot" aria-hidden="true"></span><span>附暗房接触印相</span></li>
+    </ul>
+
+    <button type="button" class="k20-cta-btn" data-k20-buy>加入暗房冲洗单 · ¥349</button>
+    <div class="k20-ticket-echo" role="status" aria-live="polite" data-k20-ticket></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k20-pricing]:not([data-k20-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k20-init', '1');
+      var tiers = Array.prototype.slice.call(root.querySelectorAll('[data-k20-tier]'));
+      var codeEl = root.querySelector('[data-k20-sku-code]');
+      var nameEl = root.querySelector('[data-k20-sku-name]');
+      var recBadge = root.querySelector('[data-k20-rec-badge]');
+      var priceEl = root.querySelector('[data-k20-price]');
+      var origEl = root.querySelector('[data-k20-orig]');
+      var perEl = root.querySelector('[data-k20-per]');
+      var specList = root.querySelector('[data-k20-spec-list]');
+      var buyBtn = root.querySelector('[data-k20-buy]');
+      var ticketEl = root.querySelector('[data-k20-ticket]');
+
+      var activeBtn = tiers[1] || tiers[0];
+      var receiptTimer = null;
+
+      function applyTier(btn) {
+        if (!btn) return;
+        activeBtn = btn;
+        tiers.forEach(function (t) {
+          t.setAttribute('aria-checked', String(t === btn));
+        });
+        var price = btn.getAttribute('data-price') || '349';
+        var orig = btn.getAttribute('data-orig') || '418';
+        var isRec = btn.getAttribute('data-rec') === 'true';
+
+        if (codeEl) codeEl.textContent = btn.getAttribute('data-code') || '';
+        if (nameEl) nameEl.textContent = btn.getAttribute('data-name') || '';
+        if (priceEl) priceEl.textContent = '¥' + price;
+        if (origEl) origEl.textContent = '¥' + orig;
+        if (perEl) perEl.textContent = btn.getAttribute('data-per') || '';
+        if (buyBtn) buyBtn.textContent = '加入暗房冲洗单 · ¥' + price;
+        if (recBadge) {
+          recBadge.setAttribute('data-recommended', String(isRec));
+          recBadge.textContent = isRec ? '推荐 · 暗房首选' : '35MM LAB';
+        }
+        if (specList) {
+          while (specList.firstChild) specList.removeChild(specList.firstChild);
+          (btn.getAttribute('data-specs') || '').split('|').forEach(function (item) {
+            if (!item) return;
+            var li = document.createElement('li');
+            li.className = 'k20-spec-item';
+            var dot = document.createElement('span');
+            dot.className = 'k20-spec-dot';
+            dot.setAttribute('aria-hidden', 'true');
+            var text = document.createElement('span');
+            text.textContent = item;
+            li.appendChild(dot);
+            li.appendChild(text);
+            specList.appendChild(li);
+          });
+        }
+      }
+
+      tiers.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          applyTier(btn);
+        });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var nextIdx = e.key === 'ArrowRight'
+              ? (idx + 1) % tiers.length
+              : (idx - 1 + tiers.length) % tiers.length;
+            applyTier(tiers[nextIdx]);
+            tiers[nextIdx].focus();
+          }
+        });
+      });
+
+      if (buyBtn) {
+        buyBtn.addEventListener('click', function () {
+          var ticketCode = activeBtn ? activeBtn.getAttribute('data-ticket') : '35M-500T';
+          if (ticketEl) ticketEl.textContent = '已生成工单 #' + ticketCode + ' ✓';
+          if (receiptTimer) clearTimeout(receiptTimer);
+          receiptTimer = setTimeout(function () {
+            if (ticketEl) ticketEl.textContent = '';
+          }, 2200);
+        });
+      }
+
+      applyTier(activeBtn);
+    });
+  })();
+</script>

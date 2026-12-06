@@ -1,0 +1,112 @@
+{
+  "id": "kit-20-vintage-film-35mm",
+  "name": "35mm 暖调复古胶片套装",
+  "nameEn": "35mm Warm Film Kit",
+  "group": "group-d-heritage",
+  "cssPrefix": "k20",
+  "mode": "dark",
+  "scenes": ["showcase"],
+  "styleTags": ["film", "35mm", "vintage", "darkroom", "复古胶片"],
+  "palette": {
+    "bg": "#161311",
+    "surface": "#211c18",
+    "accent": "#e89c4a",
+    "text": "#f3e9dc",
+    "halation": "#f59e0b",
+    "safelight": "#c94030",
+    "sepia": "#8f7965"
+  },
+  "description": "以 35mm 电影片基齿孔、钨丝暖调红晕、暗房放大机漏光与旁轴机械快门阻尼为核心的胶片暗房微交互组件套装。",
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "胶片齿孔观景导航",
+      "nameEn": "Filmstrip Viewfinder Dock",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx",
+      "description": "35mm 齿孔轨道导航栏，支持滑动取景框高亮指示器与标准/紧凑双态取景切换"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "机械快门按钮组",
+      "nameEn": "Mechanical Shutter Buttons",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx",
+      "description": "红环机械快门主钮（光圈叶片旋转+钨丝光晕扫光）、黄铜滚花次钮与曝光补偿微控"
+    },
+    {
+      "slug": "feature-card",
+      "name": "接触印相放大镜卡",
+      "nameEn": "Contact-Sheet Loupe Card",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx",
+      "description": "暗房看片台 3D 微倾转与双层钨丝红晕聚光放大镜，实时追踪光标输出光圈与 EV 读数"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "电影卷暗房典藏卡",
+      "nameEn": "Film Stock Collector Card",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx",
+      "description": "人民币 ¥ 电影胶卷与暗房冲扫套组选配卡，支持感光度/卷数切换改价、推荐曝光章与工单回执"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "旁轴曝光拨盘 Tabs",
+      "nameEn": "Rangefinder Exposure Tabs",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx",
+      "description": "胶片片门滑动指示器分段切换，支持键盘方向键导航与暗房工艺参数面板淡入显影"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "暗房曝光遥测指标",
+      "nameEn": "Darkroom Telemetry Counters",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx",
+      "description": "缓动数字递增遥测读数、SVG 胶片特征密度 S 曲线绘制与机械快门重播按钮"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "35mm 齿孔接触印相墙",
+      "nameEn": "35mm Sprocket Marquee Wall",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx",
+      "description": "连续上下齿孔胶片条无缝循环口碑墙，支持悬停/聚焦缓停、暗房暗角遮罩与降动态静态条"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "负片 LOG / 2383 对比滑块",
+      "nameEn": "LOG Negative vs 2383 LUT Slider",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx",
+      "description": "PointerEvent 捕获拖拽与键盘微调的 35mm 电影画幅对比滑块，呈现 RAW LOG 与 2383 暖调冲印差异"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "暗房工艺档案手风琴",
+      "nameEn": "Darkroom Spec Sheet Accordion",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx",
+      "description": "冲洗工单参数表风格平滑展开手风琴，配备旋转片盘/光圈图标与完整 ARIA 无障碍关联"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "暗房检片抽屉与曝光通知",
+      "nameEn": "Negative Drawer, Slips & Safelight Badges",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx",
+      "description": "容器内嵌滑出底片检片抽屉（支持 Esc/遮罩关闭）、自动消退曝光条 Toast 与脉冲红灯 REC 徽章"
+    }
+  ]
+}

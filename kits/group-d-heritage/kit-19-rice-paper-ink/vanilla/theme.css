@@ -1,0 +1,144 @@
+/* kit-19-rice-paper-ink · 东方宣纸印章水墨套装 (Songyan Studio · 松烟斋)
+ * Namespace-isolated design tokens & reusable Xuan-paper primitives (.k19-*)
+ */
+
+:root {
+  --k19-bg: #f6f1e7;
+  --k19-surface: #fbf8f2;
+  --k19-surface-deep: #efe7d8;
+  --k19-text: #1c1917;
+  --k19-ink-mid: #3b3530;
+  --k19-muted: #625950;
+  --k19-accent: #b83227;
+  --k19-accent-deep: #94251c;
+  --k19-celadon: #4b6358;
+  --k19-celadon-soft: rgba(75, 99, 88, 0.11);
+  --k19-ochre: #b89b6a;
+  --k19-border: rgba(28, 25, 23, 0.14);
+  --k19-border-strong: rgba(28, 25, 23, 0.28);
+  --k19-ink-wash: rgba(28, 25, 23, 0.08);
+  --k19-seal-wash: rgba(184, 50, 39, 0.12);
+  --k19-shadow: 0 10px 26px -14px rgba(28, 25, 23, 0.2), 0 1px 2px rgba(28, 25, 23, 0.06);
+
+  --k19-font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --k19-font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --k19-font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --k19-radius-sm: 2px;
+  --k19-radius-md: 4px;
+  --k19-radius-lg: 6px;
+
+  --k19-ease-brush: cubic-bezier(0.22, 1, 0.36, 1);
+  --k19-ease-seal: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+.k19-root,
+.k19-root *,
+.k19-root *::before,
+.k19-root *::after {
+  box-sizing: border-box;
+}
+
+.k19-root {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  color: var(--k19-text, #1c1917);
+  font-family: var(--k19-font-sans, "PingFang SC", system-ui, sans-serif);
+  background-color: var(--k19-bg, #f6f1e7);
+  background-image:
+    radial-gradient(120% 90% at 12% 8%, rgba(255, 252, 245, 0.72), transparent 55%),
+    radial-gradient(90% 80% at 92% 94%, rgba(184, 155, 106, 0.14), transparent 60%),
+    repeating-linear-gradient(112deg, rgba(28, 25, 23, 0.016) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(24deg, rgba(75, 99, 88, 0.014) 0 1px, transparent 1px 17px);
+  border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+  border-radius: var(--k19-radius-lg, 6px);
+  box-shadow: var(--k19-shadow, 0 10px 26px -14px rgba(28, 25, 23, 0.2));
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k19-grain-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+
+.k19-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--k19-accent, #b83227);
+  color: var(--k19-surface, #fbf8f2);
+  font-family: var(--k19-font-serif, "Songti SC", serif);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  border: 1px solid var(--k19-accent-deep, #94251c);
+  border-radius: 2px 1px 2px 1.5px;
+  box-shadow: inset 0 0 0 1px rgba(251, 248, 242, 0.42);
+  transform: rotate(-2.5deg);
+  user-select: none;
+}
+
+.k19-seal-relief {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  background: var(--k19-surface, #fbf8f2);
+  color: var(--k19-accent, #b83227);
+  font-family: var(--k19-font-serif, "Songti SC", serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border: 1.5px solid var(--k19-accent, #b83227);
+  border-radius: var(--k19-radius-sm, 2px);
+  outline: 1px solid rgba(184, 50, 39, 0.25);
+  outline-offset: -3px;
+  user-select: none;
+}
+
+.k19-vtag {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.16em;
+  font-family: var(--k19-font-serif, "Songti SC", serif);
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--k19-muted, #625950);
+  padding: 4px 3px;
+  border-left: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+}
+
+.k19-rule {
+  width: 100%;
+  height: 3px;
+  border-top: 1px solid rgba(28, 25, 23, 0.2);
+  border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+}
+
+.k19-root :focus-visible {
+  outline: 2px solid var(--k19-accent, #b83227);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(184, 50, 39, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k19-root *,
+  .k19-root *::before,
+  .k19-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
