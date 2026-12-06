@@ -142,8 +142,11 @@ const STYLES = `
   .k13-met-root *,
   .k13-met-root *::before,
   .k13-met-root *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 `;
@@ -180,11 +183,11 @@ export function MetricCounter({
       setProgress(1);
       return;
     }
-    const safeDuration = Math.max(1, durationMs);
+    const safeDuration = Number.isFinite(durationMs) ? Math.max(1, durationMs) : 900;
     const start = performance.now();
     setProgress(0);
     const step = (now: number) => {
-      const t = Math.min(1, (now - start) / safeDuration);
+      const t = Math.min(1, Math.max(0, now - start) / safeDuration);
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(eased);
       if (t < 1) {
@@ -227,7 +230,10 @@ export function MetricCounter({
     return () => {
       if (io) io.disconnect();
       if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
-      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
     };
   }, [play]);
 

@@ -9,6 +9,7 @@
   .k14-fb-stage {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     width: 100%;
     max-width: 540px;
     min-height: 310px;
@@ -30,6 +31,8 @@
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    overflow: hidden;
+    overflow: clip;
   }
 
   .k14-fb-orb {
@@ -430,8 +433,18 @@
     .k14-fb-stage *,
     .k14-fb-stage *::before,
     .k14-fb-stage *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+    .k14-fb-stage .k14-drawer-sheet,
+    .k14-fb-stage .k14-drawer-sheet *,
+    .k14-fb-stage .k14-drawer-sheet *::before,
+    .k14-fb-stage .k14-drawer-sheet *::after,
+    .k14-fb-stage .k14-drawer-scrim {
+      transition: none !important;
     }
   }
 </style>
@@ -463,7 +476,7 @@
     </div>
   </div>
 
-  <div class="k14-drawer-scrim" data-k14-scrim></div>
+  <div class="k14-drawer-scrim" aria-hidden="true" data-k14-scrim></div>
 
   <aside
     class="k14-drawer-sheet"
@@ -542,13 +555,13 @@
     const timers = new Map();
 
     const setDrawer = (open, restoreFocus) => {
-      if (!open && restoreFocus && openBtn) openBtn.focus();
+      if (!open && restoreFocus && openBtn) openBtn.focus({ preventScroll: true });
       root.dataset.k14Drawer = open ? 'open' : 'closed';
       if (sheet) {
         sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
         sheet.inert = !open;
       }
-      if (open && closeBtn) closeBtn.focus();
+      if (open && closeBtn) closeBtn.focus({ preventScroll: true });
     };
 
     const dismissToast = (node) => {
@@ -621,10 +634,31 @@
       });
     });
 
+    const FOCUSABLE_SELECTOR =
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
     root.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && root.dataset.k14Drawer === 'open') {
+      if (root.dataset.k14Drawer !== 'open') return;
+      if (e.key === 'Escape') {
         e.preventDefault();
         setDrawer(false, true);
+        return;
+      }
+      if (e.key === 'Tab' && sheet) {
+        const focusables = Array.from(sheet.querySelectorAll(FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !sheet.contains(active)) {
+            e.preventDefault();
+            last.focus({ preventScroll: true });
+          }
+        } else if (active === last || !sheet.contains(active)) {
+          e.preventDefault();
+          first.focus({ preventScroll: true });
+        }
       }
     });
   })();

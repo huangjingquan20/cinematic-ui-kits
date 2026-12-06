@@ -24,6 +24,7 @@ const STYLES = `
 .k14-fb-stage {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: 100%;
   max-width: 540px;
   min-height: 310px;
@@ -39,7 +40,7 @@ const STYLES = `
   flex-direction: column;
   gap: 14px;
 }
-.k14-fb-mesh { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.k14-fb-mesh { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; overflow: clip; }
 .k14-fb-orb { position: absolute; border-radius: 999px; }
 .k14-fb-orb-1 {
   width: 240px; height: 240px; top: -65px; left: -35px;
@@ -201,9 +202,21 @@ const STYLES = `
   box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
 }
 @media (prefers-reduced-motion: reduce) {
-  .k14-fb-stage *, .k14-fb-stage *::before, .k14-fb-stage *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .k14-fb-stage *,
+  .k14-fb-stage *::before,
+  .k14-fb-stage *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .k14-fb-stage .k14-drawer-sheet,
+  .k14-fb-stage .k14-drawer-sheet *,
+  .k14-fb-stage .k14-drawer-sheet *::before,
+  .k14-fb-stage .k14-drawer-sheet *::after,
+  .k14-fb-stage .k14-drawer-scrim {
+    transition: none !important;
   }
 }
 `;
@@ -255,7 +268,8 @@ export function DrawerToastBadge({
         }
       }
       toastIdsRef.current = nextIds;
-      const timer = window.setTimeout(() => dismissToast(id), toastDurationMs);
+      const safeToastMs = Number.isFinite(toastDurationMs) && toastDurationMs > 0 ? toastDurationMs : 3400;
+      const timer = window.setTimeout(() => dismissToast(id), safeToastMs);
       timersRef.current.set(id, timer);
       setToasts((prev) => [...prev, { id, text }].slice(-3));
     },
@@ -264,7 +278,7 @@ export function DrawerToastBadge({
 
   const closeDrawer = useCallback((restoreFocus: boolean) => {
     setDrawerOpen(false);
-    if (restoreFocus) openBtnRef.current?.focus();
+    if (restoreFocus) openBtnRef.current?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
@@ -273,7 +287,7 @@ export function DrawerToastBadge({
       el.inert = !drawerOpen;
     }
     if (drawerOpen && !prevOpenRef.current) {
-      closeBtnRef.current?.focus();
+      closeBtnRef.current?.focus({ preventScroll: true });
     }
     prevOpenRef.current = drawerOpen;
   }, [drawerOpen]);
@@ -288,9 +302,31 @@ export function DrawerToastBadge({
   }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape' && drawerOpen) {
+    if (!drawerOpen) return;
+    if (e.key === 'Escape') {
       e.preventDefault();
       closeDrawer(true);
+      return;
+    }
+    if (e.key === 'Tab' && drawerRef.current) {
+      const focusables = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !drawerRef.current.contains(active)) {
+          e.preventDefault();
+          last.focus({ preventScroll: true });
+        }
+      } else if (active === last || !drawerRef.current.contains(active)) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
     }
   };
 
@@ -354,7 +390,7 @@ export function DrawerToastBadge({
         </div>
       </div>
 
-      <div className="k14-drawer-scrim" onClick={() => closeDrawer(true)} />
+      <div className="k14-drawer-scrim" aria-hidden="true" onClick={() => closeDrawer(true)} />
 
       <aside
         ref={drawerRef}

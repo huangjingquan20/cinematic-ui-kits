@@ -19,6 +19,7 @@ const STYLES = `
 .k14-cmp-stage {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
@@ -53,7 +54,7 @@ const STYLES = `
 }
 .k14-cmp-viewport {
   position: relative; z-index: 2; width: 100%; height: 226px;
-  border-radius: 20px; overflow: hidden;
+  border-radius: 20px; overflow: hidden; overflow: clip;
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9), 0 14px 32px -10px rgba(15, 42, 86, 0.18);
   touch-action: none; user-select: none; cursor: ew-resize;
@@ -101,9 +102,14 @@ const STYLES = `
   box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
 }
 @media (prefers-reduced-motion: reduce) {
-  .k14-cmp-stage *, .k14-cmp-stage *::before, .k14-cmp-stage *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .k14-cmp-stage *,
+  .k14-cmp-stage *::before,
+  .k14-cmp-stage *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 `;

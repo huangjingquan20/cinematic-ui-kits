@@ -76,6 +76,7 @@ const STYLES = `
 .k14-met-stage {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
@@ -152,9 +153,14 @@ const STYLES = `
 }
 @media (max-width: 380px) { .k14-met-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
-  .k14-met-stage *, .k14-met-stage *::before, .k14-met-stage *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .k14-met-stage *,
+  .k14-met-stage *::before,
+  .k14-met-stage *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 `;
@@ -183,11 +189,11 @@ export function MetricCounter({
       setRatio(1);
       return;
     }
-    const safeDuration = Math.max(1, durationMs);
+    const safeDuration = Number.isFinite(durationMs) ? Math.max(1, durationMs) : 1050;
     const start = performance.now();
     setRatio(0);
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / safeDuration);
+      const t = Math.min(1, Math.max(0, now - start) / safeDuration);
       const eased = 1 - Math.pow(1 - t, 4);
       setRatio(eased);
       if (t < 1) {
@@ -230,7 +236,10 @@ export function MetricCounter({
     return () => {
       if (io) io.disconnect();
       if (fallback !== null) window.clearTimeout(fallback);
-      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
     };
   }, [replay]);
 

@@ -48,6 +48,7 @@ const STYLES = `
 .k14-acc-stage {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
@@ -135,9 +136,18 @@ const STYLES = `
   box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
 }
 @media (prefers-reduced-motion: reduce) {
-  .k14-acc-stage *, .k14-acc-stage *::before, .k14-acc-stage *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .k14-acc-stage *,
+  .k14-acc-stage *::before,
+  .k14-acc-stage *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .k14-acc-stage .k14-acc-panel,
+  .k14-acc-stage .k14-acc-panel * {
+    transition: none !important;
   }
 }
 `;

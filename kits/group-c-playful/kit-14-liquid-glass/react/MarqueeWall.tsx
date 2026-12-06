@@ -71,6 +71,7 @@ const STYLES = `
 .k14-mq-stage {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: 100%;
   max-width: 560px;
   margin: 0 auto;

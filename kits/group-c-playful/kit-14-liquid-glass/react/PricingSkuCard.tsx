@@ -67,6 +67,7 @@ const STYLES = `
 .k14-sku-stage {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
@@ -212,9 +213,14 @@ const STYLES = `
   box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
 }
 @media (prefers-reduced-motion: reduce) {
-  .k14-sku-stage *, .k14-sku-stage *::before, .k14-sku-stage *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .k14-sku-stage *,
+  .k14-sku-stage *::before,
+  .k14-sku-stage *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 `;
@@ -262,13 +268,13 @@ export function PricingSkuCard({
       const nextIdx = (idx + 1) % safeSkus.length;
       setSelectedId(safeSkus[nextIdx].id);
       setAdded(false);
-      radioRefs.current[nextIdx]?.focus();
+      radioRefs.current[nextIdx]?.focus({ preventScroll: true });
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       const prevIdx = (idx - 1 + safeSkus.length) % safeSkus.length;
       setSelectedId(safeSkus[prevIdx].id);
       setAdded(false);
-      radioRefs.current[prevIdx]?.focus();
+      radioRefs.current[prevIdx]?.focus({ preventScroll: true });
     }
   };
 

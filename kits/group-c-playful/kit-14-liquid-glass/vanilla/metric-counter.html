@@ -9,6 +9,7 @@
   .k14-met-stage {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     width: 100%;
     max-width: 540px;
     margin: 0 auto;
@@ -190,8 +191,11 @@
     .k14-met-stage *,
     .k14-met-stage *::before,
     .k14-met-stage *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
     }
   }
 </style>
@@ -307,7 +311,7 @@
       const start = performance.now();
       render(0);
       const tick = (now) => {
-        const t = Math.min(1, (now - start) / duration);
+        const t = Math.min(1, Math.max(0, now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 4);
         render(eased);
         if (t < 1) rafId = window.requestAnimationFrame(tick);

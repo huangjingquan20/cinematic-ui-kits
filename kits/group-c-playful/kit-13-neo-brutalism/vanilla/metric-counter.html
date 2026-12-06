@@ -149,8 +149,11 @@
     .k13-met-root *,
     .k13-met-root *::before,
     .k13-met-root *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
     }
   }
 </style>
@@ -265,7 +268,7 @@
         const start = performance.now();
         renderProgress(0);
         const step = (now) => {
-          const t = Math.min(1, (now - start) / duration);
+          const t = Math.min(1, Math.max(0, now - start) / duration);
           const eased = 1 - Math.pow(1 - t, 3);
           renderProgress(eased);
           if (t < 1) {

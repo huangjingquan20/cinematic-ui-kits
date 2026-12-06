@@ -9,6 +9,7 @@
   .k13-fb-stage {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     width: 100%;
     max-width: 540px;
     min-height: 300px;
@@ -380,8 +381,18 @@
     .k13-fb-root *,
     .k13-fb-root *::before,
     .k13-fb-root *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+    .k13-fb-stage .k13-fb-drawer,
+    .k13-fb-stage .k13-fb-drawer *,
+    .k13-fb-stage .k13-fb-drawer *::before,
+    .k13-fb-stage .k13-fb-drawer *::after,
+    .k13-fb-stage .k13-fb-backdrop {
+      transition: none !important;
     }
   }
 </style>
@@ -408,7 +419,7 @@
     </div>
   </div>
 
-  <div class="k13-fb-backdrop" data-k13-backdrop></div>
+  <div class="k13-fb-backdrop" aria-hidden="true" data-k13-backdrop></div>
 
   <aside
     class="k13-fb-drawer"
@@ -510,7 +521,7 @@
 
       const setDrawer = (open, restoreFocus) => {
         if (!open && restoreFocus && openBtn) {
-          openBtn.focus();
+          openBtn.focus({ preventScroll: true });
         }
         root.dataset.k13Drawer = open ? 'open' : 'closed';
         if (drawerPanel) {
@@ -518,7 +529,7 @@
           drawerPanel.inert = !open;
         }
         if (open && closeBtn) {
-          closeBtn.focus();
+          closeBtn.focus({ preventScroll: true });
         }
       };
 
@@ -597,10 +608,31 @@
         });
       }
 
+      const FOCUSABLE_SELECTOR =
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
       root.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && root.dataset.k13Drawer === 'open') {
+        if (root.dataset.k13Drawer !== 'open') return;
+        if (e.key === 'Escape') {
           e.preventDefault();
           setDrawer(false, true);
+          return;
+        }
+        if (e.key === 'Tab' && drawerPanel) {
+          const focusables = Array.from(drawerPanel.querySelectorAll(FOCUSABLE_SELECTOR));
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          const active = document.activeElement;
+          if (e.shiftKey) {
+            if (active === first || !drawerPanel.contains(active)) {
+              e.preventDefault();
+              last.focus({ preventScroll: true });
+            }
+          } else if (active === last || !drawerPanel.contains(active)) {
+            e.preventDefault();
+            first.focus({ preventScroll: true });
+          }
         }
       });
 

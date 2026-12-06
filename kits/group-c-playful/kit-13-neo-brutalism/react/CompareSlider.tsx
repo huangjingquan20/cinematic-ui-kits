@@ -56,6 +56,7 @@ const STYLES = `
   border-radius: 5px;
   box-shadow: 6px 6px 0 var(--k13-border, #111111);
   overflow: hidden;
+  overflow: clip;
   touch-action: none;
   user-select: none;
   cursor: ew-resize;
@@ -126,8 +127,11 @@ const STYLES = `
   .k13-cmp-root *,
   .k13-cmp-root *::before,
   .k13-cmp-root *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 `;

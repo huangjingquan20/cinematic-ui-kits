@@ -154,8 +154,11 @@ const STYLES = `
   .k13-tab-root *,
   .k13-tab-root *::before,
   .k13-tab-root *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 `;
@@ -207,7 +210,7 @@ export function InteractiveTabs({
     setActiveId(next.id);
     onChange?.(next.id);
     if (focus) {
-      tabRefs.current[wrapped]?.focus();
+      tabRefs.current[wrapped]?.focus({ preventScroll: true });
     }
   };
 

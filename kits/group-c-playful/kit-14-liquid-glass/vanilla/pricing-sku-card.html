@@ -9,6 +9,7 @@
   .k14-sku-stage {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     width: 100%;
     max-width: 520px;
     margin: 0 auto;
@@ -311,8 +312,11 @@
     .k14-sku-stage *,
     .k14-sku-stage *::before,
     .k14-sku-stage *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
     }
   }
 </style>
@@ -460,13 +464,13 @@
           const next = optBtns[(idx + 1) % optBtns.length];
           currentSku = next.dataset.k14Sku || 'sapphire';
           render();
-          next.focus();
+          next.focus({ preventScroll: true });
         } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
           e.preventDefault();
           const prev = optBtns[(idx - 1 + optBtns.length) % optBtns.length];
           currentSku = prev.dataset.k14Sku || 'sapphire';
           render();
-          prev.focus();
+          prev.focus({ preventScroll: true });
         }
       });
     });

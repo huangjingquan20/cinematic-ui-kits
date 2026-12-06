@@ -78,6 +78,7 @@ const STYLES = `
   flex-direction: column;
   gap: 11px;
   overflow: hidden;
+  overflow: clip;
 }
 [data-canvas-theme="dark"] .k13-mq-stage {
   box-shadow: 0 0 0 2px var(--k13-accent, #ffde00), 6px 6px 0 var(--k13-accent-alt, #ff2e93);

@@ -23,6 +23,7 @@ const STYLES = `
 .k13-fb-stage {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   width: 100%;
   max-width: 540px;
   min-height: 300px;
@@ -268,8 +269,18 @@ const STYLES = `
   .k13-fb-root *,
   .k13-fb-root *::before,
   .k13-fb-root *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .k13-fb-stage .k13-fb-drawer,
+  .k13-fb-stage .k13-fb-drawer *,
+  .k13-fb-stage .k13-fb-drawer *::before,
+  .k13-fb-stage .k13-fb-drawer *::after,
+  .k13-fb-stage .k13-fb-backdrop {
+    transition: none !important;
   }
 }
 `;
@@ -328,7 +339,7 @@ export function DrawerToastBadge({
   const closeDrawer = useCallback((restoreFocus: boolean) => {
     setDrawerOpen(false);
     if (restoreFocus) {
-      openBtnRef.current?.focus();
+      openBtnRef.current?.focus({ preventScroll: true });
     }
   }, []);
 
@@ -338,7 +349,7 @@ export function DrawerToastBadge({
       el.inert = !drawerOpen;
     }
     if (drawerOpen && !prevOpenRef.current) {
-      closeBtnRef.current?.focus();
+      closeBtnRef.current?.focus({ preventScroll: true });
     }
     prevOpenRef.current = drawerOpen;
   }, [drawerOpen]);
@@ -356,9 +367,31 @@ export function DrawerToastBadge({
   const subtotal = toyQty * 399 + stickerQty * 39;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape' && drawerOpen) {
+    if (!drawerOpen) return;
+    if (e.key === 'Escape') {
       e.preventDefault();
       closeDrawer(true);
+      return;
+    }
+    if (e.key === 'Tab' && drawerRef.current) {
+      const focusables = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !drawerRef.current.contains(active)) {
+          e.preventDefault();
+          last.focus({ preventScroll: true });
+        }
+      } else if (active === last || !drawerRef.current.contains(active)) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
     }
   };
 
@@ -409,7 +442,7 @@ export function DrawerToastBadge({
         </div>
       </div>
 
-      <div className="k13-fb-backdrop" onClick={() => closeDrawer(true)} />
+      <div className="k13-fb-backdrop" aria-hidden="true" onClick={() => closeDrawer(true)} />
 
       <aside
         ref={drawerRef}
