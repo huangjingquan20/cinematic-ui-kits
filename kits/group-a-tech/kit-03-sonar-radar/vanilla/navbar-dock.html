@@ -1,0 +1,431 @@
+<style>
+.k03-nav-root,
+.k03-nav-root *,
+.k03-nav-root *::before,
+.k03-nav-root *::after {
+  box-sizing: border-box;
+}
+
+.k03-nav-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--k03-surface, #082026);
+  background-image: linear-gradient(180deg, var(--k03-surface, #082026) 0%, var(--k03-bg, #041114) 100%);
+  color: var(--k03-text, #e2fdf4);
+  color-scheme: dark;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: var(--k03-radius, 4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(16, 245, 160, 0.14);
+  font-family: var(--k03-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+  position: relative;
+}
+
+.k03-nav-ruler {
+  position: relative;
+  height: 22px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #030d10;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(16, 245, 160, 0.28) 0 1px,
+      transparent 1px 12px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(56, 232, 255, 0.42) 0 1px,
+      transparent 1px 60px
+    );
+  background-size: 100% 6px, 100% 10px;
+  background-position: 0 bottom, 0 bottom;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid rgba(19, 66, 76, 0.85);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--k03-muted, #7eb8b2);
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-nav-ruler-mark {
+  opacity: 0.82;
+}
+
+.k03-nav-ruler-pin {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  height: 5px;
+  background: var(--k03-accent, #10f5a0);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  transform: translateX(28px);
+  transition: transform 0.28s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  pointer-events: none;
+}
+
+.k03-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  transition: padding 0.22s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.k03-nav-root[data-compact="1"] .k03-nav-bar {
+  padding: 6px 10px;
+}
+
+.k03-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--k03-text, #e2fdf4);
+}
+
+.k03-nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--k03-accent, #10f5a0);
+  box-shadow: 0 0 8px rgba(16, 245, 160, 0.72);
+  animation: k03-nav-beacon 2.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes k03-nav-beacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+
+.k03-nav-brand-code {
+  white-space: nowrap;
+}
+
+.k03-nav-root[data-compact="1"] .k03-nav-brand-code {
+  display: none;
+}
+
+.k03-nav-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(4, 17, 20, 0.9);
+  border: 1px solid rgba(19, 66, 76, 0.9);
+  border-radius: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.k03-nav-reticle {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 2px;
+  background: rgba(16, 245, 160, 0.14);
+  border-left: 2px solid var(--k03-accent, #10f5a0);
+  border-right: 2px solid var(--k03-accent, #10f5a0);
+  box-shadow: inset 0 0 10px rgba(16, 245, 160, 0.16);
+  transform: translateX(0);
+  width: 0;
+  transition:
+    transform 0.26s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    width 0.26s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  pointer-events: none;
+}
+
+.k03-nav-item {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--k03-muted, #7eb8b2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 6px 4px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.k03-nav-root[data-compact="1"] .k03-nav-item {
+  padding: 4px 3px;
+  font-size: 11px;
+}
+
+.k03-nav-item:hover {
+  color: var(--k03-text, #e2fdf4);
+}
+
+.k03-nav-item[aria-current="page"] {
+  color: var(--k03-accent, #10f5a0);
+  font-weight: 600;
+}
+
+.k03-nav-item:focus-visible,
+.k03-nav-hud-btn:focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: 2px;
+}
+
+.k03-nav-deg {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 9px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-nav-root[data-compact="1"] .k03-nav-deg {
+  display: none;
+}
+
+.k03-nav-hud-btn {
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(8, 32, 38, 0.9);
+  color: var(--k03-text, #e2fdf4);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.k03-nav-hud-btn:hover {
+  border-color: var(--k03-accent, #10f5a0);
+}
+
+.k03-nav-hud-btn[aria-pressed="true"] {
+  background: var(--k03-accent, #10f5a0);
+  border-color: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+}
+
+.k03-nav-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(3, 13, 16, 0.92);
+  border-top: 1px solid rgba(19, 66, 76, 0.72);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--k03-muted, #7eb8b2);
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-nav-root[data-compact="1"] .k03-nav-foot {
+  padding: 5px 10px;
+  font-size: 10px;
+}
+
+.k03-nav-readout {
+  color: var(--k03-accent, #10f5a0);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k03-nav-freq {
+  color: var(--k03-accent-alt, #38e8ff);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+  .k03-nav-brand-code,
+  .k03-nav-deg {
+    display: none;
+  }
+  .k03-nav-bar {
+    padding: 8px 8px;
+    gap: 6px;
+  }
+  .k03-nav-item {
+    font-size: 11px;
+    padding: 5px 2px;
+  }
+  .k03-nav-hud-btn {
+    padding: 5px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-nav-root,
+  .k03-nav-root *,
+  .k03-nav-root *::before,
+  .k03-nav-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .k03-nav-dot {
+    animation: none !important;
+  }
+}
+</style>
+
+<nav class="k03-nav-root" aria-label="声呐方位导航" data-compact="0">
+  <div class="k03-nav-ruler" aria-hidden="true">
+    <span class="k03-nav-ruler-mark">000°</span>
+    <span class="k03-nav-ruler-mark">090°</span>
+    <span class="k03-nav-ruler-mark">180°</span>
+    <span class="k03-nav-ruler-mark">270°</span>
+    <span class="k03-nav-ruler-pin"></span>
+  </div>
+  <div class="k03-nav-bar">
+    <div class="k03-nav-brand">
+      <span class="k03-nav-dot" aria-hidden="true"></span>
+      <span class="k03-nav-brand-code">ABYSSAL-03</span>
+    </div>
+    <div class="k03-nav-track" role="list">
+      <div class="k03-nav-reticle" aria-hidden="true"></div>
+      <button type="button" class="k03-nav-item" role="listitem" aria-current="page" data-azm="042" data-freq="14.8 kHz" data-note="扫描阵列就绪">
+        <span>扫描</span><span class="k03-nav-deg">042°</span>
+      </button>
+      <button type="button" class="k03-nav-item" role="listitem" data-azm="118" data-freq="24.2 kHz" data-note="深海多波束回波">
+        <span>声呐</span><span class="k03-nav-deg">118°</span>
+      </button>
+      <button type="button" class="k03-nav-item" role="listitem" data-azm="215" data-freq="09.6 kHz" data-note="海底信标已锁定">
+        <span>信标</span><span class="k03-nav-deg">215°</span>
+      </button>
+      <button type="button" class="k03-nav-item" role="listitem" data-azm="304" data-freq="18.0 kHz" data-note="遥测日志同步中">
+        <span>日志</span><span class="k03-nav-deg">304°</span>
+      </button>
+    </div>
+    <button type="button" class="k03-nav-hud-btn" aria-pressed="false">HUD</button>
+  </div>
+  <div class="k03-nav-foot" aria-live="polite">
+    <span class="k03-nav-readout">AZM 042° · 扫描阵列就绪</span>
+    <span class="k03-nav-freq">14.8 kHz</span>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k03-nav-root:not([data-k03-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k03-init', '1');
+    var track = root.querySelector('.k03-nav-track');
+    var reticle = root.querySelector('.k03-nav-reticle');
+    var ruler = root.querySelector('.k03-nav-ruler');
+    var pin = root.querySelector('.k03-nav-ruler-pin');
+    var items = Array.prototype.slice.call(root.querySelectorAll('.k03-nav-item'));
+    var hudBtn = root.querySelector('.k03-nav-hud-btn');
+    var readout = root.querySelector('.k03-nav-readout');
+    var freqEl = root.querySelector('.k03-nav-freq');
+    var activeIndex = 0;
+
+    function syncReticle() {
+      var active = items[activeIndex];
+      if (!active || !reticle) return;
+      reticle.style.width = active.offsetWidth + 'px';
+      reticle.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+      if (ruler && pin) {
+        var azm = parseFloat(active.getAttribute('data-azm') || '0') || 0;
+        var span = Math.max(0, ruler.clientWidth - 28);
+        var x = 10 + (azm / 360) * span;
+        pin.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+      }
+    }
+
+    function activate(idx, moveFocus) {
+      if (idx < 0 || idx >= items.length) return;
+      activeIndex = idx;
+      items.forEach(function (btn, i) {
+        if (i === idx) {
+          btn.setAttribute('aria-current', 'page');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+      var btn = items[idx];
+      if (readout) {
+        readout.textContent = 'AZM ' + (btn.getAttribute('data-azm') || '000') + '° · ' + (btn.getAttribute('data-note') || '');
+      }
+      if (freqEl) {
+        freqEl.textContent = btn.getAttribute('data-freq') || '14.8 kHz';
+      }
+      syncReticle();
+      if (moveFocus) {
+        btn.focus({ preventScroll: true });
+      }
+    }
+
+    items.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        activate(idx, false);
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activate((idx + 1) % items.length, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activate((idx - 1 + items.length) % items.length, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activate(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activate(items.length - 1, true);
+        }
+      });
+    });
+
+    if (hudBtn) {
+      hudBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-compact') !== '1';
+        root.setAttribute('data-compact', next ? '1' : '0');
+        hudBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        hudBtn.textContent = next ? '展开' : 'HUD';
+        requestAnimationFrame(syncReticle);
+      });
+    }
+
+    if (typeof ResizeObserver !== 'undefined' && track) {
+      var ro = new ResizeObserver(function () {
+        syncReticle();
+      });
+      ro.observe(track);
+      if (ruler) ro.observe(ruler);
+    }
+
+    requestAnimationFrame(syncReticle);
+  });
+})();
+</script>

@@ -1,0 +1,410 @@
+<style>
+.k03-prc-root,
+.k03-prc-root *,
+.k03-prc-root *::before,
+.k03-prc-root *::after {
+  box-sizing: border-box;
+}
+
+.k03-prc-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--k03-surface, #082026);
+  background-image: linear-gradient(175deg, var(--k03-surface, #082026) 0%, var(--k03-bg, #041114) 100%);
+  color: var(--k03-text, #e2fdf4);
+  color-scheme: dark;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: var(--k03-radius, 4px);
+  padding: 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(16, 245, 160, 0.14);
+  font-family: var(--k03-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k03-prc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.k03-prc-kicker {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--k03-muted, #7eb8b2);
+  margin-bottom: 2px;
+}
+
+.k03-prc-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.k03-prc-price {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--k03-accent, #10f5a0);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.k03-prc-unit {
+  font-size: 11px;
+  color: var(--k03-muted, #7eb8b2);
+  white-space: nowrap;
+}
+
+.k03-prc-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(16, 245, 160, 0.32);
+}
+
+.k03-prc-rec-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--k03-ink-on-accent, #041114);
+  animation: k03-prc-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes k03-prc-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+.k03-prc-label {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-muted, #7eb8b2);
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+}
+
+.k03-prc-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.k03-prc-tier {
+  position: relative;
+  appearance: none;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(4, 17, 20, 0.88);
+  color: var(--k03-text, #e2fdf4);
+  border-radius: 3px;
+  padding: 7px 6px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.k03-prc-tier:hover {
+  border-color: rgba(16, 245, 160, 0.55);
+}
+
+.k03-prc-tier[aria-checked="true"] {
+  border-color: var(--k03-accent, #10f5a0);
+  background: rgba(16, 245, 160, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(16, 245, 160, 0.25);
+}
+
+.k03-prc-tier-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--k03-text, #e2fdf4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k03-prc-tier-sub {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-muted, #7eb8b2);
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-prc-tier[aria-checked="true"] .k03-prc-tier-sub {
+  color: var(--k03-accent, #10f5a0);
+}
+
+.k03-prc-tier-tag {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  padding: 1px 4px;
+  font-size: 9px;
+  font-weight: 800;
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+  border-radius: 0 2px 0 2px;
+}
+
+.k03-prc-bands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.k03-prc-band {
+  appearance: none;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(4, 17, 20, 0.85);
+  color: var(--k03-muted, #7eb8b2);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.k03-prc-band[aria-checked="true"] {
+  border-color: var(--k03-accent-alt, #38e8ff);
+  background: rgba(56, 232, 255, 0.12);
+  color: var(--k03-text, #e2fdf4);
+}
+
+.k03-prc-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.k03-prc-chip {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-muted, #7eb8b2);
+  background: rgba(8, 32, 38, 0.9);
+  border: 1px solid rgba(19, 66, 76, 0.85);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.k03-prc-cta {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--k03-accent, #10f5a0);
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 9px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.14s ease, box-shadow 0.18s ease;
+}
+
+.k03-prc-cta:hover {
+  box-shadow: 0 0 18px rgba(16, 245, 160, 0.36);
+}
+
+.k03-prc-cta:active {
+  transform: scale(0.99);
+}
+
+.k03-prc-code {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  opacity: 0.88;
+}
+
+.k03-prc-note {
+  margin-top: 7px;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-accent-alt, #38e8ff);
+  min-height: 14px;
+}
+
+.k03-prc-tier:focus-visible,
+.k03-prc-band:focus-visible,
+.k03-prc-cta:focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-prc-root,
+  .k03-prc-root *,
+  .k03-prc-root *::before,
+  .k03-prc-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .k03-prc-rec-dot {
+    animation: none !important;
+  }
+}
+</style>
+
+<section class="k03-prc-root" aria-label="声呐阵列规格选配卡">
+  <div class="k03-prc-top">
+    <div>
+      <div class="k03-prc-kicker">ABYSSAL-03 · 声呐阵列选配</div>
+      <div class="k03-prc-price-row">
+        <span class="k03-prc-price">¥6,800</span>
+        <span class="k03-prc-unit">/ 套 · 含标定</span>
+      </div>
+    </div>
+    <span class="k03-prc-rec">
+      <span class="k03-prc-rec-dot" aria-hidden="true"></span>
+      <span>推荐 · 阵列首选</span>
+    </span>
+  </div>
+
+  <div class="k03-prc-label">阵列规模 TIER</div>
+  <div class="k03-prc-tiers" role="radiogroup" aria-label="阵列规格">
+    <button type="button" class="k03-prc-tier" role="radio" aria-checked="false" data-price="2980" data-code="S1" data-ch="16 阵元">
+      <span class="k03-prc-tier-name">单阵节点</span>
+      <span class="k03-prc-tier-sub">¥2,980</span>
+    </button>
+    <button type="button" class="k03-prc-tier" role="radio" aria-checked="true" data-price="6800" data-code="M2" data-ch="64 阵元">
+      <span class="k03-prc-tier-tag">推荐</span>
+      <span class="k03-prc-tier-name">多波束阵列</span>
+      <span class="k03-prc-tier-sub">¥6,800</span>
+    </button>
+    <button type="button" class="k03-prc-tier" role="radio" aria-checked="false" data-price="14800" data-code="L4" data-ch="256 阵元">
+      <span class="k03-prc-tier-name">深海科考站</span>
+      <span class="k03-prc-tier-sub">¥14,800</span>
+    </button>
+  </div>
+
+  <div class="k03-prc-label">工作频段 BAND</div>
+  <div class="k03-prc-bands" role="radiogroup" aria-label="声学频段">
+    <button type="button" class="k03-prc-band" role="radio" aria-checked="true" data-delta="0" data-bcode="14K">
+      <span>中频 14kHz</span>
+      <span>+¥0</span>
+    </button>
+    <button type="button" class="k03-prc-band" role="radio" aria-checked="false" data-delta="1200" data-bcode="80K">
+      <span>全谱 80kHz</span>
+      <span>+¥1,200</span>
+    </button>
+  </div>
+
+  <div class="k03-prc-specs">
+    <span class="k03-prc-chip k03-prc-ch">64 阵元相控</span>
+    <span class="k03-prc-chip">耐压 7000m</span>
+    <span class="k03-prc-chip">精度 ±0.02°</span>
+  </div>
+
+  <button type="button" class="k03-prc-cta">
+    <span class="k03-prc-cta-txt">生成部署清单 · ¥6,800</span>
+    <span class="k03-prc-code">ABY-M2-14K</span>
+  </button>
+  <div class="k03-prc-note" aria-live="polite"></div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k03-prc-root:not([data-k03-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k03-init', '1');
+    var tiers = Array.prototype.slice.call(root.querySelectorAll('.k03-prc-tier'));
+    var bands = Array.prototype.slice.call(root.querySelectorAll('.k03-prc-band'));
+    var priceEl = root.querySelector('.k03-prc-price');
+    var chEl = root.querySelector('.k03-prc-ch');
+    var ctaBtn = root.querySelector('.k03-prc-cta');
+    var ctaTxt = root.querySelector('.k03-prc-cta-txt');
+    var codeEl = root.querySelector('.k03-prc-code');
+    var noteEl = root.querySelector('.k03-prc-note');
+
+    var tierIdx = 1;
+    var bandIdx = 0;
+
+    function formatRmb(num) {
+      return '¥' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function sync() {
+      var t = tiers[tierIdx] || tiers[0];
+      var b = bands[bandIdx] || bands[0];
+      if (!t || !b) return;
+      var base = parseInt(t.getAttribute('data-price') || '0', 10);
+      var delta = parseInt(b.getAttribute('data-delta') || '0', 10);
+      var total = base + delta;
+      var sku = 'ABY-' + (t.getAttribute('data-code') || 'M2') + '-' + (b.getAttribute('data-bcode') || '14K');
+
+      tiers.forEach(function (el, i) {
+        el.setAttribute('aria-checked', i === tierIdx ? 'true' : 'false');
+      });
+      bands.forEach(function (el, i) {
+        el.setAttribute('aria-checked', i === bandIdx ? 'true' : 'false');
+      });
+
+      var formatted = formatRmb(total);
+      if (priceEl) priceEl.textContent = formatted;
+      if (chEl) chEl.textContent = (t.getAttribute('data-ch') || '64 阵元') + '相控';
+      if (ctaTxt) ctaTxt.textContent = '生成部署清单 · ' + formatted;
+      if (codeEl) codeEl.textContent = sku;
+    }
+
+    tiers.forEach(function (el, i) {
+      el.addEventListener('click', function () {
+        tierIdx = i;
+        if (noteEl) noteEl.textContent = '';
+        sync();
+      });
+    });
+
+    bands.forEach(function (el, i) {
+      el.addEventListener('click', function () {
+        bandIdx = i;
+        if (noteEl) noteEl.textContent = '';
+        sync();
+      });
+    });
+
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', function () {
+        if (noteEl && codeEl && priceEl) {
+          noteEl.textContent = '✓ 已锁定配置单 ' + codeEl.textContent + '（合计 ' + priceEl.textContent + '）';
+        }
+      });
+    }
+
+    sync();
+  });
+})();
+</script>

@@ -1,0 +1,112 @@
+{
+  "id": "kit-04-obsidian-carbon",
+  "name": "黑曜石碳纤维套装",
+  "nameEn": "Obsidian Carbon Kit",
+  "group": "group-a-tech",
+  "cssPrefix": "k04",
+  "mode": "dark",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["obsidian", "carbon", "industrial", "hardware", "motorsport", "dark"],
+  "description": "赛车级热压罐碳纤维与 CNC 机能硬件套装：斜纹碳纤编织底纹、45° 切角金属板、阳极氧化安全橙 LED 与机械阻尼按压手感。",
+  "palette": {
+    "bg": "#0a0a0c",
+    "surface": "#16171b",
+    "accent": "#f97316",
+    "accentAlt": "#fb923c",
+    "text": "#f4f4f6",
+    "border": "#2c2f38",
+    "muted": "#a1a5b0"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "维修区碳纤档位导航栏",
+      "nameEn": "Motorsport Pit-Deck Navbar",
+      "category": "navbar",
+      "description": "阶梯式维修区碳纤顶栏，含 45° 切角安全橙档位滑块与 STREET/TRACK 驾驶模式拨钮。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "CNC 驾驶舱机械拨钮组",
+      "nameEn": "CNC Cockpit Switchgear",
+      "category": "buttons",
+      "description": "切角点火启动主钮、钛金铆钉阻尼次级钮、实体凹槽拨动开关与扭矩锁止按键。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "锻造碳纤气动特性卡",
+      "nameEn": "Forged Carbon Aero Card",
+      "category": "card",
+      "description": "纯 CSS 碳纤编织肌理与指针各向异性钛金高光追踪，支持 3K 斜纹/锻造碳/凯夫拉实时切换。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "碳纤硬件 SKU 选配卡",
+      "nameEn": "Carbon Hardware SKU Card",
+      "category": "pricing",
+      "description": "支持 GT/PRO/WORKS 版本与 3K 哑光/锻造碳/熔岩橙混编双轴切价，实时更新人民币价格与整备质量。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "切角顶轨遥测选项卡",
+      "nameEn": "Chamfered Notch Telemetry Tabs",
+      "category": "tabs",
+      "description": "顶部切角金属槽滑动安全橙标尺，切换底盘刚性、风洞下压力与热衰减三组机能进度条。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "分段 LED 转速遥测卡",
+      "nameEn": "LED Tachometer Pit-Board",
+      "category": "metrics",
+      "description": "12 段水平转速 LED 指示条联动 RAF 数字递增与双联机械读数牌，支持一键重置遥测。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "双轨反向围场跑马灯",
+      "nameEn": "Dual-Band Paddock Ribbon",
+      "category": "marquee",
+      "description": "上轨热压罐工艺铭牌左移、下轨车队技师实测口碑反向缓移，支持悬停暂停与无障碍降级滚动。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "单体壳 X 射线透视滑块",
+      "nameEn": "Monocoque X-Ray Caliper",
+      "category": "compare",
+      "description": "3K 碳纤外蒙皮与内部应力分布/蜂窝夹芯 X-Ray 透视拖拽对比，配备切角游标卡尺手柄。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "阶梯碳纤装甲手风琴",
+      "nameEn": "Stepped Carbon Plate FAQ",
+      "category": "accordion",
+      "description": "独立切角碳纤板块配合左侧扭矩橙灯条与六角螺栓 90° 旋转动画，支持单开/多开切换。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "顶部卷帘抽屉与电台播报组",
+      "nameEn": "Pit-Wall Shutter & Radio Stack",
+      "category": "feedback",
+      "description": "顶部下翻维修区卷帘抽屉、底部通栏单行电台播报栈与碳纤状态徽章的零遮挡协同舞台。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

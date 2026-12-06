@@ -1,0 +1,44 @@
+/* kit-03-sonar-radar — Design Tokens & Scoped Base Helpers */
+:root {
+  --k03-bg: #041114;
+  --k03-surface: #082026;
+  --k03-surface-2: #0c2b33;
+  --k03-accent: #10f5a0;
+  --k03-accent-alt: #38e8ff;
+  --k03-ink-on-accent: #041114;
+  --k03-text: #e2fdf4;
+  --k03-muted: #7eb8b2;
+  --k03-border: #13424c;
+  --k03-danger: #fb7185;
+  --k03-radius: 4px;
+  --k03-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --k03-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, 'PingFang SC', monospace;
+  --k03-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
+}
+
+.k03-theme-scope {
+  color: var(--k03-text, #e2fdf4);
+  background: var(--k03-bg, #041114);
+  font-family: var(--k03-sans, system-ui, sans-serif);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k03-theme-scope :focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-theme-scope,
+  .k03-theme-scope *,
+  .k03-theme-scope *::before,
+  .k03-theme-scope *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

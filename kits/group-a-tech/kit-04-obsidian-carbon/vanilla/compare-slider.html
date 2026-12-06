@@ -1,0 +1,385 @@
+<style>
+.k04-xry-root,
+.k04-xry-root *,
+.k04-xry-root *::before,
+.k04-xry-root *::after {
+  box-sizing: border-box;
+}
+
+.k04-xry-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 12px;
+  background-color: var(--k04-surface, #16171b);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.42) 0 2px, transparent 2px 6px);
+  color: var(--k04-text, #f4f4f6);
+  color-scheme: dark;
+  border: 1px solid var(--k04-border, #2c2f38);
+  border-top: 2px solid var(--k04-accent, #f97316);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+  font-family: var(--k04-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+  --k04-pos: 52%;
+}
+
+.k04-xry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.k04-xry-title {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--k04-text, #f4f4f6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k04-xry-layer-btn {
+  appearance: none;
+  border: 1px solid var(--k04-border, #2c2f38);
+  background: #0d0e12;
+  color: var(--k04-accent-alt, #fb923c);
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+}
+
+.k04-xry-layer-btn[aria-pressed="true"] {
+  background: var(--k04-accent, #f97316);
+  border-color: var(--k04-accent, #f97316);
+  color: var(--k04-ink-on-accent, #0a0a0c);
+}
+
+.k04-xry-stage {
+  position: relative;
+  width: 100%;
+  height: 172px;
+  border: 1px solid var(--k04-border, #2c2f38);
+  background: #0a0a0d;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.k04-xry-pane {
+  position: absolute;
+  inset: 0;
+}
+
+.k04-xry-pane-outer {
+  clip-path: inset(0 calc(100% - var(--k04-pos, 52%)) 0 0);
+}
+
+.k04-xry-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.k04-xry-root[data-xray="honeycomb"] .k04-xry-stress-g {
+  display: none;
+}
+
+.k04-xry-root[data-xray="stress"] .k04-xry-honey-g {
+  display: none;
+}
+
+.k04-xry-tag {
+  position: absolute;
+  top: 8px;
+  padding: 2px 7px;
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.k04-xry-tag-l {
+  left: 8px;
+  background: rgba(10, 10, 12, 0.9);
+  border: 1px solid var(--k04-border, #2c2f38);
+  color: var(--k04-text, #f4f4f6);
+}
+
+.k04-xry-tag-r {
+  right: 8px;
+  background: var(--k04-accent, #f97316);
+  color: var(--k04-ink-on-accent, #0a0a0c);
+}
+
+.k04-xry-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--k04-pos, 52%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--k04-accent, #f97316);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.8);
+  pointer-events: none;
+}
+
+.k04-xry-caliper {
+  position: absolute;
+  top: 50%;
+  left: var(--k04-pos, 52%);
+  width: 42px;
+  height: 26px;
+  margin-left: -21px;
+  margin-top: -13px;
+  background: var(--k04-accent, #f97316);
+  color: var(--k04-ink-on-accent, #0a0a0c);
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+.k04-xry-caliper:focus-visible,
+.k04-xry-layer-btn:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: 2px;
+}
+
+.k04-xry-foot {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k04-muted, #a1a5b0);
+  font-variant-numeric: tabular-nums;
+}
+
+.k04-xry-mode-lbl {
+  color: var(--k04-accent-alt, #fb923c);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k04-xry-root,
+  .k04-xry-root *,
+  .k04-xry-root *::before,
+  .k04-xry-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<section class="k04-xry-root" data-xray="stress" aria-label="单体壳 X 射线透视对比滑块">
+  <div class="k04-xry-head">
+    <span class="k04-xry-title">单体壳 X-RAY 透视 · CALIPER</span>
+    <button type="button" class="k04-xry-layer-btn" aria-pressed="false">切至：蜂窝夹芯</button>
+  </div>
+
+  <div class="k04-xry-stage">
+    <div class="k04-xry-pane">
+      <svg class="k04-xry-svg" viewBox="0 0 480 180" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient class="k04-xry-stress-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f97316" stop-opacity="0.18" />
+            <stop offset="55%" stop-color="#f97316" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#fb923c" stop-opacity="0.22" />
+          </linearGradient>
+          <pattern class="k04-xry-hex-pat" width="24" height="20" patternUnits="userSpaceOnUse">
+            <path d="M6 0 L18 0 L24 10 L18 20 L6 20 L0 10 Z" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="480" height="180" fill="#0d0d11" />
+        <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+          <line x1="0" y1="60" x2="480" y2="60" />
+          <line x1="0" y1="120" x2="480" y2="120" />
+          <line x1="160" y1="0" x2="160" y2="180" />
+          <line x1="320" y1="0" x2="320" y2="180" />
+        </g>
+        <g class="k04-xry-stress-g">
+          <path class="k04-xry-wing-stress" d="M24 124 C105 56 260 44 456 84 L456 122 C280 132 120 140 24 124 Z" stroke="#f97316" stroke-width="2" />
+          <path d="M70 118 L150 76 L240 112 L335 78 L420 106" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-dasharray="5 3" />
+          <circle cx="150" cy="76" r="5" fill="#f97316" />
+          <circle cx="335" cy="78" r="5" fill="#f97316" />
+        </g>
+        <g class="k04-xry-honey-g">
+          <path class="k04-xry-wing-honey" d="M24 124 C105 56 260 44 456 84 L456 122 C280 132 120 140 24 124 Z" stroke="#fb923c" stroke-width="2" />
+          <line x1="120" y1="68" x2="120" y2="132" stroke="#f97316" stroke-width="2" />
+          <line x1="280" y1="62" x2="280" y2="128" stroke="#f97316" stroke-width="2" />
+        </g>
+      </svg>
+      <span class="k04-xry-tag k04-xry-tag-r k04-xry-rtag">X-RAY 应力分布</span>
+    </div>
+
+    <div class="k04-xry-pane k04-xry-pane-outer">
+      <svg class="k04-xry-svg" viewBox="0 0 480 180" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern class="k04-xry-twill-pat" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="#14151a" />
+            <path d="M0 12 L12 0 M-3 3 L3 -3 M9 15 L15 9" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+            <path d="M0 0 L12 12" stroke="rgba(0,0,0,0.5)" stroke-width="2" />
+          </pattern>
+        </defs>
+        <rect width="480" height="180" fill="#101116" />
+        <path class="k04-xry-wing-outer" d="M24 124 C105 56 260 44 456 84 L456 122 C280 132 120 140 24 124 Z" stroke="#474c5c" stroke-width="2" />
+        <path d="M40 118 C122 66 264 56 440 88" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+        <rect x="142" y="102" width="16" height="24" fill="#2c2f38" stroke="#646a7d" stroke-width="1" />
+        <rect x="326" y="96" width="16" height="24" fill="#2c2f38" stroke="#646a7d" stroke-width="1" />
+      </svg>
+      <span class="k04-xry-tag k04-xry-tag-l">3K 碳纤外蒙皮</span>
+    </div>
+
+    <div class="k04-xry-beam" aria-hidden="true"></div>
+    <div class="k04-xry-caliper" role="slider" tabindex="0" aria-label="碳纤外层与内部结构透视滑块" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" aria-valuetext="52%">52%</div>
+  </div>
+
+  <div class="k04-xry-foot">
+    <span>外蒙皮 <span class="k04-xry-pct">52%</span></span>
+    <span class="k04-xry-mode-lbl">透视层：应力分布</span>
+  </div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k04-xry-root:not([data-k04-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k04-init', '1');
+    var seq = (window.__k04Seq = (window.__k04Seq || 0) + 1);
+    var uid = 'k04-xry-' + seq;
+
+    var stressGrad = root.querySelector('.k04-xry-stress-grad');
+    var hexPat = root.querySelector('.k04-xry-hex-pat');
+    var twillPat = root.querySelector('.k04-xry-twill-pat');
+    var wingStress = root.querySelector('.k04-xry-wing-stress');
+    var wingHoney = root.querySelector('.k04-xry-wing-honey');
+    var wingOuter = root.querySelector('.k04-xry-wing-outer');
+
+    if (stressGrad && wingStress) {
+      stressGrad.setAttribute('id', uid + '-sg');
+      wingStress.setAttribute('fill', 'url(#' + uid + '-sg)');
+    }
+    if (hexPat && wingHoney) {
+      hexPat.setAttribute('id', uid + '-hp');
+      wingHoney.setAttribute('fill', 'url(#' + uid + '-hp)');
+    }
+    if (twillPat && wingOuter) {
+      twillPat.setAttribute('id', uid + '-tp');
+      wingOuter.setAttribute('fill', 'url(#' + uid + '-tp)');
+    }
+
+    var stage = root.querySelector('.k04-xry-stage');
+    var caliper = root.querySelector('.k04-xry-caliper');
+    var pctEl = root.querySelector('.k04-xry-pct');
+    var layerBtn = root.querySelector('.k04-xry-layer-btn');
+    var rtag = root.querySelector('.k04-xry-rtag');
+    var modeLbl = root.querySelector('.k04-xry-mode-lbl');
+    var pct = 52;
+    var dragging = false;
+
+    function applyPct(next) {
+      pct = Math.max(0, Math.min(100, Math.round(next)));
+      root.style.setProperty('--k04-pos', pct + '%');
+      if (caliper) {
+        caliper.textContent = pct + '%';
+        caliper.setAttribute('aria-valuenow', String(pct));
+        caliper.setAttribute('aria-valuetext', pct + '%');
+      }
+      if (pctEl) pctEl.textContent = pct + '%';
+    }
+
+    function updateFromX(clientX) {
+      if (!stage) return;
+      var rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      applyPct(((clientX - rect.left) / rect.width) * 100);
+    }
+
+    if (stage) {
+      stage.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        if (stage.setPointerCapture) {
+          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        updateFromX(e.clientX);
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        updateFromX(e.clientX);
+      });
+      stage.addEventListener('pointerup', function (e) {
+        dragging = false;
+        if (stage.releasePointerCapture) {
+          try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      stage.addEventListener('pointercancel', function () {
+        dragging = false;
+      });
+    }
+
+    if (caliper) {
+      caliper.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 1 : 5;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          applyPct(pct - step);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          applyPct(pct + step);
+        } else if (e.key === 'PageDown') {
+          e.preventDefault();
+          applyPct(pct - 15);
+        } else if (e.key === 'PageUp') {
+          e.preventDefault();
+          applyPct(pct + 15);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          applyPct(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          applyPct(100);
+        }
+      });
+    }
+
+    if (layerBtn) {
+      layerBtn.addEventListener('click', function () {
+        var isHoney = root.getAttribute('data-xray') !== 'honeycomb';
+        root.setAttribute('data-xray', isHoney ? 'honeycomb' : 'stress');
+        layerBtn.setAttribute('aria-pressed', isHoney ? 'true' : 'false');
+        layerBtn.textContent = isHoney ? '切至：应力分布' : '切至：蜂窝夹芯';
+        if (rtag) rtag.textContent = isHoney ? 'X-RAY 蜂窝夹芯' : 'X-RAY 应力分布';
+        if (modeLbl) modeLbl.textContent = isHoney ? '透视层：蜂窝夹芯' : '透视层：应力分布';
+      });
+    }
+
+    applyPct(52);
+  });
+})();
+</script>

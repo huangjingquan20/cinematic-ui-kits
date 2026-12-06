@@ -1,0 +1,426 @@
+<style>
+.k03-rad-root,
+.k03-rad-root *,
+.k03-rad-root *::before,
+.k03-rad-root *::after {
+  box-sizing: border-box;
+}
+
+.k03-rad-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--k03-surface, #082026);
+  background-image: linear-gradient(160deg, var(--k03-surface, #082026) 0%, var(--k03-bg, #041114) 100%);
+  color: var(--k03-text, #e2fdf4);
+  color-scheme: dark;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: var(--k03-radius, 4px);
+  padding: 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(16, 245, 160, 0.14);
+  font-family: var(--k03-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+  --k03-rad-tone: var(--k03-accent, #10f5a0);
+}
+
+.k03-rad-root[data-mode="passive"] {
+  --k03-rad-tone: var(--k03-accent-alt, #38e8ff);
+}
+
+.k03-rad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(19, 66, 76, 0.8);
+}
+
+.k03-rad-callsign {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--k03-text, #e2fdf4);
+  white-space: nowrap;
+}
+
+.k03-rad-modes {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(4, 17, 20, 0.92);
+  border: 1px solid var(--k03-border, #13424c);
+  padding: 2px;
+  border-radius: 3px;
+}
+
+.k03-rad-mode-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--k03-muted, #7eb8b2);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.k03-rad-mode-btn[aria-pressed="true"] {
+  background: var(--k03-rad-tone);
+  color: var(--k03-ink-on-accent, #041114);
+}
+
+.k03-rad-body {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.k03-rad-scope-box {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(16, 245, 160, 0.12) 0%, rgba(4, 17, 20, 0.96) 72%);
+  border: 1px solid rgba(16, 245, 160, 0.35);
+  overflow: hidden;
+  overflow: clip;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.k03-rad-root[data-mode="passive"] .k03-rad-scope-box {
+  background: radial-gradient(circle at center, rgba(56, 232, 255, 0.13) 0%, rgba(4, 17, 20, 0.96) 72%);
+  border-color: rgba(56, 232, 255, 0.4);
+}
+
+.k03-rad-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.k03-rad-sweep-group {
+  transform-origin: 64px 64px;
+  animation: k03-rad-sweep 4.8s linear infinite;
+}
+
+@keyframes k03-rad-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.k03-rad-blip {
+  animation: k03-rad-blip 2.4s ease-in-out infinite;
+}
+
+@keyframes k03-rad-blip {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.k03-rad-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.k03-rad-h {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--k03-text, #e2fdf4);
+  line-height: 1.3;
+}
+
+.k03-rad-desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.48;
+  color: var(--k03-muted, #7eb8b2);
+}
+
+.k03-rad-coords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.k03-rad-metric {
+  background: rgba(4, 17, 20, 0.88);
+  border: 1px solid rgba(19, 66, 76, 0.9);
+  border-radius: 3px;
+  padding: 5px 7px;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-rad-metric-k {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--k03-muted, #7eb8b2);
+}
+
+.k03-rad-metric-v {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--k03-rad-tone);
+}
+
+.k03-rad-target-btn {
+  appearance: none;
+  border: 1px solid rgba(16, 245, 160, 0.36);
+  background: rgba(16, 245, 160, 0.08);
+  color: var(--k03-rad-tone);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.k03-rad-root[data-mode="passive"] .k03-rad-target-btn {
+  border-color: rgba(56, 232, 255, 0.4);
+  background: rgba(56, 232, 255, 0.09);
+}
+
+.k03-rad-target-btn:hover {
+  background: rgba(16, 245, 160, 0.16);
+}
+
+.k03-rad-mode-btn:focus-visible,
+.k03-rad-target-btn:focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .k03-rad-body {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .k03-rad-scope-box {
+    width: 104px;
+    height: 104px;
+  }
+  .k03-rad-h {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-rad-root,
+  .k03-rad-root *,
+  .k03-rad-root *::before,
+  .k03-rad-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .k03-rad-sweep-group,
+  .k03-rad-blip {
+    animation: none !important;
+  }
+}
+</style>
+
+<section class="k03-rad-root" data-mode="active" aria-label="极坐标雷达视界卡">
+  <div class="k03-rad-head">
+    <span class="k03-rad-callsign">SCOPE · STA-03</span>
+    <div class="k03-rad-modes" role="group" aria-label="声呐工作模式">
+      <button type="button" class="k03-rad-mode-btn" data-mode-val="active" aria-pressed="true">主动声呐</button>
+      <button type="button" class="k03-rad-mode-btn" data-mode-val="passive" aria-pressed="false">被动监听</button>
+    </div>
+  </div>
+  <div class="k03-rad-body">
+    <div class="k03-rad-scope-box" aria-label="极坐标雷达示波屏">
+      <svg class="k03-rad-svg" viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <radialGradient class="k03-rad-grad-active" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#10f5a0" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#10f5a0" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient class="k03-rad-grad-passive" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38e8ff" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#38e8ff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(126,184,178,0.28)" stroke-width="1" />
+        <circle cx="64" cy="64" r="38" fill="none" stroke="rgba(126,184,178,0.24)" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="64" cy="64" r="20" fill="none" stroke="rgba(126,184,178,0.24)" stroke-width="1" />
+        <line x1="64" y1="6" x2="64" y2="122" stroke="rgba(126,184,178,0.2)" stroke-width="1" />
+        <line x1="6" y1="64" x2="122" y2="64" stroke="rgba(126,184,178,0.2)" stroke-width="1" />
+        <g class="k03-rad-sweep-group">
+          <path class="k03-rad-wedge" d="M64 64 L64 8 A56 56 0 0 1 108 30 Z" />
+          <line class="k03-rad-beam" x1="64" y1="64" x2="64" y2="8" stroke="#10f5a0" stroke-width="1.5" />
+        </g>
+        <circle class="k03-rad-blip" cx="84" cy="40" r="3" fill="#10f5a0" />
+        <circle class="k03-rad-blip" cx="44" cy="82" r="2.5" fill="#38e8ff" />
+        <circle class="k03-rad-blip" cx="92" cy="86" r="2.5" fill="#10f5a0" />
+        <g class="k03-rad-crosshair">
+          <line class="k03-rad-ch-v" x1="84" y1="30" x2="84" y2="50" stroke="#e2fdf4" stroke-width="1" opacity="0.85" />
+          <line class="k03-rad-ch-h" x1="74" y1="40" x2="94" y2="40" stroke="#e2fdf4" stroke-width="1" opacity="0.85" />
+          <circle class="k03-rad-ch-c" cx="84" cy="40" r="6" fill="none" stroke="#10f5a0" stroke-width="1.2" />
+        </g>
+      </svg>
+    </div>
+    <div class="k03-rad-info">
+      <h3 class="k03-rad-h">深海相控阵回波追踪</h3>
+      <p class="k03-rad-desc">移动指针扫描目标方位角，支持零辐射被动水听切换。</p>
+      <div class="k03-rad-coords">
+        <div class="k03-rad-metric">
+          <span class="k03-rad-metric-k">AZIMUTH</span>
+          <span class="k03-rad-metric-v k03-rad-azm">042°</span>
+        </div>
+        <div class="k03-rad-metric">
+          <span class="k03-rad-metric-k">RANGE</span>
+          <span class="k03-rad-metric-v k03-rad-rng">2.4 NM</span>
+        </div>
+      </div>
+      <button type="button" class="k03-rad-target-btn">
+        <span class="k03-rad-target-lbl">锁定目标 · B-01</span>
+        <span>切换 ↻</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k03-rad-root:not([data-k03-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k03-init', '1');
+    var seq = (window.__k03Seq = (window.__k03Seq || 0) + 1);
+    var uid = 'k03-rad-' + seq;
+
+    var gradActive = root.querySelector('.k03-rad-grad-active');
+    var gradPassive = root.querySelector('.k03-rad-grad-passive');
+    var wedge = root.querySelector('.k03-rad-wedge');
+    var beam = root.querySelector('.k03-rad-beam');
+    var scope = root.querySelector('.k03-rad-scope-box');
+    var chV = root.querySelector('.k03-rad-ch-v');
+    var chH = root.querySelector('.k03-rad-ch-h');
+    var chC = root.querySelector('.k03-rad-ch-c');
+    var azmEl = root.querySelector('.k03-rad-azm');
+    var rngEl = root.querySelector('.k03-rad-rng');
+    var descEl = root.querySelector('.k03-rad-desc');
+    var modeBtns = root.querySelectorAll('.k03-rad-mode-btn');
+    var targetBtn = root.querySelector('.k03-rad-target-btn');
+    var targetLbl = root.querySelector('.k03-rad-target-lbl');
+
+    if (gradActive) gradActive.setAttribute('id', uid + '-ga');
+    if (gradPassive) gradPassive.setAttribute('id', uid + '-gp');
+
+    var targets = [
+      { id: 'B-01', x: 84, y: 40, azm: '042°', rng: '2.4 NM' },
+      { id: 'B-02', x: 44, y: 82, azm: '226°', rng: '3.1 NM' },
+      { id: 'B-03', x: 92, y: 86, azm: '132°', rng: '4.6 NM' }
+    ];
+    var targetIdx = 0;
+
+    function setCrosshair(x, y) {
+      if (chV) {
+        chV.setAttribute('x1', String(x));
+        chV.setAttribute('x2', String(x));
+        chV.setAttribute('y1', String(y - 10));
+        chV.setAttribute('y2', String(y + 10));
+      }
+      if (chH) {
+        chH.setAttribute('x1', String(x - 10));
+        chH.setAttribute('x2', String(x + 10));
+        chH.setAttribute('y1', String(y));
+        chH.setAttribute('y2', String(y));
+      }
+      if (chC) {
+        chC.setAttribute('cx', String(x));
+        chC.setAttribute('cy', String(y));
+      }
+    }
+
+    function applyMode(mode) {
+      root.setAttribute('data-mode', mode);
+      var isPassive = mode === 'passive';
+      if (wedge) wedge.setAttribute('fill', 'url(#' + uid + (isPassive ? '-gp' : '-ga') + ')');
+      if (beam) beam.setAttribute('stroke', isPassive ? '#38e8ff' : '#10f5a0');
+      if (chC) chC.setAttribute('stroke', isPassive ? '#38e8ff' : '#10f5a0');
+      if (descEl) {
+        descEl.textContent = isPassive
+          ? '静默被动水听阵列已启用：零主动辐射，捕获低频螺旋桨与洋流特征。'
+          : '移动指针扫描目标方位角，支持零辐射被动水听切换。';
+      }
+      modeBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-mode-val') === mode ? 'true' : 'false');
+      });
+    }
+
+    function selectTarget(idx) {
+      targetIdx = idx % targets.length;
+      var t = targets[targetIdx];
+      setCrosshair(t.x, t.y);
+      if (azmEl) azmEl.textContent = t.azm;
+      if (rngEl) rngEl.textContent = t.rng;
+      if (targetLbl) targetLbl.textContent = '锁定目标 · ' + t.id;
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyMode(btn.getAttribute('data-mode-val') || 'active');
+      });
+    });
+
+    if (targetBtn) {
+      targetBtn.addEventListener('click', function () {
+        selectTarget(targetIdx + 1);
+      });
+    }
+
+    if (scope) {
+      scope.addEventListener('pointermove', function (e) {
+        var rect = scope.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var nx = ((e.clientX - rect.left) / rect.width) * 128;
+        var ny = ((e.clientY - rect.top) / rect.height) * 128;
+        var dx = nx - 64;
+        var dy = ny - 64;
+        var dist = Math.min(54, Math.hypot(dx, dy));
+        var angle = Math.atan2(dy, dx);
+        var cx = 64 + Math.cos(angle) * dist;
+        var cy = 64 + Math.sin(angle) * dist;
+        setCrosshair(cx, cy);
+        var deg = Math.round(((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360);
+        var degStr = (deg < 10 ? '00' : deg < 100 ? '0' : '') + deg + '°';
+        var nm = ((dist / 54) * 6.0).toFixed(1) + ' NM';
+        if (azmEl) azmEl.textContent = degStr;
+        if (rngEl) rngEl.textContent = nm;
+      });
+
+      scope.addEventListener('pointerleave', function () {
+        selectTarget(targetIdx);
+      });
+    }
+
+    applyMode('active');
+    selectTarget(0);
+  });
+})();
+</script>

@@ -1,0 +1,320 @@
+<style>
+.k04-tch-root,
+.k04-tch-root *,
+.k04-tch-root *::before,
+.k04-tch-root *::after {
+  box-sizing: border-box;
+}
+
+.k04-tch-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 12px;
+  background-color: var(--k04-surface, #16171b);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.026) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.42) 0 2px, transparent 2px 6px);
+  color: var(--k04-text, #f4f4f6);
+  color-scheme: dark;
+  border: 1px solid var(--k04-border, #2c2f38);
+  border-top: 2px solid var(--k04-accent, #f97316);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+  font-family: var(--k04-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k04-tch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.k04-tch-title {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--k04-text, #f4f4f6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k04-tch-replay {
+  appearance: none;
+  border: 1px solid var(--k04-accent, #f97316);
+  background: rgba(249, 115, 22, 0.14);
+  color: var(--k04-accent-alt, #fb923c);
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.k04-tch-replay:hover {
+  background: var(--k04-accent, #f97316);
+  color: var(--k04-ink-on-accent, #0a0a0c);
+}
+
+.k04-tch-replay:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: 2px;
+}
+
+.k04-tch-hero {
+  background: #0c0d11;
+  border: 1px solid var(--k04-border, #2c2f38);
+  padding: 10px 11px;
+  margin-bottom: 8px;
+}
+
+.k04-tch-hero-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.k04-tch-hero-lbl {
+  font-size: 11px;
+  color: var(--k04-muted, #a1a5b0);
+}
+
+.k04-tch-hero-val {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--k04-text, #f4f4f6);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.k04-tch-leds {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.k04-tch-led {
+  height: 10px;
+  background: #232630;
+  border: 1px solid #303442;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.k04-tch-led[data-on="1"][data-zone="base"] {
+  background: #94a3b8;
+  border-color: #cbd5e1;
+}
+
+.k04-tch-led[data-on="1"][data-zone="mid"] {
+  background: var(--k04-ok, #4ade80);
+  border-color: #86efac;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.55);
+}
+
+.k04-tch-led[data-on="1"][data-zone="red"] {
+  background: var(--k04-accent, #f97316);
+  border-color: var(--k04-accent-alt, #fb923c);
+  box-shadow: 0 0 9px rgba(249, 115, 22, 0.72);
+}
+
+.k04-tch-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.k04-tch-box {
+  background: #0d0e12;
+  border: 1px solid var(--k04-border, #2c2f38);
+  border-left: 3px solid var(--k04-accent, #f97316);
+  padding: 9px 10px;
+}
+
+.k04-tch-k {
+  font-size: 10px;
+  color: var(--k04-muted, #a1a5b0);
+  margin-bottom: 3px;
+}
+
+.k04-tch-v {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--k04-text, #f4f4f6);
+  font-variant-numeric: tabular-nums;
+}
+
+.k04-tch-foot {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k04-muted, #a1a5b0);
+  font-variant-numeric: tabular-nums;
+}
+
+.k04-tch-run {
+  color: var(--k04-accent, #f97316);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k04-tch-root,
+  .k04-tch-root *,
+  .k04-tch-root *::before,
+  .k04-tch-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<section class="k04-tch-root" aria-label="分段 LED 转速遥测卡">
+  <div class="k04-tch-head">
+    <span class="k04-tch-title">PIT-BOARD · 碳纤遥测转速牌</span>
+    <button type="button" class="k04-tch-replay">重置遥测</button>
+  </div>
+
+  <div class="k04-tch-hero">
+    <div class="k04-tch-hero-top">
+      <span class="k04-tch-hero-lbl">单体壳抗扭刚度</span>
+      <span class="k04-tch-hero-val" data-target="48.6" data-decimals="1" data-suffix=" kN·m">48.6 kN·m</span>
+    </div>
+    <div class="k04-tch-leds" aria-hidden="true">
+      <span class="k04-tch-led" data-zone="base" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="base" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="base" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="base" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="mid" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="mid" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="mid" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="mid" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="red" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="red" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="red" data-on="0"></span>
+      <span class="k04-tch-led" data-zone="red" data-on="0"></span>
+    </div>
+  </div>
+
+  <div class="k04-tch-pair">
+    <div class="k04-tch-box">
+      <div class="k04-tch-k">热压罐整备质量</div>
+      <div class="k04-tch-v" data-target="1180" data-decimals="0" data-suffix=" g">1,180 g</div>
+    </div>
+    <div class="k04-tch-box">
+      <div class="k04-tch-k">风洞风阻系数</div>
+      <div class="k04-tch-v" data-target="0.24" data-decimals="2" data-suffix=" Cd">0.24 Cd</div>
+    </div>
+  </div>
+
+  <div class="k04-tch-foot">
+    <span>CAN-BUS 遥测校准</span>
+    <span class="k04-tch-run">RUN #01</span>
+  </div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k04-tch-root:not([data-k04-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k04-init', '1');
+    var counters = Array.prototype.slice.call(root.querySelectorAll('[data-target]'));
+    var leds = Array.prototype.slice.call(root.querySelectorAll('.k04-tch-led'));
+    var replayBtn = root.querySelector('.k04-tch-replay');
+    var runEl = root.querySelector('.k04-tch-run');
+    var rafId = 0;
+    var runCount = 0;
+    var durationMs = 880;
+    var targetLeds = 11;
+
+    function fmt(val, dec, suffix) {
+      var fixed = val.toFixed(dec);
+      var parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.') + suffix;
+    }
+
+    function render(p) {
+      var eased = 1 - Math.pow(1 - p, 3);
+      counters.forEach(function (el) {
+        var target = parseFloat(el.getAttribute('data-target') || '0');
+        var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        el.textContent = fmt(target * eased, dec, suffix);
+      });
+      var lit = Math.round(targetLeds * eased);
+      leds.forEach(function (led, idx) {
+        led.setAttribute('data-on', idx < lit ? '1' : '0');
+      });
+    }
+
+    function play() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      runCount += 1;
+      if (runEl) runEl.textContent = 'RUN #' + (runCount < 10 ? '0' + runCount : runCount);
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !Number.isFinite(durationMs) || durationMs <= 0) {
+        render(1);
+        return;
+      }
+      render(0);
+      var start = performance.now();
+      function step(now) {
+        var elapsed = Math.max(0, now - start);
+        var p = Math.max(0, Math.min(1, elapsed / durationMs));
+        render(p);
+        if (p < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = 0;
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', play);
+    }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      var triggered = false;
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !triggered) {
+              triggered = true;
+              play();
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(root);
+    } else {
+      play();
+    }
+  });
+})();
+</script>
