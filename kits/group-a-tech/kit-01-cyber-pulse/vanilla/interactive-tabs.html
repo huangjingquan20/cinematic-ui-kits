@@ -1,0 +1,362 @@
+<!-- Kit 01 — Cyber Pulse | Slot 5: interactive-tabs -->
+<style>
+  .k01-root[data-k01-tabs],
+  .k01-root[data-k01-tabs] *,
+  .k01-root[data-k01-tabs] *::before,
+  .k01-root[data-k01-tabs] *::after {
+    box-sizing: border-box;
+  }
+
+  .k01-root[data-k01-tabs] {
+    --k01-bg: #070b14;
+    --k01-surface: #0f172a;
+    --k01-accent: #22d3ee;
+    --k01-accent-alt: #a855f7;
+    --k01-text: #f1f5f9;
+    --k01-muted: #94a3b8;
+    --k01-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --k01-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --k01-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --k01-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: var(--k01-font-sans);
+    color: var(--k01-text);
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .k01-tabs-shell {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    padding: 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    background:
+      radial-gradient(240px circle at 10% 0%, rgba(34, 211, 238, 0.14), transparent 62%),
+      radial-gradient(220px circle at 92% 105%, rgba(168, 85, 247, 0.16), transparent 62%),
+      linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(7, 11, 20, 0.99));
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .k01-tabs-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(7, 11, 20, 0.85);
+    border: 1px solid rgba(30, 41, 59, 0.95);
+  }
+
+  .k01-tab-pill {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    height: calc(100% - 8px);
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(168, 85, 247, 0.28));
+    border: 1px solid rgba(34, 211, 238, 0.62);
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.34s var(--k01-ease-spring), width 0.28s var(--k01-ease-out);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .k01-tab-btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--k01-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  .k01-tab-btn:hover {
+    color: var(--k01-text);
+  }
+
+  .k01-tab-btn[aria-selected="true"] {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+  }
+
+  .k01-tab-panel {
+    padding: 15px 16px;
+    border-radius: 14px;
+    background:
+      linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      rgba(7, 11, 20, 0.78);
+    background-size: 24px 24px, 24px 24px, auto;
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    animation: k01-panel-in 0.26s var(--k01-ease-out);
+  }
+
+  .k01-tab-panel[hidden] {
+    display: none;
+  }
+
+  .k01-tab-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .k01-tab-glyph {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.24));
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    color: var(--k01-accent);
+    flex-shrink: 0;
+  }
+
+  .k01-tab-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .k01-tab-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--k01-muted);
+  }
+
+  .k01-tab-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .k01-tab-metric {
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(30, 41, 59, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .k01-tab-metric strong {
+    font-family: var(--k01-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    color: var(--k01-accent);
+  }
+
+  .k01-tab-metric span {
+    font-size: 11px;
+    color: var(--k01-muted);
+  }
+
+  .k01-root[data-k01-tabs] :focus-visible {
+    outline: 2px solid var(--k01-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.22);
+  }
+
+  @keyframes k01-panel-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k01-tab-pill {
+      transition: none;
+    }
+    .k01-tab-panel {
+      animation: none;
+    }
+  }
+</style>
+
+<div class="k01-root k01-stage" data-k01-tabs>
+  <div class="k01-tabs-shell">
+    <div class="k01-tabs-list" role="tablist" aria-label="AETHER-X1 核心维度" data-k01-tablist>
+      <span class="k01-tab-pill" aria-hidden="true" data-k01-pill></span>
+      <button type="button" class="k01-tab-btn" role="tab" aria-selected="true" tabindex="0" data-k01-tab="arch">算力架构</button>
+      <button type="button" class="k01-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k01-tab="cooling">液冷散热</button>
+      <button type="button" class="k01-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k01-tab="io">高速互联</button>
+      <button type="button" class="k01-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k01-tab="security">安全加密</button>
+    </div>
+
+    <div class="k01-tab-panel" role="tabpanel" data-k01-panel="arch">
+      <div class="k01-tab-panel-head">
+        <span class="k01-tab-glyph" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+            <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M6 1.5V4M10 1.5V4M6 12V14.5M10 12V14.5M1.5 6H4M1.5 10H4M12 6H14.5M12 10H14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h4 class="k01-tab-title">异构张量算力矩阵</h4>
+          <p class="k01-tab-sub">原生支持 INT4 / FP8 混合精度推理，零拷贝统一内存带宽突破 800 GB/s。</p>
+        </div>
+      </div>
+      <div class="k01-tab-metrics">
+        <div class="k01-tab-metric"><strong>240 TOPS</strong><span>连续脉冲峰值算力</span></div>
+        <div class="k01-tab-metric"><strong>INT4 / FP8</strong><span>硬件级混合量化加速</span></div>
+      </div>
+    </div>
+
+    <div class="k01-tab-panel" role="tabpanel" hidden data-k01-panel="cooling">
+      <div class="k01-tab-panel-head">
+        <span class="k01-tab-glyph" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2V14M2.8 5L13.2 11M13.2 5L2.8 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8" cy="8" r="2.2" fill="#070b14" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </span>
+        <div>
+          <h4 class="k01-tab-title">微流道等离子静音液冷</h4>
+          <p class="k01-tab-sub">磁悬浮陶瓷水泵与 0.2mm 铜鳍片阵列协同，满载持续压温且近乎无声。</p>
+        </div>
+      </div>
+      <div class="k01-tab-metrics">
+        <div class="k01-tab-metric"><strong>18 dBA</strong><span>桌面满载静音分贝</span></div>
+        <div class="k01-tab-metric"><strong>ΔT -24°C</strong><span>核心峰值温降幅度</span></div>
+      </div>
+    </div>
+
+    <div class="k01-tab-panel" role="tabpanel" hidden data-k01-panel="io">
+      <div class="k01-tab-panel-head">
+        <span class="k01-tab-glyph" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5M6.5 4.5L3 8L6.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <h4 class="k01-tab-title">双雷电 5 与 10GbE 集群总线</h4>
+          <p class="k01-tab-sub">双通道直连 RDMA 组网，支持 4 台主机一线串接形成分布式本地算力池。</p>
+        </div>
+      </div>
+      <div class="k01-tab-metrics">
+        <div class="k01-tab-metric"><strong>120 Gbps</strong><span>双向峰值互联吞吐</span></div>
+        <div class="k01-tab-metric"><strong>8K@120Hz</strong><span>双屏无损光线直出</span></div>
+      </div>
+    </div>
+
+    <div class="k01-tab-panel" role="tabpanel" hidden data-k01-panel="security">
+      <div class="k01-tab-panel-head">
+        <span class="k01-tab-glyph" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.8L13 4V7.8C13 11 10.9 13.4 8 14.3C5.1 13.4 3 11 3 7.8V4L8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M6 8L7.5 9.5L10.3 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <h4 class="k01-tab-title">独立硬件可信加密飞地</h4>
+          <p class="k01-tab-sub">模型权重与企业私密知识库全程物理隔离于本地安全区，零云端外泄风险。</p>
+        </div>
+      </div>
+      <div class="k01-tab-metrics">
+        <div class="k01-tab-metric"><strong>AES-256</strong><span>硬件实时内存加密</span></div>
+        <div class="k01-tab-metric"><strong>本地零上传</strong><span>离线完全闭环推理</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-k01-tabs]:not([data-k01-init])');
+    roots.forEach((root) => {
+      const instanceSeq = document.querySelectorAll('[data-k01-tabs][data-k01-init]').length + 1;
+      root.setAttribute('data-k01-init', '1');
+      const uid = `k01t${instanceSeq}`;
+      const tablist = root.querySelector('[data-k01-tablist]');
+      const pill = root.querySelector('[data-k01-pill]');
+      const tabs = Array.from(root.querySelectorAll('[data-k01-tab]'));
+      const panels = Array.from(root.querySelectorAll('[data-k01-panel]'));
+      if (!tablist || !pill || !tabs.length) return;
+
+      tabs.forEach((tab) => {
+        const key = tab.getAttribute('data-k01-tab') || '';
+        const tId = `${uid}-tab-${key}`;
+        const pId = `${uid}-panel-${key}`;
+        tab.id = tId;
+        tab.setAttribute('aria-controls', pId);
+        const panel = panels.find((p) => p.getAttribute('data-k01-panel') === key);
+        if (panel) {
+          panel.id = pId;
+          panel.setAttribute('aria-labelledby', tId);
+        }
+      });
+
+      let activeIdx = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+
+      const syncPill = () => {
+        const activeTab = tabs[activeIdx];
+        if (!activeTab) return;
+        pill.style.width = `${activeTab.offsetWidth}px`;
+        pill.style.transform = `translate3d(${activeTab.offsetLeft}px, 0, 0)`;
+      };
+
+      const activate = (idx, focusTab) => {
+        activeIdx = (idx + tabs.length) % tabs.length;
+        const activeKey = tabs[activeIdx].getAttribute('data-k01-tab');
+        tabs.forEach((tab, i) => {
+          const isCurrent = i === activeIdx;
+          tab.setAttribute('aria-selected', String(isCurrent));
+          tab.setAttribute('tabindex', isCurrent ? '0' : '-1');
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-k01-panel') !== activeKey;
+        });
+        syncPill();
+        if (focusTab) tabs[activeIdx].focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(idx, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(activeIdx + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(activeIdx - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => syncPill());
+        ro.observe(tablist);
+      }
+
+      requestAnimationFrame(syncPill);
+    });
+  })();
+</script>

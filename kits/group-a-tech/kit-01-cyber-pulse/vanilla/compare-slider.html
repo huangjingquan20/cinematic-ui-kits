@@ -1,0 +1,390 @@
+<!-- Kit 01 — Cyber Pulse | Slot 8: compare-slider -->
+<style>
+  .k01-root[data-k01-compare],
+  .k01-root[data-k01-compare] *,
+  .k01-root[data-k01-compare] *::before,
+  .k01-root[data-k01-compare] *::after {
+    box-sizing: border-box;
+  }
+
+  .k01-root[data-k01-compare] {
+    --k01-bg: #070b14;
+    --k01-surface: #0f172a;
+    --k01-accent: #22d3ee;
+    --k01-accent-alt: #a855f7;
+    --k01-text: #f1f5f9;
+    --k01-muted: #94a3b8;
+    --k01-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --k01-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--k01-font-sans);
+    color: var(--k01-text);
+    width: 100%;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .k01-cmp-shell {
+    --k01-pos: 52%;
+    width: 100%;
+    max-width: 520px;
+    padding: 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(7, 11, 20, 0.99));
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k01-cmp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .k01-cmp-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  .k01-cmp-ratio {
+    font-family: var(--k01-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    color: var(--k01-accent);
+  }
+
+  .k01-cmp-presets {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .k01-cmp-preset {
+    appearance: none;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--k01-muted);
+    font-family: var(--k01-font-mono);
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .k01-cmp-preset:hover {
+    border-color: var(--k01-accent);
+    color: #ffffff;
+  }
+
+  .k01-cmp-viewport {
+    position: relative;
+    width: 100%;
+    height: 224px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    background: #070b14;
+    touch-action: none;
+    user-select: none;
+    cursor: ew-resize;
+  }
+
+  .k01-cmp-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .k01-cmp-layer--after {
+    clip-path: inset(0 calc(100% - var(--k01-pos)) 0 0);
+  }
+
+  .k01-cmp-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .k01-cmp-tag {
+    position: absolute;
+    top: 10px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-family: var(--k01-font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .k01-cmp-tag--left {
+    left: 10px;
+    background: rgba(7, 11, 20, 0.85);
+    border: 1px solid rgba(34, 211, 238, 0.65);
+    color: #cffafe;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.3);
+  }
+
+  .k01-cmp-tag--right {
+    right: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    color: #cbd5e1;
+  }
+
+  .k01-cmp-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--k01-pos);
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, #22d3ee, #a855f7, #22d3ee);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.85), 0 0 26px rgba(168, 85, 247, 0.55);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .k01-cmp-handle {
+    position: absolute;
+    top: 50%;
+    left: var(--k01-pos);
+    width: 38px;
+    height: 38px;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    background: rgba(7, 11, 20, 0.92);
+    border: 1.5px solid #22d3ee;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.65), inset 0 0 10px rgba(168, 85, 247, 0.35);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: ew-resize;
+    z-index: 5;
+  }
+
+  .k01-cmp-orbit {
+    animation: k01-cmp-pulse 2.6s ease-in-out infinite alternate;
+  }
+
+  .k01-root[data-k01-compare] :focus-visible {
+    outline: 2px solid var(--k01-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.25);
+  }
+
+  @keyframes k01-cmp-pulse {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k01-cmp-orbit {
+      animation: none;
+      opacity: 0.85;
+    }
+    .k01-cmp-preset {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="k01-root k01-stage" data-k01-compare>
+  <section class="k01-cmp-shell" aria-label="光追光学拖拽对比滑块" data-k01-shell>
+    <div class="k01-cmp-head">
+      <span class="k01-cmp-title">光学渲染引擎对比 · <span class="k01-cmp-ratio" data-k01-ratio>光追覆盖 52%</span></span>
+      <div class="k01-cmp-presets" role="group" aria-label="对比比例预设">
+        <button type="button" class="k01-cmp-preset" data-k01-jump="20">20%</button>
+        <button type="button" class="k01-cmp-preset" data-k01-jump="50">50%</button>
+        <button type="button" class="k01-cmp-preset" data-k01-jump="80">80%</button>
+      </div>
+    </div>
+
+    <div class="k01-cmp-viewport" data-k01-viewport>
+      <!-- Base layer: Standard Raster (right side visible) -->
+      <div class="k01-cmp-layer k01-cmp-layer--before">
+        <svg class="k01-cmp-svg" viewBox="0 0 500 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="500" height="224" fill="#0b1120" />
+          <g stroke="#1e293b" stroke-width="1">
+            <path d="M0 32H500 M0 64H500 M0 96H500 M0 128H500 M0 160H500 M0 192H500" />
+            <path d="M50 0V224 M100 0V224 M150 0V224 M200 0V224 M250 0V224 M300 0V224 M350 0V224 M400 0V224 M450 0V224" />
+          </g>
+          <circle cx="250" cy="112" r="76" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 5" />
+          <circle cx="250" cy="112" r="52" fill="none" stroke="#475569" stroke-width="1" />
+          <polygon points="250,42 310,77 310,147 250,182 190,147 190,77" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+          <polygon points="250,66 289,89 289,135 250,158 211,135 211,89" fill="#1e293b" stroke="#64748b" stroke-width="1.2" />
+          <line x1="250" y1="42" x2="250" y2="182" stroke="#475569" stroke-width="1" />
+          <line x1="190" y1="77" x2="310" y2="147" stroke="#475569" stroke-width="1" />
+          <line x1="310" y1="77" x2="190" y2="147" stroke="#475569" stroke-width="1" />
+          <text x="364" y="198" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">RASTER · 60 FPS</text>
+        </svg>
+        <span class="k01-cmp-tag k01-cmp-tag--right">标准光栅 · 60 FPS</span>
+      </div>
+
+      <!-- Clipped overlay: Quantum Raytracing (left side revealed by clip-path) -->
+      <div class="k01-cmp-layer k01-cmp-layer--after" data-k01-after>
+        <svg class="k01-cmp-svg" viewBox="0 0 500 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="k01-cmp-bg-glow" data-k01-grad="glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32" />
+              <stop offset="48%" stop-color="#a855f7" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#070b14" stop-opacity="1" />
+            </radialGradient>
+            <linearGradient id="k01-cmp-prism" data-k01-grad="prism" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="55%" stop-color="#818cf8" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <rect width="500" height="224" fill="#070b14" />
+          <rect width="500" height="224" fill="url(#k01-cmp-bg-glow)" data-k01-fill-glow />
+          <g stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1">
+            <path d="M0 32H500 M0 64H500 M0 96H500 M0 128H500 M0 160H500 M0 192H500" />
+            <path d="M50 0V224 M100 0V224 M150 0V224 M200 0V224 M250 0V224 M300 0V224 M350 0V224 M400 0V224 M450 0V224" />
+          </g>
+          <g class="k01-cmp-orbit">
+            <circle cx="250" cy="112" r="88" fill="none" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4" />
+            <circle cx="250" cy="112" r="66" fill="none" stroke="#a855f7" stroke-opacity="0.65" stroke-width="1.5" />
+          </g>
+          <polygon points="250,42 310,77 310,147 250,182 190,147 190,77" fill="#0f172a" fill-opacity="0.72" stroke="url(#k01-cmp-prism)" stroke-width="2.4" data-k01-stroke-prism />
+          <polygon points="250,66 289,89 289,135 250,158 211,135 211,89" fill="url(#k01-cmp-prism)" fill-opacity="0.34" stroke="#67e8f9" stroke-width="1.6" data-k01-fill-prism />
+          <line x1="250" y1="42" x2="250" y2="182" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.2" />
+          <line x1="190" y1="77" x2="310" y2="147" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.2" />
+          <line x1="310" y1="77" x2="190" y2="147" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.2" />
+          <circle cx="250" cy="112" r="10" fill="#22d3ee" fill-opacity="0.9" />
+          <circle cx="190" cy="77" r="3.5" fill="#22d3ee" />
+          <circle cx="310" cy="147" r="3.5" fill="#a855f7" />
+          <text x="16" y="198" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11">PLASMA RT · 240 FPS</text>
+        </svg>
+        <span class="k01-cmp-tag k01-cmp-tag--left">脉冲光追 · 240 FPS</span>
+      </div>
+
+      <div class="k01-cmp-divider" aria-hidden="true"></div>
+      <div
+        class="k01-cmp-handle"
+        role="slider"
+        tabindex="0"
+        aria-label="光追画质对比滑块"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="52"
+        aria-valuetext="光追渲染区域 52%"
+        data-k01-handle
+      >
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M7.5 6L3.5 10L7.5 14M12.5 6L16.5 10L12.5 14" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-k01-compare]:not([data-k01-init])');
+    roots.forEach((root) => {
+      const seq = document.querySelectorAll('[data-k01-compare][data-k01-init]').length + 1;
+      root.setAttribute('data-k01-init', '1');
+      const glowGrad = root.querySelector('[data-k01-grad="glow"]');
+      const prismGrad = root.querySelector('[data-k01-grad="prism"]');
+      const glowId = `k01-cmp-bg-glow-${seq}`;
+      const prismId = `k01-cmp-prism-${seq}`;
+      if (glowGrad) glowGrad.id = glowId;
+      if (prismGrad) prismGrad.id = prismId;
+      root.querySelectorAll('[data-k01-fill-glow]').forEach((el) => el.setAttribute('fill', `url(#${glowId})`));
+      root.querySelectorAll('[data-k01-stroke-prism]').forEach((el) => el.setAttribute('stroke', `url(#${prismId})`));
+      root.querySelectorAll('[data-k01-fill-prism]').forEach((el) => el.setAttribute('fill', `url(#${prismId})`));
+      const shell = root.querySelector('[data-k01-shell]');
+      const viewport = root.querySelector('[data-k01-viewport]');
+      const handle = root.querySelector('[data-k01-handle]');
+      const ratioEl = root.querySelector('[data-k01-ratio]');
+      const presets = Array.from(root.querySelectorAll('[data-k01-jump]'));
+      if (!shell || !viewport || !handle) return;
+
+      let pct = 52;
+      let dragging = false;
+
+      const applyPct = (next) => {
+        pct = Math.max(0, Math.min(100, next));
+        const rounded = Math.round(pct);
+        shell.style.setProperty('--k01-pos', `${pct.toFixed(2)}%`);
+        handle.setAttribute('aria-valuenow', String(rounded));
+        handle.setAttribute('aria-valuetext', `光追渲染区域 ${rounded}%`);
+        if (ratioEl) ratioEl.textContent = `光追覆盖 ${rounded}%`;
+      };
+
+      const updateFromClientX = (clientX) => {
+        const rect = viewport.getBoundingClientRect();
+        if (!rect.width) return;
+        const next = ((clientX - rect.left) / rect.width) * 100;
+        applyPct(next);
+      };
+
+      viewport.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        try {
+          if (typeof viewport.setPointerCapture === 'function') {
+            viewport.setPointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+        updateFromClientX(e.clientX);
+        handle.focus({ preventScroll: true });
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try {
+          if (viewport.hasPointerCapture && viewport.hasPointerCapture(e.pointerId)) {
+            viewport.releasePointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+      };
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      handle.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 1 : 5;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          applyPct(pct - step);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          applyPct(pct + step);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          applyPct(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          applyPct(100);
+        }
+      });
+
+      presets.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = parseFloat(btn.getAttribute('data-k01-jump') || '50');
+          applyPct(v);
+        });
+      });
+
+      applyPct(52);
+    });
+  })();
+</script>

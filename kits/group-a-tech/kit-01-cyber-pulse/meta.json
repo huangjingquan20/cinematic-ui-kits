@@ -1,0 +1,112 @@
+{
+  "id": "kit-01-cyber-pulse",
+  "name": "赛博脉冲流光套装",
+  "nameEn": "Cyber Pulse Kit",
+  "group": "group-a-tech",
+  "mode": "dark",
+  "scenes": ["ecommerce", "showcase"],
+  "cssPrefix": "k01",
+  "styleTags": ["cyber", "neon", "tech", "spotlight", "plasma", "telemetry"],
+  "palette": {
+    "bg": "#070b14",
+    "surface": "#0f172a",
+    "accent": "#22d3ee",
+    "text": "#f1f5f9",
+    "accentAlt": "#a855f7",
+    "border": "#1e293b",
+    "muted": "#94a3b8"
+  },
+  "description": "深空藏蓝基底搭配青紫双色等离子流光、聚光灯追踪与高频遥测微交互，适配未来硬件与 AI 算力旗舰展示及电商选配。",
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "赛博悬浮灵动导航",
+      "nameEn": "Cyber Plasma Navbar Dock",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx",
+      "description": "悬浮等离子胶囊导航，支持实测滑动流光指示器、灵动岛紧凑/展开切换与键盘方向键导航。"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "脉冲流光交互按钮组",
+      "nameEn": "Pulse Beam Action Buttons",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx",
+      "description": "集结扫光流光主按钮、磁吸指针跟随次按钮、中心扩散涟漪幽灵按钮与状态切换图标按钮。"
+    },
+    {
+      "slug": "feature-card",
+      "name": "聚光灯微倾转特性卡",
+      "nameEn": "Spotlight 3D Feature Card",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx",
+      "description": "双层指针径向聚光灯描边与内表面照明、轻量 3D 视差微倾转，以及超频/静音模式实时切换。"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "赛博规格选配价格卡",
+      "nameEn": "Cyber SKU Pricing Card",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx",
+      "description": "电商级人民币 ¥ 动态切价卡，支持算力版本与光效配色双维 SKU 切换、推荐角标及配置锁定反馈。"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "流光胶囊分段控制器",
+      "nameEn": "Plasma Capsule Interactive Tabs",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx",
+      "description": "实测 transform 滑动流光胶囊指示器、内容面板平滑淡入切换及完整 WAI-ARIA 键盘导航。"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "脉冲遥测数字指标卡",
+      "nameEn": "Pulse Telemetry Metric Counter",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx",
+      "description": "缓动 RAF 数字递增遥测指标、自绘内联 SVG 脉冲折线图与一键重播触发，自动尊重减弱动效。"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "赛博脉冲无限跑马灯",
+      "nameEn": "Cyber Pulse Infinite Marquee",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx",
+      "description": "双轨反向零缝隙无限跑马灯，带 CSS 边缘渐隐遮罩、悬停缓停、显式暂停开关与静态网格降级。"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "光追光学拖拽对比滑块",
+      "nameEn": "Quantum Optics Compare Slider",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx",
+      "description": "基于 clip-path 与 PointerEvent 捕获的前后光追对比滑块，纯 CSS/SVG 光学矢量画布并支持键盘调节。"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "参数矩阵丝滑手风琴",
+      "nameEn": "Telemetry Specs Accordion FAQ",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx",
+      "description": "基于 CSS grid-template-rows 0fr→1fr 的丝滑折叠参数手风琴，支持单开/多开切换与流光箭头旋转。"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "赛博抽屉通知徽章组",
+      "nameEn": "Cyber Drawer, Toast & Badges",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx",
+      "description": "容器内嵌滑出遥测抽屉（遮罩/Esc 关闭与焦点管理）、带倒计时进度条的可堆叠 Toast 及实时脉冲状态徽章。"
+    }
+  ]
+}
