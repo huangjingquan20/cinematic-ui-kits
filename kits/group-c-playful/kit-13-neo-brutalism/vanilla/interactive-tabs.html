@@ -1,0 +1,294 @@
+<style>
+  .k13-tab-root,
+  .k13-tab-root *,
+  .k13-tab-root *::before,
+  .k13-tab-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k13-tab-stage {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px;
+    background-color: var(--k13-bg, #fffbeb);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    border: 2.5px solid var(--k13-border, #111111);
+    border-radius: var(--k13-radius-md, 6px);
+    box-shadow: var(--k13-shadow-md, 5px 5px 0 #111111);
+    color: var(--k13-text, #111111);
+    font-family: var(--k13-font-sans, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+  }
+
+  [data-canvas-theme="dark"] .k13-tab-stage {
+    box-shadow: 0 0 0 2px var(--k13-accent, #ffde00), 6px 6px 0 var(--k13-accent-alt, #ff2e93);
+  }
+
+  .k13-tab-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    background: var(--k13-border, #111111);
+    border: 3px solid var(--k13-border, #111111);
+    border-radius: var(--k13-radius-md, 6px);
+    box-shadow: 4px 4px 0 var(--k13-border, #111111);
+  }
+
+  .k13-tab-slider {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    height: calc(100% - 8px);
+    background: var(--k13-tab-accent, #ffde00);
+    border: 2px solid var(--k13-border, #111111);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 1;
+    transform: translate3d(0, 0, 0);
+    transition: transform 220ms var(--k13-ease-snap, cubic-bezier(0.2, 0.9, 0.3, 1.15)),
+      width 220ms var(--k13-ease-snap, cubic-bezier(0.2, 0.9, 0.3, 1.15)),
+      background-color 180ms ease;
+  }
+
+  .k13-tab-btn {
+    position: relative;
+    z-index: 2;
+    padding: 8px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--k13-surface, #ffffff);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: color 140ms ease;
+  }
+
+  .k13-tab-btn[aria-selected="true"] {
+    color: var(--k13-text, #111111);
+  }
+
+  .k13-tab-panel {
+    margin-top: 12px;
+    padding: 14px;
+    background: var(--k13-surface, #ffffff);
+    border: 3px solid var(--k13-border, #111111);
+    border-radius: var(--k13-radius-md, 6px);
+    box-shadow: 5px 5px 0 var(--k13-border, #111111);
+    animation: k13-tab-enter 200ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .k13-tab-panel[hidden] {
+    display: none;
+  }
+
+  @keyframes k13-tab-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .k13-tab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .k13-tab-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 900;
+  }
+
+  .k13-tab-badge {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border: 2px solid var(--k13-border, #111111);
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 var(--k13-border, #111111);
+    font-family: var(--k13-font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--k13-text, #111111);
+  }
+
+  .k13-tab-body {
+    margin: 0 0 11px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--k13-muted, #4b5563);
+  }
+
+  .k13-tab-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .k13-tab-tag {
+    padding: 4px 9px;
+    background: var(--k13-bg, #fffbeb);
+    border: 2px solid var(--k13-border, #111111);
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 var(--k13-border, #111111);
+    font-family: var(--k13-font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .k13-tab-root :focus-visible {
+    outline: 3px solid var(--k13-accent-blue, #2563eb);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k13-tab-root *,
+    .k13-tab-root *::before,
+    .k13-tab-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+
+<div class="k13-root k13-tab-root k13-stage k13-tab-stage" data-k13-tabs>
+  <div class="k13-tab-rail" role="tablist" aria-label="噪点工坊工艺参数切换" data-k13-tablist>
+    <span class="k13-tab-slider" aria-hidden="true" data-k13-slider></span>
+    <button type="button" class="k13-tab-btn" role="tab" aria-selected="true" tabindex="0" data-k13-tab="print" data-k13-accent="#ffde00">印刷工艺</button>
+    <button type="button" class="k13-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k13-tab="vinyl" data-k13-accent="#00e599">潮玩材质</button>
+    <button type="button" class="k13-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k13-tab="ship" data-k13-accent="#ff2e93">发货保障</button>
+  </div>
+
+  <section class="k13-tab-panel" role="tabpanel" data-k13-panel="print">
+    <div class="k13-tab-head">
+      <h3 class="k13-tab-title">4色孔版丝网 · 荧光大豆油墨套印</h3>
+      <span class="k13-tab-badge" style="background:#ffde00">RISO 4C</span>
+    </div>
+    <p class="k13-tab-body">每页由独立滚筒分色套印，保留手工丝网微错位层次与粗粝网点颗粒，色彩在日光下具有极强波普荧光饱和度。</p>
+    <div class="k13-tab-tags">
+      <span class="k13-tab-tag">套印精度 ±0.3mm</span>
+      <span class="k13-tab-tag">350g 环保棉纸</span>
+      <span class="k13-tab-tag">骑马钉荧光线装</span>
+    </div>
+  </section>
+
+  <section class="k13-tab-panel" role="tabpanel" data-k13-panel="vinyl" hidden>
+    <div class="k13-tab-head">
+      <h3 class="k13-tab-title">实心搪胶软胶 · 双层手工喷涂</h3>
+      <span class="k13-tab-badge" style="background:#00e599">VINYL 14CM</span>
+    </div>
+    <p class="k13-tab-body">14cm 高密度环保搪胶一体成型，头部与双臂可 360° 阻尼旋转，脚底镌刻 DROP #09 专属激光钢印编号。</p>
+    <div class="k13-tab-tags">
+      <span class="k13-tab-tag">环保软胶 PVC</span>
+      <span class="k13-tab-tag">哑光抗刮漆面</span>
+      <span class="k13-tab-tag">001–199 独立编号</span>
+    </div>
+  </section>
+
+  <section class="k13-tab-panel" role="tabpanel" data-k13-panel="ship" hidden>
+    <div class="k13-tab-head">
+      <h3 class="k13-tab-title">48 小时顺丰硬盒 · 破损极速补发</h3>
+      <span class="k13-tab-badge" style="background:#ff2e93">SF EXPRESS</span>
+    </div>
+    <p class="k13-tab-body">现货联名盒全套内置定制 EVA 缓冲棉与 5 层加厚瓦楞硬箱，八角尖尖直达；签收如遇压痕免费补发全新外盒。</p>
+    <div class="k13-tab-tags">
+      <span class="k13-tab-tag">满 ¥299 顺丰包邮</span>
+      <span class="k13-tab-tag">防撞护角加固</span>
+      <span class="k13-tab-tag">7 天无忧退换</span>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-k13-tabs]');
+    roots.forEach((root) => {
+      if (root.dataset.k13Init === '1') return;
+      root.dataset.k13Init = '1';
+
+      const tablist = root.querySelector('[data-k13-tablist]');
+      const slider = root.querySelector('[data-k13-slider]');
+      const tabs = Array.from(root.querySelectorAll('[data-k13-tab]'));
+      const panels = Array.from(root.querySelectorAll('[data-k13-panel]'));
+      const prefix = 'k13-t-' + Math.random().toString(36).slice(2, 7);
+
+      tabs.forEach((tab, i) => {
+        const key = tab.dataset.k13Tab || String(i);
+        const tabId = prefix + '-tab-' + key;
+        const panelId = prefix + '-panel-' + key;
+        tab.id = tabId;
+        tab.setAttribute('aria-controls', panelId);
+        const panel = panels.find((p) => p.dataset.k13Panel === key);
+        if (panel) {
+          panel.id = panelId;
+          panel.setAttribute('aria-labelledby', tabId);
+        }
+      });
+
+      let activeIndex = 0;
+
+      const syncSlider = () => {
+        const activeTab = tabs[activeIndex];
+        if (!activeTab || !slider) return;
+        slider.style.width = activeTab.offsetWidth + 'px';
+        slider.style.transform = 'translate3d(' + activeTab.offsetLeft + 'px, 0, 0)';
+        slider.style.setProperty('--k13-tab-accent', activeTab.dataset.k13Accent || '#ffde00');
+      };
+
+      const activate = (index, moveFocus) => {
+        activeIndex = (index + tabs.length) % tabs.length;
+        const activeKey = tabs[activeIndex].dataset.k13Tab;
+        tabs.forEach((tab, idx) => {
+          const isCurrent = idx === activeIndex;
+          tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          tab.tabIndex = isCurrent ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.k13Panel !== activeKey;
+        });
+        window.requestAnimationFrame(syncSlider);
+        if (moveFocus) tabs[activeIndex].focus({ preventScroll: true });
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(idx, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(idx + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(idx - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+
+      window.requestAnimationFrame(syncSlider);
+      window.addEventListener('resize', syncSlider);
+      if (typeof ResizeObserver !== 'undefined' && tablist) {
+        const ro = new ResizeObserver(syncSlider);
+        ro.observe(tablist);
+      }
+    });
+  })();
+</script>

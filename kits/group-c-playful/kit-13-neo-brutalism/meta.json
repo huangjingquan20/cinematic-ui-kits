@@ -1,0 +1,113 @@
+{
+  "id": "kit-13-neo-brutalism",
+  "name": "新粗野撞色硬描边套装",
+  "nameEn": "Neo-Brutalism Clash Kit",
+  "group": "group-c-playful",
+  "mode": "light",
+  "scenes": ["ecommerce"],
+  "cssPrefix": "k13",
+  "styleTags": ["brutalism", "light", "clash", "bold", "halftone", "新粗野"],
+  "palette": {
+    "bg": "#fffbeb",
+    "surface": "#ffffff",
+    "accent": "#ffde00",
+    "text": "#111111",
+    "accentAlt": "#ff2e93",
+    "accentBlue": "#2563eb",
+    "accentMint": "#00e599",
+    "border": "#111111"
+  },
+  "description": "面向独立潮玩与限量快闪电商的新粗野撞色硬描边套装：2.5px–3px 纯黑边框、零模糊硬偏移投影、贴纸倾角徽章与机械按压回弹手感。",
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "快闪硬边悬浮导航",
+      "nameEn": "Hard-Edge Pop Dock",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx",
+      "description": "撞色硬框滑块高亮与紧凑/展开快闪态切换"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "机械按压撞色按钮组",
+      "nameEn": "Mechanical Snap Buttons",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx",
+      "description": "物理硬投影下沉回弹、主/次/幽灵图标按钮与微震反馈"
+    },
+    {
+      "slug": "feature-card",
+      "name": "贴纸拼贴特性展示卡",
+      "nameEn": "Sticker Clash Feature Card",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx",
+      "description": "指针驱动反向硬阴影位移、半调网点条纹与贴纸标签切换"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "限定联名 SKU 选配卡",
+      "nameEn": "Limited Drop SKU Card",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx",
+      "description": "人民币 ¥ 动态切价、版本与荧光配色切换、倾斜推荐贴纸角标"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "撞色硬块分段 Tabs",
+      "nameEn": "Clash Segmented Tabs",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx",
+      "description": "滑块指示器平滑位移、键盘左右键切换与撞色面板弹入"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "快闪战报数据指标卡",
+      "nameEn": "Drop Telemetry Counters",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx",
+      "description": "缓动数字递增、阶梯火花柱装饰与一键重播按钮"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "潮流贴纸无限跑马灯",
+      "nameEn": "Sticker Ticker Marquee",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx",
+      "description": "双轨买家口碑卡与黑黄快闪标语无缝滚屏，悬停与按钮均可缓停"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "丝网海报拖拽对比滑块",
+      "nameEn": "Risograph Poster Compare",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx",
+      "description": "纯 CSS/SVG 线稿原画与荧光丝网成图双态对比，支持拖拽与方向键调节"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "折页参数手风琴 FAQ",
+      "nameEn": "Brutalist Spec Accordion",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx",
+      "description": "CSS Grid 平滑高度展开、十字旋钮翻转与完整 ARIA 折叠语义"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "购物袋抽屉与快闪通知组",
+      "nameEn": "Drop Bag Drawer & Toasts",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx",
+      "description": "视口内滑出购物袋抽屉、自动消失通知堆叠与律动状态贴纸徽章"
+    }
+  ]
+}

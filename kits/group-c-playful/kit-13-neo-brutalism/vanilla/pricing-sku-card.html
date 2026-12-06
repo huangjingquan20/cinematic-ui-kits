@@ -1,0 +1,490 @@
+<style>
+  .k13-sku-root,
+  .k13-sku-root *,
+  .k13-sku-root *::before,
+  .k13-sku-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k13-sku-stage {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px;
+    background-color: var(--k13-bg, #fffbeb);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    border: 2.5px solid var(--k13-border, #111111);
+    border-radius: var(--k13-radius-md, 6px);
+    box-shadow: var(--k13-shadow-md, 5px 5px 0 #111111);
+    color: var(--k13-text, #111111);
+    font-family: var(--k13-font-sans, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+  }
+
+  [data-canvas-theme="dark"] .k13-sku-stage {
+    box-shadow: 0 0 0 2px var(--k13-accent, #ffde00), 6px 6px 0 var(--k13-accent-alt, #ff2e93);
+  }
+
+  .k13-sku-card {
+    position: relative;
+    background: var(--k13-surface, #ffffff);
+    border: 3px solid var(--k13-border, #111111);
+    border-radius: var(--k13-radius-md, 6px);
+    box-shadow: 6px 6px 0 var(--k13-border, #111111);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .k13-sku-rec-sticker {
+    position: absolute;
+    top: -13px;
+    right: 12px;
+    padding: 3px 10px;
+    background: var(--k13-accent, #ffde00);
+    color: var(--k13-text, #111111);
+    border: 2.5px solid var(--k13-border, #111111);
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 var(--k13-border, #111111);
+    font-size: 11.5px;
+    font-weight: 900;
+    transform: rotate(-3deg);
+    transition: opacity 150ms ease, transform 180ms var(--k13-ease-snap, cubic-bezier(0.2, 0.9, 0.3, 1.15));
+  }
+
+  .k13-sku-rec-sticker[data-k13-visible="false"] {
+    opacity: 0;
+    transform: rotate(-3deg) scale(0.82);
+    pointer-events: none;
+  }
+
+  .k13-sku-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k13-sku-code {
+    padding: 2px 7px;
+    background: var(--k13-border, #111111);
+    color: var(--k13-accent, #ffde00);
+    border-radius: 3px;
+    font-family: var(--k13-font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .k13-sku-stock {
+    padding: 2px 7px;
+    background: var(--k13-accent-mint, #00e599);
+    border: 2px solid var(--k13-border, #111111);
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .k13-sku-editions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .k13-sku-ed-btn {
+    position: relative;
+    padding: 8px 6px;
+    background: var(--k13-bg, #fffbeb);
+    color: var(--k13-text, #111111);
+    border: 2.5px solid var(--k13-border, #111111);
+    border-radius: 5px;
+    box-shadow: 3px 3px 0 var(--k13-border, #111111);
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 90ms var(--k13-ease-snap, cubic-bezier(0.2, 0.9, 0.3, 1.15)),
+      box-shadow 90ms ease, background-color 140ms ease;
+  }
+
+  .k13-sku-ed-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--k13-border, #111111);
+  }
+
+  .k13-sku-ed-btn[aria-checked="true"] {
+    background: var(--k13-accent, #ffde00);
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--k13-border, #111111);
+  }
+
+  .k13-sku-ed-name {
+    font-size: 12.5px;
+    font-weight: 900;
+  }
+
+  .k13-sku-ed-price {
+    font-family: var(--k13-font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .k13-sku-ed-hot {
+    padding: 0 4px;
+    background: var(--k13-accent-alt, #ff2e93);
+    color: var(--k13-text, #111111);
+    border: 1.5px solid var(--k13-border, #111111);
+    border-radius: 2px;
+    font-size: 9.5px;
+    font-weight: 900;
+  }
+
+  .k13-sku-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 11px;
+    background: var(--k13-bg, #fffbeb);
+    border: 2px solid var(--k13-border, #111111);
+    border-radius: 5px;
+  }
+
+  .k13-sku-price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .k13-sku-rmb {
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .k13-sku-num {
+    font-family: var(--k13-font-mono, ui-monospace, monospace);
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+    transition: transform 140ms var(--k13-ease-snap, cubic-bezier(0.2, 0.9, 0.3, 1.15));
+  }
+
+  .k13-sku-num[data-k13-pop="true"] {
+    transform: scale(1.08);
+  }
+
+  .k13-sku-colors {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .k13-sku-color-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    background: var(--k13-surface, #ffffff);
+    color: var(--k13-text, #111111);
+    border: 2px solid var(--k13-border, #111111);
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 var(--k13-border, #111111);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+  }
+
+  .k13-sku-color-btn[aria-checked="true"] {
+    background: var(--k13-border, #111111);
+    color: var(--k13-surface, #ffffff);
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--k13-accent, #ffde00);
+  }
+
+  .k13-sku-swatch {
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid var(--k13-border, #111111);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .k13-sku-color-btn[aria-checked="true"] .k13-sku-swatch {
+    border-color: var(--k13-surface, #ffffff);
+  }
+
+  .k13-sku-specs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .k13-sku-spec-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .k13-sku-check {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--k13-accent-mint, #00e599);
+    border: 2px solid var(--k13-border, #111111);
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .k13-sku-cta {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--k13-accent, #ffde00);
+    color: var(--k13-text, #111111);
+    border: 3px solid var(--k13-border, #111111);
+    border-radius: 5px;
+    box-shadow: 4px 4px 0 var(--k13-border, #111111);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 90ms var(--k13-ease-snap, cubic-bezier(0.2, 0.9, 0.3, 1.15)),
+      box-shadow 90ms ease, background-color 140ms ease;
+  }
+
+  .k13-sku-cta:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--k13-border, #111111);
+  }
+
+  .k13-sku-cta:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--k13-border, #111111);
+  }
+
+  .k13-sku-cta[data-k13-added="true"] {
+    background: var(--k13-accent-mint, #00e599);
+  }
+
+  .k13-sku-root :focus-visible {
+    outline: 3px solid var(--k13-accent-blue, #2563eb);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k13-sku-root *,
+    .k13-sku-root *::before,
+    .k13-sku-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+
+<div class="k13-root k13-sku-root k13-stage k13-sku-stage" data-k13-pricing>
+  <section class="k13-sku-card" aria-label="限定联名 SKU 选配卡">
+    <span class="k13-sku-rec-sticker" data-k13-rec-sticker data-k13-visible="true">★ 店长推荐</span>
+
+    <div class="k13-sku-top">
+      <span class="k13-sku-code" data-k13-sku-code>SKU: NP09-TOY-YLW</span>
+      <span class="k13-sku-stock" data-k13-stock>剩 12 套</span>
+    </div>
+
+    <div class="k13-sku-editions" role="radiogroup" aria-label="选择联名版本">
+      <button type="button" class="k13-sku-ed-btn" role="radio" aria-checked="false" data-k13-edition="zine">
+        <span class="k13-sku-ed-name">标准画册</span>
+        <span class="k13-sku-ed-price">¥189</span>
+      </button>
+      <button type="button" class="k13-sku-ed-btn" role="radio" aria-checked="true" data-k13-edition="toy">
+        <span class="k13-sku-ed-name">潮玩联名</span>
+        <span class="k13-sku-ed-price">¥399</span>
+        <span class="k13-sku-ed-hot">推荐</span>
+      </button>
+      <button type="button" class="k13-sku-ed-btn" role="radio" aria-checked="false" data-k13-edition="vault">
+        <span class="k13-sku-ed-name">典藏全箱</span>
+        <span class="k13-sku-ed-price">¥699</span>
+      </button>
+    </div>
+
+    <div class="k13-sku-mid">
+      <div class="k13-sku-price-wrap" aria-live="polite">
+        <span class="k13-sku-rmb">¥</span>
+        <span class="k13-sku-num" data-k13-price-num>399</span>
+      </div>
+
+      <div class="k13-sku-colors" role="radiogroup" aria-label="选择荧光配色工艺">
+        <button type="button" class="k13-sku-color-btn" role="radio" aria-checked="true" data-k13-color="volt" aria-label="电光黄 加0元">
+          <span class="k13-sku-swatch" style="background:#ffde00"></span>
+          <span>电光黄</span>
+        </button>
+        <button type="button" class="k13-sku-color-btn" role="radio" aria-checked="false" data-k13-color="pink" aria-label="热粉荧光 加20元">
+          <span class="k13-sku-swatch" style="background:#ff2e93"></span>
+          <span>热粉 +¥20</span>
+        </button>
+        <button type="button" class="k13-sku-color-btn" role="radio" aria-checked="false" data-k13-color="blue" aria-label="钴蓝金属 加30元">
+          <span class="k13-sku-swatch" style="background:#2563eb"></span>
+          <span>钴蓝 +¥30</span>
+        </button>
+      </div>
+    </div>
+
+    <ul class="k13-sku-specs" data-k13-specs>
+      <li class="k13-sku-spec-item"><span class="k13-sku-check" aria-hidden="true">✓</span><span>限量搪胶潮玩 14cm</span></li>
+      <li class="k13-sku-spec-item"><span class="k13-sku-check" aria-hidden="true">✓</span><span>4色丝网画册 + 贴纸包</span></li>
+      <li class="k13-sku-spec-item"><span class="k13-sku-check" aria-hidden="true">✓</span><span>硬壳礼盒顺丰包邮</span></li>
+    </ul>
+
+    <button type="button" class="k13-sku-cta" data-k13-cta data-k13-added="false">
+      立即加入购物袋 · ¥399
+    </button>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const EDITIONS = {
+      zine: {
+        code: 'ZINE',
+        basePrice: 189,
+        stock: '剩 64 套',
+        recommended: false,
+        specs: ['A4 双色孔版画册 64P', '模切防水贴纸 6 张', '独立手写编号卡'],
+      },
+      toy: {
+        code: 'TOY',
+        basePrice: 399,
+        stock: '剩 12 套',
+        recommended: true,
+        specs: ['限量搪胶潮玩 14cm', '4色丝网画册 + 贴纸包', '硬壳礼盒顺丰包邮'],
+      },
+      vault: {
+        code: 'VLT',
+        basePrice: 699,
+        stock: '剩 3 套',
+        recommended: false,
+        specs: ['全 3 色搪胶手办整套', '签名丝网原版 A2 海报', '加厚帆布袋 + 001–199 钢印'],
+      },
+    };
+
+    const COLORS = {
+      volt: { code: 'YLW', delta: 0 },
+      pink: { code: 'PNK', delta: 20 },
+      blue: { code: 'BLU', delta: 30 },
+    };
+
+    const roots = document.querySelectorAll('[data-k13-pricing]');
+    roots.forEach((root) => {
+      if (root.dataset.k13Init === '1') return;
+      root.dataset.k13Init = '1';
+
+      const edBtns = Array.from(root.querySelectorAll('[data-k13-edition]'));
+      const colorBtns = Array.from(root.querySelectorAll('[data-k13-color]'));
+      const priceNum = root.querySelector('[data-k13-price-num]');
+      const skuCode = root.querySelector('[data-k13-sku-code]');
+      const stockEl = root.querySelector('[data-k13-stock]');
+      const recSticker = root.querySelector('[data-k13-rec-sticker]');
+      const specsEl = root.querySelector('[data-k13-specs]');
+      const ctaBtn = root.querySelector('[data-k13-cta]');
+
+      let currentEd = 'toy';
+      let currentColor = 'volt';
+      let popTimer = 0;
+      let ctaTimer = 0;
+
+      const render = (animate) => {
+        const ed = EDITIONS[currentEd] || EDITIONS.toy;
+        const col = COLORS[currentColor] || COLORS.volt;
+        const total = ed.basePrice + col.delta;
+        const serial = 'SKU: NP09-' + ed.code + '-' + col.code;
+
+        edBtns.forEach((b) => {
+          b.setAttribute('aria-checked', b.dataset.k13Edition === currentEd ? 'true' : 'false');
+        });
+        colorBtns.forEach((b) => {
+          b.setAttribute('aria-checked', b.dataset.k13Color === currentColor ? 'true' : 'false');
+        });
+
+        if (priceNum) {
+          priceNum.textContent = String(total);
+          if (animate) {
+            window.clearTimeout(popTimer);
+            priceNum.dataset.k13Pop = 'true';
+            popTimer = window.setTimeout(() => {
+              priceNum.dataset.k13Pop = 'false';
+            }, 150);
+          }
+        }
+        if (skuCode) skuCode.textContent = serial;
+        if (stockEl) stockEl.textContent = ed.stock;
+        if (recSticker) recSticker.dataset.k13Visible = ed.recommended ? 'true' : 'false';
+
+        if (specsEl) {
+          specsEl.innerHTML = ed.specs
+            .map(
+              (s) =>
+                '<li class="k13-sku-spec-item"><span class="k13-sku-check" aria-hidden="true">✓</span><span>' +
+                s +
+                '</span></li>'
+            )
+            .join('');
+        }
+
+        if (ctaBtn) {
+          window.clearTimeout(ctaTimer);
+          ctaBtn.dataset.k13Added = 'false';
+          ctaBtn.textContent = '立即加入购物袋 · ¥' + total;
+        }
+      };
+
+      edBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentEd = btn.dataset.k13Edition || 'toy';
+          render(true);
+        });
+      });
+
+      colorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentColor = btn.dataset.k13Color || 'volt';
+          render(true);
+        });
+      });
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+          const ed = EDITIONS[currentEd] || EDITIONS.toy;
+          const col = COLORS[currentColor] || COLORS.volt;
+          const total = ed.basePrice + col.delta;
+          window.clearTimeout(ctaTimer);
+          ctaBtn.dataset.k13Added = 'true';
+          ctaBtn.textContent = '✓ 已加入购物袋 · 保留 15 分钟';
+          ctaTimer = window.setTimeout(() => {
+            ctaBtn.dataset.k13Added = 'false';
+            ctaBtn.textContent = '立即加入购物袋 · ¥' + total;
+          }, 2000);
+        });
+      }
+
+      render(false);
+    });
+  })();
+</script>
