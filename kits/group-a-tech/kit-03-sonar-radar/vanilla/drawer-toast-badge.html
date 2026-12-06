@@ -1,0 +1,499 @@
+<style>
+.k03-fb-stage,
+.k03-fb-stage *,
+.k03-fb-stage *::before,
+.k03-fb-stage *::after {
+  box-sizing: border-box;
+}
+
+.k03-fb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  min-height: 298px;
+  margin: 0 auto;
+  padding: 10px 12px 108px;
+  background-color: var(--k03-surface, #082026);
+  background-image: linear-gradient(180deg, var(--k03-surface, #082026) 0%, var(--k03-bg, #041114) 100%);
+  color: var(--k03-text, #e2fdf4);
+  color-scheme: dark;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: var(--k03-radius, 4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(16, 245, 160, 0.14);
+  font-family: var(--k03-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k03-fb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.k03-fb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 2px;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(4, 17, 20, 0.9);
+  color: var(--k03-muted, #7eb8b2);
+  white-space: nowrap;
+}
+
+.k03-fb-badge-live {
+  border-color: rgba(16, 245, 160, 0.45);
+  background: rgba(16, 245, 160, 0.12);
+  color: var(--k03-accent, #10f5a0);
+}
+
+.k03-fb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--k03-accent, #10f5a0);
+  box-shadow: 0 0 8px rgba(16, 245, 160, 0.85);
+  animation: k03-fb-ping 2s ease-in-out infinite;
+}
+
+@keyframes k03-fb-ping {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.38; transform: scale(0.78); }
+}
+
+.k03-fb-caption {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--k03-muted, #7eb8b2);
+}
+
+.k03-fb-console {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.k03-fb-act {
+  appearance: none;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(4, 17, 20, 0.92);
+  color: var(--k03-text, #e2fdf4);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.k03-fb-act-primary {
+  border-color: var(--k03-accent, #10f5a0);
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+  font-weight: 700;
+}
+
+.k03-fb-act-warn {
+  border-color: rgba(251, 113, 133, 0.5);
+  background: rgba(251, 113, 133, 0.12);
+  color: #fecdd3;
+}
+
+.k03-fb-act:hover {
+  border-color: var(--k03-accent, #10f5a0);
+}
+
+.k03-fb-act:focus-visible,
+.k03-fb-close:focus-visible,
+.k03-fb-silent-btn:focus-visible,
+.k03-fb-toast-x:focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: 2px;
+}
+
+.k03-fb-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: rgba(2, 9, 11, 0.58);
+}
+
+.k03-fb-backdrop[hidden],
+.k03-fb-drawer[hidden] {
+  display: none !important;
+}
+
+.k03-fb-drawer {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  bottom: 106px;
+  width: min(252px, calc(100% - 16px));
+  z-index: 20;
+  background-color: #051519;
+  background-image: linear-gradient(180deg, #0b2931 0%, #051519 100%);
+  border: 1px solid var(--k03-accent, #10f5a0);
+  border-radius: 3px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56);
+  transform: translateX(-108%);
+  transition: transform 0.24s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k03-fb-drawer[data-open="1"] {
+  transform: translateX(0);
+}
+
+.k03-fb-d-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(19, 66, 76, 0.85);
+}
+
+.k03-fb-d-title {
+  margin: 0;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--k03-accent, #10f5a0);
+  white-space: nowrap;
+}
+
+.k03-fb-close {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(4, 17, 20, 0.9);
+  color: var(--k03-text, #e2fdf4);
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k03-fb-silent-btn {
+  appearance: none;
+  width: 100%;
+  border: 1px solid var(--k03-accent, #10f5a0);
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.k03-fb-silent-btn[aria-pressed="true"] {
+  background: rgba(56, 232, 255, 0.16);
+  border-color: var(--k03-accent-alt, #38e8ff);
+  color: var(--k03-accent-alt, #38e8ff);
+}
+
+.k03-fb-d-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.k03-fb-d-cell {
+  background: rgba(4, 17, 20, 0.85);
+  border: 1px solid rgba(19, 66, 76, 0.8);
+  border-radius: 2px;
+  padding: 5px 6px;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+}
+
+.k03-fb-d-k {
+  display: block;
+  font-size: 9px;
+  color: var(--k03-muted, #7eb8b2);
+}
+
+.k03-fb-d-v {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--k03-text, #e2fdf4);
+}
+
+.k03-fb-toasts {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 30;
+  width: calc(100% - 20px);
+  max-width: 316px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.k03-fb-toast {
+  height: 26px;
+  max-height: 26px;
+  max-width: 100%;
+  padding: 0 7px 0 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(16, 245, 160, 0.48);
+  border-left: 3px solid var(--k03-accent, #10f5a0);
+  background: rgba(4, 21, 25, 0.96);
+  color: var(--k03-text, #e2fdf4);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.k03-fb-toast[data-tone="alert"] {
+  border-color: rgba(251, 113, 133, 0.55);
+  border-left-color: var(--k03-danger, #fb7185);
+  color: #fecdd3;
+}
+
+.k03-fb-toast-txt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.k03-fb-toast-x {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--k03-muted, #7eb8b2);
+  font-size: 12px;
+  line-height: 1;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k03-fb-toast-x:hover {
+  color: var(--k03-text, #e2fdf4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-fb-stage,
+  .k03-fb-stage *,
+  .k03-fb-stage *::before,
+  .k03-fb-stage *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .k03-fb-dot {
+    animation: none !important;
+  }
+}
+</style>
+
+<section class="k03-fb-stage" aria-label="声呐抽屉与回波通知舞台">
+  <div class="k03-fb-badges">
+    <span class="k03-fb-badge k03-fb-badge-live"><span class="k03-fb-dot" aria-hidden="true"></span><span>SONAR LIVE</span></span>
+    <span class="k03-fb-badge">DEPTH 6420M</span>
+    <span class="k03-fb-badge">14.8 kHz</span>
+  </div>
+  <p class="k03-fb-caption">左侧浮窗档案抽屉与右下角单行回波通知栈协同分层，互不遮挡。</p>
+  <div class="k03-fb-console">
+    <button type="button" class="k03-fb-act k03-fb-act-primary k03-fb-open">目标档案</button>
+    <button type="button" class="k03-fb-act k03-fb-info">回波通知</button>
+    <button type="button" class="k03-fb-act k03-fb-act-warn k03-fb-warn">异常告警</button>
+  </div>
+
+  <div class="k03-fb-backdrop" hidden></div>
+  <aside class="k03-fb-drawer" role="dialog" aria-modal="false" aria-hidden="true" data-open="0" hidden>
+    <div class="k03-fb-d-head">
+      <h3 class="k03-fb-d-title">目标档案 · B-02</h3>
+      <button type="button" class="k03-fb-close" aria-label="关闭抽屉">×</button>
+    </div>
+    <button type="button" class="k03-fb-silent-btn" aria-pressed="false">静默监听：关闭</button>
+    <div class="k03-fb-d-grid">
+      <div class="k03-fb-d-cell"><span class="k03-fb-d-k">方位 / 距离</span><span class="k03-fb-d-v">042° · 2.4 NM</span></div>
+      <div class="k03-fb-d-cell"><span class="k03-fb-d-k">潜深 / 置信</span><span class="k03-fb-d-v">-6420m · 98%</span></div>
+    </div>
+  </aside>
+
+  <div class="k03-fb-toasts" aria-live="polite" aria-atomic="false"></div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k03-fb-stage:not([data-k03-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k03-init', '1');
+    var seq = (window.__k03Seq = (window.__k03Seq || 0) + 1);
+    var uid = 'k03-fb-' + seq;
+
+    var openBtn = root.querySelector('.k03-fb-open');
+    var infoBtn = root.querySelector('.k03-fb-info');
+    var warnBtn = root.querySelector('.k03-fb-warn');
+    var backdrop = root.querySelector('.k03-fb-backdrop');
+    var drawer = root.querySelector('.k03-fb-drawer');
+    var dTitle = root.querySelector('.k03-fb-d-title');
+    var closeBtn = root.querySelector('.k03-fb-close');
+    var silentBtn = root.querySelector('.k03-fb-silent-btn');
+    var toastBox = root.querySelector('.k03-fb-toasts');
+
+    if (dTitle && drawer) {
+      dTitle.id = uid + '-title';
+      drawer.setAttribute('aria-labelledby', dTitle.id);
+    }
+
+    var toastSeq = 0;
+    var isOpen = false;
+    var timers = new Map();
+
+    function removeToast(node) {
+      var t = timers.get(node);
+      if (t) {
+        clearTimeout(t);
+        timers.delete(node);
+      }
+      if (node && node.parentNode) {
+        node.parentNode.removeChild(node);
+      }
+    }
+
+    function pushToast(text, tone) {
+      if (!toastBox) return;
+      toastSeq += 1;
+      while (toastBox.children.length >= 3) {
+        removeToast(toastBox.firstElementChild);
+      }
+      var item = document.createElement('div');
+      item.className = 'k03-fb-toast';
+      item.setAttribute('role', 'status');
+      item.setAttribute('data-tone', tone || 'info');
+
+      var span = document.createElement('span');
+      span.className = 'k03-fb-toast-txt';
+      span.textContent = '#' + toastSeq + ' ' + text;
+
+      var xBtn = document.createElement('button');
+      xBtn.type = 'button';
+      xBtn.className = 'k03-fb-toast-x';
+      xBtn.setAttribute('aria-label', '关闭通知');
+      xBtn.textContent = '×';
+      xBtn.addEventListener('click', function () {
+        removeToast(item);
+      });
+
+      item.appendChild(span);
+      item.appendChild(xBtn);
+      toastBox.appendChild(item);
+
+      var timer = setTimeout(function () {
+        removeToast(item);
+      }, 6500);
+      timers.set(item, timer);
+    }
+
+    function openDrawer() {
+      if (!drawer || !backdrop) return;
+      isOpen = true;
+      backdrop.hidden = false;
+      drawer.hidden = false;
+      void drawer.offsetHeight;
+      drawer.setAttribute('aria-hidden', 'false');
+      drawer.setAttribute('data-open', '1');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeDrawer(restoreFocus) {
+      if (!drawer || !backdrop || !isOpen) return;
+      isOpen = false;
+      if (restoreFocus && openBtn) {
+        openBtn.focus({ preventScroll: true });
+      }
+      drawer.setAttribute('data-open', '0');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.hidden = true;
+      backdrop.hidden = true;
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', function () {
+        openDrawer();
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        closeDrawer(true);
+      });
+    }
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        closeDrawer(true);
+      });
+    }
+    if (infoBtn) {
+      infoBtn.addEventListener('click', function () {
+        pushToast('收到 B-02 回波确认 · SNR 42dB', 'info');
+      });
+    }
+    if (warnBtn) {
+      warnBtn.addEventListener('click', function () {
+        pushToast('海沟侧壁强反射 · 建议降低发射增益', 'alert');
+      });
+    }
+    if (silentBtn) {
+      silentBtn.addEventListener('click', function () {
+        var on = silentBtn.getAttribute('aria-pressed') !== 'true';
+        silentBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        silentBtn.textContent = on ? '静默监听：已启用' : '静默监听：关闭';
+        pushToast(on ? '已切换至零辐射被动水听模式' : '已恢复主动声呐定时发射', 'info');
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
+        closeDrawer(true);
+      }
+    });
+  });
+})();
+</script>

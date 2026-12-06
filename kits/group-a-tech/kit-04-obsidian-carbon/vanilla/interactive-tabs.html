@@ -1,0 +1,324 @@
+<style>
+.k04-nch-root,
+.k04-nch-root *,
+.k04-nch-root *::before,
+.k04-nch-root *::after {
+  box-sizing: border-box;
+}
+
+.k04-nch-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--k04-surface, #16171b);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.42) 0 2px, transparent 2px 6px);
+  color: var(--k04-text, #f4f4f6);
+  color-scheme: dark;
+  border: 1px solid var(--k04-border, #2c2f38);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+  font-family: var(--k04-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k04-nch-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #0d0e12;
+  border-bottom: 1px solid var(--k04-border, #2c2f38);
+}
+
+.k04-nch-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--k04-accent, #f97316);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.78);
+  transform: translateX(0);
+  transition:
+    transform 0.22s var(--k04-ease, cubic-bezier(0.2, 0.9, 0.25, 1)),
+    width 0.22s var(--k04-ease, cubic-bezier(0.2, 0.9, 0.25, 1));
+  pointer-events: none;
+}
+
+.k04-nch-tab {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid rgba(44, 47, 56, 0.75);
+  background: transparent;
+  color: var(--k04-muted, #a1a5b0);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 10px 6px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.k04-nch-tab:last-of-type {
+  border-right: 0;
+}
+
+.k04-nch-tab:hover {
+  color: var(--k04-text, #f4f4f6);
+}
+
+.k04-nch-tab[aria-selected="true"] {
+  background: rgba(249, 115, 22, 0.12);
+  color: var(--k04-text, #f4f4f6);
+}
+
+.k04-nch-tab:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: -2px;
+}
+
+.k04-nch-body {
+  padding: 12px;
+}
+
+.k04-nch-panel[hidden] {
+  display: none;
+}
+
+.k04-nch-p-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.k04-nch-p-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--k04-text, #f4f4f6);
+}
+
+.k04-nch-p-badge {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--k04-accent-alt, #fb923c);
+  white-space: nowrap;
+}
+
+.k04-nch-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.k04-nch-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.k04-nch-row-k {
+  color: var(--k04-muted, #a1a5b0);
+}
+
+.k04-nch-row-v {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-weight: 700;
+  color: var(--k04-text, #f4f4f6);
+  font-variant-numeric: tabular-nums;
+}
+
+.k04-nch-track {
+  height: 6px;
+  background: #0c0d11;
+  border: 1px solid #292c35;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k04-nch-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ea580c, var(--k04-accent, #f97316), var(--k04-accent-alt, #fb923c));
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k04-nch-root,
+  .k04-nch-root *,
+  .k04-nch-root *::before,
+  .k04-nch-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<section class="k04-nch-root" aria-label="切角顶轨遥测选项卡">
+  <div class="k04-nch-head" role="tablist" aria-label="机能测试类别">
+    <div class="k04-nch-slider" aria-hidden="true"></div>
+    <button type="button" class="k04-nch-tab" role="tab" aria-selected="true" tabindex="0">底盘刚性</button>
+    <button type="button" class="k04-nch-tab" role="tab" aria-selected="false" tabindex="-1">风洞下压力</button>
+    <button type="button" class="k04-nch-tab" role="tab" aria-selected="false" tabindex="-1">热衰减测试</button>
+  </div>
+  <div class="k04-nch-body">
+    <div class="k04-nch-panel" role="tabpanel" tabindex="0">
+      <div class="k04-nch-p-top">
+        <h3 class="k04-nch-p-title">单体壳结构抗扭测试</h3>
+        <span class="k04-nch-p-badge">T1100G · PASS</span>
+      </div>
+      <div class="k04-nch-bars">
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">静态抗扭刚度</span><span class="k04-nch-row-v">48.6 kN·m/°</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.92);"></div></div>
+        </div>
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">相比原厂减重</span><span class="k04-nch-row-v">-31.4 %</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.84);"></div></div>
+        </div>
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">高频疲劳寿命</span><span class="k04-nch-row-v">120 万次</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.96);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k04-nch-panel" role="tabpanel" tabindex="0" hidden>
+      <div class="k04-nch-p-top">
+        <h3 class="k04-nch-p-title">240 km/h 风洞气动标定</h3>
+        <span class="k04-nch-p-badge">CFD · 0.24 Cd</span>
+      </div>
+      <div class="k04-nch-bars">
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">前轴峰值下压力</span><span class="k04-nch-row-v">186 kg</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.88);"></div></div>
+        </div>
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">风阻效率系数</span><span class="k04-nch-row-v">0.24 Cd</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.91);"></div></div>
+        </div>
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">翼面气流附着率</span><span class="k04-nch-row-v">96.2 %</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.96);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k04-nch-panel" role="tabpanel" tabindex="0" hidden>
+      <div class="k04-nch-p-top">
+        <h3 class="k04-nch-p-title">800°C 连续制动热管理</h3>
+        <span class="k04-nch-p-badge">BRAKE DUCT</span>
+      </div>
+      <div class="k04-nch-bars">
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">热衰减制动力保持</span><span class="k04-nch-row-v">94.5 %</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.95);"></div></div>
+        </div>
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">碳纤风道散热增益</span><span class="k04-nch-row-v">+42 %</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.82);"></div></div>
+        </div>
+        <div>
+          <div class="k04-nch-row-top"><span class="k04-nch-row-k">碳陶盘温回落时间</span><span class="k04-nch-row-v">18.4 s</span></div>
+          <div class="k04-nch-track"><div class="k04-nch-fill" style="transform: scaleX(0.86);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k04-nch-root:not([data-k04-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k04-init', '1');
+    var seq = (window.__k04Seq = (window.__k04Seq || 0) + 1);
+    var uid = 'k04-nch-' + seq;
+
+    var head = root.querySelector('.k04-nch-head');
+    var slider = root.querySelector('.k04-nch-slider');
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.k04-nch-tab'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.k04-nch-panel'));
+    var activeIdx = 0;
+
+    tabs.forEach(function (t, i) {
+      var tId = uid + '-t-' + i;
+      var pId = uid + '-p-' + i;
+      t.id = tId;
+      t.setAttribute('aria-controls', pId);
+      if (panels[i]) {
+        panels[i].id = pId;
+        panels[i].setAttribute('aria-labelledby', tId);
+      }
+    });
+
+    function syncSlider() {
+      var btn = tabs[activeIdx];
+      if (!btn || !slider) return;
+      slider.style.width = btn.offsetWidth + 'px';
+      slider.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+    }
+
+    function activate(idx, moveFocus) {
+      if (idx < 0 || idx >= tabs.length) return;
+      activeIdx = idx;
+      tabs.forEach(function (t, i) {
+        var sel = i === idx;
+        t.setAttribute('aria-selected', sel ? 'true' : 'false');
+        t.setAttribute('tabindex', sel ? '0' : '-1');
+      });
+      panels.forEach(function (p, i) {
+        p.hidden = i !== idx;
+      });
+      syncSlider();
+      if (moveFocus) {
+        tabs[idx].focus({ preventScroll: true });
+      }
+    }
+
+    tabs.forEach(function (t, idx) {
+      t.addEventListener('click', function () {
+        activate(idx, false);
+      });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activate((idx + 1) % tabs.length, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activate((idx - 1 + tabs.length) % tabs.length, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activate(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activate(tabs.length - 1, true);
+        }
+      });
+    });
+
+    if (typeof ResizeObserver !== 'undefined' && head) {
+      var ro = new ResizeObserver(function () {
+        syncSlider();
+      });
+      ro.observe(head);
+    }
+
+    requestAnimationFrame(syncSlider);
+  });
+})();
+</script>

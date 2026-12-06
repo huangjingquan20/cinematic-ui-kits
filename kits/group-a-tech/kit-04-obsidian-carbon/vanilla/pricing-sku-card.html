@@ -1,0 +1,433 @@
+<style>
+.k04-sku-root,
+.k04-sku-root *,
+.k04-sku-root *::before,
+.k04-sku-root *::after {
+  box-sizing: border-box;
+}
+
+.k04-sku-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 12px;
+  background-color: var(--k04-surface, #16171b);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.42) 0 2px, transparent 2px 6px);
+  color: var(--k04-text, #f4f4f6);
+  color-scheme: dark;
+  border: 1px solid var(--k04-border, #2c2f38);
+  border-top: 2px solid var(--k04-accent, #f97316);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+  font-family: var(--k04-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k04-sku-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.k04-sku-kicker {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--k04-muted, #a1a5b0);
+  margin-bottom: 2px;
+}
+
+.k04-sku-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.k04-sku-price {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--k04-text, #f4f4f6);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.k04-sku-mass {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--k04-accent-alt, #fb923c);
+  font-variant-numeric: tabular-nums;
+}
+
+.k04-sku-rec {
+  padding: 3px 9px;
+  background: var(--k04-accent, #f97316);
+  color: var(--k04-ink-on-accent, #0a0a0c);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.k04-sku-lbl {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--k04-muted, #a1a5b0);
+  margin-bottom: 5px;
+}
+
+.k04-sku-editions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.k04-sku-ed {
+  position: relative;
+  appearance: none;
+  border: 1px solid var(--k04-border, #2c2f38);
+  background: #0d0e12;
+  color: var(--k04-text, #f4f4f6);
+  padding: 7px 6px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.k04-sku-ed:hover {
+  border-color: rgba(249, 115, 22, 0.65);
+}
+
+.k04-sku-ed[aria-checked="true"] {
+  border-color: var(--k04-accent, #f97316);
+  background: rgba(249, 115, 22, 0.14);
+}
+
+.k04-sku-ed-tag {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  padding: 1px 4px;
+  background: var(--k04-accent, #f97316);
+  color: var(--k04-ink-on-accent, #0a0a0c);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.k04-sku-ed-name {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k04-sku-ed-price {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k04-muted, #a1a5b0);
+  font-variant-numeric: tabular-nums;
+}
+
+.k04-sku-ed[aria-checked="true"] .k04-sku-ed-price {
+  color: var(--k04-accent-alt, #fb923c);
+}
+
+.k04-sku-finishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.k04-sku-fin {
+  appearance: none;
+  border: 1px solid var(--k04-border, #2c2f38);
+  background: #0d0e12;
+  color: var(--k04-muted, #a1a5b0);
+  padding: 6px 6px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.k04-sku-fin[aria-checked="true"] {
+  border-color: var(--k04-accent, #f97316);
+  color: var(--k04-text, #f4f4f6);
+}
+
+.k04-sku-swatch {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.k04-sku-sw-3k {
+  background-color: #16171d;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 5px);
+}
+
+.k04-sku-sw-fg {
+  background-color: #191b22;
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0 24%, transparent 24% 55%, rgba(255, 255, 255, 0.08) 55% 74%, transparent 74%),
+    linear-gradient(35deg, rgba(0, 0, 0, 0.6) 0 30%, transparent 30%);
+  background-size: 14px 14px;
+}
+
+.k04-sku-sw-lv {
+  background-color: #181414;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(249, 115, 22, 0.55) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 6px);
+}
+
+.k04-sku-fin-name {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k04-sku-fin-add {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 9px;
+  color: var(--k04-accent-alt, #fb923c);
+}
+
+.k04-sku-cta {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: var(--k04-accent, #f97316);
+  color: var(--k04-ink-on-accent, #0a0a0c);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 9px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: transform 0.12s ease;
+}
+
+.k04-sku-cta:active {
+  transform: translateY(1.5px);
+}
+
+.k04-sku-serial {
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+}
+
+.k04-sku-echo {
+  margin-top: 7px;
+  font-family: var(--k04-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k04-accent-alt, #fb923c);
+  min-height: 14px;
+}
+
+.k04-sku-ed:focus-visible,
+.k04-sku-fin:focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: 2px;
+}
+
+.k04-sku-cta:focus-visible {
+  outline: 2px solid var(--k04-ink-on-accent, #0a0a0c);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px var(--k04-text, #f4f4f6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k04-sku-root,
+  .k04-sku-root *,
+  .k04-sku-root *::before,
+  .k04-sku-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<section class="k04-sku-root" aria-label="碳纤硬件 SKU 选配卡">
+  <div class="k04-sku-top">
+    <div>
+      <div class="k04-sku-kicker">APEX-C4 · 碳纤套件选配</div>
+      <div class="k04-sku-price-row">
+        <span class="k04-sku-price">¥5,499</span>
+        <span class="k04-sku-mass">1,180 g</span>
+      </div>
+    </div>
+    <span class="k04-sku-rec">推荐 · 赛道优选</span>
+  </div>
+
+  <div class="k04-sku-lbl">套件版本 EDITION</div>
+  <div class="k04-sku-editions" role="radiogroup" aria-label="套件版本">
+    <button type="button" class="k04-sku-ed" role="radio" aria-checked="false" tabindex="-1" data-price="3299" data-mass="1260" data-code="GT">
+      <span class="k04-sku-ed-name">GT 轻量版</span>
+      <span class="k04-sku-ed-price">¥3,299</span>
+    </button>
+    <button type="button" class="k04-sku-ed" role="radio" aria-checked="true" tabindex="0" data-price="5499" data-mass="1180" data-code="PRO">
+      <span class="k04-sku-ed-tag">推荐</span>
+      <span class="k04-sku-ed-name">PRO 竞赛版</span>
+      <span class="k04-sku-ed-price">¥5,499</span>
+    </button>
+    <button type="button" class="k04-sku-ed" role="radio" aria-checked="false" tabindex="-1" data-price="8999" data-mass="980" data-code="WRK">
+      <span class="k04-sku-ed-name">WORKS 厂队版</span>
+      <span class="k04-sku-ed-price">¥8,999</span>
+    </button>
+  </div>
+
+  <div class="k04-sku-lbl">碳纤纹路 FINISH</div>
+  <div class="k04-sku-finishes" role="radiogroup" aria-label="碳纤纹路">
+    <button type="button" class="k04-sku-fin" role="radio" aria-checked="true" tabindex="0" data-delta="0" data-mdelta="0" data-fcode="3K">
+      <span class="k04-sku-swatch k04-sku-sw-3k" aria-hidden="true"></span>
+      <span class="k04-sku-fin-name">3K 哑光碳</span>
+      <span class="k04-sku-fin-add">+¥0</span>
+    </button>
+    <button type="button" class="k04-sku-fin" role="radio" aria-checked="false" tabindex="-1" data-delta="400" data-mdelta="-60" data-fcode="FG">
+      <span class="k04-sku-swatch k04-sku-sw-fg" aria-hidden="true"></span>
+      <span class="k04-sku-fin-name">锻造碳</span>
+      <span class="k04-sku-fin-add">+¥400</span>
+    </button>
+    <button type="button" class="k04-sku-fin" role="radio" aria-checked="false" tabindex="-1" data-delta="800" data-mdelta="-20" data-fcode="LV">
+      <span class="k04-sku-swatch k04-sku-sw-lv" aria-hidden="true"></span>
+      <span class="k04-sku-fin-name">熔岩橙混编</span>
+      <span class="k04-sku-fin-add">+¥800</span>
+    </button>
+  </div>
+
+  <button type="button" class="k04-sku-cta">
+    <span class="k04-sku-cta-txt">锁定碳纤配额 · ¥5,499</span>
+    <span class="k04-sku-serial">APX-PRO-3K</span>
+  </button>
+  <div class="k04-sku-echo" aria-live="polite"></div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k04-sku-root:not([data-k04-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k04-init', '1');
+    var eds = Array.prototype.slice.call(root.querySelectorAll('.k04-sku-ed'));
+    var fins = Array.prototype.slice.call(root.querySelectorAll('.k04-sku-fin'));
+    var priceEl = root.querySelector('.k04-sku-price');
+    var massEl = root.querySelector('.k04-sku-mass');
+    var ctaBtn = root.querySelector('.k04-sku-cta');
+    var ctaTxt = root.querySelector('.k04-sku-cta-txt');
+    var serialEl = root.querySelector('.k04-sku-serial');
+    var echoEl = root.querySelector('.k04-sku-echo');
+
+    var edIdx = 1;
+    var finIdx = 0;
+
+    function fmtNum(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function sync() {
+      var ed = eds[edIdx] || eds[0];
+      var fin = fins[finIdx] || fins[0];
+      if (!ed || !fin) return;
+      var total = parseInt(ed.getAttribute('data-price') || '0', 10) + parseInt(fin.getAttribute('data-delta') || '0', 10);
+      var mass = parseInt(ed.getAttribute('data-mass') || '0', 10) + parseInt(fin.getAttribute('data-mdelta') || '0', 10);
+      var serial = 'APX-' + (ed.getAttribute('data-code') || 'PRO') + '-' + (fin.getAttribute('data-fcode') || '3K');
+
+      eds.forEach(function (el, i) {
+        var checked = i === edIdx;
+        el.setAttribute('aria-checked', checked ? 'true' : 'false');
+        el.setAttribute('tabindex', checked ? '0' : '-1');
+      });
+      fins.forEach(function (el, i) {
+        var checked = i === finIdx;
+        el.setAttribute('aria-checked', checked ? 'true' : 'false');
+        el.setAttribute('tabindex', checked ? '0' : '-1');
+      });
+
+      var priceStr = '¥' + fmtNum(total);
+      if (priceEl) priceEl.textContent = priceStr;
+      if (massEl) massEl.textContent = fmtNum(mass) + ' g';
+      if (ctaTxt) ctaTxt.textContent = '锁定碳纤配额 · ' + priceStr;
+      if (serialEl) serialEl.textContent = serial;
+    }
+
+    function bindRadioGroup(list, onSelect) {
+      list.forEach(function (el, i) {
+        el.addEventListener('click', function () {
+          onSelect(i, false);
+        });
+        el.addEventListener('keydown', function (e) {
+          var next = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            next = (i + 1) % list.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            next = (i - 1 + list.length) % list.length;
+          } else if (e.key === 'Home') {
+            next = 0;
+          } else if (e.key === 'End') {
+            next = list.length - 1;
+          }
+          if (next >= 0) {
+            e.preventDefault();
+            onSelect(next, true);
+          }
+        });
+      });
+    }
+
+    bindRadioGroup(eds, function (idx, moveFocus) {
+      edIdx = idx;
+      if (echoEl) echoEl.textContent = '';
+      sync();
+      if (moveFocus && eds[idx]) eds[idx].focus({ preventScroll: true });
+    });
+
+    bindRadioGroup(fins, function (idx, moveFocus) {
+      finIdx = idx;
+      if (echoEl) echoEl.textContent = '';
+      sync();
+      if (moveFocus && fins[idx]) fins[idx].focus({ preventScroll: true });
+    });
+
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', function () {
+        if (echoEl && serialEl && priceEl) {
+          echoEl.textContent = '✓ 配额已锁 · 序列号 ' + serialEl.textContent + '（' + priceEl.textContent + '）';
+        }
+      });
+    }
+
+    sync();
+  });
+})();
+</script>
