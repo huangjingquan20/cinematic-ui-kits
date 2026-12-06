@@ -106,9 +106,14 @@ export function App() {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const toastSeqRef = useRef(0);
 
-  // Hash synchronization refs
+  // Hash synchronization state & refs
+  const [hashSyncTick, setHashSyncTick] = useState(0);
   const hasSyncedInitialUnlockedHashRef = useRef(false);
   const fromHashChangeRef = useRef(false);
+  const pendingProgrammaticHashRef = useRef<{ hash: string; count: number }>({
+    hash: '',
+    count: 0,
+  });
   const prevRouteKeyRef = useRef<string>('');
   const prevSearchRef = useRef<string>(initialRoute.q);
 
@@ -182,6 +187,16 @@ export function App() {
   // Listen for manual hash edits and browser Back/Forward navigation
   useEffect(() => {
     const handleHashChange = () => {
+      const pending = pendingProgrammaticHashRef.current;
+      if (pending.count > 0 && window.location.hash === pending.hash) {
+        pending.count -= 1;
+        if (pending.count === 0) {
+          pending.hash = '';
+        }
+        return;
+      }
+      pendingProgrammaticHashRef.current = { hash: '', count: 0 };
+
       const parsed = parseHashRoute(window.location.hash);
       fromHashChangeRef.current = true;
       setViewMode(parsed.view);
@@ -191,6 +206,7 @@ export function App() {
       setActiveCategory(parsed.cat);
       setSceneFilter(parsed.scene);
       setSearchQuery(parsed.q);
+      setHashSyncTick((t) => t + 1);
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -399,6 +415,13 @@ export function App() {
     prevSearchRef.current = searchQuery;
     hasSyncedInitialUnlockedHashRef.current = true;
 
+    const recordProgrammaticHash = (hash: string) => {
+      pendingProgrammaticHashRef.current = {
+        hash,
+        count: pendingProgrammaticHashRef.current.count + 1,
+      };
+    };
+
     if (window.location.hash === targetHash) {
       fromHashChangeRef.current = false;
       return;
@@ -407,6 +430,7 @@ export function App() {
     if (fromHashChangeRef.current || isInitialSync) {
       fromHashChangeRef.current = false;
       // Normalize alias hashes cleanly without creating a redundant history entry
+      recordProgrammaticHash(targetHash);
       window.location.replace(targetHash);
       return;
     }
@@ -414,6 +438,7 @@ export function App() {
     if (isOnlySearchChange) {
       const timer = window.setTimeout(() => {
         if (window.location.hash !== targetHash) {
+          recordProgrammaticHash(targetHash);
           window.location.replace(targetHash);
         }
       }, 240);
@@ -422,8 +447,17 @@ export function App() {
       };
     }
 
+    recordProgrammaticHash(targetHash);
     window.location.hash = serialized;
-  }, [payload, viewMode, effectiveKitId, effectiveCategory, sceneFilter, searchQuery]);
+  }, [
+    payload,
+    viewMode,
+    effectiveKitId,
+    effectiveCategory,
+    sceneFilter,
+    searchQuery,
+    hashSyncTick,
+  ]);
 
   const handleResetFilters = useCallback(() => {
     setSearchQuery('');

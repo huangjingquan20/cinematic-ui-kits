@@ -2,18 +2,86 @@ import type { ReactNode } from 'react';
 
 const MAX_HIGHLIGHT_CHARS = 120_000;
 
-// Linear-time master tokenizers (no nested quantifiers, zero innerHTML)
+// Linear-time master tokenizers (anchored boundaries, no polynomial backtracking, zero innerHTML)
 const TSX_TOKEN_RE =
-  /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`)|(<\/?[A-Za-z][A-Za-z0-9._-]*)|(\b(?:import|export|from|default|const|let|var|function|return|interface|type|extends|implements|if|else|for|while|switch|case|break|continue|try|catch|finally|throw|new|typeof|keyof|readonly|as|async|await|true|false|null|undefined|void)\b)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|ms|s|deg|vh|vw)?\b)/g;
+  /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`)|(?:\\[\s\S])+|(<\/?[A-Za-z][A-Za-z0-9._-]*)|(\b(?:import|export|from|default|const|let|var|function|return|interface|type|extends|implements|if|else|for|while|switch|case|break|continue|try|catch|finally|throw|new|typeof|keyof|readonly|as|async|await|true|false|null|undefined|void)\b)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|ms|s|deg|vh|vw)?\b)/g;
 
 const CSS_TOKEN_RE =
-  /(\/\*[\s\S]*?\*\/)|("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')|(@[a-zA-Z-]+)|(--[a-zA-Z0-9-]+)|([a-zA-Z-]+(?=\s*:))|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|ms|s|deg|vh|vw|fr)?\b)/g;
-
-const HTML_SECTION_RE =
-  /(<style\b[^>]*>)([\s\S]*?)(<\/style>)|(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi;
+  /(\/\*[\s\S]*?(?:\*\/|$))|("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')|(?:\\[\s\S])+|(@[a-zA-Z-]+)|(--[a-zA-Z0-9-]+)|((?<![a-zA-Z-])[a-zA-Z-]+(?![a-zA-Z-])(?=\s*:))|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|ms|s|deg|vh|vw|fr)?\b)/g;
 
 const HTML_MARKUP_RE =
-  /(<!--[\s\S]*?-->)|(<\/?[A-Za-z][A-Za-z0-9:-]*|\/>|>)|(\s+[A-Za-z_:][A-Za-z0-9_.:-]*)(?=\s*=|\s|\/?>)|("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')/g;
+  /(<!--[\s\S]*?(?:-->|$))|(<\/?[A-Za-z][A-Za-z0-9:-]*|\/>|>)|((?<=\s)[A-Za-z_:][A-Za-z0-9_.:-]*(?![A-Za-z0-9_.:-])(?=\s*=))|("[^"]*"|'[^']*')/g;
+
+const EMBEDDED_BOTH_OPEN_RE = /<(style|script)(?=[\s/>])/gi;
+const EMBEDDED_STYLE_OPEN_RE = /<(style)(?=[\s/>])/gi;
+const EMBEDDED_SCRIPT_OPEN_RE = /<(script)(?=[\s/>])/gi;
+
+interface HtmlEmbeddedSection {
+  kind: 'style' | 'script';
+  openStart: number;
+  openEnd: number;
+  closeStart: number;
+  closeEnd: number;
+}
+
+function findHtmlEmbeddedSections(code: string): HtmlEmbeddedSection[] {
+  const sections: HtmlEmbeddedSection[] = [];
+  const lower = code.toLowerCase();
+
+  let noCloseStyle = lower.indexOf('</style>') === -1;
+  let noCloseScript = lower.indexOf('</script>') === -1;
+  if (noCloseStyle && noCloseScript) {
+    return sections;
+  }
+
+  const openRe = noCloseStyle
+    ? EMBEDDED_SCRIPT_OPEN_RE
+    : noCloseScript
+      ? EMBEDDED_STYLE_OPEN_RE
+      : EMBEDDED_BOTH_OPEN_RE;
+  openRe.lastIndex = 0;
+
+  let match: RegExpExecArray | null;
+  while ((match = openRe.exec(code)) !== null) {
+    const kind = match[1].toLowerCase() === 'style' ? 'style' : 'script';
+    if ((kind === 'style' && noCloseStyle) || (kind === 'script' && noCloseScript)) {
+      continue;
+    }
+
+    const openStart = match.index;
+    const gtIdx = code.indexOf('>', openRe.lastIndex);
+    if (gtIdx === -1) {
+      break;
+    }
+
+    const openEnd = gtIdx + 1;
+    if (code[gtIdx - 1] === '/') {
+      openRe.lastIndex = openEnd;
+      continue;
+    }
+
+    const closeTag = kind === 'style' ? '</style>' : '</script>';
+    const closeStart = lower.indexOf(closeTag, openEnd);
+    if (closeStart === -1) {
+      if (kind === 'style') {
+        noCloseStyle = true;
+      } else {
+        noCloseScript = true;
+      }
+      if (noCloseStyle && noCloseScript) {
+        break;
+      }
+      openRe.lastIndex = openEnd;
+      continue;
+    }
+
+    const closeEnd = closeStart + closeTag.length;
+    sections.push({ kind, openStart, openEnd, closeStart, closeEnd });
+    openRe.lastIndex = closeEnd;
+  }
+
+  return sections;
+}
 
 export function highlightTsx(code: string, keyPrefix = 'tsx'): ReactNode[] {
   if (code.length > MAX_HIGHLIGHT_CHARS) {
@@ -140,40 +208,46 @@ function highlightHtmlMarkup(chunk: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+function appendNodes(target: ReactNode[], source: ReactNode[]): void {
+  for (let i = 0; i < source.length; i++) {
+    target.push(source[i]);
+  }
+}
+
 export function highlightHtml(code: string): ReactNode[] {
   if (code.length > MAX_HIGHLIGHT_CHARS) {
     return [code];
   }
 
   const nodes: ReactNode[] = [];
-  HTML_SECTION_RE.lastIndex = 0;
+  const sections = findHtmlEmbeddedSections(code);
   let lastIndex = 0;
-  let sec = 0;
-  let match: RegExpExecArray | null;
 
-  while ((match = HTML_SECTION_RE.exec(code)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(...highlightHtmlMarkup(code.slice(lastIndex, match.index), `hm-${sec}`));
+  for (let sec = 0; sec < sections.length; sec++) {
+    const section = sections[sec];
+    if (section.openStart > lastIndex) {
+      appendNodes(nodes, highlightHtmlMarkup(code.slice(lastIndex, section.openStart), `hm-${sec}`));
     }
 
-    if (match[1] !== undefined) {
-      // <style>...</style>
-      nodes.push(...highlightHtmlMarkup(match[1], `so-${sec}`));
-      nodes.push(...highlightCss(match[2] ?? '', `sc-${sec}`));
-      nodes.push(...highlightHtmlMarkup(match[3] ?? '', `se-${sec}`));
-    } else if (match[4] !== undefined) {
-      // <script>...</script>
-      nodes.push(...highlightHtmlMarkup(match[4], `jo-${sec}`));
-      nodes.push(...highlightTsx(match[5] ?? '', `jc-${sec}`));
-      nodes.push(...highlightHtmlMarkup(match[6] ?? '', `je-${sec}`));
+    const openTag = code.slice(section.openStart, section.openEnd);
+    const body = code.slice(section.openEnd, section.closeStart);
+    const closeTag = code.slice(section.closeStart, section.closeEnd);
+
+    if (section.kind === 'style') {
+      appendNodes(nodes, highlightHtmlMarkup(openTag, `so-${sec}`));
+      appendNodes(nodes, highlightCss(body, `sc-${sec}`));
+      appendNodes(nodes, highlightHtmlMarkup(closeTag, `se-${sec}`));
+    } else {
+      appendNodes(nodes, highlightHtmlMarkup(openTag, `jo-${sec}`));
+      appendNodes(nodes, highlightTsx(body, `jc-${sec}`));
+      appendNodes(nodes, highlightHtmlMarkup(closeTag, `je-${sec}`));
     }
 
-    sec++;
-    lastIndex = HTML_SECTION_RE.lastIndex;
+    lastIndex = section.closeEnd;
   }
 
   if (lastIndex < code.length) {
-    nodes.push(...highlightHtmlMarkup(code.slice(lastIndex), `hm-end`));
+    appendNodes(nodes, highlightHtmlMarkup(code.slice(lastIndex), `hm-end`));
   }
 
   return nodes;
