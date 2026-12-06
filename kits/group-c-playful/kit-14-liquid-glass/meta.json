@@ -1,0 +1,115 @@
+{
+  "id": "kit-14-liquid-glass",
+  "name": "苹果液态毛玻璃套装",
+  "nameEn": "Liquid Glass Frost Kit",
+  "group": "group-c-playful",
+  "mode": "light",
+  "scenes": ["ecommerce", "showcase"],
+  "cssPrefix": "k14",
+  "styleTags": ["apple", "liquid-glass", "visionos", "translucent", "液态玻璃"],
+  "palette": {
+    "bg": "#eef4ff",
+    "surface": "#ffffff",
+    "accent": "#0071e3",
+    "text": "#1d1d1f",
+    "accentAlt": "#38bdf8",
+    "prismSapphire": "#60a5fa",
+    "prismLavender": "#c4b5fd",
+    "prismRose": "#f9a8d4",
+    "muted": "#515158",
+    "border": "#d6e4ff"
+  },
+  "description": "灵感源自 Apple visionOS 与 iOS 26 的多层液态毛玻璃折射美学，融合动态虹彩环境光晕、内高光玻璃棱边、指针追踪焦散光斑与丝滑流体弹簧动效。",
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "液态浮岛光感导航",
+      "nameEn": "Liquid Glass Floating Dock",
+      "category": "navbar",
+      "description": "悬浮折射胶囊指示器与灵动收起/展开浮岛形态切换，支持指针顶部棱边追光。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "液态折射触感按钮组",
+      "nameEn": "Specular Refractive Buttons",
+      "category": "buttons",
+      "description": "蓝宝石液态主钮、毛玻璃扫光次钮、折射幽灵钮与可切换声学圆钮，含磁吸微拉与点击液态光波。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "分层折射特性玻璃卡",
+      "nameEn": "Layered Refractive Feature Card",
+      "category": "card",
+      "description": "三层空间毛玻璃景深卡片，支持指针焦散光斑追踪、柔和 3D 光学微倾转与通透/增强模式切换。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "液态玻璃旗舰 SKU 选配卡",
+      "nameEn": "Liquid Glass Flagship SKU Card",
+      "category": "pricing",
+      "description": "清漪声学旗舰空间音频选配卡，支持三色光学机身与底座套装实时切价（¥ 人民币）、推荐虹彩角标与加入购物袋反馈。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "液态滑块分段控制器",
+      "nameEn": "Liquid Capsule Segmented Tabs",
+      "category": "tabs",
+      "description": "经典液态毛玻璃胶囊滑块，支持平滑弹性位移动画、方向键无障碍切换与三组光学声学内容面板。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "光感通透数据指标卡",
+      "nameEn": "Refractive Telemetry Metric Cards",
+      "category": "metrics",
+      "description": "光学透光率与空间声场延迟动态递增指标矩阵，配流光细线折线图与一键重播触发钮。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "液态玻璃口碑流光墙",
+      "nameEn": "Iridescent Glass Marquee Wall",
+      "category": "marquee",
+      "description": "双轨反向无限无缝毛玻璃口碑流光墙，带两侧光学渐隐蒙版、悬停/聚焦缓停与显式暂停切换。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "光学折射 HDR 对比滑块",
+      "nameEn": "Optical Refraction Compare Slider",
+      "category": "compare",
+      "description": "原创多层纯 SVG 光学镜头对比：标准透光 RAW vs 液态增透 HDR 焦散色散效果，支持 PointerEvent 拖拽与键盘微调。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "液态毛玻璃折叠手风琴",
+      "nameEn": "Frosted Glass Accordion FAQ",
+      "category": "accordion",
+      "description": "清漪声学工艺与售后 FAQ 玻璃层叠手风琴，采用 CSS Grid 0fr→1fr 丝滑展开与高光抬升反馈。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "液态浮层抽屉、通告与状态徽章",
+      "nameEn": "Glass Sheet Drawer, Toast & Live Badges",
+      "category": "feedback",
+      "description": "容器内自限毛玻璃右侧参数抽屉（含空间音频开关与 Esc 关闭）、自动消散液态通告与呼吸脉冲状态胶囊。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

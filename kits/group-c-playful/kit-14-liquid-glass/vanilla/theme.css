@@ -1,0 +1,185 @@
+/* Kit 14 · Liquid Glass Frost Kit (AURA GLASS · 清漪声学)
+ * Scoped visionOS / iOS 26 multi-layered translucent refraction tokens (.k14-*)
+ */
+:root {
+  --k14-bg: #eef4ff;
+  --k14-surface: #ffffff;
+  --k14-accent: #0071e3;
+  --k14-accent-hover: #0077ed;
+  --k14-accent-deep: #0058b0;
+  --k14-text: #1d1d1f;
+  --k14-text-secondary: #515158;
+  --k14-text-muted: #6e6e73;
+
+  --k14-orb-sapphire: #60a5fa;
+  --k14-orb-cyan: #38bdf8;
+  --k14-orb-lavender: #c4b5fd;
+  --k14-orb-rose: #f9a8d4;
+
+  --k14-glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(244, 249, 255, 0.56) 54%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  --k14-glass-elevated: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(248, 251, 255, 0.68) 100%
+  );
+  --k14-glass-subtle: rgba(255, 255, 255, 0.46);
+  --k14-glass-pill: rgba(255, 255, 255, 0.78);
+  --k14-blur: blur(22px) saturate(185%);
+  --k14-blur-sm: blur(14px) saturate(175%);
+
+  --k14-rim-border: 1px solid rgba(255, 255, 255, 0.8);
+  --k14-rim-subtle: 1px solid rgba(255, 255, 255, 0.62);
+  --k14-shadow-glass:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 2px rgba(0, 113, 227, 0.09),
+    inset 1px 0 1px rgba(255, 255, 255, 0.55),
+    0 14px 34px -10px rgba(15, 42, 86, 0.14),
+    0 4px 12px -2px rgba(0, 113, 227, 0.08);
+  --k14-shadow-pill:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.5px rgba(0, 113, 227, 0.1),
+    0 6px 18px -4px rgba(15, 42, 86, 0.12),
+    0 2px 6px rgba(0, 113, 227, 0.06);
+  --k14-shadow-accent:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 -1.5px 2px rgba(0, 48, 112, 0.24),
+    0 10px 24px -6px rgba(0, 113, 227, 0.42);
+
+  --k14-radius-xl: 28px;
+  --k14-radius-lg: 22px;
+  --k14-radius-md: 16px;
+  --k14-radius-sm: 12px;
+  --k14-radius-pill: 999px;
+
+  --k14-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --k14-ease-pill: cubic-bezier(0.32, 0.72, 0, 1);
+  --k14-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
+  --k14-focus-ring: 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95);
+}
+
+.k14-stage,
+.k14-stage *,
+.k14-stage *::before,
+.k14-stage *::after {
+  box-sizing: border-box;
+}
+
+.k14-stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, var(--k14-bg, #eef4ff) 0%, #f5f7ff 48%, #eef7ff 100%);
+  color: var(--k14-text, #1d1d1f);
+  font-family: var(--k14-font, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 36px -12px rgba(15, 42, 86, 0.14);
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k14-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.k14-orb {
+  position: absolute;
+  border-radius: 999px;
+  will-change: transform;
+}
+
+.k14-orb-1 {
+  width: 240px;
+  height: 240px;
+  top: -70px;
+  left: -45px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.56) 0%, rgba(96, 165, 250, 0.18) 45%, transparent 72%);
+  animation: k14-orb-a 18s ease-in-out infinite alternate;
+}
+
+.k14-orb-2 {
+  width: 220px;
+  height: 220px;
+  top: -40px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(196, 181, 253, 0.54) 0%, rgba(196, 181, 253, 0.16) 45%, transparent 72%);
+  animation: k14-orb-b 21s ease-in-out infinite alternate;
+}
+
+.k14-orb-3 {
+  width: 230px;
+  height: 230px;
+  bottom: -80px;
+  left: 24%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.44) 0%, rgba(56, 189, 248, 0.14) 46%, transparent 72%);
+  animation: k14-orb-a 19s ease-in-out infinite alternate-reverse;
+}
+
+.k14-orb-4 {
+  width: 190px;
+  height: 190px;
+  bottom: -60px;
+  right: -30px;
+  background: radial-gradient(circle, rgba(249, 168, 212, 0.48) 0%, rgba(249, 168, 212, 0.14) 46%, transparent 72%);
+  animation: k14-orb-b 16s ease-in-out infinite alternate-reverse;
+}
+
+.k14-glass {
+  background: var(--k14-glass-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(244, 249, 255, 0.58)));
+  -webkit-backdrop-filter: var(--k14-blur, blur(22px) saturate(185%));
+  backdrop-filter: var(--k14-blur, blur(22px) saturate(185%));
+  border: var(--k14-rim-border, 1px solid rgba(255, 255, 255, 0.8));
+  box-shadow: var(--k14-shadow-glass, inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94), 0 14px 34px -10px rgba(15, 42, 86, 0.14));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .k14-glass {
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+.k14-stage :focus-visible {
+  outline: none;
+  box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
+}
+
+@keyframes k14-orb-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(26px, 18px, 0) scale(1.08);
+  }
+}
+
+@keyframes k14-orb-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(-24px, 20px, 0) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k14-stage *,
+  .k14-stage *::before,
+  .k14-stage *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

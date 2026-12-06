@@ -1,0 +1,387 @@
+<style>
+  .k14-cmp-stage,
+  .k14-cmp-stage *,
+  .k14-cmp-stage *::before,
+  .k14-cmp-stage *::after {
+    box-sizing: border-box;
+  }
+
+  .k14-cmp-stage {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 18px 16px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--k14-bg, #eef4ff) 0%, #f5f7ff 50%, #eef7ff 100%);
+    color: var(--k14-text, #1d1d1f);
+    font-family: var(--k14-font, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 36px -12px rgba(15, 42, 86, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .k14-cmp-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .k14-cmp-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .k14-cmp-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .k14-cmp-preset {
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.68);
+    color: var(--k14-text-secondary, #515158);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .k14-cmp-preset:hover {
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--k14-accent, #0071e3);
+  }
+
+  .k14-cmp-readout {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 113, 227, 0.12);
+    color: var(--k14-accent, #0071e3);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k14-cmp-viewport {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 226px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9), 0 14px 32px -10px rgba(15, 42, 86, 0.18);
+    touch-action: none;
+    user-select: none;
+    cursor: ew-resize;
+    --k14-pos: 52%;
+  }
+
+  .k14-cmp-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .k14-cmp-before {
+    clip-path: inset(0 calc(100% - var(--k14-pos, 52%)) 0 0);
+    will-change: clip-path;
+  }
+
+  .k14-cmp-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .k14-cmp-pill {
+    position: absolute;
+    top: 12px;
+    z-index: 4;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--k14-text, #1d1d1f);
+    pointer-events: none;
+  }
+
+  .k14-cmp-pill-l {
+    left: 12px;
+  }
+
+  .k14-cmp-pill-r {
+    right: 12px;
+    color: var(--k14-accent, #0071e3);
+  }
+
+  .k14-cmp-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--k14-pos, 52%);
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.98) 50%, rgba(255, 255, 255, 0.45));
+    box-shadow: 0 0 12px rgba(0, 113, 227, 0.48);
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .k14-cmp-handle {
+    position: absolute;
+    top: 50%;
+    left: var(--k14-pos, 52%);
+    width: 42px;
+    height: 42px;
+    margin-left: -21px;
+    margin-top: -21px;
+    z-index: 8;
+    border-radius: 999px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(238, 246, 255, 0.72));
+    -webkit-backdrop-filter: blur(14px) saturate(185%);
+    backdrop-filter: blur(14px) saturate(185%);
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+      0 8px 20px -4px rgba(0, 113, 227, 0.34);
+    color: var(--k14-accent, #0071e3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: ew-resize;
+    transition: transform 220ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 220ms ease;
+  }
+
+  .k14-cmp-viewport[data-k14-dragging="true"] .k14-cmp-handle {
+    transform: scale(1.1);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 1),
+      0 0 0 6px rgba(0, 113, 227, 0.14),
+      0 10px 24px -4px rgba(0, 113, 227, 0.42);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .k14-cmp-pill,
+    .k14-cmp-handle {
+      background: rgba(255, 255, 255, 0.92);
+    }
+  }
+
+  .k14-cmp-stage :focus-visible {
+    outline: none;
+    box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k14-cmp-stage *,
+    .k14-cmp-stage *::before,
+    .k14-cmp-stage *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k14-stage k14-cmp-stage" data-k14-root="compare-slider">
+  <div class="k14-cmp-head">
+    <span class="k14-cmp-title">光学镜片折射增透对比</span>
+    <div class="k14-cmp-controls">
+      <button type="button" class="k14-cmp-preset" data-k14-jump="25">25%</button>
+      <button type="button" class="k14-cmp-preset" data-k14-jump="50">50%</button>
+      <button type="button" class="k14-cmp-preset" data-k14-jump="75">75%</button>
+      <span class="k14-cmp-readout" data-k14-readout>HDR 覆盖 48%</span>
+    </div>
+  </div>
+
+  <div class="k14-cmp-viewport" data-k14-viewport data-k14-dragging="false">
+    <div class="k14-cmp-layer k14-cmp-after">
+      <svg class="k14-cmp-svg" viewBox="0 0 560 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="k14-cmp-hdr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#dbeafe" />
+            <stop offset="48%" stop-color="#ede9fe" />
+            <stop offset="100%" stop-color="#fce7f3" />
+          </linearGradient>
+          <radialGradient id="k14-cmp-hdr-lens" cx="38%" cy="34%" r="62%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+            <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.62" />
+            <stop offset="72%" stop-color="#0071e3" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.88" />
+          </radialGradient>
+          <linearGradient id="k14-cmp-hdr-ray" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="50%" stop-color="#0071e3" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <rect width="560" height="280" fill="url(#k14-cmp-hdr-bg)" />
+        <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="1">
+          <line x1="0" y1="70" x2="560" y2="70" />
+          <line x1="0" y1="140" x2="560" y2="140" />
+          <line x1="0" y1="210" x2="560" y2="210" />
+          <line x1="140" y1="0" x2="140" y2="280" />
+          <line x1="280" y1="0" x2="280" y2="280" />
+          <line x1="420" y1="0" x2="420" y2="280" />
+        </g>
+        <path d="M20 205C120 120 220 95 280 140C340 185 435 165 540 72" stroke="url(#k14-cmp-hdr-ray)" stroke-width="5" fill="none" />
+        <path d="M20 165C140 145 210 120 280 140C350 160 440 135 540 118" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2.2" fill="none" />
+        <circle cx="280" cy="140" r="102" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-opacity="0.55" />
+        <circle cx="280" cy="140" r="82" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="2" />
+        <circle cx="280" cy="140" r="62" fill="url(#k14-cmp-hdr-lens)" stroke="#ffffff" stroke-width="2.4" />
+        <ellipse cx="256" cy="116" rx="22" ry="11" transform="rotate(-28 256 116)" fill="#ffffff" fill-opacity="0.72" />
+        <circle cx="312" cy="166" r="10" fill="#f9a8d4" fill-opacity="0.72" />
+        <circle cx="348" cy="114" r="6" fill="#38bdf8" fill-opacity="0.85" />
+      </svg>
+      <span class="k14-cmp-pill k14-cmp-pill-r">液态增透 · HDR</span>
+    </div>
+
+    <div class="k14-cmp-layer k14-cmp-before">
+      <svg class="k14-cmp-svg" viewBox="0 0 560 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="k14-cmp-raw-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e5e9f0" />
+            <stop offset="100%" stop-color="#d8dee9" />
+          </linearGradient>
+        </defs>
+        <rect width="560" height="280" fill="url(#k14-cmp-raw-bg)" />
+        <g stroke="#94a3b8" stroke-opacity="0.32" stroke-width="1">
+          <line x1="0" y1="70" x2="560" y2="70" />
+          <line x1="0" y1="140" x2="560" y2="140" />
+          <line x1="0" y1="210" x2="560" y2="210" />
+          <line x1="140" y1="0" x2="140" y2="280" />
+          <line x1="280" y1="0" x2="280" y2="280" />
+          <line x1="420" y1="0" x2="420" y2="280" />
+        </g>
+        <path d="M20 155H540" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" fill="none" />
+        <circle cx="280" cy="140" r="102" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.45" />
+        <circle cx="280" cy="140" r="82" fill="rgba(255,255,255,0.22)" stroke="#94a3b8" stroke-width="1.4" />
+        <circle cx="280" cy="140" r="62" fill="#cbd5e1" fill-opacity="0.68" stroke="#94a3b8" stroke-width="1.8" />
+        <ellipse cx="258" cy="118" rx="18" ry="8" transform="rotate(-28 258 118)" fill="#f8fafc" fill-opacity="0.45" />
+      </svg>
+      <span class="k14-cmp-pill k14-cmp-pill-l">标准透光 · RAW</span>
+    </div>
+
+    <div class="k14-cmp-line" aria-hidden="true"></div>
+    <div
+      class="k14-cmp-handle"
+      role="slider"
+      tabindex="0"
+      aria-label="拖动对比标准光学与液态增透效果"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="52"
+      data-k14-handle
+    >
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M7.8 5.5L3.3 10L7.8 14.5M12.2 5.5L16.7 10L12.2 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const script = document.currentScript;
+    const root =
+      script && script.previousElementSibling && script.previousElementSibling.matches('[data-k14-root]')
+        ? script.previousElementSibling
+        : document.querySelector('[data-k14-root="compare-slider"]:not([data-k14-init])');
+    if (!root || root.dataset.k14Init === '1') return;
+    root.dataset.k14Init = '1';
+
+    const viewport = root.querySelector('[data-k14-viewport]');
+    const handle = root.querySelector('[data-k14-handle]');
+    const readout = root.querySelector('[data-k14-readout]');
+    const jumpBtns = Array.from(root.querySelectorAll('[data-k14-jump]'));
+    if (!viewport || !handle) return;
+
+    let pos = 52;
+    let dragging = false;
+
+    const applyPos = (next) => {
+      pos = Math.round(Math.min(100, Math.max(0, next)));
+      viewport.style.setProperty('--k14-pos', pos + '%');
+      handle.setAttribute('aria-valuenow', String(pos));
+      if (readout) readout.textContent = 'HDR 覆盖 ' + (100 - pos) + '%';
+    };
+
+    const fromClientX = (x) => {
+      const rect = viewport.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((x - rect.left) / rect.width) * 100;
+      applyPos(Math.min(98, Math.max(2, pct)));
+    };
+
+    viewport.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      viewport.dataset.k14Dragging = 'true';
+      fromClientX(e.clientX);
+      try {
+        viewport.setPointerCapture(e.pointerId);
+      } catch {
+        /* synthetic event fallback */
+      }
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      fromClientX(e.clientX);
+    });
+
+    const stop = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      viewport.dataset.k14Dragging = 'false';
+      try {
+        viewport.releasePointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
+    };
+
+    viewport.addEventListener('pointerup', stop);
+    viewport.addEventListener('pointercancel', stop);
+
+    handle.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 15 : 5;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        applyPos(pos - step);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        applyPos(pos + step);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        applyPos(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        applyPos(100);
+      }
+    });
+
+    jumpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyPos(parseInt(btn.dataset.k14Jump || '50', 10));
+      });
+    });
+
+    applyPos(52);
+  })();
+</script>

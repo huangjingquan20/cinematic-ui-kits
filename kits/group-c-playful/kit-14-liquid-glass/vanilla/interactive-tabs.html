@@ -1,0 +1,367 @@
+<style>
+  .k14-tab-stage,
+  .k14-tab-stage *,
+  .k14-tab-stage *::before,
+  .k14-tab-stage *::after {
+    box-sizing: border-box;
+  }
+
+  .k14-tab-stage {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 20px 18px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--k14-bg, #eef4ff) 0%, #f5f7ff 50%, #eef7ff 100%);
+    color: var(--k14-text, #1d1d1f);
+    font-family: var(--k14-font, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 36px -12px rgba(15, 42, 86, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .k14-tab-mesh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .k14-tab-orb {
+    position: absolute;
+    border-radius: 999px;
+  }
+
+  .k14-tab-orb-1 {
+    width: 220px;
+    height: 220px;
+    top: -60px;
+    left: -30px;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.5) 0%, rgba(56, 189, 248, 0.16) 46%, transparent 72%);
+  }
+
+  .k14-tab-orb-2 {
+    width: 210px;
+    height: 210px;
+    bottom: -65px;
+    right: -35px;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.5) 0%, rgba(249, 168, 212, 0.18) 46%, transparent 72%);
+  }
+
+  .k14-tab-well {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.44);
+    -webkit-backdrop-filter: var(--k14-blur-sm, blur(14px) saturate(175%));
+    backdrop-filter: var(--k14-blur-sm, blur(14px) saturate(175%));
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 1px 4px rgba(15, 42, 86, 0.08), 0 4px 12px -4px rgba(15, 42, 86, 0.08);
+  }
+
+  .k14-tab-capsule {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    height: calc(100% - 8px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 255, 0.84) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 2px rgba(0, 113, 227, 0.12),
+      0 6px 16px -4px rgba(0, 113, 227, 0.2);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 400ms var(--k14-ease-pill, cubic-bezier(0.32, 0.72, 0, 1)),
+      width 400ms var(--k14-ease-pill, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  .k14-tab-btn {
+    position: relative;
+    z-index: 2;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--k14-text-secondary, #515158);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 240ms ease;
+  }
+
+  .k14-tab-btn[aria-selected="true"] {
+    color: var(--k14-accent, #0071e3);
+  }
+
+  .k14-tab-pane {
+    position: relative;
+    z-index: 2;
+    padding: 16px;
+    border-radius: 22px;
+    background: var(--k14-glass-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(244, 249, 255, 0.58)));
+    -webkit-backdrop-filter: var(--k14-blur, blur(22px) saturate(185%));
+    backdrop-filter: var(--k14-blur, blur(22px) saturate(185%));
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--k14-shadow-glass, inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94), 0 14px 34px -10px rgba(15, 42, 86, 0.14));
+    animation: k14-pane-in 320ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .k14-tab-pane[hidden] {
+    display: none;
+  }
+
+  @keyframes k14-pane-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .k14-tab-body-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .k14-tab-medallion {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(226, 240, 255, 0.58));
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 1), 0 8px 18px -6px rgba(0, 113, 227, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .k14-tab-heading {
+    margin: 0 0 5px;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .k14-tab-summary {
+    margin: 0 0 11px;
+    font-size: 12.5px;
+    color: var(--k14-text-secondary, #515158);
+    line-height: 1.5;
+  }
+
+  .k14-tab-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .k14-tab-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    font-size: 11.5px;
+    color: var(--k14-text-secondary, #515158);
+  }
+
+  .k14-tab-chip strong {
+    color: var(--k14-accent, #0071e3);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .k14-tab-well,
+    .k14-tab-pane {
+      background: rgba(255, 255, 255, 0.92);
+    }
+  }
+
+  .k14-tab-stage :focus-visible {
+    outline: none;
+    box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k14-tab-stage *,
+    .k14-tab-stage *::before,
+    .k14-tab-stage *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k14-stage k14-tab-stage" data-k14-root="interactive-tabs">
+  <div class="k14-tab-mesh" aria-hidden="true">
+    <span class="k14-tab-orb k14-tab-orb-1"></span>
+    <span class="k14-tab-orb k14-tab-orb-2"></span>
+  </div>
+
+  <div class="k14-tab-well" role="tablist" aria-label="清漪声学技术特性" data-k14-tablist>
+    <span class="k14-tab-capsule" aria-hidden="true" data-k14-capsule></span>
+    <button type="button" class="k14-tab-btn" role="tab" aria-selected="true" tabindex="0" data-k14-tab="coating">光学镀膜</button>
+    <button type="button" class="k14-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k14-tab="spatial">空间声场</button>
+    <button type="button" class="k14-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-k14-tab="chip">液态芯能</button>
+  </div>
+
+  <section class="k14-tab-pane" role="tabpanel" data-k14-panel="coating">
+    <div class="k14-tab-body-row">
+      <div class="k14-tab-medallion" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="13" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.5" />
+          <path d="M8 18C12 11 24 11 28 18C24 25 12 25 8 18Z" fill="#0071e3" fill-opacity="0.16" stroke="#0071e3" stroke-width="1.6" />
+          <circle cx="18" cy="18" r="3.5" fill="#0071e3" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="k14-tab-heading">纳米级 AR 抗反射蓝宝石玻璃层</h3>
+        <p class="k14-tab-summary">七层真空磁控溅射增透膜结合疏油防指纹工艺，强光下依旧保持 99.4% 清澈透光率，视觉如水波般通透。</p>
+        <div class="k14-tab-chips">
+          <span class="k14-tab-chip">透光率 <strong>99.4%</strong></span>
+          <span class="k14-tab-chip">莫氏硬度 <strong>9H 蓝宝石</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="k14-tab-pane" role="tabpanel" data-k14-panel="spatial" hidden>
+    <div class="k14-tab-body-row">
+      <div class="k14-tab-medallion" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="4" fill="#0071e3" />
+          <path d="M11 11C7.2 14.8 7.2 21.2 11 25M25 11C28.8 14.8 28.8 21.2 25 25" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M7.5 7.5C2 13 2 23 7.5 28.5M28.5 7.5C34 13 34 23 28.5 28.5" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="k14-tab-heading">360° 全景相位校准与头部追踪</h3>
+        <p class="k14-tab-summary">六轴陀螺仪以 0.8ms 极速实时重算声像方位，令乐器与人声如同悬浮于室内空气之中，多设备流转无缝衔接。</p>
+        <div class="k14-tab-chips">
+          <span class="k14-tab-chip">声场延迟 <strong>0.8 ms</strong></span>
+          <span class="k14-tab-chip">混合降噪 <strong>48 dB</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="k14-tab-pane" role="tabpanel" data-k14-panel="chip" hidden>
+    <div class="k14-tab-body-row">
+      <div class="k14-tab-medallion" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <rect x="9" y="9" width="18" height="18" rx="5" fill="#0071e3" fill-opacity="0.14" stroke="#0071e3" stroke-width="1.7" />
+          <path d="M14 5V9M22 5V9M14 27V31M22 27V31M5 14H9M5 22H9M27 14H31M27 22H31" stroke="#60a5fa" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="18" cy="18" r="3" fill="#0071e3" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="k14-tab-heading">A-Glass 低功耗声学协处理器</h3>
+        <p class="k14-tab-summary">4nm 定制音频核芯配合高密度液态电芯，开启空间音频仍可持续播放 42 小时，磁吸快充 10 分钟即可续航 8 小时。</p>
+        <div class="k14-tab-chips">
+          <span class="k14-tab-chip">连续续航 <strong>42 h</strong></span>
+          <span class="k14-tab-chip">原生解码 <strong>32-bit DAC</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const script = document.currentScript;
+    const root =
+      script && script.previousElementSibling && script.previousElementSibling.matches('[data-k14-root]')
+        ? script.previousElementSibling
+        : document.querySelector('[data-k14-root="interactive-tabs"]:not([data-k14-init])');
+    if (!root || root.dataset.k14Init === '1') return;
+    root.dataset.k14Init = '1';
+
+    const tablist = root.querySelector('[data-k14-tablist]');
+    const capsule = root.querySelector('[data-k14-capsule]');
+    const tabs = Array.from(root.querySelectorAll('[data-k14-tab]'));
+    const panels = Array.from(root.querySelectorAll('[data-k14-panel]'));
+    const uid = 'k14-tab-' + Math.random().toString(36).slice(2, 7);
+
+    tabs.forEach((tab, idx) => {
+      const key = tab.dataset.k14Tab || String(idx);
+      const tabId = uid + '-b-' + key;
+      const panelId = uid + '-p-' + key;
+      tab.id = tabId;
+      tab.setAttribute('aria-controls', panelId);
+      const panel = panels.find((p) => p.dataset.k14Panel === key);
+      if (panel) {
+        panel.id = panelId;
+        panel.setAttribute('aria-labelledby', tabId);
+      }
+    });
+
+    let activeIdx = 0;
+
+    const syncCapsule = () => {
+      const btn = tabs[activeIdx];
+      if (!btn || !capsule) return;
+      capsule.style.width = btn.offsetWidth + 'px';
+      capsule.style.transform = 'translate3d(' + btn.offsetLeft + 'px, 0, 0)';
+    };
+
+    const activate = (idx, focus) => {
+      activeIdx = (idx + tabs.length) % tabs.length;
+      const key = tabs[activeIdx].dataset.k14Tab;
+      tabs.forEach((t, i) => {
+        const selected = i === activeIdx;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.k14Panel !== key;
+      });
+      window.requestAnimationFrame(syncCapsule);
+      if (focus) tabs[activeIdx].focus();
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(idx, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activate(idx + 1, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activate(idx - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activate(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activate(tabs.length - 1, true);
+        }
+      });
+    });
+
+    window.requestAnimationFrame(syncCapsule);
+    window.addEventListener('resize', syncCapsule);
+    if (typeof ResizeObserver !== 'undefined' && tablist) {
+      const ro = new ResizeObserver(syncCapsule);
+      ro.observe(tablist);
+    }
+  })();
+</script>

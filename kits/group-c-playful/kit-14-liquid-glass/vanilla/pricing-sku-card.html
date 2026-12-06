@@ -1,0 +1,497 @@
+<style>
+  .k14-sku-stage,
+  .k14-sku-stage *,
+  .k14-sku-stage *::before,
+  .k14-sku-stage *::after {
+    box-sizing: border-box;
+  }
+
+  .k14-sku-stage {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 18px 16px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--k14-bg, #eef4ff) 0%, #f5f7ff 50%, #eef7ff 100%);
+    color: var(--k14-text, #1d1d1f);
+    font-family: var(--k14-font, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 36px -12px rgba(15, 42, 86, 0.14);
+  }
+
+  .k14-sku-mesh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .k14-sku-orb {
+    position: absolute;
+    border-radius: 999px;
+  }
+
+  .k14-sku-orb-1 {
+    width: 240px;
+    height: 240px;
+    top: -60px;
+    right: -40px;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.52) 0%, rgba(56, 189, 248, 0.16) 46%, transparent 72%);
+  }
+
+  .k14-sku-orb-2 {
+    width: 220px;
+    height: 220px;
+    bottom: -70px;
+    left: -30px;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.5) 0%, rgba(249, 168, 212, 0.18) 46%, transparent 72%);
+  }
+
+  .k14-sku-card {
+    position: relative;
+    z-index: 2;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 24px;
+    background: var(--k14-glass-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(244, 249, 255, 0.6)));
+    -webkit-backdrop-filter: var(--k14-blur, blur(22px) saturate(185%));
+    backdrop-filter: var(--k14-blur, blur(22px) saturate(185%));
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow: var(--k14-shadow-glass, inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94), 0 14px 34px -10px rgba(15, 42, 86, 0.14));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k14-sku-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k14-sku-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .k14-sku-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--k14-text-secondary, #515158);
+  }
+
+  .k14-sku-rec {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.14), rgba(196, 181, 253, 0.32), rgba(249, 168, 212, 0.24));
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.96), 0 4px 12px -4px rgba(0, 113, 227, 0.24);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--k14-accent, #0071e3);
+    transition: opacity 240ms ease, transform 240ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .k14-sku-rec[data-k14-active="false"] {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+
+  .k14-sku-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .k14-sku-price-main {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    color: var(--k14-text, #1d1d1f);
+  }
+
+  .k14-sku-currency {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .k14-sku-amount {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k14-sku-orig {
+    font-size: 12.5px;
+    color: var(--k14-text-muted, #6e6e73);
+    text-decoration: line-through;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k14-sku-save {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 113, 227, 0.1);
+    color: var(--k14-accent, #0071e3);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .k14-sku-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .k14-sku-opt {
+    padding: 9px 7px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.56);
+    color: var(--k14-text, #1d1d1f);
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: background-color 240ms ease, border-color 240ms ease,
+      transform 260ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 260ms ease;
+  }
+
+  .k14-sku-opt:hover {
+    background: rgba(255, 255, 255, 0.82);
+    transform: translateY(-1px);
+  }
+
+  .k14-sku-opt[aria-checked="true"] {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(0, 113, 227, 0.55);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      0 0 0 2px rgba(0, 113, 227, 0.16),
+      0 8px 18px -6px rgba(0, 113, 227, 0.24);
+  }
+
+  .k14-sku-pearl {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7), 0 3px 8px -2px rgba(15, 42, 86, 0.24);
+  }
+
+  .k14-sku-opt-name {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .k14-sku-opt-meta {
+    font-size: 10.5px;
+    color: var(--k14-text-secondary, #515158);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k14-sku-addon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.54);
+    color: var(--k14-text, #1d1d1f);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+
+  .k14-sku-addon[aria-checked="true"] {
+    background: rgba(236, 245, 255, 0.82);
+    border-color: rgba(0, 113, 227, 0.36);
+  }
+
+  .k14-sku-switch {
+    position: relative;
+    width: 38px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: rgba(15, 42, 86, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    transition: background-color 260ms ease;
+  }
+
+  .k14-sku-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(15, 42, 86, 0.22);
+    transition: transform 280ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .k14-sku-addon[aria-checked="true"] .k14-sku-switch {
+    background: var(--k14-accent, #0071e3);
+  }
+
+  .k14-sku-addon[aria-checked="true"] .k14-sku-knob {
+    transform: translateX(16px);
+  }
+
+  .k14-sku-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .k14-sku-spec-pill {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    font-size: 11px;
+    color: var(--k14-text-secondary, #515158);
+  }
+
+  .k14-sku-cta {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: linear-gradient(180deg, #1c8cff 0%, #0071e3 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--k14-shadow-accent, inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48), 0 10px 24px -6px rgba(0, 113, 227, 0.42));
+    cursor: pointer;
+    transition: transform 260ms var(--k14-ease-spring, cubic-bezier(0.22, 1, 0.36, 1)), filter 200ms ease;
+  }
+
+  .k14-sku-cta:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+
+  .k14-sku-cta[data-k14-added="true"] {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45), 0 10px 24px -6px rgba(5, 150, 105, 0.38);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .k14-sku-card {
+      background: rgba(255, 255, 255, 0.92);
+    }
+  }
+
+  .k14-sku-stage :focus-visible {
+    outline: none;
+    box-shadow: var(--k14-focus-ring, 0 0 0 3px rgba(0, 113, 227, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k14-sku-stage *,
+    .k14-sku-stage *::before,
+    .k14-sku-stage *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k14-stage k14-sku-stage" data-k14-root="pricing-sku-card">
+  <div class="k14-sku-mesh" aria-hidden="true">
+    <span class="k14-sku-orb k14-sku-orb-1"></span>
+    <span class="k14-sku-orb k14-sku-orb-2"></span>
+  </div>
+
+  <section class="k14-sku-card" aria-label="Aura Glass Pod S2 旗舰选配">
+    <div class="k14-sku-head">
+      <div>
+        <h3 class="k14-sku-title">Aura Glass Pod S2</h3>
+        <p class="k14-sku-sub">空间声学桌面主控台 · 蓝宝石液态机身</p>
+      </div>
+      <span class="k14-sku-rec" data-k14-rec data-k14-active="true">推荐 · Pro</span>
+    </div>
+
+    <div class="k14-sku-price-row" aria-live="polite">
+      <div class="k14-sku-price-main">
+        <span class="k14-sku-currency">¥</span>
+        <span class="k14-sku-amount" data-k14-amount>2,999</span>
+      </div>
+      <span class="k14-sku-orig" data-k14-orig>¥3,399</span>
+      <span class="k14-sku-save" data-k14-save>立省 ¥400</span>
+    </div>
+
+    <div class="k14-sku-options" role="radiogroup" aria-label="选择光学配色与版本">
+      <button type="button" class="k14-sku-opt" role="radio" aria-checked="false" data-k14-sku="glacier">
+        <span class="k14-sku-pearl" style="background:linear-gradient(135deg,#e2ecff,#93c5fd)"></span>
+        <span class="k14-sku-opt-name">冰川银</span>
+        <span class="k14-sku-opt-meta">标准版 ¥2,499</span>
+      </button>
+      <button type="button" class="k14-sku-opt" role="radio" aria-checked="true" data-k14-sku="sapphire">
+        <span class="k14-sku-pearl" style="background:linear-gradient(135deg,#38bdf8,#0071e3)"></span>
+        <span class="k14-sku-opt-name">深海蓝</span>
+        <span class="k14-sku-opt-meta">Pro推荐 ¥2,999</span>
+      </button>
+      <button type="button" class="k14-sku-opt" role="radio" aria-checked="false" data-k14-sku="prism">
+        <span class="k14-sku-pearl" style="background:linear-gradient(135deg,#c4b5fd,#f9a8d4)"></span>
+        <span class="k14-sku-opt-name">虹彩钛</span>
+        <span class="k14-sku-opt-meta">工作室 ¥3,899</span>
+      </button>
+    </div>
+
+    <button type="button" class="k14-sku-addon" role="switch" aria-checked="false" data-k14-addon>
+      <span>加配 Prism 光学无损底座 (+¥400)</span>
+      <span class="k14-sku-switch" aria-hidden="true"><span class="k14-sku-knob"></span></span>
+    </button>
+
+    <div class="k14-sku-specs" data-k14-specs>
+      <span class="k14-sku-spec-pill">✓ 双腔光学振膜</span>
+      <span class="k14-sku-spec-pill">✓ 42 小时续航</span>
+      <span class="k14-sku-spec-pill">✓ 空间头部追踪</span>
+    </div>
+
+    <button type="button" class="k14-sku-cta" data-k14-cta data-k14-added="false">加入购物袋 · ¥2,999</button>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const SKUS = {
+      glacier: {
+        price: 2499,
+        orig: 2799,
+        recommended: false,
+        specs: ['蓝宝石光学腔体', '36 小时液态续航', '自适应通透模式'],
+      },
+      sapphire: {
+        price: 2999,
+        orig: 3399,
+        recommended: true,
+        specs: ['双腔光学振膜', '42 小时续航', '空间头部追踪'],
+      },
+      prism: {
+        price: 3899,
+        orig: 4299,
+        recommended: false,
+        specs: ['钛晶虹彩增透镀膜', '32-bit 原生 DAC', '2 年原厂玻璃换新'],
+      },
+    };
+    const ADDON_PRICE = 400;
+
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+    const script = document.currentScript;
+    const root =
+      script && script.previousElementSibling && script.previousElementSibling.matches('[data-k14-root]')
+        ? script.previousElementSibling
+        : document.querySelector('[data-k14-root="pricing-sku-card"]:not([data-k14-init])');
+    if (!root || root.dataset.k14Init === '1') return;
+    root.dataset.k14Init = '1';
+
+    const optBtns = Array.from(root.querySelectorAll('[data-k14-sku]'));
+    const addonBtn = root.querySelector('[data-k14-addon]');
+    const amountEl = root.querySelector('[data-k14-amount]');
+    const origEl = root.querySelector('[data-k14-orig]');
+    const saveEl = root.querySelector('[data-k14-save]');
+    const recEl = root.querySelector('[data-k14-rec]');
+    const specsEl = root.querySelector('[data-k14-specs]');
+    const ctaBtn = root.querySelector('[data-k14-cta]');
+
+    let currentSku = 'sapphire';
+    let withAddon = false;
+    let ctaTimer = 0;
+
+    const render = () => {
+      const sku = SKUS[currentSku] || SKUS.sapphire;
+      const total = sku.price + (withAddon ? ADDON_PRICE : 0);
+      const origTotal = sku.orig + (withAddon ? ADDON_PRICE : 0);
+      const saved = origTotal - total;
+
+      optBtns.forEach((btn) => {
+        const isCurrent = btn.dataset.k14Sku === currentSku;
+        btn.setAttribute('aria-checked', isCurrent ? 'true' : 'false');
+        btn.tabIndex = isCurrent ? 0 : -1;
+      });
+      if (addonBtn) addonBtn.setAttribute('aria-checked', withAddon ? 'true' : 'false');
+      if (amountEl) amountEl.textContent = fmt(total);
+      if (origEl) origEl.textContent = '¥' + fmt(origTotal);
+      if (saveEl) saveEl.textContent = '立省 ¥' + fmt(saved);
+      if (recEl) recEl.dataset.k14Active = sku.recommended ? 'true' : 'false';
+      if (specsEl) {
+        specsEl.innerHTML = sku.specs
+          .map((item) => '<span class="k14-sku-spec-pill">✓ ' + item + '</span>')
+          .join('');
+      }
+      if (ctaBtn) {
+        window.clearTimeout(ctaTimer);
+        ctaBtn.dataset.k14Added = 'false';
+        ctaBtn.textContent = '加入购物袋 · ¥' + fmt(total);
+      }
+    };
+
+    optBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        currentSku = btn.dataset.k14Sku || 'sapphire';
+        render();
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = optBtns[(idx + 1) % optBtns.length];
+          currentSku = next.dataset.k14Sku || 'sapphire';
+          render();
+          next.focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = optBtns[(idx - 1 + optBtns.length) % optBtns.length];
+          currentSku = prev.dataset.k14Sku || 'sapphire';
+          render();
+          prev.focus();
+        }
+      });
+    });
+
+    if (addonBtn) {
+      addonBtn.addEventListener('click', () => {
+        withAddon = !withAddon;
+        render();
+      });
+    }
+
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', () => {
+        const sku = SKUS[currentSku] || SKUS.sapphire;
+        const total = sku.price + (withAddon ? ADDON_PRICE : 0);
+        window.clearTimeout(ctaTimer);
+        ctaBtn.dataset.k14Added = 'true';
+        ctaBtn.textContent = '✓ 已加入购物袋（点击可再次选购）';
+        ctaTimer = window.setTimeout(() => {
+          ctaBtn.dataset.k14Added = 'false';
+          ctaBtn.textContent = '加入购物袋 · ¥' + fmt(total);
+        }, 2200);
+      });
+    }
+
+    render();
+  })();
+</script>
