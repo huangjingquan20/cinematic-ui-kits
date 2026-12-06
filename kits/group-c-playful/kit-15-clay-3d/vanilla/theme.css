@@ -1,0 +1,80 @@
+/* kit-15-clay-3d · Soft Clay 3D Kit (云陶工坊) Design Tokens & Base */
+:root {
+  --k15-bg: #fdf6ec;
+  --k15-surface: #fff9f1;
+  --k15-well: #f4e6d6;
+  --k15-rim: #ead7c3;
+  --k15-text: #33201c;
+  --k15-muted: #6e554e;
+  --k15-accent: #ff7b6b;
+  --k15-accent-ink: #2f1c19;
+  --k15-accent-deep: #b8382a;
+  --k15-accent-deep-hover: #9f2d21;
+  --k15-sage: #b7e4c7;
+  --k15-sage-ink: #1e4631;
+  --k15-butter: #fde4a2;
+  --k15-butter-ink: #33201c;
+  --k15-focus: #b8382a;
+  --k15-radius-stage: 30px;
+  --k15-radius-card: 24px;
+  --k15-radius-pill: 999px;
+  --k15-ease-squish: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --k15-shadow-stage:
+    0 18px 36px rgba(99, 57, 41, 0.14),
+    0 4px 10px rgba(99, 57, 41, 0.08),
+    inset 0 6px 10px rgba(255, 255, 255, 0.92),
+    inset 0 -6px 12px rgba(212, 174, 142, 0.42);
+  --k15-shadow-stage-dark:
+    0 22px 44px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(255, 249, 241, 0.65),
+    inset 0 6px 10px rgba(255, 255, 255, 0.92),
+    inset 0 -6px 12px rgba(212, 174, 142, 0.44);
+  --k15-shadow-pillow:
+    0 10px 20px rgba(105, 62, 44, 0.12),
+    0 2px 5px rgba(105, 62, 44, 0.08),
+    inset 0 5px 8px rgba(255, 255, 255, 0.9),
+    inset 0 -5px 9px rgba(206, 168, 137, 0.38);
+  --k15-shadow-well:
+    inset 0 4px 10px rgba(138, 97, 73, 0.18),
+    inset 0 -3px 6px rgba(255, 255, 255, 0.84);
+  --k15-shadow-pressed:
+    0 3px 8px rgba(105, 62, 44, 0.1),
+    inset 0 5px 10px rgba(154, 108, 79, 0.3),
+    inset 0 -3px 6px rgba(255, 255, 255, 0.82);
+  --k15-font: 'PingFang SC', 'Hiragino Sans GB', 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+
+.k15-theme {
+  box-sizing: border-box;
+  font-family: var(--k15-font);
+  color: var(--k15-text);
+  color-scheme: light;
+  overflow: hidden;
+  overflow: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k15-theme *,
+.k15-theme *::before,
+.k15-theme *::after {
+  box-sizing: border-box;
+}
+
+.k15-theme :focus-visible {
+  outline: 3px solid var(--k15-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k15-theme,
+  .k15-theme *,
+  .k15-theme *::before,
+  .k15-theme *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

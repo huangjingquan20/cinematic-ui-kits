@@ -1,0 +1,353 @@
+<div class="k16-nav-stage" data-k16-nav>
+  <style>
+    .k16-nav-stage {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 530px;
+      min-width: 0;
+      padding: 16px;
+      border-radius: var(--k16-radius-stage, 24px);
+      background: linear-gradient(180deg, var(--k16-surface, #fffbfd) 0%, var(--k16-bg, #fff5fa) 100%);
+      border: 2px solid var(--k16-border, #f5b8d9);
+      color: var(--k16-text, #2a0f24);
+      color-scheme: light;
+      font-family: var(--k16-font, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif);
+      box-shadow:
+        0 14px 28px rgba(196, 18, 107, 0.14),
+        0 5px 0 var(--k16-pink-lip, #efa1cb),
+        inset 0 2px 0 rgba(255, 255, 255, 0.94);
+      overflow: hidden;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    [data-canvas-theme="dark"] .k16-nav-stage {
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.46),
+        0 5px 0 #d97db0,
+        0 0 0 1px rgba(255, 245, 250, 0.72),
+        inset 0 2px 0 rgba(255, 255, 255, 0.94);
+    }
+    .k16-nav-stage *,
+    .k16-nav-stage *::before,
+    .k16-nav-stage *::after {
+      box-sizing: border-box;
+    }
+    .k16-nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 999px;
+      background: var(--k16-surface, #fffbfd);
+      border: 2px solid var(--k16-border, #f5b8d9);
+      box-shadow: 0 4px 0 #f6c2df, inset 0 6px 10px rgba(255, 255, 255, 0.9);
+    }
+    .k16-nav-logo {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--k16-accent-hi, #cf1873) 0%, var(--k16-accent-lo, #a80d5b) 100%);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #7a0841;
+      overflow: hidden;
+      overflow: clip;
+    }
+    .k16-nav-logo::before {
+      content: '';
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 2px;
+      height: 44%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .k16-nav-track {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--k16-tray, #ffe9f4);
+    }
+    .k16-nav-jelly {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      bottom: 3px;
+      width: calc((100% - 6px) / 4);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #9246ff 0%, var(--k16-grape, #7c2ae8) 100%);
+      box-shadow: 0 3px 0 var(--k16-grape-lip, #5516ad), inset 0 4px 6px rgba(255, 255, 255, 0.32);
+      transform: translateX(0);
+      transition:
+        transform 360ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)),
+        width 360ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+      pointer-events: none;
+    }
+    .k16-nav-link {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--k16-muted, #6d4764);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 180ms ease, transform 220ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+    }
+    .k16-nav-link:hover {
+      color: var(--k16-text, #2a0f24);
+      transform: scale(1.04);
+    }
+    .k16-nav-link[aria-current="page"] {
+      color: #ffffff;
+    }
+    .k16-nav-link:focus-visible,
+    .k16-nav-flash:focus-visible {
+      outline: 3px solid var(--k16-focus, #7c2ae8);
+      outline-offset: 2px;
+    }
+    .k16-nav-flash {
+      position: relative;
+      appearance: none;
+      border: 1.5px solid #e6c300;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--k16-lemon, #ffe047);
+      color: var(--k16-text, #2a0f24);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 var(--k16-lemon-lip, #d4b000), inset 0 4px 5px rgba(255, 255, 255, 0.65);
+      transition: transform 240ms var(--k16-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+    }
+    .k16-nav-flash:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+    .k16-nav-flash:active {
+      transform: translateY(1px) scale(0.95);
+    }
+    .k16-nav-flash[aria-pressed="true"] {
+      background: var(--k16-mint, #6ef2c4);
+      border-color: #1db987;
+      box-shadow: 0 3px 0 var(--k16-mint-lip, #1db987), inset 0 4px 5px rgba(255, 255, 255, 0.65);
+    }
+    .k16-nav-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: var(--k16-tray, #ffe9f4);
+      border: 1.5px solid var(--k16-border, #f5b8d9);
+    }
+    .k16-nav-bcopy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .k16-nav-btitle {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--k16-text, #2a0f24);
+    }
+    .k16-nav-bsub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--k16-muted, #6d4764);
+    }
+    .k16-nav-btag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--k16-accent, #ff3d9a);
+      color: var(--k16-accent-ink, #2a0f24);
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 #c4126b;
+    }
+    @media (max-width: 420px) {
+      .k16-nav-stage {
+        padding: 12px;
+        border-radius: 20px;
+        gap: 9px;
+      }
+      .k16-nav-shell {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        padding: 7px;
+      }
+      .k16-nav-track {
+        order: 3;
+        flex: 1 0 100%;
+      }
+      .k16-nav-link {
+        font-size: 12px;
+        padding: 6px 2px;
+      }
+      .k16-nav-banner {
+        padding: 9px 11px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .k16-nav-stage,
+      .k16-nav-stage *,
+      .k16-nav-stage *::before,
+      .k16-nav-stage *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+
+  <nav class="k16-nav-shell" aria-label="糖波快闪店导航">
+    <span class="k16-nav-logo">FIZZPOP</span>
+    <div class="k16-nav-track" data-k16-nav-track>
+      <span class="k16-nav-jelly" data-k16-nav-jelly aria-hidden="true"></span>
+      <button type="button" class="k16-nav-link" data-k16-nav-idx="0" aria-current="page">爆款</button>
+      <button type="button" class="k16-nav-link" data-k16-nav-idx="1">口味</button>
+      <button type="button" class="k16-nav-link" data-k16-nav-idx="2">拼箱</button>
+      <button type="button" class="k16-nav-link" data-k16-nav-idx="3">券包</button>
+    </div>
+    <button type="button" class="k16-nav-flash" data-k16-nav-flash aria-pressed="false">买2送1</button>
+  </nav>
+
+  <div class="k16-nav-banner" aria-live="polite">
+    <div class="k16-nav-bcopy">
+      <span class="k16-nav-btitle" data-k16-nav-title>爆款闪购 · 爆珠草莓气泡箱</span>
+      <span class="k16-nav-bsub" data-k16-nav-sub>3.8 倍强气泡充气，限时下单冰袋直发。</span>
+    </div>
+    <span class="k16-nav-btag" data-k16-nav-tag>热卖 TOP1</span>
+  </div>
+
+  <script>
+    (function () {
+      var stages = document.querySelectorAll('[data-k16-nav]:not([data-k16-init])');
+      var routes = [
+        { title: '爆款闪购 · 爆珠草莓气泡箱', sub: '3.8 倍强气泡充气，限时下单冰袋直发。', tag: '热卖 TOP1' },
+        { title: '三味齐发 · 草莓/青柠/百香芒芒', sub: '真果汁含量 ≥ 12%，0 蔗糖畅饮无负担。', tag: '3 种果味' },
+        { title: '囤货拼箱 · 12 罐任选折合 ¥9/罐', sub: '双层防撞糖果礼箱，满 99 元再立减 10 元。', tag: '拼箱省 ¥30' },
+        { title: '糖波券包 · 满 99 减 10 叠加买 2 送 1', sub: '一键领券自动抵扣，快闪活动今晚 24 点截单。', tag: '限时券包' }
+      ];
+
+      stages.forEach(function (stage) {
+        stage.dataset.k16Init = '1';
+        var seq = Number(document.documentElement.dataset.k16Uid || '0') + 1;
+        document.documentElement.dataset.k16Uid = String(seq);
+        var uid = 'k16-nav-' + seq;
+
+        var track = stage.querySelector('[data-k16-nav-track]');
+        var jelly = stage.querySelector('[data-k16-nav-jelly]');
+        var links = Array.prototype.slice.call(stage.querySelectorAll('[data-k16-nav-idx]'));
+        var flashBtn = stage.querySelector('[data-k16-nav-flash]');
+        var titleEl = stage.querySelector('[data-k16-nav-title]');
+        var subEl = stage.querySelector('[data-k16-nav-sub]');
+        var tagEl = stage.querySelector('[data-k16-nav-tag]');
+        var active = 0;
+        var flashOn = false;
+
+        links.forEach(function (btn, idx) {
+          btn.setAttribute('data-k16-uid', uid + '-' + idx);
+        });
+
+        function syncJelly() {
+          var current = links[active];
+          if (!current || !jelly) return;
+          if (current.offsetWidth > 0) {
+            jelly.style.width = current.offsetWidth + 'px';
+            jelly.style.transform = 'translateX(' + (current.offsetLeft - 3) + 'px)';
+          }
+        }
+
+        function renderBanner() {
+          var data = routes[active] || routes[0];
+          if (titleEl) {
+            titleEl.textContent = flashOn ? '已解锁买 2 送 1 · ' + data.title : data.title;
+          }
+          if (subEl) subEl.textContent = data.sub;
+          if (tagEl) tagEl.textContent = flashOn ? '加赠已激活' : data.tag;
+        }
+
+        function select(idx, shouldFocus) {
+          active = (idx + links.length) % links.length;
+          links.forEach(function (btn, i) {
+            if (i === active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          });
+          renderBanner();
+          syncJelly();
+          if (shouldFocus && links[active]) {
+            links[active].focus({ preventScroll: true });
+          }
+        }
+
+        links.forEach(function (btn, i) {
+          btn.addEventListener('click', function () {
+            select(i, false);
+          });
+          btn.addEventListener('keydown', function (ev) {
+            if (ev.key === 'ArrowRight') {
+              ev.preventDefault();
+              select(active + 1, true);
+            } else if (ev.key === 'ArrowLeft') {
+              ev.preventDefault();
+              select(active - 1, true);
+            } else if (ev.key === 'Home') {
+              ev.preventDefault();
+              select(0, true);
+            } else if (ev.key === 'End') {
+              ev.preventDefault();
+              select(links.length - 1, true);
+            }
+          });
+        });
+
+        if (flashBtn) {
+          flashBtn.addEventListener('click', function () {
+            flashOn = !flashOn;
+            flashBtn.setAttribute('aria-pressed', flashOn ? 'true' : 'false');
+            flashBtn.textContent = flashOn ? '已享加赠' : '买2送1';
+            renderBanner();
+          });
+        }
+
+        if (typeof ResizeObserver !== 'undefined' && track) {
+          var ro = new ResizeObserver(syncJelly);
+          ro.observe(track);
+        } else {
+          window.addEventListener('resize', syncJelly);
+        }
+        window.requestAnimationFrame(syncJelly);
+      });
+    })();
+  </script>
+</div>

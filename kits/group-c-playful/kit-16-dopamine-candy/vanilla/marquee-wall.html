@@ -1,0 +1,291 @@
+<div class="k16-mq-stage" data-k16-mq data-k16-paused="false">
+  <style>
+    .k16-mq-stage {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 540px;
+      min-width: 0;
+      padding: 16px;
+      border-radius: var(--k16-radius-stage, 24px);
+      background: linear-gradient(180deg, var(--k16-surface, #fffbfd) 0%, var(--k16-bg, #fff5fa) 100%);
+      border: 2px solid var(--k16-border, #f5b8d9);
+      color: var(--k16-text, #2a0f24);
+      color-scheme: light;
+      font-family: var(--k16-font, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif);
+      box-shadow:
+        0 14px 28px rgba(196, 18, 107, 0.14),
+        0 5px 0 var(--k16-pink-lip, #efa1cb),
+        inset 0 2px 0 rgba(255, 255, 255, 0.94);
+      overflow: hidden;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    [data-canvas-theme="dark"] .k16-mq-stage {
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.46),
+        0 5px 0 #d97db0,
+        0 0 0 1px rgba(255, 245, 250, 0.72),
+        inset 0 2px 0 rgba(255, 255, 255, 0.94);
+    }
+    .k16-mq-stage *,
+    .k16-mq-stage *::before,
+    .k16-mq-stage *::after {
+      box-sizing: border-box;
+    }
+    .k16-mq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .k16-mq-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--k16-text, #2a0f24);
+    }
+    .k16-mq-toggle {
+      appearance: none;
+      border: 1.5px solid #1db987;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--k16-mint, #6ef2c4);
+      color: var(--k16-text, #2a0f24);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--k16-mint-lip, #1db987);
+    }
+    .k16-mq-toggle[aria-pressed="true"] {
+      background: var(--k16-lemon, #ffe047);
+      border-color: #d4b000;
+      box-shadow: 0 3px 0 var(--k16-lemon-lip, #d4b000);
+    }
+    .k16-mq-toggle:focus-visible {
+      outline: 3px solid var(--k16-focus, #7c2ae8);
+      outline-offset: 2px;
+    }
+    .k16-mq-viewport {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+      min-width: 0;
+    }
+    .k16-mq-scroller {
+      width: 100%;
+      overflow: hidden;
+      overflow: clip;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+    .k16-mq-belt {
+      display: flex;
+      width: max-content;
+      gap: 10px;
+      animation: k16-mq-left 20s linear infinite;
+    }
+    .k16-mq-belt-rev {
+      animation: k16-mq-right 18s linear infinite;
+    }
+    .k16-mq-viewport:hover .k16-mq-belt,
+    .k16-mq-viewport:focus-within .k16-mq-belt,
+    .k16-mq-stage[data-k16-paused="true"] .k16-mq-belt {
+      animation-play-state: paused;
+    }
+    @keyframes k16-mq-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes k16-mq-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .k16-mq-group {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .k16-mq-sticker {
+      width: 210px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: var(--k16-surface, #fffbfd);
+      border: 2px solid var(--k16-border, #f5b8d9);
+      box-shadow: 0 4px 0 #f4b7d8;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .k16-mq-shead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .k16-mq-user {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--k16-text, #2a0f24);
+    }
+    .k16-mq-fltag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .k16-mq-fl-berry { background: var(--k16-accent, #ff3d9a); color: #2a0f24; }
+    .k16-mq-fl-mint { background: var(--k16-mint, #6ef2c4); color: #2a0f24; }
+    .k16-mq-fl-lemon { background: var(--k16-lemon, #ffe047); color: #2a0f24; }
+    .k16-mq-text {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--k16-muted, #6d4764);
+    }
+    .k16-mq-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .k16-mq-c-grape { background: var(--k16-grape, #7c2ae8); color: #ffffff; box-shadow: 0 3px 0 #5516ad; }
+    .k16-mq-c-lemon { background: var(--k16-lemon, #ffe047); color: #2a0f24; box-shadow: 0 3px 0 #d4b000; }
+    .k16-mq-c-mint { background: var(--k16-mint, #6ef2c4); color: #2a0f24; box-shadow: 0 3px 0 #1db987; }
+    .k16-mq-c-berry { background: var(--k16-accent, #ff3d9a); color: #2a0f24; box-shadow: 0 3px 0 #c4126b; }
+    @media (max-width: 420px) {
+      .k16-mq-stage {
+        padding: 12px;
+        border-radius: 20px;
+      }
+      .k16-mq-sticker {
+        width: 188px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .k16-mq-stage,
+      .k16-mq-stage *,
+      .k16-mq-stage *::before,
+      .k16-mq-stage *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+      }
+      .k16-mq-scroller {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding-bottom: 4px;
+      }
+      .k16-mq-belt,
+      .k16-mq-belt-rev {
+        animation: none !important;
+        width: auto;
+      }
+      .k16-mq-clone {
+        display: none;
+      }
+    }
+  </style>
+
+  <div class="k16-mq-head">
+    <h3 class="k16-mq-title">糖波快闪晒单弹幕墙</h3>
+    <button type="button" class="k16-mq-toggle" data-k16-mq-toggle aria-pressed="false">暂停弹幕</button>
+  </div>
+
+  <div class="k16-mq-viewport">
+    <div class="k16-mq-scroller">
+      <div class="k16-mq-belt">
+        <div class="k16-mq-group">
+          <article class="k16-mq-sticker">
+            <div class="k16-mq-shead">
+              <span class="k16-mq-user">小桃气泡</span>
+              <span class="k16-mq-fltag k16-mq-fl-berry">草莓气泡</span>
+            </div>
+            <p class="k16-mq-text">拉环一响草莓香气直冲鼻腔，冰镇之后气泡超绵密！</p>
+          </article>
+          <article class="k16-mq-sticker">
+            <div class="k16-mq-shead">
+              <span class="k16-mq-user">阿柠同学</span>
+              <span class="k16-mq-fltag k16-mq-fl-mint">青柠薄荷</span>
+            </div>
+            <p class="k16-mq-text">吃烤肉配冰镇青柠薄荷绝了，0 蔗糖喝两罐也没负担。</p>
+          </article>
+          <article class="k16-mq-sticker">
+            <div class="k16-mq-shead">
+              <span class="k16-mq-user">甜星人</span>
+              <span class="k16-mq-fltag k16-mq-fl-lemon">百香芒芒</span>
+            </div>
+            <p class="k16-mq-text">趁买 2 送 1 直接囤了 24 罐，冰箱门瞬间变彩虹糖墙。</p>
+          </article>
+        </div>
+        <div class="k16-mq-group k16-mq-clone" aria-hidden="true">
+          <article class="k16-mq-sticker">
+            <div class="k16-mq-shead">
+              <span class="k16-mq-user">小桃气泡</span>
+              <span class="k16-mq-fltag k16-mq-fl-berry">草莓气泡</span>
+            </div>
+            <p class="k16-mq-text">拉环一响草莓香气直冲鼻腔，冰镇之后气泡超绵密！</p>
+          </article>
+          <article class="k16-mq-sticker">
+            <div class="k16-mq-shead">
+              <span class="k16-mq-user">阿柠同学</span>
+              <span class="k16-mq-fltag k16-mq-fl-mint">青柠薄荷</span>
+            </div>
+            <p class="k16-mq-text">吃烤肉配冰镇青柠薄荷绝了，0 蔗糖喝两罐也没负担。</p>
+          </article>
+          <article class="k16-mq-sticker">
+            <div class="k16-mq-shead">
+              <span class="k16-mq-user">甜星人</span>
+              <span class="k16-mq-fltag k16-mq-fl-lemon">百香芒芒</span>
+            </div>
+            <p class="k16-mq-text">趁买 2 送 1 直接囤了 24 罐，冰箱门瞬间变彩虹糖墙。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="k16-mq-scroller">
+      <div class="k16-mq-belt k16-mq-belt-rev">
+        <div class="k16-mq-group">
+          <span class="k16-mq-chip k16-mq-c-lemon">买 2 送 1 限时加赠</span>
+          <span class="k16-mq-chip k16-mq-c-grape">3.8 倍强气泡充气</span>
+          <span class="k16-mq-chip k16-mq-c-mint">0 蔗糖 · 真果汁 ≥12%</span>
+          <span class="k16-mq-chip k16-mq-c-berry">冰袋冷链 18h 极速达</span>
+        </div>
+        <div class="k16-mq-group k16-mq-clone" aria-hidden="true">
+          <span class="k16-mq-chip k16-mq-c-lemon">买 2 送 1 限时加赠</span>
+          <span class="k16-mq-chip k16-mq-c-grape">3.8 倍强气泡充气</span>
+          <span class="k16-mq-chip k16-mq-c-mint">0 蔗糖 · 真果汁 ≥12%</span>
+          <span class="k16-mq-chip k16-mq-c-berry">冰袋冷链 18h 极速达</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var stages = document.querySelectorAll('[data-k16-mq]:not([data-k16-init])');
+      stages.forEach(function (stage) {
+        stage.dataset.k16Init = '1';
+        var btn = stage.querySelector('[data-k16-mq-toggle]');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var next = stage.getAttribute('data-k16-paused') !== 'true';
+          stage.setAttribute('data-k16-paused', next ? 'true' : 'false');
+          btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          btn.textContent = next ? '恢复弹幕' : '暂停弹幕';
+        });
+      });
+    })();
+  </script>
+</div>
