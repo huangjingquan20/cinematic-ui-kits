@@ -174,6 +174,9 @@ export function CompareSlider({
                 <line x1="210" y1="36" x2="210" y2="196" />
                 <line x1="310" y1="36" x2="310" y2="196" />
                 <line x1="410" y1="36" x2="410" y2="196" />
+                <line x1="20" y1="74" x2="500" y2="74" />
+                <line x1="20" y1="114" x2="500" y2="114" />
+                <line x1="20" y1="154" x2="500" y2="154" />
               </g>
               <text x="500" y="24" textAnchor="end" fill="#a1a1aa" fontSize="11" fontFamily="ui-monospace, monospace">
                 {beforeLabel}
@@ -196,6 +199,15 @@ export function CompareSlider({
           <div className="k02-cmp-plane k02-cmp-plane--turbo">
             <svg className="k02-cmp-svg" viewBox="0 0 520 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <rect width="520" height="224" fill="#121217" />
+              <g stroke="rgba(129,140,248,0.09)" strokeWidth="1">
+                <line x1="110" y1="36" x2="110" y2="196" />
+                <line x1="210" y1="36" x2="210" y2="196" />
+                <line x1="310" y1="36" x2="310" y2="196" />
+                <line x1="410" y1="36" x2="410" y2="196" />
+                <line x1="20" y1="74" x2="500" y2="74" />
+                <line x1="20" y1="114" x2="500" y2="114" />
+                <line x1="20" y1="154" x2="500" y2="154" />
+              </g>
               <text x="20" y="24" fill="#c7d2fe" fontSize="11" fontFamily="ui-monospace, monospace">
                 {afterLabel}
               </text>

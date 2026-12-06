@@ -102,7 +102,9 @@ const STYLES = `
   justify-content: space-between;
   gap: 10px;
   cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
 }
+.k02-spec-btn:hover { background: rgba(255, 255, 255, 0.025); color: var(--k02-text); }
 .k02-spec-row[data-k02-open="1"] .k02-spec-btn { color: var(--k02-text); }
 .k02-spec-left { display: inline-flex; align-items: center; gap: 9px; }
 .k02-spec-num { font-family: var(--k02-font-mono); font-size: 11px; color: var(--k02-text-3); }
@@ -155,7 +157,7 @@ export function AccordionFaq({
       <section className="k02-spec-frame" aria-label="编号微分割线规范折叠表">
         <div className="k02-spec-head">
           <span>ARCHITECTURE SPEC · FAQ</span>
-          <span>0{safeItems.length} ENTRIES</span>
+          <span>{`${String(safeItems.length).padStart(2, '0')} ENTRIES`}</span>
         </div>
 
         {safeItems.map((item, idx) => {

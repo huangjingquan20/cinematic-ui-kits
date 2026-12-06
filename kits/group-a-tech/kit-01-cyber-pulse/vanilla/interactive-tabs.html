@@ -284,11 +284,10 @@
 
 <script>
   (() => {
-    let instanceSeq = 0;
     const roots = document.querySelectorAll('[data-k01-tabs]:not([data-k01-init])');
     roots.forEach((root) => {
+      const instanceSeq = document.querySelectorAll('[data-k01-tabs][data-k01-init]').length + 1;
       root.setAttribute('data-k01-init', '1');
-      instanceSeq += 1;
       const uid = `k01t${instanceSeq}`;
       const tablist = root.querySelector('[data-k01-tablist]');
       const pill = root.querySelector('[data-k01-pill]');

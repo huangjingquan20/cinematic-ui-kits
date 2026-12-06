@@ -107,6 +107,7 @@ const STYLES = `
   border-radius: 10.5px;
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(14, 30, 56, 0.96));
   z-index: -1;
+  transition: background 0.22s ease;
 }
 .k01-btn-beam--done::after {
   background: linear-gradient(135deg, rgba(6, 78, 59, 0.92), rgba(15, 23, 42, 0.96));
@@ -114,6 +115,9 @@ const STYLES = `
 .k01-btn-beam:hover {
   transform: translateY(-1px);
   box-shadow: 0 12px 30px rgba(34, 211, 238, 0.34);
+}
+.k01-btn-beam:hover::after {
+  background: linear-gradient(135deg, rgba(16, 36, 62, 0.94), rgba(34, 20, 62, 0.95));
 }
 .k01-btn-beam:active { transform: scale(0.965); }
 .k01-btn-magnet {
@@ -139,6 +143,7 @@ const STYLES = `
   border-color: rgba(34, 211, 238, 0.72);
   box-shadow: 0 8px 24px rgba(168, 85, 247, 0.22);
 }
+.k01-btn-magnet:active { transform: scale(0.97); }
 .k01-btn-ripple {
   position: relative;
   appearance: none;
@@ -155,7 +160,13 @@ const STYLES = `
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
+.k01-btn-ripple:hover {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: var(--k01-accent);
+}
+.k01-btn-ripple:active { transform: scale(0.97); }
 .k01-ripple-wave {
   position: absolute;
   width: 110px;
@@ -189,6 +200,11 @@ const STYLES = `
   align-items: center;
   gap: 5px;
   cursor: pointer;
+  transition: all 0.22s var(--k01-ease-spring);
+}
+.k01-btn-icon:hover {
+  color: var(--k01-text);
+  border-color: rgba(34, 211, 238, 0.45);
 }
 .k01-btn-icon[aria-pressed="true"] {
   color: #ffffff;
@@ -196,6 +212,7 @@ const STYLES = `
   background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.26));
   box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
 }
+.k01-btn-icon:active { transform: scale(0.94); }
 .k01-btn-telemetry {
   display: flex;
   align-items: center;
@@ -226,7 +243,7 @@ const STYLES = `
 @media (prefers-reduced-motion: reduce) {
   .k01-btn-beam::before { animation: none; background: linear-gradient(135deg, #22d3ee, #a855f7); }
   .k01-ripple-wave { animation: none; display: none; }
-  .k01-btn-beam, .k01-btn-magnet { transition: none; }
+  .k01-btn-beam, .k01-btn-magnet, .k01-btn-ripple, .k01-btn-icon { transition: none; }
 }
 `;
 
@@ -248,12 +265,17 @@ export function ActionButtons({
   const [message, setMessage] = useState('脉冲指令就绪 · 悬停次按钮感受磁吸追踪');
   const [opsCount, setOpsCount] = useState(0);
   const timersRef = useRef<number[]>([]);
+  const deployTimerRef = useRef<number | null>(null);
   const waveSeq = useRef(0);
 
   useEffect(() => {
     return () => {
       timersRef.current.forEach((id) => window.clearTimeout(id));
       timersRef.current = [];
+      if (deployTimerRef.current !== null) {
+        window.clearTimeout(deployTimerRef.current);
+        deployTimerRef.current = null;
+      }
     };
   }, []);
 
@@ -278,12 +300,19 @@ export function ActionButtons({
 
   const handleDeploy = () => {
     if (deployPhase === 'loading') return;
+    if (deployTimerRef.current !== null) {
+      window.clearTimeout(deployTimerRef.current);
+      deployTimerRef.current = null;
+    }
     setDeployPhase('loading');
     emit('deploy', '正在分配 AETHER-X1 算力槽位...');
-    schedule(() => {
+    deployTimerRef.current = window.setTimeout(() => {
       setDeployPhase('done');
       emit('deploy-done', '节点 AX1-CN04 已上线 · 延迟 0.42ms');
-      schedule(() => setDeployPhase('idle'), 1800);
+      deployTimerRef.current = window.setTimeout(() => {
+        deployTimerRef.current = null;
+        setDeployPhase('idle');
+      }, 1800);
     }, 680);
   };
 
@@ -316,11 +345,9 @@ export function ActionButtons({
   };
 
   const toggleFlag = (key: 'turbo' | 'lock' | 'star', label: string) => {
-    setToggles((prev) => {
-      const next = !prev[key];
-      emit(key, `${label}状态已切换为：${next ? '已开启' : '已关闭'}`);
-      return { ...prev, [key]: next };
-    });
+    const next = !toggles[key];
+    setToggles((prev) => ({ ...prev, [key]: next }));
+    emit(key, `${label}状态已切换为：${next ? '已开启' : '已关闭'}`);
   };
 
   const magnetStyle = {
@@ -387,6 +414,9 @@ export function ActionButtons({
               aria-label="超频模式"
               onClick={() => toggleFlag('turbo', '超频')}
             >
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8.5 2L3 9H8L7.5 14L13 7H8L8.5 2Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+              </svg>
               <span>超频</span>
             </button>
             <button
@@ -396,6 +426,10 @@ export function ActionButtons({
               aria-label="安全锁定"
               onClick={() => toggleFlag('lock', '锁定')}
             >
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="3.5" y="7" width="9" height="6.5" rx="1.8" stroke="currentColor" strokeWidth="1.4" />
+                <path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
               <span>锁定</span>
             </button>
             <button
@@ -405,6 +439,9 @@ export function ActionButtons({
               aria-label="收藏配置"
               onClick={() => toggleFlag('star', '收藏')}
             >
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.2L9.8 5.9L13.8 6.4L10.9 9.2L11.6 13.2L8 11.3L4.4 13.2L5.1 9.2L2.2 6.4L6.2 5.9L8 2.2Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+              </svg>
               <span>收藏</span>
             </button>
           </div>

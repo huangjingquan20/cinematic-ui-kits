@@ -103,6 +103,7 @@ const STYLES = `
   box-shadow: -14px 0 32px rgba(0, 0, 0, 0.72);
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
   z-index: 15;
   animation: k02-sheet-in 0.22s var(--k02-ease);
 }
@@ -113,10 +114,10 @@ const STYLES = `
 .k02-wb-kv-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; background: var(--k02-surface); font-size: 11.5px; }
 .k02-wb-kv-row span { color: var(--k02-text-3); }
 .k02-wb-kv-row strong { font-family: var(--k02-font-mono); font-weight: 500; color: var(--k02-text); }
-.k02-wb-sheet-foot { margin-top: auto; padding: 12px 13px; background: var(--k02-bg); border-top: 1px solid var(--k02-hairline); }
-.k02-wb-cycle { appearance: none; width: 100%; height: 32px; border-radius: 6px; border: 1px solid rgba(129, 140, 248, 0.44); background: rgba(129, 140, 248, 0.14); color: var(--k02-accent-soft); font-family: inherit; font-size: 12px; cursor: pointer; }
-.k02-wb-toasts { position: absolute; right: 12px; bottom: 12px; width: min(296px, calc(100% - 24px)); display: flex; flex-direction: column; gap: 6px; z-index: 20; pointer-events: none; }
-.k02-wb-toast { pointer-events: auto; padding: 8px 10px; border-radius: 8px; background: var(--k02-surface-2); border: 1px solid var(--k02-hairline-strong); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--k02-text); }
+.k02-wb-sheet-foot { padding: 10px 13px; background: var(--k02-bg); border-bottom: 1px solid var(--k02-hairline); flex-shrink: 0; }
+.k02-wb-cycle { appearance: none; width: 100%; height: 32px; border-radius: 6px; border: 1px solid rgba(129, 140, 248, 0.44); background: rgba(129, 140, 248, 0.14); color: var(--k02-accent-soft); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+.k02-wb-toasts { position: absolute; left: 12px; right: auto; bottom: 10px; width: min(280px, calc(100% - 24px)); display: flex; flex-direction: column; gap: 5px; z-index: 20; pointer-events: none; }
+.k02-wb-toast { pointer-events: auto; padding: 7px 10px; border-radius: 8px; background: var(--k02-surface-2); border: 1px solid var(--k02-hairline-strong); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--k02-text); }
 .k02-wb-toast-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
 .k02-wb-undo { appearance: none; padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(129, 140, 248, 0.45); background: rgba(129, 140, 248, 0.14); color: var(--k02-accent-soft); font-family: inherit; font-size: 11px; cursor: pointer; }
 .k02-wb-dismiss { appearance: none; border: 0; background: transparent; color: var(--k02-text-3); font-size: 14px; cursor: pointer; padding: 1px 4px; }
@@ -155,24 +156,25 @@ export function DrawerToastBadge({
     (text: string, undoStateIdx?: number) => {
       seqRef.current += 1;
       const id = seqRef.current;
-      setToasts((prev) => {
-        let next = [...prev, { id, text, undoStateIdx }];
-        if (next.length > 3) {
-          const removed = next[0];
-          const old = timersRef.current.get(removed.id);
-          if (old !== undefined) {
-            window.clearTimeout(old);
-            timersRef.current.delete(removed.id);
-          }
-          next = next.slice(1);
-        }
-        return next;
-      });
       const timer = window.setTimeout(() => removeToast(id), toastDurationMs);
       timersRef.current.set(id, timer);
+      setToasts((prev) => {
+        const next = [...prev, { id, text, undoStateIdx }];
+        return next.length > 3 ? next.slice(next.length - 3) : next;
+      });
     },
     [removeToast, toastDurationMs]
   );
+
+  useEffect(() => {
+    const liveIds = new Set(toasts.map((t) => t.id));
+    timersRef.current.forEach((timer, id) => {
+      if (!liveIds.has(id)) {
+        window.clearTimeout(timer);
+        timersRef.current.delete(id);
+      }
+    });
+  }, [toasts]);
 
   const closeSheet = useCallback(() => {
     setOpen(false);
@@ -279,6 +281,20 @@ export function DrawerToastBadge({
                   Esc ×
                 </button>
               </div>
+              <div className="k02-wb-sheet-foot">
+                <button
+                  type="button"
+                  className="k02-wb-cycle"
+                  onClick={() => {
+                    const prev = stateIdx;
+                    const next = (stateIdx + 1) % ISSUE_STATES.length;
+                    setStateIdx(next);
+                    addToast(`已更新 ${issueCode} 状态为「${ISSUE_STATES[next]}」`, prev);
+                  }}
+                >
+                  流转状态（{currentLabel} → {nextLabel}）
+                </button>
+              </div>
               <div className="k02-wb-kv">
                 <div className="k02-wb-kv-row">
                   <span>议题编号</span>
@@ -296,20 +312,6 @@ export function DrawerToastBadge({
                   <span>预计耗时</span>
                   <strong>2h</strong>
                 </div>
-              </div>
-              <div className="k02-wb-sheet-foot">
-                <button
-                  type="button"
-                  className="k02-wb-cycle"
-                  onClick={() => {
-                    const prev = stateIdx;
-                    const next = (stateIdx + 1) % ISSUE_STATES.length;
-                    setStateIdx(next);
-                    addToast(`已更新 ${issueCode} 状态为「${ISSUE_STATES[next]}」`, prev);
-                  }}
-                >
-                  流转状态（{currentLabel} → {nextLabel}）
-                </button>
               </div>
             </aside>
           </>

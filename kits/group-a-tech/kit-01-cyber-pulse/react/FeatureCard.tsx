@@ -75,6 +75,16 @@ const STYLES = `
     linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(7, 11, 20, 0.99));
   background-size: auto, 24px 24px, 24px 24px, auto;
 }
+.k01-card-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(34, 211, 238, 0.55);
+  border-style: solid;
+  pointer-events: none;
+}
+.k01-card-corner--tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; border-radius: 3px 0 0 0; }
+.k01-card-corner--tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; border-radius: 0 3px 0 0; }
 .k01-card-top {
   display: flex;
   align-items: center;
@@ -166,7 +176,9 @@ const STYLES = `
   padding: 4px 6px;
   border-radius: 8px;
   cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
 }
+.k01-card-action:hover { background: rgba(34, 211, 238, 0.12); color: #ffffff; }
 .k01-card-pulse-beam {
   position: absolute;
   left: 0;
@@ -176,6 +188,9 @@ const STYLES = `
   background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent);
   animation: k01-card-sweep 3.2s var(--k01-ease-out) infinite;
   pointer-events: none;
+}
+.k01-card-stage[data-k01-mode="eco"] .k01-card-pulse-beam {
+  background: linear-gradient(90deg, transparent, #34d399, #a855f7, transparent);
 }
 .k01-root[data-k01-r-card] :focus-visible {
   outline: 2px solid var(--k01-accent);
@@ -240,6 +255,8 @@ export function FeatureCard({
           style={{ transform: `rotateX(${spot.rx.toFixed(2)}deg) rotateY(${spot.ry.toFixed(2)}deg)` }}
         >
           <article className="k01-card-inner" data-k01-highlight={highlighted ? '1' : '0'}>
+            <span className="k01-card-corner k01-card-corner--tl" aria-hidden="true" />
+            <span className="k01-card-corner k01-card-corner--tr" aria-hidden="true" />
             <div className="k01-card-top">
               <div className="k01-card-badge">
                 <span className="k01-card-icon" aria-hidden="true">

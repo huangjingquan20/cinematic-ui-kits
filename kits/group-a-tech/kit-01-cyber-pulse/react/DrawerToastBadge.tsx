@@ -103,12 +103,15 @@ const STYLES = `
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 .k01-fb-btn--primary {
   border-color: rgba(34, 211, 238, 0.75);
   background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(168, 85, 247, 0.26));
   color: #ffffff;
 }
+.k01-fb-btn:hover { border-color: var(--k01-accent); background: rgba(34, 211, 238, 0.18); }
+.k01-fb-btn:active { transform: scale(0.96); }
 .k01-fb-readout { font-family: var(--k01-font-mono); font-size: 11.5px; color: var(--k01-muted); }
 .k01-fb-backdrop {
   position: absolute;
@@ -129,7 +132,8 @@ const STYLES = `
   box-shadow: -14px 0 36px rgba(2, 6, 23, 0.8);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  overflow-y: auto;
   z-index: 20;
   animation: k01-drawer-in 0.24s var(--k01-ease-out);
 }
@@ -148,6 +152,7 @@ const STYLES = `
   display: grid;
   place-items: center;
 }
+.k01-fb-close:hover { border-color: var(--k01-accent); color: #ffffff; }
 .k01-fb-rows { display: flex; flex-direction: column; gap: 8px; }
 .k01-fb-row {
   display: flex;
@@ -161,7 +166,6 @@ const STYLES = `
 }
 .k01-fb-row strong { font-family: var(--k01-font-mono); color: var(--k01-accent); }
 .k01-fb-mute {
-  margin-top: auto;
   appearance: none;
   width: 100%;
   padding: 9px 12px;
@@ -173,23 +177,25 @@ const STYLES = `
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
 }
 .k01-fb-mute[aria-pressed="true"] { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.16); color: #a7f3d0; }
 .k01-fb-toasts {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: min(268px, calc(100% - 24px));
+  left: 12px;
+  right: auto;
+  bottom: 10px;
+  width: min(252px, calc(100% - 24px));
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   z-index: 30;
   pointer-events: none;
 }
 .k01-fb-toast {
   position: relative;
   pointer-events: auto;
-  padding: 9px 10px 11px;
+  padding: 7px 10px 9px;
   border-radius: 12px;
   background: rgba(15, 23, 42, 0.96);
   border: 1px solid rgba(34, 211, 238, 0.45);
@@ -223,7 +229,9 @@ const STYLES = `
   font-size: 15px;
   cursor: pointer;
   padding: 2px 4px;
+  border-radius: 6px;
 }
+.k01-fb-toast-x:hover { color: #ffffff; }
 .k01-root[data-k01-r-feedback] :focus-visible {
   outline: 2px solid var(--k01-accent);
   outline-offset: 2px;
@@ -231,7 +239,7 @@ const STYLES = `
 }
 @keyframes k01-fb-ping { 0% { transform: scale(0.9); opacity: 0.85; } 70%, 100% { transform: scale(2.1); opacity: 0; } }
 @keyframes k01-drawer-in { from { transform: translate3d(100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
-@keyframes k01-toast-in { from { opacity: 0; transform: translate3d(16px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes k01-toast-in { from { opacity: 0; transform: translate3d(-16px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 @keyframes k01-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
   .k01-fb-radar::after { animation: none; opacity: 0; }
@@ -266,24 +274,25 @@ export function DrawerToastBadge({
     (kind: 'ok' | 'warn', text: string) => {
       seqRef.current += 1;
       const id = seqRef.current;
-      setToasts((prev) => {
-        let next = [...prev, { id, kind, text }];
-        if (next.length > 3) {
-          const removed = next[0];
-          const oldTimer = timersRef.current.get(removed.id);
-          if (oldTimer !== undefined) {
-            window.clearTimeout(oldTimer);
-            timersRef.current.delete(removed.id);
-          }
-          next = next.slice(1);
-        }
-        return next;
-      });
       const timer = window.setTimeout(() => dismissToast(id), toastDurationMs);
       timersRef.current.set(id, timer);
+      setToasts((prev) => {
+        const next = [...prev, { id, kind, text }];
+        return next.length > 3 ? next.slice(next.length - 3) : next;
+      });
     },
     [dismissToast, toastDurationMs]
   );
+
+  useEffect(() => {
+    const liveIds = new Set(toasts.map((t) => t.id));
+    timersRef.current.forEach((timer, id) => {
+      if (!liveIds.has(id)) {
+        window.clearTimeout(timer);
+        timersRef.current.delete(id);
+      }
+    });
+  }, [toasts]);
 
   const closeDrawer = useCallback(() => {
     setDrawerOpen(false);
@@ -376,6 +385,18 @@ export function DrawerToastBadge({
                   ×
                 </button>
               </div>
+              <button
+                type="button"
+                className="k01-fb-mute"
+                aria-pressed={muteOn}
+                onClick={() => {
+                  const next = !muteOn;
+                  setMuteOn(next);
+                  spawnToast('ok', next ? '已切换至 18 dBA 液冷静音曲线' : '已恢复 240 TOPS 满血脉冲');
+                }}
+              >
+                {muteOn ? '脉冲静音模式：已开启 (18 dBA)' : '脉冲静音模式：关闭'}
+              </button>
               <div className="k01-fb-rows">
                 <div className="k01-fb-row">
                   <span>核心张量负载</span>
@@ -390,20 +411,6 @@ export function DrawerToastBadge({
                   <strong>84 / 128 GB</strong>
                 </div>
               </div>
-              <button
-                type="button"
-                className="k01-fb-mute"
-                aria-pressed={muteOn}
-                onClick={() => {
-                  setMuteOn((prev) => {
-                    const next = !prev;
-                    spawnToast('ok', next ? '已切换至 18 dBA 液冷静音曲线' : '已恢复 240 TOPS 满血脉冲');
-                    return next;
-                  });
-                }}
-              >
-                {muteOn ? '脉冲静音模式：已开启 (18 dBA)' : '脉冲静音模式：关闭'}
-              </button>
             </aside>
           </>
         )}
@@ -423,7 +430,11 @@ export function DrawerToastBadge({
               >
                 ×
               </button>
-              <span className="k01-fb-toast-bar" aria-hidden="true" />
+              <span
+                className="k01-fb-toast-bar"
+                aria-hidden="true"
+                style={{ animationDuration: `${toastDurationMs}ms` }}
+              />
             </div>
           ))}
         </div>

@@ -244,11 +244,10 @@
 
 <script>
   (() => {
-    let seq = 0;
     const roots = document.querySelectorAll('[data-k02-accordion]:not([data-k02-init])');
     roots.forEach((root) => {
+      const seq = document.querySelectorAll('[data-k02-accordion][data-k02-init]').length + 1;
       root.setAttribute('data-k02-init', '1');
-      seq += 1;
       const uid = `k02a${seq}`;
       const rows = Array.from(root.querySelectorAll('[data-k02-row]'));
       const triggers = rows.map((r) => r.querySelector('[data-k02-trigger]')).filter(Boolean);

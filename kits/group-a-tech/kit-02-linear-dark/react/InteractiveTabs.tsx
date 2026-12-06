@@ -88,7 +88,9 @@ const STYLES = `
   align-items: center;
   gap: 7px;
   cursor: pointer;
+  transition: color 0.16s ease;
 }
+.k02-tabs-btn:hover { color: var(--k02-text); }
 .k02-tabs-btn[aria-selected="true"] { color: var(--k02-text); }
 .k02-tabs-kbd {
   display: inline-flex;
@@ -105,6 +107,7 @@ const STYLES = `
 }
 .k02-tabs-btn[aria-selected="true"] .k02-tabs-kbd { border-color: rgba(129, 140, 248, 0.45); color: var(--k02-accent-soft); }
 .k02-tabs-panel { padding: 14px; }
+.k02-tabs-panel[hidden] { display: none; }
 .k02-kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--k02-hairline); border: 1px solid var(--k02-hairline); border-radius: 8px; overflow: hidden; }
 .k02-kv-cell { padding: 10px 12px; background: var(--k02-bg); display: flex; flex-direction: column; gap: 3px; }
 .k02-kv-k { font-size: 11px; color: var(--k02-text-3); }
@@ -231,54 +234,61 @@ export function InteractiveTabs({
           })}
         </div>
 
-        <div
-          className="k02-tabs-panel"
-          role="tabpanel"
-          id={`${uid}-panel-${current.id}`}
-          aria-labelledby={`${uid}-tab-${current.id}`}
-        >
-          {current.id === 'diff' ? (
-            <div className="k02-diff-box">
-              <div className="k02-diff-line k02-diff-del">- syncMode: &quot;poll-5000ms&quot;</div>
-              <div className="k02-diff-line k02-diff-add">+ syncMode: &quot;delta-stream&quot;</div>
-              <div className="k02-diff-line k02-diff-add">+ retryBudget: 3, backoffMs: 120</div>
+        {safeTabs.map((tab) => {
+          const isSelected = tab.id === current.id;
+          return (
+            <div
+              key={tab.id}
+              className="k02-tabs-panel"
+              role="tabpanel"
+              id={`${uid}-panel-${tab.id}`}
+              aria-labelledby={`${uid}-tab-${tab.id}`}
+              hidden={!isSelected}
+            >
+              {tab.id === 'diff' ? (
+                <div className="k02-diff-box">
+                  <div className="k02-diff-line k02-diff-del">- syncMode: &quot;poll-5000ms&quot;</div>
+                  <div className="k02-diff-line k02-diff-add">+ syncMode: &quot;delta-stream&quot;</div>
+                  <div className="k02-diff-line k02-diff-add">+ retryBudget: 3, backoffMs: 120</div>
+                </div>
+              ) : tab.id === 'activity' ? (
+                <div className="k02-timeline">
+                  <div className="k02-tl-row">
+                    <span>LIN-408 合并至 main 分支</span>
+                    <span className="k02-tl-time">2m 前</span>
+                  </div>
+                  <div className="k02-tl-row">
+                    <span>LIN-405 基准回归测试通过</span>
+                    <span className="k02-tl-time">14m 前</span>
+                  </div>
+                  <div className="k02-tl-row">
+                    <span>v2.4.0 边缘节点预热完成</span>
+                    <span className="k02-tl-time">1h 前</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="k02-kv-grid">
+                  <div className="k02-kv-cell">
+                    <span className="k02-kv-k">协议版本</span>
+                    <span className="k02-kv-v">GraphQL v3</span>
+                  </div>
+                  <div className="k02-kv-cell">
+                    <span className="k02-kv-k">增量同步</span>
+                    <span className="k02-kv-v">&lt; 18ms</span>
+                  </div>
+                  <div className="k02-kv-cell">
+                    <span className="k02-kv-k">端到端加密</span>
+                    <span className="k02-kv-v">AES-256-GCM</span>
+                  </div>
+                  <div className="k02-kv-cell">
+                    <span className="k02-kv-k">节点区域</span>
+                    <span className="k02-kv-v">CN-East / US-West</span>
+                  </div>
+                </div>
+              )}
             </div>
-          ) : current.id === 'activity' ? (
-            <div className="k02-timeline">
-              <div className="k02-tl-row">
-                <span>LIN-408 合并至 main 分支</span>
-                <span className="k02-tl-time">2m 前</span>
-              </div>
-              <div className="k02-tl-row">
-                <span>LIN-405 基准回归测试通过</span>
-                <span className="k02-tl-time">14m 前</span>
-              </div>
-              <div className="k02-tl-row">
-                <span>v2.4.0 边缘节点预热完成</span>
-                <span className="k02-tl-time">1h 前</span>
-              </div>
-            </div>
-          ) : (
-            <div className="k02-kv-grid">
-              <div className="k02-kv-cell">
-                <span className="k02-kv-k">协议版本</span>
-                <span className="k02-kv-v">GraphQL v3</span>
-              </div>
-              <div className="k02-kv-cell">
-                <span className="k02-kv-k">增量同步</span>
-                <span className="k02-kv-v">&lt; 18ms</span>
-              </div>
-              <div className="k02-kv-cell">
-                <span className="k02-kv-k">端到端加密</span>
-                <span className="k02-kv-v">AES-256-GCM</span>
-              </div>
-              <div className="k02-kv-cell">
-                <span className="k02-kv-k">节点区域</span>
-                <span className="k02-kv-v">CN-East / US-West</span>
-              </div>
-            </div>
-          )}
-        </div>
+          );
+        })}
       </div>
     </div>
   );

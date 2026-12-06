@@ -101,7 +101,7 @@ const STYLES = `
   border: 1px solid rgba(30, 41, 59, 0.96);
   background: rgba(7, 11, 20, 0.78);
   overflow: hidden;
-  transition: border-color 0.24s ease;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
 }
 .k01-acc-item::before {
   content: "";
@@ -116,7 +116,7 @@ const STYLES = `
   transform: scaleY(0.3);
   transition: opacity 0.24s ease, transform 0.26s var(--k01-ease-out);
 }
-.k01-acc-item[data-k01-open="1"] { border-color: rgba(34, 211, 238, 0.48); }
+.k01-acc-item[data-k01-open="1"] { border-color: rgba(34, 211, 238, 0.48); box-shadow: 0 8px 22px rgba(34, 211, 238, 0.1); }
 .k01-acc-item[data-k01-open="1"]::before { opacity: 1; transform: scaleY(1); }
 .k01-acc-trigger {
   appearance: none;
@@ -135,6 +135,7 @@ const STYLES = `
   gap: 10px;
   cursor: pointer;
 }
+.k01-acc-trigger:hover { color: #ffffff; }
 .k01-acc-q { display: inline-flex; align-items: center; gap: 8px; }
 .k01-acc-idx { font-family: var(--k01-font-mono); font-size: 11px; color: var(--k01-accent); }
 .k01-acc-chevron { color: var(--k01-muted); flex-shrink: 0; transition: transform 0.28s var(--k01-ease-out), color 0.2s ease; }
@@ -173,13 +174,11 @@ export function AccordionFaq({
   };
 
   const toggleMode = () => {
-    setAllowMultiple((prev) => {
-      const next = !prev;
-      if (!next) {
-        setOpenIds((curr) => (curr.length > 0 ? [curr[0]] : []));
-      }
-      return next;
-    });
+    const next = !allowMultiple;
+    setAllowMultiple(next);
+    if (!next) {
+      setOpenIds((curr) => (curr.length > 0 ? [curr[0]] : []));
+    }
   };
 
   const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {

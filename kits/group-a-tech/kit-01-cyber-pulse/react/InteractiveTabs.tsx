@@ -132,7 +132,9 @@ const STYLES = `
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
+  transition: color 0.2s ease;
 }
+.k01-tab-btn:hover { color: var(--k01-text); }
 .k01-tab-btn[aria-selected="true"] { color: #ffffff; text-shadow: 0 0 12px rgba(34, 211, 238, 0.5); }
 .k01-tab-panel {
   padding: 15px 16px;
@@ -145,8 +147,21 @@ const STYLES = `
   border: 1px solid rgba(34, 211, 238, 0.2);
   animation: k01-panel-in 0.26s var(--k01-ease-out);
 }
+.k01-tab-panel[hidden] { display: none; }
+.k01-tab-panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.k01-tab-glyph {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.24));
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--k01-accent);
+  flex-shrink: 0;
+}
 .k01-tab-title { margin: 0; font-size: 14.5px; font-weight: 700; color: #ffffff; }
-.k01-tab-sub { margin: 4px 0 0; font-size: 12px; color: var(--k01-muted); }
+.k01-tab-sub { margin: 2px 0 0; font-size: 12px; color: var(--k01-muted); }
 .k01-tab-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .k01-tab-metric {
   padding: 9px 11px;
@@ -233,11 +248,49 @@ export function InteractiveTabs({
     }
   };
 
+  const renderGlyph = (id: string) => {
+    if (id === 'cooling') {
+      return (
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+          <path d="M8 2V14M2.8 5L13.2 11M13.2 5L2.8 11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="8" cy="8" r="2.2" fill="#070b14" stroke="currentColor" strokeWidth="1.3" />
+        </svg>
+      );
+    }
+    if (id === 'io') {
+      return (
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M9.5 4.5L13 8L9.5 11.5M6.5 4.5L3 8L6.5 11.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    }
+    if (id === 'security') {
+      return (
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1.8L13 4V7.8C13 11 10.9 13.4 8 14.3C5.1 13.4 3 11 3 7.8V4L8 1.8Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+          <path d="M6 8L7.5 9.5L10.3 6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    }
+    return (
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+        <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M6 1.5V4M10 1.5V4M6 12V14.5M10 12V14.5M1.5 6H4M1.5 10H4M12 6H14.5M12 10H14.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      </svg>
+    );
+  };
+
   return (
     <div className={`k01-root k01-stage ${className}`.trim()} data-k01-r-tabs="">
       <style>{STYLES}</style>
       <div className="k01-tabs-shell">
-        <div className="k01-tabs-list" role="tablist" aria-label="AETHER-X1 核心维度" ref={listRef}>
+        <div
+          className="k01-tabs-list"
+          role="tablist"
+          aria-label="AETHER-X1 核心维度"
+          ref={listRef}
+          style={{ gridTemplateColumns: `repeat(${safeTabs.length}, minmax(0, 1fr))` }}
+        >
           <span
             className="k01-tab-pill"
             aria-hidden="true"
@@ -267,24 +320,37 @@ export function InteractiveTabs({
           })}
         </div>
 
-        <div
-          key={currentTab.id}
-          className="k01-tab-panel"
-          role="tabpanel"
-          id={`${uid}-panel-${currentTab.id}`}
-          aria-labelledby={`${uid}-tab-${currentTab.id}`}
-        >
-          <h4 className="k01-tab-title">{currentTab.title}</h4>
-          <p className="k01-tab-sub">{currentTab.description}</p>
-          <div className="k01-tab-metrics">
-            {currentTab.metrics.map((m) => (
-              <div key={m.caption} className="k01-tab-metric">
-                <strong>{m.value}</strong>
-                <span>{m.caption}</span>
+        {safeTabs.map((tab) => {
+          const isSelected = tab.id === currentTab.id;
+          return (
+            <div
+              key={tab.id}
+              className="k01-tab-panel"
+              role="tabpanel"
+              id={`${uid}-panel-${tab.id}`}
+              aria-labelledby={`${uid}-tab-${tab.id}`}
+              hidden={!isSelected}
+            >
+              <div className="k01-tab-panel-head">
+                <span className="k01-tab-glyph" aria-hidden="true">
+                  {renderGlyph(tab.id)}
+                </span>
+                <div>
+                  <h4 className="k01-tab-title">{tab.title}</h4>
+                  <p className="k01-tab-sub">{tab.description}</p>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="k01-tab-metrics">
+                {tab.metrics.map((m) => (
+                  <div key={m.caption} className="k01-tab-metric">
+                    <strong>{m.value}</strong>
+                    <span>{m.caption}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

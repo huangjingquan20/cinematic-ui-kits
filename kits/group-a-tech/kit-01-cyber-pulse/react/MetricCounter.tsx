@@ -131,7 +131,10 @@ const STYLES = `
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
+.k01-mc-replay:hover { background: rgba(34, 211, 238, 0.16); border-color: var(--k01-accent); }
+.k01-mc-replay:active { transform: scale(0.95); }
 .k01-mc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .k01-mc-card {
   position: relative;
@@ -142,6 +145,16 @@ const STYLES = `
   display: flex;
   flex-direction: column;
   gap: 6px;
+  overflow: hidden;
+}
+.k01-mc-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--k01-kpi-color, #22d3ee), transparent);
 }
 .k01-mc-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .k01-mc-label { font-size: 11.5px; color: var(--k01-muted); }
@@ -151,8 +164,14 @@ const STYLES = `
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
-  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--k01-kpi-color, #22d3ee);
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.28);
 }
+.k01-mc-card[data-k01-tone="violet"] { --k01-kpi-color: #a855f7; }
+.k01-mc-card[data-k01-tone="violet"] .k01-mc-delta { background: rgba(168, 85, 247, 0.14); border-color: rgba(168, 85, 247, 0.34); }
+.k01-mc-card[data-k01-tone="emerald"] { --k01-kpi-color: #34d399; }
+.k01-mc-card[data-k01-tone="emerald"] .k01-mc-delta { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.34); }
 .k01-mc-val-row { display: flex; align-items: baseline; gap: 4px; }
 .k01-mc-num {
   font-family: var(--k01-font-mono);
@@ -197,6 +216,8 @@ export function MetricCounter({
   const [status, setStatus] = useState('采样周期 100ms · 集群遥测通道正常');
   const rootRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
+  const metricsRef = useRef(safeMetrics);
+  metricsRef.current = safeMetrics;
 
   const runAnimation = useCallback(
     (isReplay: boolean) => {
@@ -206,13 +227,14 @@ export function MetricCounter({
       }
       setRunKey((k) => k + 1);
 
+      const list = metricsRef.current;
       const reduced =
         typeof window !== 'undefined' &&
         typeof window.matchMedia === 'function' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (reduced) {
-        setValues(safeMetrics.map((m) => m.target));
+        setValues(list.map((m) => m.target));
         setStatus('减弱动效已开启 · 已显示终值');
         return;
       }
@@ -220,20 +242,21 @@ export function MetricCounter({
       setStatus(isReplay ? '正在重播遥测脉冲采样...' : '采样周期 100ms · 集群遥测通道正常');
       const start = performance.now();
       const tick = (now: number) => {
+        const currentList = metricsRef.current;
         const p = Math.min(1, (now - start) / durationMs);
         const eased = 1 - Math.pow(1 - p, 3);
-        setValues(safeMetrics.map((m) => m.target * eased));
+        setValues(currentList.map((m) => m.target * eased));
         if (p < 1) {
           rafRef.current = requestAnimationFrame(tick);
         } else {
           rafRef.current = null;
-          setValues(safeMetrics.map((m) => m.target));
+          setValues(currentList.map((m) => m.target));
           setStatus('遥测采样完成 · 全链路指标达标');
         }
       };
       rafRef.current = requestAnimationFrame(tick);
     },
-    [durationMs, safeMetrics]
+    [durationMs]
   );
 
   useEffect(() => {
@@ -300,12 +323,15 @@ export function MetricCounter({
             const hex = TONE_HEX[item.tone];
             const currentVal = values[idx] ?? 0;
             return (
-              <article key={item.id} className="k01-mc-card" aria-label={`${item.label} ${item.target} ${item.unit}`}>
+              <article
+                key={item.id}
+                className="k01-mc-card"
+                data-k01-tone={item.tone}
+                aria-label={`${item.label} ${item.target} ${item.unit}`}
+              >
                 <div className="k01-mc-meta">
                   <span className="k01-mc-label">{item.label}</span>
-                  <span className="k01-mc-delta" style={{ color: hex, borderColor: `${hex}55` }}>
-                    {item.delta}
-                  </span>
+                  <span className="k01-mc-delta">{item.delta}</span>
                 </div>
                 <div className="k01-mc-val-row">
                   <span className="k01-mc-num">{currentVal.toFixed(item.decimals)}</span>

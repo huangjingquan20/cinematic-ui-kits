@@ -119,14 +119,16 @@ const STYLES = `
 .k02-tel-unit { font-family: var(--k02-font-mono); font-size: 11px; color: var(--k02-text-3); }
 .k02-tel-chart { width: 100%; height: 26px; display: block; }
 .k02-tel-step { fill: none; stroke: var(--k02-accent); stroke-width: 1.5; stroke-dasharray: 180; animation: k02-step-draw 0.9s var(--k02-ease); }
+.k02-tel-bar { transform-origin: bottom; transform-box: fill-box; animation: k02-bar-rise 0.8s var(--k02-ease); }
 .k02-tel-ticks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; height: 26px; align-items: end; }
 .k02-tel-tick { height: 12px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); }
 .k02-tel-tick--on { background: var(--k02-success); }
 .k02-tel-foot { padding: 8px 14px; background: var(--k02-surface); border-top: 1px solid var(--k02-hairline); display: flex; align-items: center; justify-content: space-between; font-family: var(--k02-font-mono); font-size: 10.5px; color: var(--k02-text-3); }
 .k02-root[data-k02-r-metrics] :focus-visible { outline: 2px solid var(--k02-accent); outline-offset: -2px; }
 @keyframes k02-step-draw { from { stroke-dashoffset: 180; } to { stroke-dashoffset: 0; } }
+@keyframes k02-bar-rise { from { transform: scaleY(0.08); } to { transform: scaleY(1); } }
 @media (max-width: 420px) { .k02-tel-strip { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .k02-tel-step { animation: none; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .k02-tel-step { animation: none; stroke-dashoffset: 0; } .k02-tel-bar { animation: none; transform: scaleY(1); } }
 `;
 
 export function MetricCounter({
@@ -141,6 +143,8 @@ export function MetricCounter({
   const [status, setStatus] = useState('近 24h 滑动窗口 · 全部节点健康');
   const rootRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
+  const metricsRef = useRef(safeMetrics);
+  metricsRef.current = safeMetrics;
 
   const play = useCallback(() => {
     if (rafRef.current !== null) {
@@ -149,13 +153,14 @@ export function MetricCounter({
     }
     setRuns((r) => r + 1);
 
+    const list = metricsRef.current;
     const reduced =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduced) {
-      setValues(safeMetrics.map((m) => m.to));
+      setValues(list.map((m) => m.to));
       setStatus('已尊重减弱动效 · 直接呈现终值');
       return;
     }
@@ -163,19 +168,20 @@ export function MetricCounter({
     setStatus('正在重算 24h 工程遥测窗口...');
     const t0 = performance.now();
     const tick = (now: number) => {
+      const currentList = metricsRef.current;
       const p = Math.min(1, (now - t0) / durationMs);
       const eased = 1 - Math.pow(1 - p, 3);
-      setValues(safeMetrics.map((m) => m.from + (m.to - m.from) * eased));
+      setValues(currentList.map((m) => m.from + (m.to - m.from) * eased));
       if (p < 1) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
         rafRef.current = null;
-        setValues(safeMetrics.map((m) => m.to));
+        setValues(currentList.map((m) => m.to));
         setStatus('近 24h 滑动窗口 · 全部节点健康');
       }
     };
     rafRef.current = requestAnimationFrame(tick);
-  }, [durationMs, safeMetrics]);
+  }, [durationMs]);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -256,9 +262,9 @@ export function MetricCounter({
                   <circle cx="126" cy="21" r="2.4" fill="#c7d2fe" />
                 </svg>
               ) : idx === 1 ? (
-                <svg className="k02-tel-chart" viewBox="0 0 130 26" aria-hidden="true">
+                <svg key={`hist-${runs}`} className="k02-tel-chart" viewBox="0 0 130 26" aria-hidden="true">
                   {HISTOGRAM_BARS.map((bar) => (
-                    <rect key={bar.x} x={bar.x} y={bar.y} width="8" height={bar.h} rx="1.5" fill={bar.fill} />
+                    <rect key={bar.x} className="k02-tel-bar" x={bar.x} y={bar.y} width="8" height={bar.h} rx="1.5" fill={bar.fill} />
                   ))}
                 </svg>
               ) : (

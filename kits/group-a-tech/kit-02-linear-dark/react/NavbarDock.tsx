@@ -108,8 +108,10 @@ const STYLES = `
   gap: 6px;
   cursor: pointer;
   white-space: nowrap;
+  transition: color 0.16s ease, background 0.16s ease;
 }
 .k02-nav-frame[data-k02-compact="1"] .k02-nav-tab { padding: 0 7px; font-size: 12px; }
+.k02-nav-tab:hover { color: var(--k02-text); background: rgba(255, 255, 255, 0.03); }
 .k02-nav-tab[aria-current="page"] { color: var(--k02-text); background: rgba(255, 255, 255, 0.045); }
 .k02-nav-kbd {
   display: inline-flex;
@@ -136,8 +138,13 @@ const STYLES = `
   color: var(--k02-text-2);
   font-family: var(--k02-font-mono);
   font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
+.k02-nav-util-btn:hover { color: var(--k02-text); border-color: rgba(129, 140, 248, 0.45); }
 .k02-nav-util-btn[aria-expanded="true"],
 .k02-nav-util-btn[aria-pressed="true"] {
   color: var(--k02-accent-soft);
@@ -166,6 +173,7 @@ const STYLES = `
   font-size: 11.5px;
   cursor: pointer;
 }
+.k02-nav-cmditem:hover { color: var(--k02-text); border-color: rgba(129, 140, 248, 0.4); }
 .k02-nav-footer {
   display: flex;
   align-items: center;
@@ -178,7 +186,24 @@ const STYLES = `
 .k02-nav-footer strong { color: var(--k02-text); font-weight: 600; }
 .k02-nav-ver { font-family: var(--k02-font-mono); font-size: 10.5px; color: var(--k02-text-3); }
 .k02-root[data-k02-r-nav] :focus-visible { outline: 2px solid var(--k02-accent); outline-offset: -2px; }
-@media (prefers-reduced-motion: reduce) { .k02-nav-indicator { transition: none; } }
+@media (max-width: 560px) {
+  .k02-nav-bar { padding: 0 8px; gap: 6px; }
+  .k02-nav-ws { padding: 4px 6px; }
+  .k02-nav-tab .k02-nav-kbd { display: none; }
+  .k02-nav-ws-name { display: none; }
+  .k02-nav-tab { padding: 0 8px; font-size: 12px; }
+  .k02-nav-utils { gap: 5px; }
+}
+@media (max-width: 410px) {
+  .k02-root[data-k02-r-nav] { padding: 10px 8px; }
+  .k02-nav-bar { padding: 0 6px; gap: 4px; }
+  .k02-nav-ws { padding: 4px 5px; }
+  .k02-nav-tab,
+  .k02-nav-frame[data-k02-compact="1"] .k02-nav-tab { padding: 0 6px; font-size: 11.5px; }
+  .k02-nav-utils { gap: 4px; }
+  .k02-nav-util-btn { padding: 0 6px; font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .k02-nav-indicator, .k02-nav-tab, .k02-nav-util-btn { transition: none; } }
 `;
 
 export function NavbarDock({
@@ -237,6 +262,17 @@ export function NavbarDock({
     setActiveId(nextItem.id);
     onSelect?.(nextItem.id);
     if (focusTarget) tabRefs.current[nextIdx]?.focus();
+  };
+
+  const jumpToRoute = (targetId: string) => {
+    const idx = safeItems.findIndex((item) => item.id === targetId);
+    if (idx >= 0) {
+      selectIdx(idx, false);
+    } else {
+      setActiveId(targetId);
+      onSelect?.(targetId);
+    }
+    setCmdOpen(false);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -320,30 +356,21 @@ export function NavbarDock({
               <button
                 type="button"
                 className="k02-nav-cmditem"
-                onClick={() => {
-                  setActiveId('issues');
-                  setCmdOpen(false);
-                }}
+                onClick={() => jumpToRoute('issues')}
               >
                 新建议题 LIN-409
               </button>
               <button
                 type="button"
                 className="k02-nav-cmditem"
-                onClick={() => {
-                  setActiveId('cycles');
-                  setCmdOpen(false);
-                }}
+                onClick={() => jumpToRoute('cycles')}
               >
                 切换当前周期
               </button>
               <button
                 type="button"
                 className="k02-nav-cmditem"
-                onClick={() => {
-                  setActiveId('roadmap');
-                  setCmdOpen(false);
-                }}
+                onClick={() => jumpToRoute('roadmap')}
               >
                 查看发布路线
               </button>

@@ -125,7 +125,7 @@ const STYLES = `
   border-radius: 999px;
   background: rgba(7, 11, 20, 0.86);
   border: 1px solid rgba(34, 211, 238, 0.34);
-  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.72), 0 0 22px rgba(34, 211, 238, 0.14);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.72), 0 0 22px rgba(34, 211, 238, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: padding 0.28s var(--k01-ease-out), gap 0.28s var(--k01-ease-out), border-color 0.24s ease;
 }
 .k01-dock--compact {
@@ -245,6 +245,14 @@ const STYLES = `
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--k01-ease-spring);
+}
+.k01-dock-toggle:hover {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.65);
+}
+.k01-dock-toggle:active {
+  transform: scale(0.95);
 }
 .k01-dock-status {
   width: 100%;
@@ -284,9 +292,30 @@ const STYLES = `
   70% { transform: scale(2.1); opacity: 0; }
   100% { transform: scale(2.1); opacity: 0; }
 }
+@media (max-width: 560px) {
+  .k01-root[data-k01-r-navbar] { padding: 12px; }
+  .k01-nav-deck { padding: 16px 10px 14px; }
+  .k01-dock { padding: 5px 6px; gap: 5px; }
+  .k01-dock-brand { padding: 0 2px; }
+  .k01-dock-wordmark { display: none; }
+  .k01-dock-item { padding: 7px 8px; font-size: 12px; }
+  .k01-dock-toggle { padding: 6px 8px; }
+  .k01-dock-toggle-label { display: none; }
+}
+@media (max-width: 420px) {
+  .k01-root[data-k01-r-navbar] { padding: 10px 8px; }
+  .k01-nav-deck { padding: 14px 8px 12px; gap: 10px; }
+  .k01-dock { padding: 4px 5px; gap: 4px; }
+  .k01-dock-brand { padding: 0; }
+  .k01-dock-core { width: 20px; height: 20px; }
+  .k01-dock-list { gap: 1px; }
+  .k01-dock-item,
+  .k01-dock--compact .k01-dock-item { padding: 6px 5px; font-size: 11px; }
+  .k01-dock-toggle { padding: 5px 6px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .k01-nav-dot::after { animation: none; opacity: 0; }
-  .k01-dock, .k01-dock-pill, .k01-dock-wordmark, .k01-dock-item { transition: none; }
+  .k01-dock, .k01-dock-pill, .k01-dock-wordmark, .k01-dock-item, .k01-dock-toggle { transition: none; }
 }
 `;
 
@@ -304,7 +333,6 @@ export function NavbarDock({
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
   const listRef = useRef<HTMLDivElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const timeoutRef = useRef<number | null>(null);
 
   const activeIdx = Math.max(
     0,
@@ -323,18 +351,17 @@ export function NavbarDock({
   }, [syncPill, compact]);
 
   useEffect(() => {
+    const id = window.setTimeout(() => syncPill(), 280);
+    return () => window.clearTimeout(id);
+  }, [compact, syncPill]);
+
+  useEffect(() => {
     const listEl = listRef.current;
     if (!listEl || typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(() => syncPill());
     ro.observe(listEl);
     return () => ro.disconnect();
   }, [syncPill]);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-    };
-  }, []);
 
   const selectIndex = (idx: number, focusTarget: boolean) => {
     const nextIdx = (idx + safeItems.length) % safeItems.length;
@@ -363,8 +390,6 @@ export function NavbarDock({
 
   const handleToggleCompact = () => {
     setCompact((prev) => !prev);
-    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-    timeoutRef.current = window.setTimeout(() => syncPill(), 280);
   };
 
   return (
@@ -432,7 +457,7 @@ export function NavbarDock({
                 strokeLinejoin="round"
               />
             </svg>
-            <span>{compact ? '展开' : '紧凑'}</span>
+            <span className="k01-dock-toggle-label">{compact ? '展开' : '紧凑'}</span>
           </button>
         </nav>
 

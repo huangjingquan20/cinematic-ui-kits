@@ -306,19 +306,64 @@
     100% { transform: scale(2.1); opacity: 0; }
   }
 
-  @media (max-width: 440px) {
+  @media (max-width: 560px) {
+    .k01-root[data-k01-navbar-dock] {
+      padding: 12px;
+    }
     .k01-nav-deck {
       padding: 16px 10px 14px;
+    }
+    .k01-dock {
+      padding: 5px 6px;
+      gap: 5px;
+    }
+    .k01-dock-brand {
+      padding: 0 2px;
     }
     .k01-dock-wordmark {
       display: none;
     }
     .k01-dock-item {
-      padding: 7px 7px;
-      font-size: 11.5px;
+      padding: 7px 8px;
+      font-size: 12px;
+    }
+    .k01-dock-toggle {
+      padding: 6px 8px;
     }
     .k01-dock-toggle-label {
       display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .k01-root[data-k01-navbar-dock] {
+      padding: 10px 8px;
+    }
+    .k01-nav-deck {
+      padding: 14px 8px 12px;
+      gap: 10px;
+    }
+    .k01-dock {
+      padding: 4px 5px;
+      gap: 4px;
+    }
+    .k01-dock-brand {
+      padding: 0;
+    }
+    .k01-dock-core {
+      width: 20px;
+      height: 20px;
+    }
+    .k01-dock-list {
+      gap: 1px;
+    }
+    .k01-dock-item,
+    .k01-dock--compact .k01-dock-item {
+      padding: 6px 5px;
+      font-size: 11px;
+    }
+    .k01-dock-toggle {
+      padding: 5px 6px;
     }
   }
 

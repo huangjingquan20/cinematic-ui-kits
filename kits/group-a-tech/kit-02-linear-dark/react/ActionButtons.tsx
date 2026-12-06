@@ -72,6 +72,7 @@ const STYLES = `
   font-size: 10px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
   color: var(--k02-text-2);
 }
 .k02-btn-primary {
@@ -81,7 +82,7 @@ const STYLES = `
   border-radius: 6px;
   border: 1px solid rgba(199, 210, 254, 0.24);
   background: linear-gradient(180deg, #5e6ad2 0%, #4b55be 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 2px rgba(0, 0, 0, 0.45);
   color: #ffffff;
   font-family: inherit;
   font-size: 13px;
@@ -90,8 +91,15 @@ const STYLES = `
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  transition: filter 0.16s ease, transform 0.12s var(--k02-ease);
 }
+.k02-btn-primary:hover { filter: brightness(1.08); }
 .k02-btn-primary:active { transform: translateY(1px); }
+.k02-btn-primary .k02-keycap {
+  background: rgba(9, 9, 11, 0.28);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e0e7ff;
+}
 .k02-btn-ghost {
   position: relative;
   appearance: none;
@@ -109,6 +117,7 @@ const STYLES = `
   gap: 7px;
   cursor: pointer;
   overflow: hidden;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s var(--k02-ease);
 }
 .k02-btn-ghost::after {
   content: "";
@@ -119,7 +128,9 @@ const STYLES = `
   transition: transform 0.42s var(--k02-ease);
   pointer-events: none;
 }
+.k02-btn-ghost:hover { border-color: rgba(129, 140, 248, 0.48); background: var(--k02-surface-2); }
 .k02-btn-ghost:hover::after { transform: translateX(110%); }
+.k02-btn-ghost:active { transform: translateY(1px); }
 .k02-btn-cmd {
   appearance: none;
   height: 34px;
@@ -127,14 +138,19 @@ const STYLES = `
   border-radius: 6px;
   border: 1px solid var(--k02-hairline);
   background: #14141a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   color: var(--k02-text-2);
   font-family: inherit;
   font-size: 12.5px;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--k02-ease);
 }
+.k02-btn-cmd:hover { color: var(--k02-text); border-color: var(--k02-hairline-strong); }
+.k02-btn-cmd:active { transform: translateY(1px); }
 .k02-seg-pair {
   display: inline-flex;
   border-radius: 6px;
@@ -174,7 +190,8 @@ const STYLES = `
 .k02-btn-log-seq { color: var(--k02-accent-soft); white-space: nowrap; }
 .k02-root[data-k02-r-buttons] :focus-visible { outline: 2px solid var(--k02-accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .k02-btn-ghost::after { transition: none; transform: translateX(-110%); }
+  .k02-btn-primary, .k02-btn-ghost, .k02-btn-ghost::after, .k02-btn-cmd, .k02-seg-btn { transition: none; }
+  .k02-btn-ghost:hover::after { transform: translateX(-110%); }
 }
 `;
 
@@ -189,22 +206,21 @@ export function ActionButtons({
   const [mergeState, setMergeState] = useState<'idle' | 'busy' | 'done'>('idle');
   const [viewMode, setViewMode] = useState<'list' | 'board'>('list');
   const [log, setLog] = useState({ msg: '等待操作 · 快捷键已就绪', latency: '11ms', seq: 0 });
-  const timersRef = useRef<number[]>([]);
+  const createTimerRef = useRef<number | null>(null);
+  const mergeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
-      timersRef.current.forEach((id) => window.clearTimeout(id));
-      timersRef.current = [];
+      if (createTimerRef.current !== null) {
+        window.clearTimeout(createTimerRef.current);
+        createTimerRef.current = null;
+      }
+      if (mergeTimerRef.current !== null) {
+        window.clearTimeout(mergeTimerRef.current);
+        mergeTimerRef.current = null;
+      }
     };
   }, []);
-
-  const schedule = (fn: () => void, ms: number) => {
-    const id = window.setTimeout(() => {
-      timersRef.current = timersRef.current.filter((t) => t !== id);
-      fn();
-    }, ms);
-    timersRef.current.push(id);
-  };
 
   const pushLog = (actionId: string, msg: string, latency: string) => {
     setLog((prev) => ({ msg, latency, seq: prev.seq + 1 }));
@@ -212,19 +228,33 @@ export function ActionButtons({
   };
 
   const handleCreate = () => {
+    if (createTimerRef.current !== null) {
+      window.clearTimeout(createTimerRef.current);
+      createTimerRef.current = null;
+    }
     const nextId = 409 + log.seq;
     setCreatedId(nextId);
     pushLog('create', `新建议题 LIN-${nextId} 并写入增量队列`, '9ms');
-    schedule(() => setCreatedId(null), 1600);
+    createTimerRef.current = window.setTimeout(() => {
+      createTimerRef.current = null;
+      setCreatedId(null);
+    }, 1600);
   };
 
   const handleMerge = () => {
+    if (mergeTimerRef.current !== null) {
+      window.clearTimeout(mergeTimerRef.current);
+      mergeTimerRef.current = null;
+    }
     setMergeState('busy');
     pushLog('merge-start', '正在压缩合并提交记录...', '12ms');
-    schedule(() => {
+    mergeTimerRef.current = window.setTimeout(() => {
       setMergeState('done');
       pushLog('merge-done', '分支 feat/delta-sync 已合并并归档', '11ms');
-      schedule(() => setMergeState('idle'), 1500);
+      mergeTimerRef.current = window.setTimeout(() => {
+        mergeTimerRef.current = null;
+        setMergeState('idle');
+      }, 1500);
     }, 420);
   };
 
@@ -275,6 +305,9 @@ export function ActionButtons({
                   pushLog('view-list', '视图模式切换为「列表」', '6ms');
                 }}
               >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 4.5H13M3 8H13M3 11.5H13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                </svg>
                 <span>列表</span>
               </button>
               <button
@@ -286,6 +319,10 @@ export function ActionButtons({
                   pushLog('view-board', '视图模式切换为「看板」', '6ms');
                 }}
               >
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="3" width="3.5" height="10" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                  <rect x="10" y="3" width="3.5" height="6.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                </svg>
                 <span>看板</span>
               </button>
             </div>

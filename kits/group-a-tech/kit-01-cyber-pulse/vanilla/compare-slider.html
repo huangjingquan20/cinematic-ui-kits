@@ -236,19 +236,19 @@
       <div class="k01-cmp-layer k01-cmp-layer--after" data-k01-after>
         <svg class="k01-cmp-svg" viewBox="0 0 500 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
-            <radialGradient id="k01-cmp-bg-glow" cx="50%" cy="50%" r="55%">
+            <radialGradient id="k01-cmp-bg-glow" data-k01-grad="glow" cx="50%" cy="50%" r="55%">
               <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32" />
               <stop offset="48%" stop-color="#a855f7" stop-opacity="0.2" />
               <stop offset="100%" stop-color="#070b14" stop-opacity="1" />
             </radialGradient>
-            <linearGradient id="k01-cmp-prism" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="k01-cmp-prism" data-k01-grad="prism" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#22d3ee" />
               <stop offset="55%" stop-color="#818cf8" />
               <stop offset="100%" stop-color="#a855f7" />
             </linearGradient>
           </defs>
           <rect width="500" height="224" fill="#070b14" />
-          <rect width="500" height="224" fill="url(#k01-cmp-bg-glow)" />
+          <rect width="500" height="224" fill="url(#k01-cmp-bg-glow)" data-k01-fill-glow />
           <g stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1">
             <path d="M0 32H500 M0 64H500 M0 96H500 M0 128H500 M0 160H500 M0 192H500" />
             <path d="M50 0V224 M100 0V224 M150 0V224 M200 0V224 M250 0V224 M300 0V224 M350 0V224 M400 0V224 M450 0V224" />
@@ -257,8 +257,8 @@
             <circle cx="250" cy="112" r="88" fill="none" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4" />
             <circle cx="250" cy="112" r="66" fill="none" stroke="#a855f7" stroke-opacity="0.65" stroke-width="1.5" />
           </g>
-          <polygon points="250,42 310,77 310,147 250,182 190,147 190,77" fill="#0f172a" fill-opacity="0.72" stroke="url(#k01-cmp-prism)" stroke-width="2.4" />
-          <polygon points="250,66 289,89 289,135 250,158 211,135 211,89" fill="url(#k01-cmp-prism)" fill-opacity="0.34" stroke="#67e8f9" stroke-width="1.6" />
+          <polygon points="250,42 310,77 310,147 250,182 190,147 190,77" fill="#0f172a" fill-opacity="0.72" stroke="url(#k01-cmp-prism)" stroke-width="2.4" data-k01-stroke-prism />
+          <polygon points="250,66 289,89 289,135 250,158 211,135 211,89" fill="url(#k01-cmp-prism)" fill-opacity="0.34" stroke="#67e8f9" stroke-width="1.6" data-k01-fill-prism />
           <line x1="250" y1="42" x2="250" y2="182" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.2" />
           <line x1="190" y1="77" x2="310" y2="147" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.2" />
           <line x1="310" y1="77" x2="190" y2="147" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.2" />
@@ -294,7 +294,17 @@
   (() => {
     const roots = document.querySelectorAll('[data-k01-compare]:not([data-k01-init])');
     roots.forEach((root) => {
+      const seq = document.querySelectorAll('[data-k01-compare][data-k01-init]').length + 1;
       root.setAttribute('data-k01-init', '1');
+      const glowGrad = root.querySelector('[data-k01-grad="glow"]');
+      const prismGrad = root.querySelector('[data-k01-grad="prism"]');
+      const glowId = `k01-cmp-bg-glow-${seq}`;
+      const prismId = `k01-cmp-prism-${seq}`;
+      if (glowGrad) glowGrad.id = glowId;
+      if (prismGrad) prismGrad.id = prismId;
+      root.querySelectorAll('[data-k01-fill-glow]').forEach((el) => el.setAttribute('fill', `url(#${glowId})`));
+      root.querySelectorAll('[data-k01-stroke-prism]').forEach((el) => el.setAttribute('stroke', `url(#${prismId})`));
+      root.querySelectorAll('[data-k01-fill-prism]').forEach((el) => el.setAttribute('fill', `url(#${prismId})`));
       const shell = root.querySelector('[data-k01-shell]');
       const viewport = root.querySelector('[data-k01-viewport]');
       const handle = root.querySelector('[data-k01-handle]');

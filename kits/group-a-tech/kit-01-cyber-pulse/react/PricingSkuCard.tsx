@@ -84,6 +84,7 @@ const STYLES = `
   --k01-success: #34d399;
   --k01-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
   --k01-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --k01-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   font-family: var(--k01-font-sans);
   color: var(--k01-text);
   width: 100%;
@@ -148,6 +149,7 @@ const STYLES = `
   font-weight: 800;
   line-height: 1;
   color: #ffffff;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--k01-sku-glow, #22d3ee) 35%, transparent);
 }
 .k01-sku-origin {
   font-family: var(--k01-font-mono);
@@ -175,16 +177,21 @@ const STYLES = `
   background: rgba(7, 11, 20, 0.72);
   color: var(--k01-muted);
   font-family: inherit;
+  text-align: center;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--k01-ease-spring);
 }
+.k01-sku-tier:hover { border-color: rgba(34, 211, 238, 0.5); color: var(--k01-text); }
 .k01-sku-tier[aria-checked="true"] {
   border-color: var(--k01-sku-glow, #22d3ee);
   background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(168, 85, 247, 0.18));
   color: #ffffff;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
 }
+.k01-sku-tier:active { transform: scale(0.97); }
 .k01-sku-tier-name { font-size: 12px; font-weight: 600; }
 .k01-sku-tier-sub { font-family: var(--k01-font-mono); font-size: 10px; opacity: 0.85; }
 .k01-sku-colors-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -203,8 +210,9 @@ const STYLES = `
   font-family: inherit;
   font-size: 11px;
   cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
-.k01-sku-color[aria-checked="true"] { border-color: var(--k01-sku-glow, #22d3ee); color: #ffffff; }
+.k01-sku-color[aria-checked="true"] { border-color: var(--k01-sku-glow, #22d3ee); color: #ffffff; background: rgba(30, 41, 59, 0.96); }
 .k01-sku-swatch { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
 .k01-sku-specs {
   display: grid;
@@ -217,6 +225,7 @@ const STYLES = `
   font-size: 11px;
   color: #cbd5e1;
 }
+.k01-sku-spec-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .k01-sku-cta {
   appearance: none;
   width: 100%;
@@ -229,8 +238,12 @@ const STYLES = `
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 10px 26px rgba(34, 211, 238, 0.26);
+  transition: transform 0.2s var(--k01-ease-spring), filter 0.2s ease;
 }
-.k01-sku-cta[data-k01-locked="1"] { background: linear-gradient(135deg, #059669, #0891b2); }
+.k01-sku-cta:hover { filter: brightness(1.08); }
+.k01-sku-cta:active { transform: scale(0.98); }
+.k01-sku-cta[data-k01-locked="1"] { background: linear-gradient(135deg, #059669, #0891b2); box-shadow: 0 8px 22px rgba(52, 211, 153, 0.28); }
 .k01-root[data-k01-r-pricing] :focus-visible {
   outline: 2px solid var(--k01-accent);
   outline-offset: 2px;
@@ -333,7 +346,7 @@ export function PricingSkuCard({
 
         <div className="k01-sku-specs">
           {tier.specs.map((spec) => (
-            <span key={spec}>◈ {spec}</span>
+            <span key={spec} className="k01-sku-spec-item">◈ {spec}</span>
           ))}
         </div>
 
@@ -342,11 +355,9 @@ export function PricingSkuCard({
           className="k01-sku-cta"
           data-k01-locked={locked ? '1' : '0'}
           onClick={() => {
-            setLocked((prev) => {
-              const next = !prev;
-              if (next) onConfirm?.({ sku, total });
-              return next;
-            });
+            const next = !locked;
+            setLocked(next);
+            if (next) onConfirm?.({ sku, total });
           }}
         >
           {locked ? `已加入脉冲清单 ✓ · ${sku}` : `立即选配 · ${fmt(total)}`}

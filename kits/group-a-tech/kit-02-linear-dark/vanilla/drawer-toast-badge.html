@@ -219,6 +219,7 @@
     transition: transform 0.22s var(--k02-ease);
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
     z-index: 15;
   }
 
@@ -286,10 +287,10 @@
   }
 
   .k02-wb-sheet-foot {
-    margin-top: auto;
-    padding: 12px 13px;
+    padding: 10px 13px;
     background: var(--k02-bg);
-    border-top: 1px solid var(--k02-hairline);
+    border-bottom: 1px solid var(--k02-hairline);
+    flex-shrink: 0;
   }
 
   .k02-wb-cycle {
@@ -306,22 +307,23 @@
     cursor: pointer;
   }
 
-  /* Contained Stacked Command Toasts */
+  /* Contained Stacked Command Toasts (bottom-left, clear of right sheet CTA) */
   .k02-wb-toasts {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
-    width: min(296px, calc(100% - 24px));
+    left: 12px;
+    right: auto;
+    bottom: 10px;
+    width: min(280px, calc(100% - 24px));
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     z-index: 20;
     pointer-events: none;
   }
 
   .k02-wb-toast {
     pointer-events: auto;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border-radius: 8px;
     background: var(--k02-surface-2);
     border: 1px solid var(--k02-hairline-strong);
@@ -436,14 +438,14 @@
         <h4 class="k02-wb-sheet-title" data-k02-sheet-title>议题详情 · LIN-408</h4>
         <button type="button" class="k02-wb-close" aria-label="关闭议题面板" data-k02-close-sheet>Esc ×</button>
       </div>
+      <div class="k02-wb-sheet-foot">
+        <button type="button" class="k02-wb-cycle" data-k02-cycle-state>流转状态（进行中 → 待评审）</button>
+      </div>
       <div class="k02-wb-kv">
         <div class="k02-wb-kv-row"><span>议题编号</span><strong>LIN-408</strong></div>
         <div class="k02-wb-kv-row"><span>当前状态</span><strong data-k02-state-val>进行中</strong></div>
         <div class="k02-wb-kv-row"><span>目标分支</span><strong>feat/delta-sync</strong></div>
         <div class="k02-wb-kv-row"><span>预计耗时</span><strong>2h</strong></div>
-      </div>
-      <div class="k02-wb-sheet-foot">
-        <button type="button" class="k02-wb-cycle" data-k02-cycle-state>流转状态（进行中 → 待评审）</button>
       </div>
     </aside>
 
@@ -454,11 +456,10 @@
 <script>
   (() => {
     const STATES = ['进行中', '待评审', '已完成'];
-    let seq = 0;
     const roots = document.querySelectorAll('[data-k02-workbench]:not([data-k02-init])');
     roots.forEach((root) => {
+      const seq = document.querySelectorAll('[data-k02-workbench][data-k02-init]').length + 1;
       root.setAttribute('data-k02-init', '1');
-      seq += 1;
       const openBtn = root.querySelector('[data-k02-open-sheet]');
       const closeBtn = root.querySelector('[data-k02-close-sheet]');
       const pushBtn = root.querySelector('[data-k02-push-toast]');
