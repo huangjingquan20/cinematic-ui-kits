@@ -1,0 +1,350 @@
+<div class="k10-feat-root" data-k10-feat-root data-angle="90">
+  <style>
+    .k10-feat-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px;
+      background-color: var(--k10-bg, #f2ede4);
+      background-image: repeating-linear-gradient(
+          180deg,
+          rgba(124, 99, 75, 0.032) 0px,
+          rgba(124, 99, 75, 0.032) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        radial-gradient(rgba(92, 85, 76, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px;
+      color: var(--k10-text, #262320);
+      font-family: var(--k10-font-sans, 'Optima', 'Avenir Next', 'PingFang SC', sans-serif);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      border-radius: var(--k10-radius, 10px);
+      box-shadow: var(--k10-shadow, 0 16px 36px rgba(38, 35, 32, 0.12), 0 2px 5px rgba(38, 35, 32, 0.07)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      container-type: inline-size;
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k10-feat-root,
+    .k10-feat-root *,
+    .k10-feat-root *::before,
+    .k10-feat-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k10-feat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .k10-feat-acc {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--k10-accent, #7c634b);
+    }
+
+    .k10-feat-angles {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: var(--k10-trough, #e0d7c7);
+      border: 1px solid var(--k10-border, #d5ccbe);
+    }
+
+    .k10-feat-angle {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--k10-muted, #5c554c);
+      font-family: inherit;
+      font-size: 10.5px;
+      padding: 3px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-feat-angle[aria-pressed='true'] {
+      background-color: var(--k10-plinth, #f8f5ef);
+      color: var(--k10-text, #262320);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(38, 35, 32, 0.12);
+    }
+
+    /* Centered vertical architectural arch niche */
+    .k10-feat-niche {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 12px;
+      padding: 12px 12px 0;
+      border-radius: 170px 170px 8px 8px;
+      background-color: var(--k10-surface, #eae3d6);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      box-shadow: inset 0 10px 24px rgba(38, 35, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      overflow: hidden;
+      --k10-feat-sx: 50%;
+    }
+
+    .k10-feat-skylight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 74% 68% at var(--k10-feat-sx) 12%, rgba(255, 251, 240, 0.72), transparent 72%);
+      transition: background 0.35s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-feat-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 186px;
+      display: block;
+    }
+
+    .k10-feat-beam {
+      transition: transform 0.4s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)), opacity 0.3s;
+      transform-origin: 150px 0px;
+    }
+
+    .k10-feat-root[data-angle='30'] .k10-feat-beam {
+      transform: skewX(18deg) translateX(-16px);
+    }
+
+    .k10-feat-root[data-angle='150'] .k10-feat-beam {
+      transform: skewX(-18deg) translateX(16px);
+    }
+
+    .k10-feat-cast {
+      transition: transform 0.4s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-feat-root[data-angle='30'] .k10-feat-cast {
+      transform: translateX(14px) scaleX(1.15);
+    }
+
+    .k10-feat-root[data-angle='150'] .k10-feat-cast {
+      transform: translateX(-14px) scaleX(1.15);
+    }
+
+    /* Museum wall placard below the arch */
+    .k10-feat-placard {
+      padding: 11px 13px;
+      border-radius: 8px;
+      background-color: var(--k10-plinth, #f8f5ef);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .k10-feat-plhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .k10-feat-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--k10-text, #262320);
+    }
+
+    .k10-feat-lightnote {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      color: var(--k10-accent, #7c634b);
+    }
+
+    .k10-feat-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--k10-muted, #5c554c);
+    }
+
+    .k10-feat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .k10-feat-chip {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--k10-surface, #eae3d6);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      font-size: 10.5px;
+      color: var(--k10-text, #262320);
+    }
+
+    .k10-feat-root :focus-visible {
+      outline: 2px solid var(--k10-accent, #7c634b);
+      outline-offset: 2px;
+    }
+
+    @container (max-width: 380px) {
+      .k10-feat-root { padding: 12px; }
+      .k10-feat-svg { height: 156px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k10-feat-root,
+      .k10-feat-root *,
+      .k10-feat-root *::before,
+      .k10-feat-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k10-feat-top">
+    <span class="k10-feat-acc">ACC. 2026-041 · ARCH NICHE</span>
+    <div class="k10-feat-angles" role="group" aria-label="天窗采光角度">
+      <button type="button" class="k10-feat-angle" data-k10-feat-ang="30" aria-pressed="false">晨光 30°</button>
+      <button type="button" class="k10-feat-angle" data-k10-feat-ang="90" aria-pressed="true">正午 90°</button>
+      <button type="button" class="k10-feat-angle" data-k10-feat-ang="150" aria-pressed="false">暮色 150°</button>
+    </div>
+  </div>
+
+  <div class="k10-feat-niche" data-k10-feat-niche>
+    <div class="k10-feat-skylight" aria-hidden="true"></div>
+    <svg class="k10-feat-svg" viewBox="0 0 300 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="k10-feat-beamgrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fffdf6" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#fffdf6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="k10-feat-vessel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f7f2e8" />
+          <stop offset="55%" stop-color="#dfd5c4" />
+          <stop offset="100%" stop-color="#b9a892" />
+        </linearGradient>
+        <linearGradient id="k10-feat-stone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ebe4d7" />
+          <stop offset="100%" stop-color="#d4c9b8" />
+        </linearGradient>
+      </defs>
+      <!-- Inner carved arch contour -->
+      <path d="M46 190 V96 C46 39 92 8 150 8 C208 8 254 39 254 96 V190" fill="none" stroke="#c8bda9" stroke-width="1.2" />
+      <!-- Dynamic skylight beam -->
+      <polygon class="k10-feat-beam" points="116,0 184,0 238,162 62,162" fill="url(#k10-feat-beamgrad)" />
+      <!-- Cast shadow on stepped plinth -->
+      <ellipse class="k10-feat-cast" cx="150" cy="147" rx="42" ry="7" fill="rgba(62, 51, 40, 0.18)" />
+      <!-- Stepped travertine plinth -->
+      <rect x="86" y="148" width="128" height="12" rx="2" fill="url(#k10-feat-stone)" stroke="#c5baa7" stroke-width="1" />
+      <rect x="70" y="160" width="160" height="30" rx="2" fill="#e2d9c9" stroke="#c5baa7" stroke-width="1" />
+      <line x1="78" y1="173" x2="222" y2="173" stroke="#b9ad99" stroke-width="0.8" opacity="0.7" />
+      <!-- Sculptural travertine vessel -->
+      <path d="M132 52 H168 C166 64 164 72 174 88 C186 106 184 134 166 146 H134 C116 134 114 106 126 88 C136 72 134 64 132 52 Z" fill="url(#k10-feat-vessel)" stroke="#a89781" stroke-width="1" />
+      <ellipse cx="150" cy="52" rx="18" ry="4" fill="#d3c7b4" stroke="#a89781" stroke-width="0.9" />
+      <!-- Mineral vein striations on vessel -->
+      <path d="M123 102 Q150 98 177 104 M120 120 Q150 116 179 122 M127 134 Q150 132 172 135" stroke="#99846d" stroke-width="0.8" opacity="0.45" fill="none" />
+    </svg>
+  </div>
+
+  <div class="k10-feat-placard">
+    <div class="k10-feat-plhead">
+      <h3 class="k10-feat-title">《静默穹顶 No. 4》洞石瓶器</h3>
+      <span class="k10-feat-lightnote" data-k10-feat-lightnote>天窗漫射 90° · 460 lx</span>
+    </div>
+    <p class="k10-feat-desc">整块蒂沃利天然米白洞石车削而成，保留原生水平孔隙与哑光手工精磨弧面，随日光角度呈现温和明暗过渡。</p>
+    <div class="k10-feat-chips">
+      <span class="k10-feat-chip">罗马蒂沃利矿脉</span>
+      <span class="k10-feat-chip">32 × 14 cm</span>
+      <span class="k10-feat-chip">哑光精磨</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var docEl = document.documentElement;
+      function nextUid() {
+        var n = (parseInt(docEl.dataset.k10Uid || '0', 10) || 0) + 1;
+        docEl.dataset.k10Uid = String(n);
+        return 'k10u' + n;
+      }
+
+      function scopeSvgDefs(root, uid) {
+        var defsIds = root.querySelectorAll('svg defs [id]');
+        defsIds.forEach(function (el) {
+          var oldId = el.getAttribute('id');
+          if (!oldId) return;
+          var newId = uid + '-' + oldId;
+          el.setAttribute('id', newId);
+          var all = root.querySelectorAll('svg *');
+          all.forEach(function (node) {
+            ['fill', 'stroke', 'clip-path', 'mask', 'filter'].forEach(function (attr) {
+              var val = node.getAttribute(attr);
+              if (val && val.indexOf('url(#' + oldId + ')') !== -1) {
+                node.setAttribute(attr, val.split('url(#' + oldId + ')').join('url(#' + newId + ')'));
+              }
+            });
+          });
+        });
+      }
+
+      var angleNotes = {
+        '30': '晨光斜射 30° · 340 lx',
+        '90': '天窗漫射 90° · 460 lx',
+        '150': '暮色暖光 150° · 290 lx'
+      };
+      var anglePos = { '30': '28%', '90': '50%', '150': '72%' };
+
+      var roots = document.querySelectorAll('[data-k10-feat-root]');
+      roots.forEach(function (root) {
+        if (root.dataset.k10FeatInit === '1') return;
+        root.dataset.k10FeatInit = '1';
+
+        var uid = nextUid();
+        scopeSvgDefs(root, uid);
+
+        var niche = root.querySelector('[data-k10-feat-niche]');
+        var noteEl = root.querySelector('[data-k10-feat-lightnote]');
+        var angleBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k10-feat-ang]'));
+
+        angleBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var ang = btn.dataset.k10FeatAng || '90';
+            root.dataset.angle = ang;
+            angleBtns.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            if (noteEl) noteEl.textContent = angleNotes[ang] || angleNotes['90'];
+            if (niche) niche.style.setProperty('--k10-feat-sx', anglePos[ang] || '50%');
+          });
+        });
+
+        if (niche) {
+          niche.addEventListener('pointermove', function (ev) {
+            var rect = niche.getBoundingClientRect();
+            if (!rect.width) return;
+            var pct = Math.max(15, Math.min(85, ((ev.clientX - rect.left) / rect.width) * 100));
+            niche.style.setProperty('--k10-feat-sx', pct.toFixed(1) + '%');
+          });
+        }
+      });
+    })();
+  </script>
+</div>

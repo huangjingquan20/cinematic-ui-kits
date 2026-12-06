@@ -1,0 +1,111 @@
+{
+  "id": "kit-10-travertine-gallery",
+  "name": "米白洞石美术馆套装",
+  "nameEn": "Travertine Museum Kit",
+  "group": "group-b-editorial",
+  "cssPrefix": "k10",
+  "mode": "light",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["travertine", "museum", "gallery", "minimal", "light"],
+  "description": "当代建筑洞石美术馆与雕塑器物典藏美学：纯 CSS 矿物层理肌理、阶梯式石台倒角、古铜微光与静谧天窗漫射阴影。",
+  "palette": {
+    "bg": "#f2ede4",
+    "surface": "#eae3d6",
+    "accent": "#7c634b",
+    "text": "#262320",
+    "border": "#d5ccbe",
+    "muted": "#5c554c"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "洞石展厅导览坞",
+      "nameEn": "Travertine Gallery Wayfinding Dock",
+      "category": "navbar",
+      "description": "凹槽石台展厅导航坞，含凸起洞石滑动定位块、展区简码切换与馆内温湿度漫射导览条",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "素石展台动作按钮组",
+      "nameEn": "Museum Plinth Action Controls",
+      "category": "buttons",
+      "description": "随指针追光泛亮的古铜主按钮、倒角洞石收藏按钮与带滑动铜线及语音波纹的导览幽灵按钮",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "拱门采光展品卡",
+      "nameEn": "Architectural Arch Niche Card",
+      "category": "card",
+      "description": "居中垂直拱门壁龛展示卡，含纯 SVG 洞石器物雕塑、指针联动与三时段天窗光束角切换及展墙铭牌",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "雕塑复刻典藏 SKU 卡",
+      "nameEn": "Sculptural Plinth Boutique Catalog",
+      "category": "pricing",
+      "description": "三列石台典藏复刻 SKU 选配卡，支持三档尺寸与三种纯 CSS 矿物石材饰面实时人民币 ¥ 切价、推荐角标与产地矩阵",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "美术馆空间参数标签页",
+      "nameEn": "Museum Wing Architecture Tabs",
+      "category": "tabs",
+      "description": "凹槽石台滑块标签页，切换空间尺度、石材工艺与采光声学三展区，并配原创 SVG 建筑平剖面图",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "展馆建筑指标碑卡",
+      "nameEn": "Carved Limestone Stele Metrics",
+      "category": "metrics",
+      "description": "三座立式洞石石碑指标卡，配自下而上生长的垂直古铜 SVG 柱状标尺与一键重置测量动效",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "历届展陈铭牌跑马灯",
+      "nameEn": "Travertine Exhibition Plaque Marquee",
+      "category": "marquee",
+      "description": "双轨倒角矿物石牌跑马灯，陈列年份馆藏号与欧洲矿脉产地标签，支持悬停暂停与减弱动态原生横滑",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "原矿荒料 / 精磨展厅对比滑块",
+      "nameEn": "Raw Quarry vs. Honed Gallery Slider",
+      "category": "compare",
+      "description": "基于竖向雕石握柄与 PointerEvents 拖拽的原矿地质层理与精磨穹顶展厅对照滑块，支持触控与键盘调节",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "独立石板导览问答",
+      "nameEn": "Separated Travertine Slab FAQ",
+      "category": "accordion",
+      "description": "彼此留缝的独立倒角洞石板手风琴，配暖褐主题胶囊标签与旋转古铜拱形箭头",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "策展导览抽屉 · 铭牌提示 · 状态徽章",
+      "nameEn": "Curatorial Guide Drawer, Placard Toasts & Hall Badges",
+      "category": "feedback",
+      "description": "右侧滑出式策展导览抽屉、零遮挡单行洞石铭牌通知栈与展厅天光恒湿状态徽章组合",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

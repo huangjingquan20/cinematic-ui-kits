@@ -1,0 +1,111 @@
+{
+  "id": "kit-09-editorial-serif",
+  "name": "时尚衬线杂志套装",
+  "nameEn": "Editorial Serif Magazine Kit",
+  "group": "group-b-editorial",
+  "cssPrefix": "k09",
+  "mode": "light",
+  "scenes": ["showcase"],
+  "styleTags": ["editorial", "serif", "magazine", "couture", "light"],
+  "description": "高定印刷画报与经典刊头美学：棉纸暖白底色、双细线栏头、酒红铅印油墨、斜体引文与优雅翻页微交互。",
+  "palette": {
+    "bg": "#faf8f5",
+    "surface": "#f3eee6",
+    "accent": "#8c1d2c",
+    "text": "#1c1714",
+    "border": "#dfd7ca",
+    "muted": "#635850"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "刊头双线导览栏",
+      "nameEn": "Broadsheet Masthead Dock",
+      "category": "navbar",
+      "description": "高定杂志刊头导航栏，含酒红滑动下划线指示条、刊头折起切换与完整方向键焦距追踪",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "铅印油墨动作按钮组",
+      "nameEn": "Letterpress Ink Action Buttons",
+      "category": "buttons",
+      "description": "自底向上漫升的酒红油墨主按钮、双线装帧剪报收藏按钮与破折号延展斜体幽灵按钮",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "跨页画报特性卡",
+      "nameEn": "Editorial Lookbook Spread Card",
+      "category": "card",
+      "description": "左右双栏不对称画报跨页卡，左栏含裁切角标高定褶皱插画与双图版切换，右栏配酒红首字下沉与页边批注",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "典藏订阅单与纸装规格卡",
+      "nameEn": "Editorial Subscription Folio Card",
+      "category": "pricing",
+      "description": "双细线刊物订阅回执卡，支持单期/年度/布函三档版本与手工纸装实时人民币 ¥ 切价及推荐印章",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "卷首栏目标签页",
+      "nameEn": "Editorial Folio Section Tabs",
+      "category": "tabs",
+      "description": "四栏杂志卷目分段标签页，带酒红滑动墨线、双栏正文与斜体引文对照排版及键盘导航",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "刊物印制数据指标卡",
+      "nameEn": "Editorial Colophon Metric Counter",
+      "category": "metrics",
+      "description": "细线分栏的杂志印制与传阅指标卡，配水平酒红墨带 SVG 描边进度与一键重演排印按钮",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "时尚评论与刊头跑马灯",
+      "nameEn": "Critic Pull-Quote Marquee Wall",
+      "category": "marquee",
+      "description": "双轨反向流动的斜体时尚评论与工坊刊头带，以酒红四瓣花饰分隔，支持悬停缓停与减弱动态横向滚动回退",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "校样线稿 / 四色精印对比滑块",
+      "nameEn": "Prepress Proof vs. Print Cover Slider",
+      "category": "compare",
+      "description": "基于 PointerEvents 与圆形印艺放大镜旋钮的校样线稿与四色精印封面对比滑块，支持触控与键盘微调",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "版权页折叠问答",
+      "nameEn": "Open-Book Colophon Accordion",
+      "category": "accordion",
+      "description": "无卡片外框的平摊书页细线手风琴，配 P.01–P.04 页码索引、十字转破折号图标与酒红页边引线",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "剪报抽屉 · 刊务通知 · 状态徽章",
+      "nameEn": "Clipping Folio Drawer, Ribbon Toasts & Issue Badges",
+      "category": "feedback",
+      "description": "左侧滑出式剪报夹抽屉、零遮挡单行酒红丝带通知栈与杂志校样状态徽章组合",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}
