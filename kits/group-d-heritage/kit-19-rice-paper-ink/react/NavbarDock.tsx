@@ -235,6 +235,7 @@ const STYLES = `
   color: var(--k19-celadon, #4b6358);
   font-family: var(--k19-font-serif, "Songti SC", serif);
   opacity: 0.72;
+  transition: opacity 200ms ease, color 200ms ease;
 }
 .k19-nav-item[aria-current="page"] .k19-nav-glyph {
   color: var(--k19-accent, #b83227);
@@ -259,7 +260,7 @@ const STYLES = `
   font-weight: 600;
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease;
 }
 .k19-nav-toggle:hover {
   background: var(--k19-bg, #f6f1e7);
@@ -270,6 +271,9 @@ const STYLES = `
   background: var(--k19-accent, #b83227);
   border-color: var(--k19-accent-deep, #94251c);
   color: var(--k19-surface, #fbf8f2);
+}
+.k19-nav-toggle:active {
+  transform: translateY(1px);
 }
 .k19-nav-folio {
   position: relative;
@@ -424,21 +428,23 @@ export function NavbarDock({
 
   const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
     if (items.length === 0) return;
+    let targetIdx: number | null = null;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = (idx + 1) % items.length;
-      handleSelect(items[next].id, next);
+      targetIdx = (idx + 1) % items.length;
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      const prev = (idx - 1 + items.length) % items.length;
-      handleSelect(items[prev].id, prev);
+      targetIdx = (idx - 1 + items.length) % items.length;
     } else if (e.key === 'Home') {
       e.preventDefault();
-      handleSelect(items[0].id, 0);
+      targetIdx = 0;
     } else if (e.key === 'End') {
       e.preventDefault();
-      const last = items.length - 1;
-      handleSelect(items[last].id, last);
+      targetIdx = items.length - 1;
+    }
+    if (targetIdx !== null) {
+      const target = items[targetIdx];
+      if (target) handleSelect(target.id, targetIdx);
     }
   };
 

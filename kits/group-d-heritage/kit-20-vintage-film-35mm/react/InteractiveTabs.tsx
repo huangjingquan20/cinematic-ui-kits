@@ -59,13 +59,13 @@ const DEFAULT_TABS: FilmTabItem[] = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-tabs-root,
+.k20-tabs-root *,
+.k20-tabs-root *::before,
+.k20-tabs-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-tabs-root {
   position: relative;
   width: 100%;
   max-width: 520px;
@@ -139,6 +139,7 @@ const STYLES = `
   align-items: center;
   gap: 2px;
   border-radius: 3px;
+  transition: color 180ms ease;
 }
 .k20-tab-btn:hover,
 .k20-tab-btn[aria-selected="true"] {
@@ -208,15 +209,15 @@ const STYLES = `
   color: var(--k20-text, #f3e9dc);
   font-variant-numeric: tabular-nums;
 }
-.k20-root :focus-visible {
+.k20-tabs-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-tabs-root *,
+  .k20-tabs-root *::before,
+  .k20-tabs-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -268,26 +269,28 @@ export function InteractiveTabs({
 
   const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
     if (tabs.length === 0) return;
+    let targetIdx: number | null = null;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = (idx + 1) % tabs.length;
-      selectTab(tabs[next].id, next);
+      targetIdx = (idx + 1) % tabs.length;
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      const prev = (idx - 1 + tabs.length) % tabs.length;
-      selectTab(tabs[prev].id, prev);
+      targetIdx = (idx - 1 + tabs.length) % tabs.length;
     } else if (e.key === 'Home') {
       e.preventDefault();
-      selectTab(tabs[0].id, 0);
+      targetIdx = 0;
     } else if (e.key === 'End') {
       e.preventDefault();
-      const last = tabs.length - 1;
-      selectTab(tabs[last].id, last);
+      targetIdx = tabs.length - 1;
+    }
+    if (targetIdx !== null) {
+      const target = tabs[targetIdx];
+      if (target) selectTab(target.id, targetIdx);
     }
   };
 
   return (
-    <div className={`k20-root ${className}`.trim()} data-k20-tabs="">
+    <div className={`k20-tabs-root ${className}`.trim()} data-k20-tabs="">
       <style>{STYLES}</style>
       <div className="k20-tabs-ruler" aria-hidden="true">
         <span>24mm</span>
@@ -298,7 +301,13 @@ export function InteractiveTabs({
       </div>
 
       <div className="k20-tabs-body">
-        <div className="k20-tab-rail" role="tablist" aria-label="暗房冲洗与扫描工艺" ref={listRef}>
+        <div
+          className="k20-tab-rail"
+          role="tablist"
+          aria-label="暗房冲洗与扫描工艺"
+          ref={listRef}
+          style={{ gridTemplateColumns: `repeat(${Math.max(1, tabs.length)}, minmax(0, 1fr))` }}
+        >
           <span
             className="k20-tab-gate"
             aria-hidden="true"

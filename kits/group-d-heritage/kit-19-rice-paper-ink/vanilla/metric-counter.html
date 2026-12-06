@@ -175,11 +175,12 @@
   .k19-met-stroke {
     stroke-dasharray: 160;
     stroke-dashoffset: 160;
-    transition: stroke-dashoffset 1050ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1));
+    transition: none;
   }
 
   .k19-met-root[data-drawn="true"] .k19-met-stroke {
     stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1050ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
   .k19-met-foot {
@@ -304,6 +305,7 @@
       var replayBtn = root.querySelector('[data-k19-replay]');
       var passEl = root.querySelector('[data-k19-met-pass]');
       var rafId = null;
+      var drawRafId = null;
       var passCount = 0;
 
       function formatValue(num, decimals) {
@@ -317,6 +319,10 @@
         if (rafId !== null) {
           cancelAnimationFrame(rafId);
           rafId = null;
+        }
+        if (drawRafId !== null) {
+          cancelAnimationFrame(drawRafId);
+          drawRafId = null;
         }
         passCount += 1;
         if (passEl) passEl.textContent = '已演 ' + String(passCount).padStart(2, '0') + ' 回';
@@ -334,7 +340,10 @@
 
         root.setAttribute('data-drawn', 'false');
         void root.offsetWidth;
-        root.setAttribute('data-drawn', 'true');
+        drawRafId = requestAnimationFrame(function () {
+          drawRafId = null;
+          root.setAttribute('data-drawn', 'true');
+        });
 
         var duration = 1100;
         var start = performance.now();

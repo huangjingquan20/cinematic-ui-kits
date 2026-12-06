@@ -61,13 +61,13 @@ const DEFAULT_FRAMES: FilmReviewFrame[] = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-marq-root,
+.k20-marq-root *,
+.k20-marq-root *::before,
+.k20-marq-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-marq-root {
   position: relative;
   width: 100%;
   max-width: 560px;
@@ -107,10 +107,12 @@ const STYLES = `
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 .k20-marq-btn[aria-pressed="true"] {
   background: var(--k20-safelight, #c94030);
   border-color: var(--k20-safelight, #c94030);
+  color: var(--k20-text, #f3e9dc);
 }
 .k20-marq-sprocket {
   height: 13px;
@@ -147,9 +149,9 @@ const STYLES = `
   will-change: transform;
   animation: k20-marquee-scroll var(--k20-marq-speed, 28s) linear infinite;
 }
-.k20-root:hover .k20-marq-track,
-.k20-root:focus-within .k20-marq-track,
-.k20-root[data-paused="true"] .k20-marq-track {
+.k20-marq-root:hover .k20-marq-track,
+.k20-marq-root:focus-within .k20-marq-track,
+.k20-marq-root[data-paused="true"] .k20-marq-track {
   animation-play-state: paused;
 }
 @keyframes k20-marquee-scroll {
@@ -185,12 +187,18 @@ const STYLES = `
   padding-top: 6px;
   border-top: 1px solid var(--k20-border-subtle, rgba(243, 233, 220, 0.1));
 }
-.k20-root :focus-visible {
+.k20-marq-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
+  .k20-marq-root *,
+  .k20-marq-root *::before,
+  .k20-marq-root *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
   .k20-marq-viewport { overflow-x: auto; }
   .k20-marq-track { animation: none !important; }
   .k20-marq-strip[aria-hidden="true"] { display: none; }
@@ -213,7 +221,7 @@ export function MarqueeWall({
 
   return (
     <div
-      className={`k20-root ${className}`.trim()}
+      className={`k20-marq-root ${className}`.trim()}
       data-k20-marquee=""
       data-paused={paused ? 'true' : 'false'}
     >

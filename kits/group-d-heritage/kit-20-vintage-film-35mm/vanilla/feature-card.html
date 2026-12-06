@@ -1,12 +1,12 @@
 <style>
-  .k20-root,
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-card-root,
+  .k20-card-root *,
+  .k20-card-root *::before,
+  .k20-card-root *::after {
     box-sizing: border-box;
   }
 
-  .k20-root {
+  .k20-card-root {
     position: relative;
     width: 100%;
     max-width: 450px;
@@ -226,16 +226,16 @@
     background: var(--k20-surface-hi, #2a231e);
   }
 
-  .k20-root :focus-visible {
+  .k20-card-root :focus-visible {
     outline: 2px solid var(--k20-halation, #f59e0b);
     outline-offset: 2px;
     box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .k20-root *,
-    .k20-root *::before,
-    .k20-root *::after {
+    .k20-card-root *,
+    .k20-card-root *::before,
+    .k20-card-root *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
@@ -245,7 +245,7 @@
   }
 </style>
 
-<div class="k20-root" data-k20-feature>
+<div class="k20-card-root" data-k20-feature>
   <article class="k20-loupe-mount" data-k20-mount data-inspecting="false">
     <div class="k20-loupe-sprocket" aria-hidden="true"></div>
     <div class="k20-loupe-rebate">

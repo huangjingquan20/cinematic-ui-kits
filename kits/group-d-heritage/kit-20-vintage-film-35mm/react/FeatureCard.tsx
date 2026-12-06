@@ -18,13 +18,13 @@ const ZONES = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-card-root,
+.k20-card-root *,
+.k20-card-root *::before,
+.k20-card-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-card-root {
   position: relative;
   width: 100%;
   max-width: 450px;
@@ -45,7 +45,8 @@ const STYLES = `
   border-radius: 6px;
   overflow: hidden;
   transform-style: preserve-3d;
-  transition: transform 240ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
+  transition: transform 240ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1)),
+    border-color 220ms ease;
   box-shadow: 0 18px 34px -20px rgba(0, 0, 0, 0.9);
 }
 .k20-loupe-sprocket {
@@ -201,16 +202,21 @@ const STYLES = `
   font-size: 10.5px;
   cursor: pointer;
   flex-shrink: 0;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
-.k20-root :focus-visible {
+.k20-loupe-zone-btn:hover {
+  border-color: var(--k20-halation, #f59e0b);
+  background: var(--k20-surface-hi, #2a231e);
+}
+.k20-card-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-card-root *,
+  .k20-card-root *::before,
+  .k20-card-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -250,7 +256,7 @@ export function FeatureCard({
       rotY: withTilt && !reduceMotion ? Number(((cx - 0.5) * 11).toFixed(2)) : 0,
     });
     setTelemetry(
-      `${F_STOPS[fIdx]} · ${SHUTTERS[sIdx]} · EV ${evStr} · X:${Math.round(cx * 100)}% Y:${Math.round(cy * 100)}%`
+      `${F_STOPS[fIdx] ?? 'f/1.4'} · ${SHUTTERS[sIdx] ?? '1/125s'} · EV ${evStr} · X:${Math.round(cx * 100)}% Y:${Math.round(cy * 100)}%`
     );
   };
 
@@ -280,8 +286,10 @@ export function FeatureCard({
     ? specs.map((s) => `${s.label} ${s.value}`).join(' · ')
     : '50MM F/1.4 · CONTACT SHEET LOUPE';
 
+  const currentZone = ZONES[zoneIdx] ?? ZONES[0];
+
   return (
-    <div className={`k20-root ${className}`.trim()} data-k20-feature="">
+    <div className={`k20-card-root ${className}`.trim()} data-k20-feature="">
       <style>{STYLES}</style>
       <article
         className="k20-loupe-mount"
@@ -335,12 +343,13 @@ export function FeatureCard({
                 className="k20-loupe-zone-btn"
                 onClick={() => {
                   const next = (zoneIdx + 1) % ZONES.length;
+                  const nextZone = ZONES[next];
                   setZoneIdx(next);
                   setInspecting(true);
-                  applyPoint(ZONES[next].rx, ZONES[next].ry, false);
+                  if (nextZone) applyPoint(nextZone.rx, nextZone.ry, false);
                 }}
               >
-                检片：{ZONES[zoneIdx].label}
+                检片：{currentZone?.label ?? '高光红晕'}
               </button>
             </div>
           </div>

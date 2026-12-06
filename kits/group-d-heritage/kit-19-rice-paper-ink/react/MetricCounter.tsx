@@ -146,11 +146,14 @@ const STYLES = `
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 180ms ease, color 180ms ease;
+  transition: border-color 180ms ease, color 180ms ease, transform 150ms ease;
 }
 .k19-met-replay:hover {
   border-color: var(--k19-accent, #b83227);
   color: var(--k19-accent, #b83227);
+}
+.k19-met-replay:active {
+  transform: translateY(1px);
 }
 .k19-met-grid {
   display: grid;
@@ -206,10 +209,11 @@ const STYLES = `
 .k19-met-stroke {
   stroke-dasharray: 160;
   stroke-dashoffset: 160;
-  transition: stroke-dashoffset 1050ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: none;
 }
 .k19-met-root[data-drawn="true"] .k19-met-stroke {
   stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1050ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .k19-met-foot {
   display: flex;
@@ -262,11 +266,22 @@ export function MetricCounter({
   const [drawn, setDrawn] = useState(false);
   const [pass, setPass] = useState(0);
   const rafRef = useRef<number | null>(null);
-  const frameResetRef = useRef<number | null>(null);
+  const frameResetRef1 = useRef<number | null>(null);
+  const frameResetRef2 = useRef<number | null>(null);
 
   const runCount = useCallback(() => {
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    if (frameResetRef.current !== null) cancelAnimationFrame(frameResetRef.current);
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (frameResetRef1.current !== null) {
+      cancelAnimationFrame(frameResetRef1.current);
+      frameResetRef1.current = null;
+    }
+    if (frameResetRef2.current !== null) {
+      cancelAnimationFrame(frameResetRef2.current);
+      frameResetRef2.current = null;
+    }
     setPass((prev) => prev + 1);
 
     const reduceMotion =
@@ -281,8 +296,12 @@ export function MetricCounter({
 
     setDrawn(false);
     setValues(items.map(() => 0));
-    frameResetRef.current = requestAnimationFrame(() => {
-      setDrawn(true);
+    frameResetRef1.current = requestAnimationFrame(() => {
+      frameResetRef1.current = null;
+      frameResetRef2.current = requestAnimationFrame(() => {
+        frameResetRef2.current = null;
+        setDrawn(true);
+      });
     });
 
     const start = performance.now();
@@ -303,7 +322,8 @@ export function MetricCounter({
     runCount();
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-      if (frameResetRef.current !== null) cancelAnimationFrame(frameResetRef.current);
+      if (frameResetRef1.current !== null) cancelAnimationFrame(frameResetRef1.current);
+      if (frameResetRef2.current !== null) cancelAnimationFrame(frameResetRef2.current);
     };
   }, [runCount]);
 

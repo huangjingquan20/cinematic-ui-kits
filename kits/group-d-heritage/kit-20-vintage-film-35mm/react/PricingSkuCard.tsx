@@ -62,13 +62,13 @@ const DEFAULT_SKUS: FilmSkuTier[] = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-sku-root,
+.k20-sku-root *,
+.k20-sku-root *::before,
+.k20-sku-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-sku-root {
   position: relative;
   width: 100%;
   max-width: 450px;
@@ -137,6 +137,7 @@ const STYLES = `
   box-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
   transform: rotate(-3deg);
   flex-shrink: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 .k20-stamp-badge[data-recommended="false"] {
   opacity: 0.42;
@@ -162,6 +163,11 @@ const STYLES = `
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.k20-tier-btn:hover {
+  border-color: rgba(232, 156, 74, 0.5);
+  color: var(--k20-text, #f3e9dc);
 }
 .k20-tier-btn[aria-checked="true"] {
   background: rgba(232, 156, 74, 0.16);
@@ -242,7 +248,10 @@ const STYLES = `
   letter-spacing: 0.04em;
   cursor: pointer;
   box-shadow: 0 8px 20px -10px rgba(245, 158, 11, 0.55);
+  transition: transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1)),
+    filter 160ms ease;
 }
+.k20-cta-btn:hover { filter: brightness(1.06); }
 .k20-cta-btn:active { transform: translateY(1.5px) scale(0.99); }
 .k20-ticket-echo {
   min-height: 15px;
@@ -251,15 +260,15 @@ const STYLES = `
   font-size: 11px;
   color: var(--k20-halation, #f59e0b);
 }
-.k20-root :focus-visible {
+.k20-sku-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-sku-root *,
+  .k20-sku-root *::before,
+  .k20-sku-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -288,13 +297,17 @@ export function PricingSkuCard({
   const activeSku = skus.find((s) => s.id === skuId) ?? skus[0];
 
   const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    if (skus.length === 0) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       const nextIdx = e.key === 'ArrowRight'
         ? (idx + 1) % skus.length
         : (idx - 1 + skus.length) % skus.length;
-      setSkuId(skus[nextIdx].id);
-      btnRefs.current[nextIdx]?.focus();
+      const nextSku = skus[nextIdx];
+      if (nextSku) {
+        setSkuId(nextSku.id);
+        btnRefs.current[nextIdx]?.focus();
+      }
     }
   };
 
@@ -310,7 +323,7 @@ export function PricingSkuCard({
   };
 
   return (
-    <div className={`k20-root ${className}`.trim()} data-k20-pricing="">
+    <div className={`k20-sku-root ${className}`.trim()} data-k20-pricing="">
       <style>{STYLES}</style>
       <div className="k20-sku-sprocket" aria-hidden="true" />
 

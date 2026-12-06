@@ -313,6 +313,7 @@ export function ActionButtons({
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const grainId = `k19-grain-btn-${uid}`;
   const [stamped, setStamped] = useState(false);
+  const [stampTick, setStampTick] = useState(0);
   const [favActive, setFavActive] = useState(false);
   const [sealActive, setSealActive] = useState(false);
   const [count, setCount] = useState(0);
@@ -336,6 +337,7 @@ export function ActionButtons({
 
   const handlePrimary = () => {
     setStamped(true);
+    setStampTick((prev) => prev + 1);
     record('primary', '朱砂主印已落款，典藏匣位锁定');
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
@@ -385,7 +387,7 @@ export function ActionButtons({
             data-stamped={stamped ? 'true' : 'false'}
             onClick={handlePrimary}
           >
-            <span className="k19-btn-halo" aria-hidden="true" />
+            <span key={stampTick} className="k19-btn-halo" aria-hidden="true" />
             <span className="k19-btn-chop" aria-hidden="true">
               藏
             </span>

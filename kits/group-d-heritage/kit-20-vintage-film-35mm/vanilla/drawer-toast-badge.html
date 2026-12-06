@@ -1,12 +1,12 @@
 <style>
-  .k20-root,
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-fb-root,
+  .k20-fb-root *,
+  .k20-fb-root *::before,
+  .k20-fb-root *::after {
     box-sizing: border-box;
   }
 
-  .k20-root {
+  .k20-fb-root {
     position: relative;
     width: 100%;
     max-width: 540px;
@@ -155,7 +155,7 @@
     z-index: 10;
   }
 
-  .k20-root[data-drawer-open="true"] .k20-drawer-backdrop {
+  .k20-fb-root[data-drawer-open="true"] .k20-drawer-backdrop {
     opacity: 1;
     pointer-events: auto;
   }
@@ -175,7 +175,7 @@
     visibility: hidden;
   }
 
-  .k20-root[data-drawer-open="true"] .k20-drawer-panel {
+  .k20-fb-root[data-drawer-open="true"] .k20-drawer-panel {
     transform: translate3d(0, 0, 0);
     visibility: visible;
   }
@@ -356,16 +356,16 @@
     padding: 0 3px;
   }
 
-  .k20-root :focus-visible {
+  .k20-fb-root :focus-visible {
     outline: 2px solid var(--k20-halation, #f59e0b);
     outline-offset: 2px;
     box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .k20-root *,
-    .k20-root *::before,
-    .k20-root *::after {
+    .k20-fb-root *,
+    .k20-fb-root *::before,
+    .k20-fb-root *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
@@ -376,7 +376,7 @@
   }
 </style>
 
-<div class="k20-root" data-k20-feedback data-drawer-open="false">
+<div class="k20-fb-root" data-k20-feedback data-drawer-open="false">
   <div class="k20-fb-stage">
     <div class="k20-fb-badges" aria-label="暗房曝光状态徽章">
       <span class="k20-badge k20-badge-rec">
@@ -453,8 +453,18 @@
       var pickBtn = root.querySelector('[data-k20-pick-btn]');
 
       var selectedFrame = '23A';
+      var pickedFrames = new Set();
       var slipSeq = 0;
       var timers = new Map();
+
+      function syncPickBtn() {
+        if (!pickBtn) return;
+        var picked = pickedFrames.has(selectedFrame);
+        pickBtn.setAttribute('aria-pressed', String(picked));
+        pickBtn.textContent = picked
+          ? '已精选放相 ✓ (' + selectedFrame + ')'
+          : '标记精选底片 (' + selectedFrame + ')';
+      }
 
       function setDrawer(open) {
         root.setAttribute('data-drawer-open', String(open));
@@ -537,19 +547,18 @@
             b.setAttribute('aria-pressed', String(b === btn));
           });
           if (negInfo) negInfo.textContent = btn.getAttribute('data-info') || '';
-          if (pickBtn) {
-            pickBtn.setAttribute('aria-pressed', 'false');
-            pickBtn.textContent = '标记精选底片 (' + selectedFrame + ')';
-          }
+          syncPickBtn();
         });
       });
 
       if (pickBtn) {
         pickBtn.addEventListener('click', function () {
-          var next = pickBtn.getAttribute('aria-pressed') !== 'true';
-          pickBtn.setAttribute('aria-pressed', String(next));
-          pickBtn.textContent = next ? '已精选放相 ✓ (' + selectedFrame + ')' : '标记精选底片 (' + selectedFrame + ')';
-          if (next) {
+          if (pickedFrames.has(selectedFrame)) {
+            pickedFrames.delete(selectedFrame);
+            syncPickBtn();
+          } else {
+            pickedFrames.add(selectedFrame);
+            syncPickBtn();
             spawnToast('amber', 'PICK #' + selectedFrame + ' · 已加入暗房放相清单');
           }
         });

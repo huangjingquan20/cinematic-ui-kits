@@ -20,13 +20,13 @@ const NEG_FRAMES = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-fb-root,
+.k20-fb-root *,
+.k20-fb-root *::before,
+.k20-fb-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-fb-root {
   position: relative;
   width: 100%;
   max-width: 540px;
@@ -98,6 +98,12 @@ const STYLES = `
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  transition: transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1)),
+    filter 160ms ease,
+    border-color 160ms ease;
+}
+.k20-fb-btn:active {
+  transform: translateY(1px) scale(0.98);
 }
 .k20-fb-btn-amber {
   background: linear-gradient(180deg, #e89c4a 0%, #c87b2d 100%);
@@ -123,7 +129,7 @@ const STYLES = `
   transition: opacity 220ms ease;
   z-index: 10;
 }
-.k20-root[data-drawer-open="true"] .k20-drawer-backdrop { opacity: 1; pointer-events: auto; }
+.k20-fb-root[data-drawer-open="true"] .k20-drawer-backdrop { opacity: 1; pointer-events: auto; }
 .k20-drawer-panel {
   position: absolute;
   top: 0;
@@ -138,7 +144,7 @@ const STYLES = `
   z-index: 20;
   visibility: hidden;
 }
-.k20-root[data-drawer-open="true"] .k20-drawer-panel { transform: translate3d(0, 0, 0); visibility: visible; }
+.k20-fb-root[data-drawer-open="true"] .k20-drawer-panel { transform: translate3d(0, 0, 0); visibility: visible; }
 .k20-drawer-sprocket {
   width: 13px;
   flex-shrink: 0;
@@ -190,6 +196,7 @@ const STYLES = `
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .k20-neg-btn[aria-pressed="true"] {
   border-color: var(--k20-halation, #f59e0b);
@@ -282,15 +289,15 @@ const STYLES = `
   line-height: 1;
   padding: 0 3px;
 }
-.k20-root :focus-visible {
+.k20-fb-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-fb-root *,
+  .k20-fb-root *::before,
+  .k20-fb-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -333,8 +340,18 @@ export function DrawerToastBadge({
       seqRef.current += 1;
       const id = seqRef.current;
       setToasts((prev) => {
-        const trimmed = prev.length >= 3 ? prev.slice(prev.length - 2) : prev;
-        return [...trimmed, { id, tone, text }];
+        if (prev.length >= 3) {
+          const evicted = prev.slice(0, prev.length - 2);
+          evicted.forEach((item) => {
+            const oldTid = timersRef.current.get(item.id);
+            if (oldTid !== undefined) {
+              window.clearTimeout(oldTid);
+              timersRef.current.delete(item.id);
+            }
+          });
+          return [...prev.slice(prev.length - 2), { id, tone, text }];
+        }
+        return [...prev, { id, tone, text }];
       });
       const tid = window.setTimeout(() => {
         dismissToast(id);
@@ -389,7 +406,7 @@ export function DrawerToastBadge({
 
   return (
     <div
-      className={`k20-root ${className}`.trim()}
+      className={`k20-fb-root ${className}`.trim()}
       data-k20-feedback=""
       data-drawer-open={drawerOpen ? 'true' : 'false'}
     >
@@ -479,7 +496,7 @@ export function DrawerToastBadge({
               ))}
             </div>
 
-            <div className="k20-neg-readout">{currentFrameObj.info}</div>
+            <div className="k20-neg-readout">{currentFrameObj?.info ?? ''}</div>
           </div>
 
           <button

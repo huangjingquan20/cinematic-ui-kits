@@ -298,21 +298,23 @@ export function InteractiveTabs({
 
   const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
     if (tabs.length === 0) return;
+    let targetIdx: number | null = null;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = (idx + 1) % tabs.length;
-      selectTab(tabs[next].id, next);
+      targetIdx = (idx + 1) % tabs.length;
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      const prev = (idx - 1 + tabs.length) % tabs.length;
-      selectTab(tabs[prev].id, prev);
+      targetIdx = (idx - 1 + tabs.length) % tabs.length;
     } else if (e.key === 'Home') {
       e.preventDefault();
-      selectTab(tabs[0].id, 0);
+      targetIdx = 0;
     } else if (e.key === 'End') {
       e.preventDefault();
-      const last = tabs.length - 1;
-      selectTab(tabs[last].id, last);
+      targetIdx = tabs.length - 1;
+    }
+    if (targetIdx !== null) {
+      const target = tabs[targetIdx];
+      if (target) selectTab(target.id, targetIdx);
     }
   };
 
@@ -335,7 +337,13 @@ export function InteractiveTabs({
           <span className="k19-tabs-sub">左右键可切换</span>
         </div>
 
-        <div className="k19-tabs-list" role="tablist" aria-label="文房四宝分类" ref={listRef}>
+        <div
+          className="k19-tabs-list"
+          role="tablist"
+          aria-label="文房四宝分类"
+          ref={listRef}
+          style={{ gridTemplateColumns: `repeat(${Math.max(1, tabs.length)}, minmax(0, 1fr))` }}
+        >
           <span
             className="k19-tabs-indicator"
             aria-hidden="true"

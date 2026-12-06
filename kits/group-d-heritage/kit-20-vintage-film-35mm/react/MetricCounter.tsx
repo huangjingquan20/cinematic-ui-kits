@@ -23,13 +23,13 @@ const DEFAULT_METRICS: FilmMetricItem[] = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-met-root,
+.k20-met-root *,
+.k20-met-root *::before,
+.k20-met-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-met-root {
   position: relative;
   width: 100%;
   max-width: 530px;
@@ -72,6 +72,14 @@ const STYLES = `
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
+  transition: border-color 160ms ease, color 160ms ease, transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1));
+}
+.k20-met-replay:hover {
+  border-color: var(--k20-halation, #f59e0b);
+  color: var(--k20-accent, #e89c4a);
+}
+.k20-met-replay:active {
+  transform: translateY(1px) scale(0.97);
 }
 .k20-met-body {
   padding: 14px;
@@ -143,9 +151,12 @@ const STYLES = `
 .k20-hd-curve {
   stroke-dasharray: 420;
   stroke-dashoffset: 420;
+  transition: none;
+}
+.k20-met-root[data-drawn="true"] .k20-hd-curve {
+  stroke-dashoffset: 0;
   transition: stroke-dashoffset 1100ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
-.k20-root[data-drawn="true"] .k20-hd-curve { stroke-dashoffset: 0; }
 .k20-hd-zones {
   display: flex;
   justify-content: space-between;
@@ -154,7 +165,7 @@ const STYLES = `
   font-size: 9.5px;
   color: var(--k20-sepia, #8f7965);
 }
-.k20-root :focus-visible {
+.k20-met-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
@@ -164,9 +175,9 @@ const STYLES = `
   .k20-met-card { padding: 8px 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-met-root *,
+  .k20-met-root *::before,
+  .k20-met-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -189,11 +200,22 @@ export function MetricCounter({
   const [drawn, setDrawn] = useState(false);
   const [pass, setPass] = useState(0);
   const rafRef = useRef<number | null>(null);
-  const resetRafRef = useRef<number | null>(null);
+  const resetRafRef1 = useRef<number | null>(null);
+  const resetRafRef2 = useRef<number | null>(null);
 
   const runPass = useCallback(() => {
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    if (resetRafRef.current !== null) cancelAnimationFrame(resetRafRef.current);
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (resetRafRef1.current !== null) {
+      cancelAnimationFrame(resetRafRef1.current);
+      resetRafRef1.current = null;
+    }
+    if (resetRafRef2.current !== null) {
+      cancelAnimationFrame(resetRafRef2.current);
+      resetRafRef2.current = null;
+    }
     setPass((prev) => prev + 1);
 
     const reduceMotion =
@@ -208,8 +230,12 @@ export function MetricCounter({
 
     setDrawn(false);
     setValues(metrics.map(() => 0));
-    resetRafRef.current = requestAnimationFrame(() => {
-      setDrawn(true);
+    resetRafRef1.current = requestAnimationFrame(() => {
+      resetRafRef1.current = null;
+      resetRafRef2.current = requestAnimationFrame(() => {
+        resetRafRef2.current = null;
+        setDrawn(true);
+      });
     });
 
     const start = performance.now();
@@ -230,13 +256,14 @@ export function MetricCounter({
     runPass();
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-      if (resetRafRef.current !== null) cancelAnimationFrame(resetRafRef.current);
+      if (resetRafRef1.current !== null) cancelAnimationFrame(resetRafRef1.current);
+      if (resetRafRef2.current !== null) cancelAnimationFrame(resetRafRef2.current);
     };
   }, [runPass]);
 
   return (
     <div
-      className={`k20-root ${className}`.trim()}
+      className={`k20-met-root ${className}`.trim()}
       data-k20-metrics=""
       data-drawn={drawn ? 'true' : 'false'}
     >

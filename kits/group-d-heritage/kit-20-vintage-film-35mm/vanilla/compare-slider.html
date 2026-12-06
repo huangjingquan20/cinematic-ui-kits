@@ -1,12 +1,12 @@
 <style>
-  .k20-root,
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-cmp-root,
+  .k20-cmp-root *,
+  .k20-cmp-root *::before,
+  .k20-cmp-root *::after {
     box-sizing: border-box;
   }
 
-  .k20-root {
+  .k20-cmp-root {
     position: relative;
     width: 100%;
     max-width: 530px;
@@ -154,23 +154,23 @@
     color: var(--k20-text, #f3e9dc);
   }
 
-  .k20-root :focus-visible {
+  .k20-cmp-root :focus-visible {
     outline: 2px solid var(--k20-halation, #f59e0b);
     outline-offset: 2px;
     box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .k20-root *,
-    .k20-root *::before,
-    .k20-root *::after {
+    .k20-cmp-root *,
+    .k20-cmp-root *::before,
+    .k20-cmp-root *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
   }
 </style>
 
-<div class="k20-root" data-k20-compare style="--k20-split: 50;">
+<div class="k20-cmp-root" data-k20-compare style="--k20-split: 50;">
   <div class="k20-cmp-sprocket" aria-hidden="true"></div>
 
   <div class="k20-cmp-stage" data-k20-cmp-stage>
@@ -258,8 +258,8 @@
       role="slider"
       tabindex="0"
       aria-label="对比 RAW 负片底片与 35mm 暖调冲印效果"
-      aria-valuemin="0"
-      aria-valuemax="100"
+      aria-valuemin="4"
+      aria-valuemax="96"
       aria-valuenow="50"
       aria-valuetext="50% 位置"
       data-k20-cmp-handle

@@ -12,13 +12,13 @@ export interface ActionButtonsProps {
 const EV_STEPS = ['EV -0.3', 'EV +0.0', 'EV +0.3', 'EV +0.7'];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-btn-root,
+.k20-btn-root *,
+.k20-btn-root *::before,
+.k20-btn-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-btn-root {
   position: relative;
   width: 100%;
   max-width: 520px;
@@ -85,7 +85,8 @@ const STYLES = `
   cursor: pointer;
   overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(243, 233, 220, 0.14), 0 8px 18px -10px rgba(245, 158, 11, 0.45);
-  transition: transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1));
+  transition: transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1)),
+    box-shadow 180ms ease;
 }
 .k20-btn-shutter::before {
   content: "";
@@ -97,7 +98,10 @@ const STYLES = `
   pointer-events: none;
 }
 .k20-btn-shutter:hover::before { transform: translateX(110%); }
-.k20-btn-shutter:active { transform: translateY(1.5px) scale(0.985); }
+.k20-btn-shutter:active {
+  transform: translateY(1.5px) scale(0.985);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
 .k20-btn-shutter[data-flash="true"] { animation: k20-shutter-flash 180ms ease-out; }
 @keyframes k20-shutter-flash {
   0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.72), inset 0 0 16px rgba(245, 158, 11, 0.45); }
@@ -138,7 +142,8 @@ const STYLES = `
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 140ms ease, border-color 180ms ease;
+  transition: transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1)),
+    border-color 180ms ease;
 }
 .k20-btn-brass::before {
   content: "";
@@ -156,6 +161,9 @@ const STYLES = `
   border-color: var(--k20-halation, #f59e0b);
   color: var(--k20-accent, #e89c4a);
 }
+.k20-btn-brass:active {
+  transform: translateY(1.5px) scale(0.985);
+}
 .k20-btn-label { position: relative; z-index: 1; }
 .k20-btn-ev,
 .k20-btn-ghost,
@@ -172,12 +180,19 @@ const STYLES = `
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, transform 140ms ease;
 }
 .k20-btn-ev {
   font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
   color: var(--k20-accent, #e89c4a);
   border-color: rgba(232, 156, 74, 0.34);
   font-variant-numeric: tabular-nums;
+}
+.k20-btn-ev:hover,
+.k20-btn-ghost:hover,
+.k20-btn-icon:hover {
+  border-color: var(--k20-accent, #e89c4a);
+  color: var(--k20-text, #f3e9dc);
 }
 .k20-btn-ghost[aria-pressed="true"],
 .k20-btn-icon[aria-pressed="true"] {
@@ -214,15 +229,15 @@ const STYLES = `
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
-.k20-root :focus-visible {
+.k20-btn-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-btn-root *,
+  .k20-btn-root *::before,
+  .k20-btn-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -246,24 +261,57 @@ export function ActionButtons({
   const [status, setStatus] = useState('机械快门待命 · 轻按释放曝光');
   const [brassPos, setBrassPos] = useState({ x: '50%', y: '50%' });
   const flashTimerRef = useRef<number | null>(null);
+  const flashRafRef1 = useRef<number | null>(null);
+  const flashRafRef2 = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
       if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+      if (flashRafRef1.current !== null) cancelAnimationFrame(flashRafRef1.current);
+      if (flashRafRef2.current !== null) cancelAnimationFrame(flashRafRef2.current);
     };
   }, []);
 
-  const handleShutter = () => {
-    const nextFrame = frame >= 36 ? 1 : frame + 1;
-    setFrame(nextFrame);
-    setFlash(true);
-    setStatus(`快门已释放 · EXP ${nextFrame}A 曝光记录`);
-    onShutterClick?.(nextFrame);
-    if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+  const scheduleFlashReset = () => {
     flashTimerRef.current = window.setTimeout(() => {
       setFlash(false);
       flashTimerRef.current = null;
     }, 220);
+  };
+
+  const handleShutter = () => {
+    const nextFrame = frame >= 36 ? 1 : frame + 1;
+    setFrame(nextFrame);
+    setStatus(`快门已释放 · EXP ${nextFrame}A 曝光记录`);
+    onShutterClick?.(nextFrame);
+
+    if (flashTimerRef.current !== null) {
+      window.clearTimeout(flashTimerRef.current);
+      flashTimerRef.current = null;
+    }
+    if (flashRafRef1.current !== null) {
+      cancelAnimationFrame(flashRafRef1.current);
+      flashRafRef1.current = null;
+    }
+    if (flashRafRef2.current !== null) {
+      cancelAnimationFrame(flashRafRef2.current);
+      flashRafRef2.current = null;
+    }
+
+    if (flash) {
+      setFlash(false);
+      flashRafRef1.current = requestAnimationFrame(() => {
+        flashRafRef1.current = null;
+        flashRafRef2.current = requestAnimationFrame(() => {
+          flashRafRef2.current = null;
+          setFlash(true);
+          scheduleFlashReset();
+        });
+      });
+    } else {
+      setFlash(true);
+      scheduleFlashReset();
+    }
   };
 
   const handleBrassMove = (e: PointerEvent<HTMLButtonElement>) => {
@@ -279,8 +327,10 @@ export function ActionButtons({
     '--k20-my': brassPos.y,
   } as CSSProperties;
 
+  const activeEv = EV_STEPS[evIdx] ?? 'EV +0.0';
+
   return (
-    <div className={`k20-root ${className}`.trim()} data-k20-buttons="">
+    <div className={`k20-btn-root ${className}`.trim()} data-k20-buttons="">
       <style>{STYLES}</style>
       <div className="k20-shutter-plate">
         <span>SHUTTER · 1/125s · ISO 400</span>
@@ -331,11 +381,12 @@ export function ActionButtons({
             aria-label="切换曝光补偿档位"
             onClick={() => {
               const nextIdx = (evIdx + 1) % EV_STEPS.length;
+              const nextEv = EV_STEPS[nextIdx] ?? 'EV +0.0';
               setEvIdx(nextIdx);
-              setStatus(`曝光补偿拨盘调整至 ${EV_STEPS[nextIdx]}`);
+              setStatus(`曝光补偿拨盘调整至 ${nextEv}`);
             }}
           >
-            <span>{EV_STEPS[evIdx]}</span>
+            <span>{activeEv}</span>
           </button>
 
           <button
@@ -375,7 +426,7 @@ export function ActionButtons({
 
         <div className="k20-shutter-status" role="status" aria-live="polite">
           <span>{status}</span>
-          <span className="k20-shutter-tele">5219 · {EV_STEPS[evIdx]}</span>
+          <span className="k20-shutter-tele">5219 · {activeEv}</span>
         </div>
       </div>
     </div>

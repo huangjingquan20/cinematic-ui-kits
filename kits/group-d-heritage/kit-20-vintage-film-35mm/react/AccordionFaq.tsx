@@ -47,13 +47,13 @@ const DEFAULT_ITEMS: FilmFaqItem[] = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-acc-root,
+.k20-acc-root *,
+.k20-acc-root *::before,
+.k20-acc-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-acc-root {
   position: relative;
   width: 100%;
   max-width: 520px;
@@ -146,15 +146,15 @@ const STYLES = `
   transition: opacity 200ms ease;
 }
 .k20-acc-panel[data-open="true"] .k20-acc-copy { opacity: 1; }
-.k20-root :focus-visible {
+.k20-acc-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-acc-root *,
+  .k20-acc-root *::before,
+  .k20-acc-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -201,7 +201,7 @@ export function AccordionFaq({
   };
 
   return (
-    <div className={`k20-root ${className}`.trim()} data-k20-accordion="">
+    <div className={`k20-acc-root ${className}`.trim()} data-k20-accordion="">
       <style>{STYLES}</style>
       <div className="k20-acc-head">
         <h3 className="k20-acc-title">{title}</h3>

@@ -1,12 +1,12 @@
 <style>
-  .k20-root,
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-met-root,
+  .k20-met-root *,
+  .k20-met-root *::before,
+  .k20-met-root *::after {
     box-sizing: border-box;
   }
 
-  .k20-root {
+  .k20-met-root {
     position: relative;
     width: 100%;
     max-width: 530px;
@@ -153,11 +153,12 @@
   .k20-hd-curve {
     stroke-dasharray: 420;
     stroke-dashoffset: 420;
-    transition: stroke-dashoffset 1100ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
+    transition: none;
   }
 
-  .k20-root[data-drawn="true"] .k20-hd-curve {
+  .k20-met-root[data-drawn="true"] .k20-hd-curve {
     stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1100ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
   }
 
   .k20-hd-zones {
@@ -169,7 +170,7 @@
     color: var(--k20-sepia, #8f7965);
   }
 
-  .k20-root :focus-visible {
+  .k20-met-root :focus-visible {
     outline: 2px solid var(--k20-halation, #f59e0b);
     outline-offset: 2px;
     box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
@@ -185,9 +186,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .k20-root *,
-    .k20-root *::before,
-    .k20-root *::after {
+    .k20-met-root *,
+    .k20-met-root *::before,
+    .k20-met-root *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
@@ -197,7 +198,7 @@
   }
 </style>
 
-<div class="k20-root" data-k20-metrics data-drawn="false">
+<div class="k20-met-root" data-k20-metrics data-drawn="false">
   <div class="k20-met-top">
     <span class="k20-met-code">DARKROOM TELEMETRY · 5219 BATCH</span>
     <button type="button" class="k20-met-replay" data-k20-replay aria-label="重播曝光遥测读数与密度曲线">
@@ -279,6 +280,7 @@
       var replayBtn = root.querySelector('[data-k20-replay]');
       var passEl = root.querySelector('[data-k20-pass-label]');
       var rafId = null;
+      var drawRafId = null;
       var pass = 0;
 
       function fmt(val, dec) {
@@ -290,6 +292,10 @@
         if (rafId !== null) {
           cancelAnimationFrame(rafId);
           rafId = null;
+        }
+        if (drawRafId !== null) {
+          cancelAnimationFrame(drawRafId);
+          drawRafId = null;
         }
         pass += 1;
         if (passEl) passEl.textContent = 'PASS #' + String(pass).padStart(2, '0') + ' · GAMMA 0.62';
@@ -307,7 +313,10 @@
 
         root.setAttribute('data-drawn', 'false');
         void root.offsetWidth;
-        root.setAttribute('data-drawn', 'true');
+        drawRafId = requestAnimationFrame(function () {
+          drawRafId = null;
+          root.setAttribute('data-drawn', 'true');
+        });
 
         var start = performance.now();
         var duration = 1100;

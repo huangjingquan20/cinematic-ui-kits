@@ -156,7 +156,10 @@ const STYLES = `
   font-weight: 700;
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms ease;
+}
+.k19-fb-btn:active {
+  transform: translateY(1px);
 }
 .k19-fb-btn-primary {
   background: var(--k19-accent, #b83227);
@@ -170,6 +173,9 @@ const STYLES = `
   background: var(--k19-bg, #f6f1e7);
   color: var(--k19-text, #1c1917);
   border: 1px solid var(--k19-border-strong, rgba(28, 25, 23, 0.28));
+}
+.k19-fb-btn-ink:hover {
+  border-color: var(--k19-text, #1c1917);
 }
 .k19-fb-btn-celadon {
   background: transparent;
@@ -378,8 +384,18 @@ export function DrawerToastBadge({
       seqRef.current += 1;
       const id = seqRef.current;
       setToasts((prev) => {
-        const trimmed = prev.length >= 3 ? prev.slice(prev.length - 2) : prev;
-        return [...trimmed, { id, tone, text }];
+        if (prev.length >= 3) {
+          const evicted = prev.slice(0, prev.length - 2);
+          evicted.forEach((item) => {
+            const oldTid = timersRef.current.get(item.id);
+            if (oldTid !== undefined) {
+              window.clearTimeout(oldTid);
+              timersRef.current.delete(item.id);
+            }
+          });
+          return [...prev.slice(prev.length - 2), { id, tone, text }];
+        }
+        return [...prev, { id, tone, text }];
       });
       const timerId = window.setTimeout(() => {
         dismissToast(id);

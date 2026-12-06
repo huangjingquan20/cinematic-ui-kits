@@ -389,24 +389,32 @@ export function PricingSkuCard({
   const totalOrig = (edition?.originalPrice ?? 0) + (glaze?.delta ?? 0);
 
   const handleEditionKey = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    if (editions.length === 0) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       const nextIdx = e.key === 'ArrowRight'
         ? (idx + 1) % editions.length
         : (idx - 1 + editions.length) % editions.length;
-      setEditionId(editions[nextIdx].id);
-      edRefs.current[nextIdx]?.focus();
+      const nextEdition = editions[nextIdx];
+      if (nextEdition) {
+        setEditionId(nextEdition.id);
+        edRefs.current[nextIdx]?.focus();
+      }
     }
   };
 
   const handleGlazeKey = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
+    if (glazes.length === 0) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       const nextIdx = e.key === 'ArrowRight'
         ? (idx + 1) % glazes.length
         : (idx - 1 + glazes.length) % glazes.length;
-      setGlazeId(glazes[nextIdx].id);
-      glRefs.current[nextIdx]?.focus();
+      const nextGlaze = glazes[nextIdx];
+      if (nextGlaze) {
+        setGlazeId(nextGlaze.id);
+        glRefs.current[nextIdx]?.focus();
+      }
     }
   };
 

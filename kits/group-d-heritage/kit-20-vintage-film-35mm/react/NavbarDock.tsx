@@ -54,13 +54,13 @@ const DEFAULT_ITEMS: FilmNavItem[] = [
 ];
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-nav-root,
+.k20-nav-root *,
+.k20-nav-root *::before,
+.k20-nav-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-nav-root {
   position: relative;
   width: 100%;
   max-width: 550px;
@@ -124,7 +124,7 @@ const STYLES = `
   transition: max-width 260ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1)),
     padding 260ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
 }
-.k20-root[data-compact="true"] .k20-dock {
+.k20-nav-root[data-compact="true"] .k20-dock {
   max-width: 340px;
   padding: 5px 6px;
 }
@@ -148,12 +148,21 @@ const STYLES = `
     width 260ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1)),
     opacity 160ms ease;
 }
+.k20-nav-bracket::before,
 .k20-nav-bracket::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 3px;
-  border: 1px solid rgba(232, 156, 74, 0.55);
+  pointer-events: none;
+}
+.k20-nav-bracket::before {
+  border-top: 1.5px solid var(--k20-halation, #f59e0b);
+  border-bottom: 1.5px solid var(--k20-halation, #f59e0b);
+  clip-path: polygon(0 0, 10px 0, 10px 100%, 0 100%, 0 0, calc(100% - 10px) 0, 100% 0, 100% 100%, calc(100% - 10px) 100%, calc(100% - 10px) 0);
+}
+.k20-nav-bracket::after {
+  border: 1px solid rgba(232, 156, 74, 0.48);
   box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
 }
 .k20-nav-item {
@@ -191,7 +200,7 @@ const STYLES = `
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-.k20-root[data-compact="true"] .k20-nav-text {
+.k20-nav-root[data-compact="true"] .k20-nav-text {
   display: none;
 }
 .k20-nav-mode {
@@ -206,11 +215,18 @@ const STYLES = `
   font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--k20-ease-shutter, cubic-bezier(0.22, 1.28, 0.36, 1));
+}
+.k20-nav-mode:hover {
+  background: var(--k20-surface-hi, #2a231e);
 }
 .k20-nav-mode[aria-pressed="true"] {
   background: var(--k20-safelight, #c94030);
   border-color: var(--k20-safelight, #c94030);
   color: var(--k20-text, #f3e9dc);
+}
+.k20-nav-mode:active {
+  transform: translateY(1px) scale(0.97);
 }
 .k20-nav-hud {
   display: flex;
@@ -231,7 +247,7 @@ const STYLES = `
   color: var(--k20-text-muted, #b5a28f);
   flex-shrink: 0;
 }
-.k20-root :focus-visible {
+.k20-nav-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
@@ -242,9 +258,9 @@ const STYLES = `
   .k20-nav-mode { padding: 5px 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-nav-root *,
+  .k20-nav-root *::before,
+  .k20-nav-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -304,27 +320,29 @@ export function NavbarDock({
 
   const handleKeyDown = (idx: number, e: KeyboardEvent<HTMLButtonElement>) => {
     if (items.length === 0) return;
+    let targetIdx: number | null = null;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = (idx + 1) % items.length;
-      choose(items[next].id, next);
+      targetIdx = (idx + 1) % items.length;
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      const prev = (idx - 1 + items.length) % items.length;
-      choose(items[prev].id, prev);
+      targetIdx = (idx - 1 + items.length) % items.length;
     } else if (e.key === 'Home') {
       e.preventDefault();
-      choose(items[0].id, 0);
+      targetIdx = 0;
     } else if (e.key === 'End') {
       e.preventDefault();
-      const last = items.length - 1;
-      choose(items[last].id, last);
+      targetIdx = items.length - 1;
+    }
+    if (targetIdx !== null) {
+      const target = items[targetIdx];
+      if (target) choose(target.id, targetIdx);
     }
   };
 
   return (
     <div
-      className={`k20-root ${className}`.trim()}
+      className={`k20-nav-root ${className}`.trim()}
       data-k20-navbar=""
       data-compact={compact ? 'true' : 'false'}
     >

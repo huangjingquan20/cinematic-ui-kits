@@ -10,13 +10,13 @@ export interface CompareSliderProps {
 }
 
 const STYLES = `
-.k20-root,
-.k20-root *,
-.k20-root *::before,
-.k20-root *::after {
+.k20-cmp-root,
+.k20-cmp-root *,
+.k20-cmp-root *::before,
+.k20-cmp-root *::after {
   box-sizing: border-box;
 }
-.k20-root {
+.k20-cmp-root {
   position: relative;
   width: 100%;
   max-width: 530px;
@@ -129,15 +129,15 @@ const STYLES = `
   color: var(--k20-accent, #e89c4a);
 }
 .k20-cmp-rebate-mid { color: var(--k20-text, #f3e9dc); }
-.k20-root :focus-visible {
+.k20-cmp-root :focus-visible {
   outline: 2px solid var(--k20-halation, #f59e0b);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k20-root *,
-  .k20-root *::before,
-  .k20-root *::after {
+  .k20-cmp-root *,
+  .k20-cmp-root *::before,
+  .k20-cmp-root *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -219,7 +219,7 @@ export function CompareSlider({
   const rootStyle = { '--k20-split': split } as CSSProperties;
 
   return (
-    <div className={`k20-root ${className}`.trim()} style={rootStyle} data-k20-compare="">
+    <div className={`k20-cmp-root ${className}`.trim()} style={rootStyle} data-k20-compare="">
       <style>{STYLES}</style>
       <div className="k20-cmp-sprocket" aria-hidden="true" />
 
@@ -306,8 +306,8 @@ export function CompareSlider({
           role="slider"
           tabIndex={0}
           aria-label="对比 RAW 负片底片与 35mm 暖调冲印效果"
-          aria-valuemin={0}
-          aria-valuemax={100}
+          aria-valuemin={4}
+          aria-valuemax={96}
           aria-valuenow={split}
           aria-valuetext={`${split}% 位置`}
           onKeyDown={handleKeyDown}
