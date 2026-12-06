@@ -1,0 +1,410 @@
+<div class="k10-act-root" data-k10-act-root>
+  <style>
+    .k10-act-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px;
+      background-color: var(--k10-bg, #f2ede4);
+      background-image: repeating-linear-gradient(
+          180deg,
+          rgba(124, 99, 75, 0.032) 0px,
+          rgba(124, 99, 75, 0.032) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        radial-gradient(rgba(92, 85, 76, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px;
+      color: var(--k10-text, #262320);
+      font-family: var(--k10-font-sans, 'Optima', 'Avenir Next', 'PingFang SC', sans-serif);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      border-radius: var(--k10-radius, 10px);
+      box-shadow: var(--k10-shadow, 0 16px 36px rgba(38, 35, 32, 0.12), 0 2px 5px rgba(38, 35, 32, 0.07)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      container-type: inline-size;
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k10-act-root,
+    .k10-act-root *,
+    .k10-act-root *::before,
+    .k10-act-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k10-act-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .k10-act-placard {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--k10-accent, #7c634b);
+      text-transform: uppercase;
+    }
+
+    .k10-act-hall {
+      font-size: 11px;
+      color: var(--k10-muted, #5c554c);
+    }
+
+    .k10-act-plinth {
+      padding: 12px;
+      border-radius: 8px;
+      background-color: var(--k10-surface, #eae3d6);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(38, 35, 32, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 1. Honed bronze pill with cursor-tracked skylight bloom */
+    .k10-act-primary {
+      appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border: 1px solid var(--k10-accent-deep, #5e4936);
+      border-radius: 999px;
+      background-color: var(--k10-accent, #7c634b);
+      color: #f8f5ef;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow: 0 6px 16px rgba(94, 73, 54, 0.24), inset 0 1px 0 rgba(255, 248, 236, 0.32);
+      --k10-act-lx: 50%;
+      --k10-act-ly: 50%;
+      transition: transform 0.18s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-act-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 66px at var(--k10-act-lx) var(--k10-act-ly), rgba(255, 244, 224, 0.36), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .k10-act-primary:hover::before {
+      opacity: 1;
+    }
+
+    .k10-act-primary:hover {
+      background-color: var(--k10-accent-deep, #5e4936);
+    }
+
+    .k10-act-primary:active {
+      transform: translateY(1px);
+    }
+
+    .k10-act-ring {
+      position: absolute;
+      inset: 2px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(248, 245, 239, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .k10-act-ring[data-bloom='1'] {
+      animation: k10-act-bloom 0.55s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)) forwards;
+    }
+
+    @keyframes k10-act-bloom {
+      0% { opacity: 0.9; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.06); }
+    }
+
+    .k10-act-ptxt {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 2. Beveled travertine slab collection button */
+    .k10-act-slab {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border: 1px solid var(--k10-border, #d5ccbe);
+      border-radius: 8px;
+      background-color: var(--k10-plinth, #f8f5ef);
+      color: var(--k10-text, #262320);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(38, 35, 32, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: border-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        transform 0.16s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-act-slab:hover {
+      border-color: var(--k10-accent, #7c634b);
+      color: var(--k10-accent-deep, #5e4936);
+    }
+
+    .k10-act-slab[aria-pressed='true'] {
+      background-color: var(--k10-accent-soft, rgba(124, 99, 75, 0.11));
+      border-color: var(--k10-accent, #7c634b);
+      color: var(--k10-accent-deep, #5e4936);
+    }
+
+    .k10-act-slab:active {
+      transform: translateY(1px);
+    }
+
+    .k10-act-chip {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: var(--k10-trough, #e0d7c7);
+      color: var(--k10-accent-deep, #5e4936);
+    }
+
+    /* 3. Placard ghost button with sliding bronze floor-line + audio bars */
+    .k10-act-audio {
+      appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border: 0;
+      background: transparent;
+      color: var(--k10-text, #262320);
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .k10-act-audio::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 1.5px;
+      background-color: var(--k10-accent, #7c634b);
+      transform: scaleX(0.25);
+      transform-origin: left center;
+      transition: transform 0.3s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-act-audio:hover::after,
+    .k10-act-audio[aria-pressed='true']::after {
+      transform: scaleX(1);
+    }
+
+    .k10-act-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .k10-act-bar {
+      width: 2px;
+      height: 5px;
+      border-radius: 1px;
+      background-color: var(--k10-accent, #7c634b);
+    }
+
+    .k10-act-bar:nth-child(2) { height: 9px; }
+    .k10-act-bar:nth-child(3) { height: 6px; }
+
+    .k10-act-audio[aria-pressed='true'] .k10-act-bar {
+      animation: k10-act-wave 0.9s ease-in-out infinite alternate;
+    }
+
+    .k10-act-audio[aria-pressed='true'] .k10-act-bar:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .k10-act-audio[aria-pressed='true'] .k10-act-bar:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes k10-act-wave {
+      from { transform: scaleY(0.45); }
+      to { transform: scaleY(1.25); }
+    }
+
+    .k10-act-readout {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--k10-muted, #5c554c);
+    }
+
+    .k10-act-msg {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .k10-act-code {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      color: var(--k10-accent, #7c634b);
+      flex-shrink: 0;
+    }
+
+    .k10-act-root :focus-visible {
+      outline: 2px solid var(--k10-accent, #7c634b);
+      outline-offset: 2px;
+    }
+
+    @container (max-width: 390px) {
+      .k10-act-plinth { padding: 10px; gap: 8px; }
+      .k10-act-primary, .k10-act-slab { padding: 9px 13px; font-size: 12px; }
+    }
+
+    @media (max-width: 440px) {
+      .k10-act-root { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k10-act-root,
+      .k10-act-root *,
+      .k10-act-root *::before,
+      .k10-act-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k10-act-header">
+    <span class="k10-act-placard">LITHOS PLINTH · INTERACTION</span>
+    <span class="k10-act-hall">素石美术馆 · 展台控件</span>
+  </div>
+
+  <div class="k10-act-plinth">
+    <button type="button" class="k10-act-primary" data-k10-act-book>
+      <span class="k10-act-ring" data-k10-act-ring aria-hidden="true"></span>
+      <span class="k10-act-ptxt">预约特展导览</span>
+    </button>
+
+    <button type="button" class="k10-act-slab" data-k10-act-collect aria-pressed="false">
+      <span data-k10-act-clabel>加入藏品清单</span>
+      <span class="k10-act-chip" data-k10-act-ccount>02</span>
+    </button>
+
+    <button type="button" class="k10-act-audio" data-k10-act-audio aria-pressed="false">
+      <span class="k10-act-bars" aria-hidden="true">
+        <span class="k10-act-bar"></span>
+        <span class="k10-act-bar"></span>
+        <span class="k10-act-bar"></span>
+      </span>
+      <span data-k10-act-alabel>语音导览 03:40</span>
+    </button>
+  </div>
+
+  <div class="k10-act-readout" aria-live="polite">
+    <span class="k10-act-msg" data-k10-act-msg>移动指针体验天窗追光古铜质感</span>
+    <span class="k10-act-code" data-k10-act-pass>PASS #00</span>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-k10-act-root]');
+      roots.forEach(function (root) {
+        if (root.dataset.k10ActInit === '1') return;
+        root.dataset.k10ActInit = '1';
+
+        var bookBtn = root.querySelector('[data-k10-act-book]');
+        var ring = root.querySelector('[data-k10-act-ring]');
+        var collectBtn = root.querySelector('[data-k10-act-collect]');
+        var cLabel = root.querySelector('[data-k10-act-clabel]');
+        var cCount = root.querySelector('[data-k10-act-ccount]');
+        var audioBtn = root.querySelector('[data-k10-act-audio]');
+        var aLabel = root.querySelector('[data-k10-act-alabel]');
+        var msgEl = root.querySelector('[data-k10-act-msg]');
+        var passEl = root.querySelector('[data-k10-act-pass]');
+
+        var passNum = 0;
+        var collected = false;
+        var playing = false;
+
+        if (bookBtn) {
+          bookBtn.addEventListener('pointermove', function (ev) {
+            var rect = bookBtn.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            bookBtn.style.setProperty('--k10-act-lx', (((ev.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
+            bookBtn.style.setProperty('--k10-act-ly', (((ev.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
+          });
+          bookBtn.addEventListener('click', function () {
+            passNum += 1;
+            if (passEl) passEl.textContent = 'PASS #' + (passNum < 10 ? '0' + passNum : String(passNum));
+            if (msgEl) msgEl.textContent = '已登记今日 14:30 北翼洞石穹廊专场席位';
+            if (ring) {
+              ring.removeAttribute('data-bloom');
+              void ring.offsetWidth;
+              ring.setAttribute('data-bloom', '1');
+            }
+          });
+        }
+
+        if (collectBtn) {
+          collectBtn.addEventListener('click', function () {
+            collected = !collected;
+            collectBtn.setAttribute('aria-pressed', collected ? 'true' : 'false');
+            if (cLabel) cLabel.textContent = collected ? '已入藏品清单' : '加入藏品清单';
+            if (cCount) cCount.textContent = collected ? '03' : '02';
+            if (msgEl) {
+              msgEl.textContent = collected
+                ? '《静默穹顶 No. 4》已收录至个人藏品清单'
+                : '已从个人藏品清单移除该石作条目';
+            }
+          });
+        }
+
+        if (audioBtn) {
+          audioBtn.addEventListener('click', function () {
+            playing = !playing;
+            audioBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+            if (aLabel) aLabel.textContent = playing ? '导览播讲中 · 03:40' : '语音导览 03:40';
+            if (msgEl) {
+              msgEl.textContent = playing
+                ? '正在播放策展人解说：罗马蒂沃利洞石的层理与天光'
+                : '已暂停展厅语音导览';
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</div>

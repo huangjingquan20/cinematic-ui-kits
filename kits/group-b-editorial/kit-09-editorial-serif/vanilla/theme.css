@@ -1,0 +1,56 @@
+/* Kit 09 — Editorial Serif Magazine Theme Tokens & Scoped Base */
+:root,
+.k09-theme {
+  --k09-bg: #faf8f5;
+  --k09-surface: #f3eee6;
+  --k09-paper: #fffdf9;
+  --k09-accent: #8c1d2c;
+  --k09-accent-deep: #6b1320;
+  --k09-accent-soft: rgba(140, 29, 44, 0.09);
+  --k09-text: #1c1714;
+  --k09-muted: #635850;
+  --k09-border: #dfd7ca;
+  --k09-border-ink: #1c1714;
+  --k09-shadow: 0 14px 34px rgba(28, 23, 20, 0.11), 0 1px 3px rgba(28, 23, 20, 0.08);
+  --k09-font-serif: 'Didot', 'Bodoni MT', 'Georgia', 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  --k09-font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Helvetica Neue', sans-serif;
+  --k09-font-mono: 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+  --k09-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k09-radius: 2px;
+}
+
+.k09-theme {
+  color-scheme: light;
+  background-color: var(--k09-bg, #faf8f5);
+  color: var(--k09-text, #1c1714);
+  font-family: var(--k09-font-sans, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k09-theme,
+.k09-theme *,
+.k09-theme *::before,
+.k09-theme *::after {
+  box-sizing: border-box;
+}
+
+.k09-theme :focus-visible {
+  outline: 2px solid var(--k09-accent, #8c1d2c);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k09-theme,
+  .k09-theme *,
+  .k09-theme *::before,
+  .k09-theme *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

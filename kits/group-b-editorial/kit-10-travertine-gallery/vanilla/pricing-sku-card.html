@@ -1,0 +1,503 @@
+<div class="k10-sku-root" data-k10-sku-root>
+  <style>
+    .k10-sku-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px;
+      background-color: var(--k10-bg, #f2ede4);
+      background-image: repeating-linear-gradient(
+          180deg,
+          rgba(124, 99, 75, 0.032) 0px,
+          rgba(124, 99, 75, 0.032) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        radial-gradient(rgba(92, 85, 76, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px;
+      color: var(--k10-text, #262320);
+      font-family: var(--k10-font-sans, 'Optima', 'Avenir Next', 'PingFang SC', sans-serif);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      border-radius: var(--k10-radius, 10px);
+      box-shadow: var(--k10-shadow, 0 16px 36px rgba(38, 35, 32, 0.12), 0 2px 5px rgba(38, 35, 32, 0.07)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      container-type: inline-size;
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k10-sku-root,
+    .k10-sku-root *,
+    .k10-sku-root *::before,
+    .k10-sku-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k10-sku-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .k10-sku-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--k10-text, #262320);
+    }
+
+    .k10-sku-cat {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--k10-accent, #7c634b);
+      flex-shrink: 0;
+    }
+
+    /* 3-column sculptural plinth boutique grid */
+    .k10-sku-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .k10-sku-card {
+      appearance: none;
+      position: relative;
+      padding: 12px 10px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--k10-border, #d5ccbe);
+      background-color: var(--k10-plinth, #f8f5ef);
+      color: var(--k10-text, #262320);
+      font-family: inherit;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: border-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        box-shadow 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-sku-card:hover {
+      border-color: var(--k10-accent, #7c634b);
+    }
+
+    .k10-sku-card[aria-pressed='true'] {
+      border-color: var(--k10-accent, #7c634b);
+      background-color: var(--k10-surface, #eae3d6);
+      box-shadow: 0 4px 12px rgba(94, 73, 54, 0.14), inset 0 0 0 1px var(--k10-accent, #7c634b);
+    }
+
+    .k10-sku-ctop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .k10-sku-size {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      color: var(--k10-muted, #5c554c);
+    }
+
+    .k10-sku-rec {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: var(--k10-accent, #7c634b);
+      color: #f8f5ef;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .k10-sku-cname {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--k10-text, #262320);
+    }
+
+    .k10-sku-cprice {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--k10-accent-deep, #5e4936);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mineral-grained stone finish tiles */
+    .k10-sku-varwrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .k10-sku-varlabel {
+      font-family: var(--k10-font-mono, monospace);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--k10-muted, #5c554c);
+    }
+
+    .k10-sku-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .k10-sku-var {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--k10-border, #d5ccbe);
+      background-color: var(--k10-plinth, #f8f5ef);
+      color: var(--k10-text, #262320);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        background-color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        color 0.22s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-sku-var[aria-pressed='true'] {
+      border-color: var(--k10-accent, #7c634b);
+      background-color: var(--k10-accent-soft, rgba(124, 99, 75, 0.11));
+      color: var(--k10-accent-deep, #5e4936);
+      font-weight: 600;
+    }
+
+    .k10-sku-stone {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(38, 35, 32, 0.22);
+      flex-shrink: 0;
+    }
+
+    .k10-sku-stone--roman {
+      background-color: #ebe4d6;
+      background-image: repeating-linear-gradient(180deg, rgba(124, 99, 75, 0.18) 0 1px, transparent 1px 4px);
+    }
+
+    .k10-sku-stone--smoke {
+      background-color: #b7afa4;
+      background-image: repeating-linear-gradient(165deg, rgba(38, 35, 32, 0.2) 0 1px, transparent 1px 4px);
+    }
+
+    .k10-sku-stone--bronze {
+      background: linear-gradient(135deg, #8e7256, #5e4936);
+    }
+
+    /* 4-cell provenance matrix */
+    .k10-sku-matrix {
+      margin-top: 11px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .k10-sku-cell {
+      padding: 6px 9px;
+      border-radius: 6px;
+      background-color: var(--k10-surface, #eae3d6);
+      border: 1px solid var(--k10-border, #d5ccbe);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+    }
+
+    .k10-sku-ckey {
+      color: var(--k10-muted, #5c554c);
+      flex-shrink: 0;
+    }
+
+    .k10-sku-cval {
+      color: var(--k10-text, #262320);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k10-sku-footer {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--k10-border, #d5ccbe);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .k10-sku-pricewrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .k10-sku-total {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--k10-text, #262320);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .k10-sku-sub {
+      font-size: 10.5px;
+      color: var(--k10-muted, #5c554c);
+    }
+
+    .k10-sku-cta {
+      appearance: none;
+      padding: 10px 18px;
+      border: 1px solid var(--k10-accent-deep, #5e4936);
+      border-radius: 999px;
+      background-color: var(--k10-accent, #7c634b);
+      color: #f8f5ef;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 5px 14px rgba(94, 73, 54, 0.22);
+      transition: background-color 0.24s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1)),
+        transform 0.16s var(--k10-ease, cubic-bezier(0.25, 0.9, 0.3, 1));
+    }
+
+    .k10-sku-cta:hover {
+      background-color: var(--k10-accent-deep, #5e4936);
+    }
+
+    .k10-sku-cta:active {
+      transform: translateY(1px);
+    }
+
+    .k10-sku-cta[data-confirmed='true'] {
+      background-color: var(--k10-text, #262320);
+      border-color: var(--k10-text, #262320);
+    }
+
+    .k10-sku-root :focus-visible {
+      outline: 2px solid var(--k10-accent, #7c634b);
+      outline-offset: 2px;
+    }
+
+    @container (max-width: 410px) {
+      .k10-sku-grid { grid-template-columns: 1fr; }
+      .k10-sku-matrix { grid-template-columns: 1fr; }
+      .k10-sku-cta { width: 100%; }
+    }
+
+    @media (max-width: 440px) {
+      .k10-sku-root { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k10-sku-root,
+      .k10-sku-root *,
+      .k10-sku-root *::before,
+      .k10-sku-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k10-sku-head">
+    <h3 class="k10-sku-title">《静默穹顶》洞石雕塑复刻</h3>
+    <span class="k10-sku-cat">MUSEUM SHOP · SKU</span>
+  </div>
+
+  <div class="k10-sku-grid" role="group" aria-label="雕塑尺寸规格">
+    <button type="button" class="k10-sku-card" data-k10-sku-tier="0" aria-pressed="false">
+      <span class="k10-sku-ctop">
+        <span class="k10-sku-size">18 CM</span>
+      </span>
+      <span class="k10-sku-cname">案头微缩</span>
+      <span class="k10-sku-cprice" data-k10-sku-tprice="0">¥580</span>
+    </button>
+
+    <button type="button" class="k10-sku-card" data-k10-sku-tier="1" aria-pressed="true">
+      <span class="k10-sku-ctop">
+        <span class="k10-sku-size">32 CM</span>
+        <span class="k10-sku-rec">推荐</span>
+      </span>
+      <span class="k10-sku-cname">展厅标准</span>
+      <span class="k10-sku-cprice" data-k10-sku-tprice="1">¥1,380</span>
+    </button>
+
+    <button type="button" class="k10-sku-card" data-k10-sku-tier="2" aria-pressed="false">
+      <span class="k10-sku-ctop">
+        <span class="k10-sku-size">48 CM</span>
+      </span>
+      <span class="k10-sku-cname">限量编号</span>
+      <span class="k10-sku-cprice" data-k10-sku-tprice="2">¥2,980</span>
+    </button>
+  </div>
+
+  <div class="k10-sku-varwrap">
+    <span class="k10-sku-varlabel">石材饰面 · MINERAL FINISH</span>
+    <div class="k10-sku-variants" role="group" aria-label="石材饰面选择">
+      <button type="button" class="k10-sku-var" data-k10-sku-var="0" aria-pressed="true">
+        <span class="k10-sku-stone k10-sku-stone--roman" aria-hidden="true"></span>
+        <span>罗马米白洞石</span>
+      </button>
+      <button type="button" class="k10-sku-var" data-k10-sku-var="1" aria-pressed="false">
+        <span class="k10-sku-stone k10-sku-stone--smoke" aria-hidden="true"></span>
+        <span>烟熏暖灰石灰岩 +¥160</span>
+      </button>
+      <button type="button" class="k10-sku-var" data-k10-sku-var="2" aria-pressed="false">
+        <span class="k10-sku-stone k10-sku-stone--bronze" aria-hidden="true"></span>
+        <span>古铜嵌金石台 +¥380</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="k10-sku-matrix" aria-label="藏品工艺参数">
+    <div class="k10-sku-cell">
+      <span class="k10-sku-ckey">矿脉产地</span>
+      <span class="k10-sku-cval" data-k10-sku-quarry>意大利蒂沃利</span>
+    </div>
+    <div class="k10-sku-cell">
+      <span class="k10-sku-ckey">表面工艺</span>
+      <span class="k10-sku-cval" data-k10-sku-finish>哑光手工精磨</span>
+    </div>
+    <div class="k10-sku-cell">
+      <span class="k10-sku-ckey">净重参考</span>
+      <span class="k10-sku-cval" data-k10-sku-weight>3.4 kg</span>
+    </div>
+    <div class="k10-sku-cell">
+      <span class="k10-sku-ckey">藏品证书</span>
+      <span class="k10-sku-cval" data-k10-sku-cert>附美术馆钢印木匣</span>
+    </div>
+  </div>
+
+  <div class="k10-sku-footer">
+    <div class="k10-sku-pricewrap" aria-live="polite">
+      <span class="k10-sku-total" data-k10-sku-total>¥1,380</span>
+      <span class="k10-sku-sub" data-k10-sku-sub>展厅标准 32cm · 罗马米白洞石</span>
+    </div>
+    <button type="button" class="k10-sku-cta" data-k10-sku-cta data-confirmed="false">加入美术馆藏品袋</button>
+  </div>
+
+  <script>
+    (function () {
+      var tiers = [
+        { name: '案头微缩 18cm', base: 580, weight: '1.2 kg', cert: '附馆藏防尘棉袋' },
+        { name: '展厅标准 32cm', base: 1380, weight: '3.4 kg', cert: '附美术馆钢印木匣' },
+        { name: '限量编号 48cm', base: 2980, weight: '7.8 kg', cert: '附 001–120 编号铜牌' }
+      ];
+      var variants = [
+        { name: '罗马米白洞石', delta: 0, quarry: '意大利蒂沃利', finish: '哑光手工精磨' },
+        { name: '烟熏暖灰石灰岩', delta: 160, quarry: '意大利维罗纳', finish: '水洗微孔肌理' },
+        { name: '古铜嵌金石台', delta: 380, quarry: '蒂沃利 + 铸铜', finish: '拉丝古铜底座嵌合' }
+      ];
+
+      function fmtRmb(num) {
+        return '¥' + num.toLocaleString('en-US');
+      }
+
+      var roots = document.querySelectorAll('[data-k10-sku-root]');
+      roots.forEach(function (root) {
+        if (root.dataset.k10SkuInit === '1') return;
+        root.dataset.k10SkuInit = '1';
+
+        var tierBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k10-sku-tier]'));
+        var varBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k10-sku-var]'));
+        var totalEl = root.querySelector('[data-k10-sku-total]');
+        var subEl = root.querySelector('[data-k10-sku-sub]');
+        var quarryEl = root.querySelector('[data-k10-sku-quarry]');
+        var finishEl = root.querySelector('[data-k10-sku-finish]');
+        var weightEl = root.querySelector('[data-k10-sku-weight]');
+        var certEl = root.querySelector('[data-k10-sku-cert]');
+        var ctaBtn = root.querySelector('[data-k10-sku-cta]');
+
+        var tierIdx = 1;
+        var varIdx = 0;
+        var timerId = 0;
+
+        function clearConfirm() {
+          if (timerId) {
+            clearTimeout(timerId);
+            timerId = 0;
+          }
+          if (ctaBtn) {
+            ctaBtn.dataset.confirmed = 'false';
+            ctaBtn.textContent = '加入美术馆藏品袋';
+          }
+        }
+
+        function render() {
+          var t = tiers[tierIdx] || tiers[0];
+          var v = variants[varIdx] || variants[0];
+          tierBtns.forEach(function (btn, i) {
+            btn.setAttribute('aria-pressed', i === tierIdx ? 'true' : 'false');
+            var priceSpan = btn.querySelector('[data-k10-sku-tprice]');
+            if (priceSpan && tiers[i]) {
+              priceSpan.textContent = fmtRmb(tiers[i].base + v.delta);
+            }
+          });
+          varBtns.forEach(function (btn, i) {
+            btn.setAttribute('aria-pressed', i === varIdx ? 'true' : 'false');
+          });
+          if (totalEl) totalEl.textContent = fmtRmb(t.base + v.delta);
+          if (subEl) subEl.textContent = t.name + ' · ' + v.name;
+          if (quarryEl) quarryEl.textContent = v.quarry;
+          if (finishEl) finishEl.textContent = v.finish;
+          if (weightEl) weightEl.textContent = t.weight;
+          if (certEl) certEl.textContent = t.cert;
+        }
+
+        tierBtns.forEach(function (btn, i) {
+          btn.addEventListener('click', function () {
+            tierIdx = i;
+            clearConfirm();
+            render();
+          });
+        });
+
+        varBtns.forEach(function (btn, i) {
+          btn.addEventListener('click', function () {
+            varIdx = i;
+            clearConfirm();
+            render();
+          });
+        });
+
+        if (ctaBtn) {
+          ctaBtn.addEventListener('click', function () {
+            clearConfirm();
+            var t = tiers[tierIdx] || tiers[0];
+            var v = variants[varIdx] || variants[0];
+            ctaBtn.dataset.confirmed = 'true';
+            ctaBtn.textContent = '已入藏品袋 · ' + fmtRmb(t.base + v.delta);
+            timerId = setTimeout(clearConfirm, 2400);
+          });
+        }
+
+        render();
+      });
+    })();
+  </script>
+</div>

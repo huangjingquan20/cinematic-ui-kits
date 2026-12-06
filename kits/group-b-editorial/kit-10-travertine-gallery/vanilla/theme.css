@@ -1,0 +1,66 @@
+/* Kit 10 — Travertine Museum Gallery Theme Tokens & Scoped Base */
+:root,
+.k10-theme {
+  --k10-bg: #f2ede4;
+  --k10-surface: #eae3d6;
+  --k10-plinth: #f8f5ef;
+  --k10-trough: #e0d7c7;
+  --k10-accent: #7c634b;
+  --k10-accent-deep: #5e4936;
+  --k10-accent-soft: rgba(124, 99, 75, 0.11);
+  --k10-text: #262320;
+  --k10-muted: #5c554c;
+  --k10-border: #d5ccbe;
+  --k10-shadow: 0 16px 36px rgba(38, 35, 32, 0.12), 0 2px 5px rgba(38, 35, 32, 0.07);
+  --k10-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(38, 35, 32, 0.07);
+  --k10-strata: repeating-linear-gradient(
+      180deg,
+      rgba(124, 99, 75, 0.03) 0px,
+      rgba(124, 99, 75, 0.03) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    radial-gradient(rgba(92, 85, 76, 0.055) 1px, transparent 1px);
+  --k10-font-sans: 'Optima', 'Avenir Next', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --k10-font-mono: 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+  --k10-ease: cubic-bezier(0.25, 0.9, 0.3, 1);
+  --k10-radius: 10px;
+}
+
+.k10-theme {
+  color-scheme: light;
+  background-color: var(--k10-bg, #f2ede4);
+  background-image: var(--k10-strata);
+  background-size: 100% 100%, 16px 16px;
+  color: var(--k10-text, #262320);
+  font-family: var(--k10-font-sans, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k10-theme,
+.k10-theme *,
+.k10-theme *::before,
+.k10-theme *::after {
+  box-sizing: border-box;
+}
+
+.k10-theme :focus-visible {
+  outline: 2px solid var(--k10-accent, #7c634b);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k10-theme,
+  .k10-theme *,
+  .k10-theme *::before,
+  .k10-theme *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
