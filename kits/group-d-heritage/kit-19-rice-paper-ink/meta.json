@@ -1,0 +1,112 @@
+{
+  "id": "kit-19-rice-paper-ink",
+  "name": "东方宣纸印章水墨套装",
+  "nameEn": "Rice Paper & Seal Ink Kit",
+  "group": "group-d-heritage",
+  "cssPrefix": "k19",
+  "mode": "light",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["eastern", "ink", "paper", "seal", "东方水墨"],
+  "description": "以泾县手工宣纸肌理、朱砂金石印章与松烟水墨晕染为魂的当代东方高定微交互组件套装。",
+  "palette": {
+    "bg": "#f6f1e7",
+    "surface": "#fbf8f2",
+    "accent": "#b83227",
+    "text": "#1c1917",
+    "accentAlt": "#4b6358",
+    "muted": "#625950",
+    "border": "#ddd3c2"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "宣纸卷轴灵动导航",
+      "nameEn": "Scroll Seal Navbar Dock",
+      "category": "navbar",
+      "description": "滑动松烟墨痕指示条、卷轴收展切换与朱砂方印徽记",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "朱砂印章水墨按钮组",
+      "nameEn": "Seal Stamp & Ink Wash Buttons",
+      "category": "buttons",
+      "description": "朱砂落印按压回弹、指针追踪水墨晕染与青瓷幽灵按钮",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "水墨晕染宣纸特性卡",
+      "nameEn": "Ink-Wash Xuan Feature Card",
+      "category": "card",
+      "description": "指针追踪墨韵光晕、微幅画板倾转、竖排题签与可交互钤印",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "雅器规格宣纸价格卡",
+      "nameEn": "Atelier Edition SKU Pricing Card",
+      "category": "pricing",
+      "description": "人民币 ¥ 实时切价、茶器版本与釉色选配、朱砂推荐方印",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "墨痕滑动宣笺分段卡",
+      "nameEn": "Ink-Stroke Sliding Tabs",
+      "category": "tabs",
+      "description": "滑动墨迹胶囊指示器、左右方向键切换与书页渐显内容面板",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "毛笔走势数据指标卡",
+      "nameEn": "Brush-Stroke Metric Counter",
+      "category": "metrics",
+      "description": "RAF 缓动数字递增、一键重演触发与淡墨毛笔 SVG 走势线",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "藏家题跋宣纸跑马灯",
+      "nameEn": "Collector Epigraph Marquee Wall",
+      "category": "marquee",
+      "description": "无缝循环题跋长卷、悬停缓停、宣纸边缘淡出与减动效网格回退",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "工笔水墨拖拽对比卷",
+      "nameEn": "Linework vs Ink-Wash Compare Slider",
+      "category": "compare",
+      "description": "clip-path + PointerEvent 丝滑拖拽、方向键微调与纯 SVG 山水印章对比",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "折页笺录手风琴问答",
+      "nameEn": "Folded Folio Accordion FAQ",
+      "category": "accordion",
+      "description": "平滑折叠展开、旋转梅花朱砂印记与完整 ARIA 展开属性",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "宣纸卷轴抽屉通知徽章",
+      "nameEn": "Scroll Drawer, Ink Toast & Seal Badges",
+      "category": "feedback",
+      "description": "容器内滑出卷轴抽屉、自动消散墨笺通知栈与动态状态印记徽章",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

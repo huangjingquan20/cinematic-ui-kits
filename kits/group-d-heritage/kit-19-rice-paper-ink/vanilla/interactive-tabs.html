@@ -1,0 +1,371 @@
+<style>
+  .k19-tabs-root,
+  .k19-tabs-root *,
+  .k19-tabs-root *::before,
+  .k19-tabs-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k19-tabs-root {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 16px;
+    color: var(--k19-text, #1c1917);
+    font-family: var(--k19-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    background-color: var(--k19-bg, #f6f1e7);
+    background-image:
+      radial-gradient(120% 90% at 12% 8%, rgba(255, 252, 245, 0.72), transparent 55%),
+      radial-gradient(90% 80% at 92% 94%, rgba(184, 155, 106, 0.14), transparent 60%),
+      repeating-linear-gradient(112deg, rgba(28, 25, 23, 0.016) 0 1px, transparent 1px 11px);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+    border-radius: var(--k19-radius-lg, 6px);
+    box-shadow: var(--k19-shadow, 0 10px 26px -14px rgba(28, 25, 23, 0.2), 0 1px 2px rgba(28, 25, 23, 0.06));
+    overflow: hidden;
+  }
+
+  .k19-tabs-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .k19-tabs-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k19-tabs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k19-tabs-heading {
+    margin: 0;
+    font-family: var(--k19-font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-tabs-sub {
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 11px;
+    color: var(--k19-muted, #625950);
+  }
+
+  .k19-tabs-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 4px;
+    background: var(--k19-surface-deep, #efe7d8);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.16));
+    border-radius: var(--k19-radius-md, 4px);
+  }
+
+  .k19-tabs-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    background: var(--k19-surface, #fbf8f2);
+    border-radius: var(--k19-radius-sm, 2px);
+    border-bottom: 2px solid var(--k19-accent, #b83227);
+    box-shadow: 0 3px 10px -6px rgba(28, 25, 23, 0.35);
+    transform: translate3d(0, 0, 0);
+    transition: transform 300ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1)),
+      width 300ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1));
+    pointer-events: none;
+  }
+
+  .k19-tabs-btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 8px 4px;
+    font-family: var(--k19-font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--k19-muted, #625950);
+    cursor: pointer;
+    border-radius: var(--k19-radius-sm, 2px);
+    transition: color 200ms ease;
+  }
+
+  .k19-tabs-btn:hover {
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-tabs-btn[aria-selected="true"] {
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-tabs-panel {
+    position: relative;
+    padding: 14px 16px;
+    background: var(--k19-surface, #fbf8f2);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+    border-radius: var(--k19-radius-md, 4px);
+    animation: k19-tab-rise 280ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .k19-tabs-panel[hidden] {
+    display: none;
+  }
+
+  @keyframes k19-tab-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .k19-tabs-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .k19-tabs-panel-title {
+    margin: 0;
+    font-family: var(--k19-font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--k19-text, #1c1917);
+    letter-spacing: 0.06em;
+  }
+
+  .k19-tabs-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    border: 1px solid var(--k19-accent, #b83227);
+    color: var(--k19-accent, #b83227);
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .k19-tabs-panel-copy {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--k19-muted, #625950);
+  }
+
+  .k19-tabs-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+  }
+
+  .k19-tabs-stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: var(--k19-bg, #f6f1e7);
+    border-radius: var(--k19-radius-sm, 2px);
+    font-size: 11.5px;
+  }
+
+  .k19-tabs-stat-k {
+    color: var(--k19-muted, #625950);
+  }
+
+  .k19-tabs-stat-v {
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-weight: 700;
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-tabs-root :focus-visible {
+    outline: 2px solid var(--k19-accent, #b83227);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(184, 50, 39, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k19-tabs-root *,
+    .k19-tabs-root *::before,
+    .k19-tabs-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k19-tabs-root" data-k19-tabs>
+  <svg class="k19-tabs-grain" aria-hidden="true">
+    <defs>
+      <filter id="k19-grain-tabs">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" filter="url(#k19-grain-tabs)" />
+  </svg>
+
+  <div class="k19-tabs-wrap">
+    <div class="k19-tabs-head">
+      <h3 class="k19-tabs-heading">文房四宝 · 择物要诀</h3>
+      <span class="k19-tabs-sub">左右键可切换</span>
+    </div>
+
+    <div class="k19-tabs-list" role="tablist" aria-label="文房四宝分类" data-k19-tablist>
+      <span class="k19-tabs-indicator" data-k19-tabs-indicator aria-hidden="true"></span>
+      <button type="button" role="tab" id="k19-tab-paper" aria-controls="k19-panel-paper" aria-selected="true" tabindex="0" class="k19-tabs-btn" data-k19-tab="paper">宣纸</button>
+      <button type="button" role="tab" id="k19-tab-ink" aria-controls="k19-panel-ink" aria-selected="false" tabindex="-1" class="k19-tabs-btn" data-k19-tab="ink">徽墨</button>
+      <button type="button" role="tab" id="k19-tab-brush" aria-controls="k19-panel-brush" aria-selected="false" tabindex="-1" class="k19-tabs-btn" data-k19-tab="brush">湖笔</button>
+      <button type="button" role="tab" id="k19-tab-stone" aria-controls="k19-panel-stone" aria-selected="false" tabindex="-1" class="k19-tabs-btn" data-k19-tab="stone">端砚</button>
+    </div>
+
+    <div role="tabpanel" id="k19-panel-paper" aria-labelledby="k19-tab-paper" tabindex="0" class="k19-tabs-panel" data-k19-panel="paper">
+      <div class="k19-tabs-panel-top">
+        <h4 class="k19-tabs-panel-title">泾县净皮 · 润墨五色</h4>
+        <span class="k19-tabs-seal">纸寿千年</span>
+      </div>
+      <p class="k19-tabs-panel-copy">青檀皮含量达六成以上，自然滩晒三年退火，吸墨缓而有骨，适合山水泼墨与大字行草。</p>
+      <div class="k19-tabs-meta">
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">陈放年限</span><span class="k19-tabs-stat-v">3 年</span></div>
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">酸碱平衡</span><span class="k19-tabs-stat-v">pH 7.4</span></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="k19-panel-ink" aria-labelledby="k19-tab-ink" tabindex="0" class="k19-tabs-panel" data-k19-panel="ink" hidden>
+      <div class="k19-tabs-panel-top">
+        <h4 class="k19-tabs-panel-title">古法松烟 · 十万杵</h4>
+        <span class="k19-tabs-seal">轻胶十万</span>
+      </div>
+      <p class="k19-tabs-panel-copy">采黄山古松烧烟，配天然牛皮轻胶与冰片反复锤炼，乌而不浮，干后呈现深沉哑光墨韵。</p>
+      <div class="k19-tabs-meta">
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">捣杵次数</span><span class="k19-tabs-stat-v">10 万次</span></div>
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">留香配伍</span><span class="k19-tabs-stat-v">冰片龙脑</span></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="k19-panel-brush" aria-labelledby="k19-tab-brush" tabindex="0" class="k19-tabs-panel" data-k19-panel="brush" hidden>
+      <div class="k19-tabs-panel-top">
+        <h4 class="k19-tabs-panel-title">善琏兼毫 · 尖齐圆健</h4>
+        <span class="k19-tabs-seal">七十二道</span>
+      </div>
+      <p class="k19-tabs-panel-copy">以山羊细光锋包覆健韧紫毫，经水盆齐毫择锋，蓄墨充沛且提按弹力绵密不散锋。</p>
+      <div class="k19-tabs-meta">
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">选毫工序</span><span class="k19-tabs-stat-v">72 道</span></div>
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">出锋规格</span><span class="k19-tabs-stat-v">3.2 cm</span></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="k19-panel-stone" aria-labelledby="k19-tab-stone" tabindex="0" class="k19-tabs-panel" data-k19-panel="stone" hidden>
+      <div class="k19-tabs-panel-top">
+        <h4 class="k19-tabs-panel-title">老坑青花 · 发墨如油</h4>
+        <span class="k19-tabs-seal">端溪名石</span>
+      </div>
+      <p class="k19-tabs-panel-copy">石质温润细腻如婴肤，微粒锋芒隐于石理，研墨细滑不损毫锋，冬日储墨亦不易凝滞。</p>
+      <div class="k19-tabs-meta">
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">名贵石品</span><span class="k19-tabs-stat-v">蕉叶白</span></div>
+        <div class="k19-tabs-stat"><span class="k19-tabs-stat-k">采石坑口</span><span class="k19-tabs-stat-v">端溪老坑</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k19-tabs]:not([data-k19-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k19-init', '1');
+      var tablist = root.querySelector('[data-k19-tablist]');
+      var indicator = root.querySelector('[data-k19-tabs-indicator]');
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-k19-tab]'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('[data-k19-panel]'));
+      var activeTab = tabs[0] || null;
+
+      function syncIndicator(tab) {
+        if (!indicator || !tab) return;
+        indicator.style.width = tab.offsetWidth + 'px';
+        indicator.style.transform = 'translate3d(' + tab.offsetLeft + 'px, 0, 0)';
+      }
+
+      function activate(tab, shouldFocus) {
+        if (!tab) return;
+        activeTab = tab;
+        var key = tab.getAttribute('data-k19-tab');
+        tabs.forEach(function (t) {
+          var isSelected = t === tab;
+          t.setAttribute('aria-selected', String(isSelected));
+          t.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+        panels.forEach(function (p) {
+          if (p.getAttribute('data-k19-panel') === key) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+        syncIndicator(tab);
+        if (shouldFocus) tab.focus();
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activate(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(tabs[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+
+      if (typeof ResizeObserver !== 'undefined' && tablist) {
+        var ro = new ResizeObserver(function () {
+          syncIndicator(activeTab);
+        });
+        ro.observe(tablist);
+      }
+
+      requestAnimationFrame(function () {
+        syncIndicator(activeTab);
+      });
+    });
+  })();
+</script>
