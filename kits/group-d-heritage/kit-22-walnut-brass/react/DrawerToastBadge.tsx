@@ -310,6 +310,10 @@ const STYLES = `
   pointer-events: none;
 }
 .k22-hi-cabinet.k22-hi-open .k22-hi-sheet { transform: translate3d(0, 0, 0); }
+.k22-hi-sheet[hidden],
+.k22-hi-scrim[hidden] {
+  display: none;
+}
 .k22-hi-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .k22-hi-sheet-title {
   margin: 0;
