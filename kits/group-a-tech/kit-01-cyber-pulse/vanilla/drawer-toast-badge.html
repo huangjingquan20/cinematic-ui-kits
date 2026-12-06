@@ -21,6 +21,7 @@
     --k01-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     font-family: var(--k01-font-sans);
     color: var(--k01-text);
+    line-height: 1.4;
     width: 100%;
     padding: 14px 16px;
     display: flex;
@@ -34,7 +35,7 @@
     width: 100%;
     max-width: 540px;
     min-height: 318px;
-    padding: 16px;
+    padding: 14px 16px 124px;
     border-radius: 20px;
     border: 1px solid rgba(34, 211, 238, 0.3);
     background:
@@ -48,23 +49,24 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .k01-fb-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
   }
 
   .k01-fb-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
     font-family: var(--k01-font-mono);
     font-size: 11px;
+    line-height: 1.35;
     font-weight: 600;
     border: 1px solid rgba(148, 163, 184, 0.25);
     background: rgba(7, 11, 20, 0.8);
@@ -112,18 +114,19 @@
   }
 
   .k01-fb-console {
-    padding: 14px;
+    padding: 12px 14px;
     border-radius: 14px;
     background: rgba(7, 11, 20, 0.78);
     border: 1px solid rgba(30, 41, 59, 0.95);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   .k01-fb-console-title {
     margin: 0;
     font-size: 13.5px;
+    line-height: 1.35;
     font-weight: 700;
     color: #ffffff;
   }
@@ -136,13 +139,14 @@
 
   .k01-fb-btn {
     appearance: none;
-    padding: 8px 13px;
+    padding: 7px 12px;
     border-radius: 10px;
     border: 1px solid rgba(34, 211, 238, 0.45);
     background: rgba(15, 23, 42, 0.92);
     color: #e2e8f0;
     font-family: inherit;
     font-size: 12.5px;
+    line-height: 1.35;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
@@ -166,6 +170,7 @@
   .k01-fb-readout {
     font-family: var(--k01-font-mono);
     font-size: 11.5px;
+    line-height: 1.35;
     color: var(--k01-muted);
   }
 
@@ -224,6 +229,7 @@
   .k01-fb-drawer-title {
     margin: 0;
     font-size: 13.5px;
+    line-height: 1.35;
     font-weight: 700;
     color: #ffffff;
   }
@@ -241,6 +247,7 @@
     cursor: pointer;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
   }
 
   .k01-fb-close:hover {
@@ -263,6 +270,7 @@
     background: rgba(7, 11, 20, 0.78);
     border: 1px solid rgba(30, 41, 59, 0.92);
     font-size: 12px;
+    line-height: 1.35;
   }
 
   .k01-fb-row strong {
@@ -281,6 +289,7 @@
     color: #cffafe;
     font-family: inherit;
     font-size: 12px;
+    line-height: 1.35;
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
@@ -292,16 +301,16 @@
     color: #a7f3d0;
   }
 
-  /* Contained Stackable Toast Container (STRICTLY position: absolute, bottom-left) */
+  /* Contained Stackable Toast Container (STRICTLY position: absolute, bottom-left, single-line compact) */
   .k01-fb-toasts {
     position: absolute;
     left: 12px;
     right: auto;
     bottom: 10px;
-    width: min(252px, calc(100% - 24px));
+    width: min(300px, calc(100% - 24px));
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     z-index: 30;
     pointer-events: none;
   }
@@ -309,8 +318,8 @@
   .k01-fb-toast {
     position: relative;
     pointer-events: auto;
-    padding: 7px 10px 9px;
-    border-radius: 12px;
+    padding: 5px 10px 7px;
+    border-radius: 10px;
     background: rgba(15, 23, 42, 0.96);
     border: 1px solid rgba(34, 211, 238, 0.45);
     box-shadow: 0 10px 26px rgba(2, 6, 23, 0.72);
@@ -318,10 +327,18 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 12px;
+    font-size: 11.5px;
+    line-height: 1.3;
     color: #f1f5f9;
     overflow: hidden;
     animation: k01-toast-in 0.22s var(--k01-ease-out);
+  }
+
+  .k01-fb-toast > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .k01-fb-toast--warn {
@@ -333,7 +350,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2.5px;
+    height: 2px;
     background: linear-gradient(90deg, #22d3ee, #a855f7);
     transform-origin: left;
     animation: k01-toast-bar 3.6s linear forwards;
@@ -348,11 +365,12 @@
     border: 0;
     background: transparent;
     color: var(--k01-muted);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1;
     cursor: pointer;
-    padding: 2px 4px;
+    padding: 1px 4px;
     border-radius: 6px;
+    flex-shrink: 0;
   }
 
   .k01-fb-toast-x:hover {
@@ -381,16 +399,61 @@
     to { transform: scaleX(0); }
   }
 
+  @media (max-width: 420px) {
+    .k01-root[data-k01-feedback] {
+      padding: 8px;
+    }
+    .k01-fb-stage {
+      min-height: 314px;
+      padding: 10px 10px 120px;
+      gap: 8px;
+      border-radius: 16px;
+    }
+    .k01-fb-badges {
+      gap: 5px;
+    }
+    .k01-fb-badge {
+      padding: 3px 7px;
+      gap: 5px;
+      font-size: 10.5px;
+    }
+    .k01-fb-console {
+      padding: 10px;
+      gap: 7px;
+      border-radius: 12px;
+    }
+    .k01-fb-console-title {
+      font-size: 12.5px;
+    }
+    .k01-fb-actions {
+      gap: 5px;
+    }
+    .k01-fb-btn {
+      padding: 6px 8px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+    .k01-fb-readout {
+      font-size: 11px;
+    }
+    .k01-fb-drawer {
+      padding: 12px;
+      gap: 8px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .k01-fb-radar::after {
       animation: none;
       opacity: 0;
     }
+    .k01-fb-btn,
     .k01-fb-backdrop,
     .k01-fb-drawer {
       transition: none;
     }
-    .k01-fb-toast {
+    .k01-fb-toast,
+    .k01-fb-toast-bar {
       animation: none;
     }
   }
@@ -485,13 +548,13 @@
           drawer.setAttribute('data-k01-open', '1');
           drawer.setAttribute('aria-hidden', 'false');
           backdrop.setAttribute('data-k01-open', '1');
-          if (closeBtn) closeBtn.focus();
+          if (closeBtn) closeBtn.focus({ preventScroll: true });
         } else {
+          if (restoreFocus && openBtn) openBtn.focus({ preventScroll: true });
           drawer.setAttribute('data-k01-open', '0');
           drawer.setAttribute('aria-hidden', 'true');
           backdrop.setAttribute('data-k01-open', '0');
           drawer.hidden = true;
-          if (restoreFocus && openBtn) openBtn.focus();
         }
         syncReadout();
       };

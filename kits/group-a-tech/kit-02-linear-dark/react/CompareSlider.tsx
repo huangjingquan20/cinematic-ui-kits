@@ -109,7 +109,7 @@ export function CompareSlider({
       // Synthetic pointer events may not support capture
     }
     fromPointer(e.clientX);
-    knobRef.current?.focus();
+    knobRef.current?.focus({ preventScroll: true });
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {

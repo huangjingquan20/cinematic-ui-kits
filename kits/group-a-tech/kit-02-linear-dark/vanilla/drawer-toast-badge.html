@@ -89,7 +89,7 @@
   }
 
   .k02-wb-body {
-    padding: 14px;
+    padding: 14px 14px 118px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -108,6 +108,7 @@
   }
 
   .k02-wb-issue-main {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 3px;
@@ -307,13 +308,13 @@
     cursor: pointer;
   }
 
-  /* Contained Stacked Command Toasts (bottom-left, clear of right sheet CTA) */
+  /* Contained Stacked Command Toasts (bottom-left, single-line compact, clear of actions & sheet CTA) */
   .k02-wb-toasts {
     position: absolute;
     left: 12px;
     right: auto;
     bottom: 10px;
-    width: min(280px, calc(100% - 24px));
+    width: min(296px, calc(100% - 24px));
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -323,7 +324,7 @@
 
   .k02-wb-toast {
     pointer-events: auto;
-    padding: 7px 10px;
+    padding: 5px 10px;
     border-radius: 8px;
     background: var(--k02-surface-2);
     border: 1px solid var(--k02-hairline-strong);
@@ -333,7 +334,15 @@
     justify-content: space-between;
     gap: 8px;
     font-size: 11.5px;
+    line-height: 1.3;
     color: var(--k02-text);
+  }
+
+  .k02-wb-toast > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .k02-wb-toast-right {
@@ -345,13 +354,15 @@
 
   .k02-wb-undo {
     appearance: none;
-    padding: 2px 7px;
+    padding: 1px 6px;
     border-radius: 4px;
     border: 1px solid rgba(129, 140, 248, 0.45);
     background: rgba(129, 140, 248, 0.14);
     color: var(--k02-accent-soft);
     font-family: inherit;
     font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
     cursor: pointer;
   }
 
@@ -361,6 +372,7 @@
     background: transparent;
     color: var(--k02-text-3);
     font-size: 14px;
+    line-height: 1;
     cursor: pointer;
     padding: 1px 4px;
   }
@@ -372,6 +384,31 @@
 
   @keyframes k02-spin-arc {
     to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 420px) {
+    .k02-root[data-k02-workbench] {
+      padding: 8px;
+    }
+    .k02-wb-pills {
+      padding: 8px 10px;
+      gap: 5px;
+    }
+    .k02-wb-pill {
+      padding: 2px 7px;
+    }
+    .k02-wb-body {
+      padding: 10px 12px 116px;
+      gap: 8px;
+    }
+    .k02-wb-issue {
+      padding: 8px 10px;
+    }
+    .k02-wb-btn {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -504,13 +541,13 @@
           sheet.setAttribute('data-k02-open', '1');
           sheet.setAttribute('aria-hidden', 'false');
           backdrop.setAttribute('data-k02-open', '1');
-          if (closeBtn) closeBtn.focus();
+          if (closeBtn) closeBtn.focus({ preventScroll: true });
         } else {
+          if (restore && openBtn) openBtn.focus({ preventScroll: true });
           sheet.setAttribute('data-k02-open', '0');
           sheet.setAttribute('aria-hidden', 'true');
           backdrop.setAttribute('data-k02-open', '0');
           sheet.hidden = true;
-          if (restore && openBtn) openBtn.focus();
         }
         renderSummary();
       };

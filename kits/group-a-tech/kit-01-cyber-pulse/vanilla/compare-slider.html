@@ -339,7 +339,7 @@
           }
         } catch (_) {}
         updateFromClientX(e.clientX);
-        handle.focus();
+        handle.focus({ preventScroll: true });
       });
 
       viewport.addEventListener('pointermove', (e) => {

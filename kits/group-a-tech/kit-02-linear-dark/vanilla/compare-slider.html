@@ -289,7 +289,7 @@
           }
         } catch (_) {}
         fromPointer(e.clientX);
-        knob.focus();
+        knob.focus({ preventScroll: true });
       });
 
       stage.addEventListener('pointermove', (e) => {

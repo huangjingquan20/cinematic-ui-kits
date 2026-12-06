@@ -168,7 +168,7 @@ export function CompareSlider({
       // Synthetic pointer events may omit active capture state
     }
     updateFromClientX(e.clientX);
-    handleRef.current?.focus();
+    handleRef.current?.focus({ preventScroll: true });
   };
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
