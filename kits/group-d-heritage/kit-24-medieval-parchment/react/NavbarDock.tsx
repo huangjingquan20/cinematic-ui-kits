@@ -134,6 +134,9 @@ const STYLES = `
   background-color: var(--k24-accent, #8f251b);
   border-radius: 1px 1px 4px 4px;
   pointer-events: none;
+  transition: none;
+}
+.k24-folio-nav[data-k24-ready="1"] .k24-folio-tassel {
   transition:
     transform 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1)),
     width 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1));
@@ -244,6 +247,12 @@ function clampIdx(idx: number, len: number): number {
   return Math.max(0, Math.min(len - 1, Math.floor(idx)));
 }
 
+function getBorderLeft(el: HTMLElement): number {
+  const cs = typeof window !== 'undefined' && window.getComputedStyle ? window.getComputedStyle(el) : null;
+  const bl = cs ? parseFloat(cs.borderLeftWidth) : Number.NaN;
+  return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+}
+
 export function NavbarDock({
   brand = 'SCRIPTORIUM AUREUM',
   crestLetter = 'S',
@@ -258,6 +267,7 @@ export function NavbarDock({
   const [compact, setCompact] = useState<boolean>(defaultCompact);
   const [tassel, setTassel] = useState<{ x: number; width: number }>({ x: 0, width: 0 });
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const bounded = clampIdx(active, safeChapters.length);
@@ -270,15 +280,32 @@ export function NavbarDock({
     const barRect = bar.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
     const inset = Math.min(10, btnRect.width * 0.16);
-    setTassel({
-      x: btnRect.left - barRect.left + inset,
-      width: Math.max(12, btnRect.width - inset * 2),
-    });
+    const nextX = btnRect.left - barRect.left - getBorderLeft(bar) + inset;
+    const nextW = Math.max(12, btnRect.width - inset * 2);
+    setTassel((prev) =>
+      prev.x === nextX && prev.width === nextW ? prev : { x: nextX, width: nextW },
+    );
   }, [bounded]);
 
   useLayoutEffect(() => {
     syncTassel();
   }, [syncTassel, compact, safeChapters.length]);
+
+  useEffect(() => {
+    let raf2: number | null = null;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        raf2 = null;
+        if (rootRef.current) {
+          rootRef.current.setAttribute('data-k24-ready', '1');
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2 !== null) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   useEffect(() => {
     const bar = barRef.current;
@@ -328,6 +355,7 @@ export function NavbarDock({
 
   return (
     <div
+      ref={rootRef}
       className={`k24-codex-root k24-folio-nav${className ? ` ${className}` : ''}`}
       data-compact={compact ? 'true' : 'false'}
     >

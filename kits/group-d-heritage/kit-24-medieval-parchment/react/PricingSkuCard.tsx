@@ -302,9 +302,12 @@ const STYLES = `
 }
 `;
 
+function sanitizePrice(v: number): number {
+  return Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0;
+}
+
 function fmtRmb(v: number): string {
-  const safe = Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0;
-  return `¥${safe.toLocaleString('zh-CN')}`;
+  return `¥${sanitizePrice(v).toLocaleString('zh-CN')}`;
 }
 
 function clampIdx(idx: number, len: number): number {
@@ -342,8 +345,9 @@ export function PricingSkuCard({
 
   if (!edition || !clasp) return null;
 
-  const total = edition.basePrice + clasp.delta;
-  const origTotal = edition.origPrice + clasp.delta;
+  const safeDelta = sanitizePrice(clasp.delta);
+  const total = sanitizePrice(edition.basePrice) + safeDelta;
+  const origTotal = sanitizePrice(edition.origPrice) + safeDelta;
   const sku = `SA-${edition.code}-${clasp.code}`;
 
   const handleRadioKey = (

@@ -95,6 +95,9 @@ const STYLES = `
     inset 0 -3px 0 var(--k23-accent, #b85d3b),
     0 4px 10px -6px rgba(44, 34, 29, 0.28);
   pointer-events: none;
+  transition: none;
+}
+.k23-slab-root[data-k23-ready="1"] .k23-slab-glaze {
   transition:
     transform 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1)),
     width 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1));
@@ -217,6 +220,12 @@ function clampIdx(idx: number, len: number): number {
   return Math.max(0, Math.min(len - 1, Math.floor(idx)));
 }
 
+function getBorderLeft(el: HTMLElement): number {
+  const cs = typeof window !== 'undefined' && window.getComputedStyle ? window.getComputedStyle(el) : null;
+  const bl = cs ? parseFloat(cs.borderLeftWidth) : Number.NaN;
+  return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+}
+
 function StageIllustration({ index }: { readonly index: number }) {
   if (index % 3 === 1) {
     return (
@@ -269,6 +278,7 @@ export function InteractiveTabs({
   const [active, setActive] = useState<number>(() => clampIdx(initialIndex, safeTabs.length));
   const [glaze, setGlaze] = useState<{ x: number; width: number }>({ x: 0, width: 0 });
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const bounded = clampIdx(active, safeTabs.length);
@@ -279,12 +289,32 @@ export function InteractiveTabs({
     if (!list || !btn) return;
     const listRect = list.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    setGlaze({ x: btnRect.left - listRect.left, width: btnRect.width });
+    const nextX = btnRect.left - listRect.left - getBorderLeft(list);
+    const nextW = btnRect.width;
+    setGlaze((prev) =>
+      prev.x === nextX && prev.width === nextW ? prev : { x: nextX, width: nextW },
+    );
   }, [bounded]);
 
   useLayoutEffect(() => {
     syncGlaze();
   }, [syncGlaze, safeTabs.length]);
+
+  useEffect(() => {
+    let raf2: number | null = null;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        raf2 = null;
+        if (rootRef.current) {
+          rootRef.current.setAttribute('data-k23-ready', '1');
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2 !== null) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   useEffect(() => {
     const list = listRef.current;
@@ -326,7 +356,7 @@ export function InteractiveTabs({
   };
 
   return (
-    <div className={`k23-kiln-root k23-slab-root${className ? ` ${className}` : ''}`}>
+    <div ref={rootRef} className={`k23-kiln-root k23-slab-root${className ? ` ${className}` : ''}`}>
       <style>{STYLES}</style>
       <div className="k23-slab-strip" role="tablist" aria-label="素窑拉坯与柴烧工序" ref={listRef}>
         <span

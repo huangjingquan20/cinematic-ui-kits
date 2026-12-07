@@ -346,6 +346,36 @@ function isReducedMotion(): boolean {
   );
 }
 
+function bumpK24OpenSeq(root: HTMLElement): void {
+  const nextSeq = (parseInt(document.documentElement.dataset.k24OpenSeq || '0', 10) || 0) + 1;
+  document.documentElement.dataset.k24OpenSeq = String(nextSeq);
+  root.dataset.k24Open = '1';
+  root.dataset.k24OpenSeq = String(nextSeq);
+}
+
+function clearK24OpenSeq(root: HTMLElement): void {
+  root.removeAttribute('data-k24-open');
+  root.removeAttribute('data-k24-open-seq');
+}
+
+function isTopmostK24Open(root: HTMLElement): boolean {
+  const mySeq = parseInt(root.dataset.k24OpenSeq || '0', 10) || 0;
+  if (mySeq <= 0) return false;
+  const peers = document.querySelectorAll<HTMLElement>('[data-k24-open="1"]');
+  let maxSeq = 0;
+  let maxCount = 0;
+  peers.forEach((peer) => {
+    const seq = parseInt(peer.dataset.k24OpenSeq || '0', 10) || 0;
+    if (seq > maxSeq) {
+      maxSeq = seq;
+      maxCount = 1;
+    } else if (seq === maxSeq) {
+      maxCount += 1;
+    }
+  });
+  return mySeq === maxSeq && maxCount === 1;
+}
+
 export function DrawerToastBadge({
   title = '圣咏珍本库 · 卷宗封存台',
   drawerTitle = 'MS. LAT. 1348 借阅卷宗',
@@ -369,6 +399,7 @@ export function DrawerToastBadge({
     return map;
   });
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const bgRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -427,41 +458,47 @@ export function DrawerToastBadge({
 
   const openDrawer = useCallback(() => {
     cancelPending();
-    if (bgRef.current) bgRef.current.inert = true;
-    if (drawerRef.current) drawerRef.current.inert = false;
+    if (rootRef.current) {
+      bumpK24OpenSeq(rootRef.current);
+    }
     setIsVisible(true);
     if (isReducedMotion()) {
       setIsOpen(true);
-      openRafRef.current = window.requestAnimationFrame(() => {
-        openRafRef.current = null;
-        closeBtnRef.current?.focus({ preventScroll: true });
-      });
     } else {
       openRafRef.current = window.requestAnimationFrame(() => {
         openRafRef.current = null;
         void drawerRef.current?.offsetWidth;
         setIsOpen(true);
-        closeBtnRef.current?.focus({ preventScroll: true });
       });
     }
   }, [cancelPending]);
 
   const closeDrawer = useCallback(() => {
     cancelPending();
+    const root = rootRef.current;
+    if (root) {
+      clearK24OpenSeq(root);
+    }
     if (bgRef.current) {
       bgRef.current.inert = false;
       bgRef.current.removeAttribute('aria-hidden');
     }
     const drawer = drawerRef.current;
+    const active = document.activeElement;
     if (
       drawer &&
-      (drawer.contains(document.activeElement) ||
-        !document.activeElement ||
-        document.activeElement === document.body)
+      (drawer.contains(active) ||
+        Boolean(root && root.contains(active)) ||
+        !active ||
+        active === document.body ||
+        active === document.documentElement)
     ) {
       openBtnRef.current?.focus({ preventScroll: true });
     }
-    if (drawer) drawer.inert = true;
+    if (drawer) {
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
+    }
     setIsOpen(false);
     if (isReducedMotion()) {
       setIsVisible(false);
@@ -476,15 +513,39 @@ export function DrawerToastBadge({
   useEffect(() => {
     if (bgRef.current) bgRef.current.inert = isOpen;
     if (drawerRef.current) drawerRef.current.inert = !isOpen;
+    const root = rootRef.current;
+    if (root) {
+      if (isOpen) {
+        if (!root.dataset.k24OpenSeq) {
+          bumpK24OpenSeq(root);
+        } else {
+          root.dataset.k24Open = '1';
+        }
+      } else {
+        clearK24OpenSeq(root);
+      }
+    }
+    if (isOpen) {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    }
   }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      const root = rootRef.current;
       const drawer = drawerRef.current;
-      if (!drawer) return;
+      if (!root || !drawer || !root.isConnected || e.defaultPrevented) return;
+      const active = document.activeElement;
+      const isBodyFallback = !active || active === document.body || active === document.documentElement;
+      if (!isBodyFallback) {
+        if (!root.contains(active)) return;
+      } else if (!isTopmostK24Open(root)) {
+        return;
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopImmediatePropagation();
         closeDrawer();
         return;
       }
@@ -497,16 +558,19 @@ export function DrawerToastBadge({
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
         if (!first || !last) return;
-        if (!drawer.contains(document.activeElement)) {
+        if (!drawer.contains(active)) {
           e.preventDefault();
+          e.stopImmediatePropagation();
           (e.shiftKey ? last : first).focus({ preventScroll: true });
           return;
         }
-        if (e.shiftKey && document.activeElement === first) {
+        if (e.shiftKey && active === first) {
           e.preventDefault();
+          e.stopImmediatePropagation();
           last.focus({ preventScroll: true });
-        } else if (!e.shiftKey && document.activeElement === last) {
+        } else if (!e.shiftKey && active === last) {
           e.preventDefault();
+          e.stopImmediatePropagation();
           first.focus({ preventScroll: true });
         }
       }
@@ -519,8 +583,10 @@ export function DrawerToastBadge({
 
   useEffect(() => {
     const map = timersRef.current;
+    const root = rootRef.current;
     return () => {
       cancelPending();
+      if (root) clearK24OpenSeq(root);
       map.forEach((tid) => window.clearTimeout(tid));
       map.clear();
     };
@@ -530,7 +596,14 @@ export function DrawerToastBadge({
 
   return (
     <div
+      ref={rootRef}
       className={`k24-codex-root k24-clasp-root${isOpen ? ' k24-clasp-open' : ''}${className ? ` ${className}` : ''}`}
+      onPointerDown={() => {
+        if (isOpen && rootRef.current) bumpK24OpenSeq(rootRef.current);
+      }}
+      onFocus={() => {
+        if (isOpen && rootRef.current) bumpK24OpenSeq(rootRef.current);
+      }}
     >
       <style>{STYLES}</style>
       <div className="k24-clasp-bg" ref={bgRef} aria-hidden={isOpen ? 'true' : undefined}>

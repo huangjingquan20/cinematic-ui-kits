@@ -118,6 +118,10 @@
         inset 0 1px 0 rgba(255, 240, 228, 0.25);
       pointer-events: none;
       transform: translate3d(0, 0, 0);
+      transition: none;
+    }
+
+    .k23-dock-root[data-k23-ready="1"] .k23-dock-pebble {
       transition:
         transform 260ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1)),
         width 260ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1));
@@ -157,7 +161,7 @@
     .k23-dock-code {
       font-family: var(--k23-font-mono, ui-monospace, monospace);
       font-size: 10px;
-      opacity: 0.78;
+      opacity: 0.9;
     }
 
     .k23-dock-root[data-compact="true"] .k23-dock-code {
@@ -301,12 +305,18 @@
 
         var activeIndex = 0;
 
+        function getBorderLeft(el) {
+          var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+          var bl = cs ? parseFloat(cs.borderLeftWidth) : NaN;
+          return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+        }
+
         function positionPebble() {
           var activeBtn = items[activeIndex];
           if (!activeBtn) return;
           var trayRect = tray.getBoundingClientRect();
           var btnRect = activeBtn.getBoundingClientRect();
-          var offsetX = btnRect.left - trayRect.left;
+          var offsetX = btnRect.left - trayRect.left - getBorderLeft(tray);
           pebble.style.width = btnRect.width + 'px';
           pebble.style.transform = 'translate3d(' + offsetX + 'px, 0, 0)';
         }
@@ -367,7 +377,12 @@
           ro.observe(tray);
         }
         window.addEventListener('resize', positionPebble);
-        window.requestAnimationFrame(positionPebble);
+        positionPebble();
+        window.requestAnimationFrame(function () {
+          positionPebble();
+          void pebble.offsetWidth;
+          root.setAttribute('data-k23-ready', '1');
+        });
       });
     })();
   </script>

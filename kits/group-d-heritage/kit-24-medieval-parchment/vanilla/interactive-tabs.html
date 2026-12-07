@@ -49,6 +49,10 @@
       border-radius: 2px 2px 0 0;
       pointer-events: none;
       transform: translate3d(0, 0, 0);
+      transition: none;
+    }
+
+    .k24-quire-root[data-k24-ready="1"] .k24-quire-rule {
       transition:
         transform 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1)),
         width 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1));
@@ -299,13 +303,20 @@
           }
         });
 
+        function getBorderLeft(el) {
+          var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+          var bl = cs ? parseFloat(cs.borderLeftWidth) : NaN;
+          return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+        }
+
         function moveRule() {
           var btn = tabs[active];
           if (!btn) return;
           var listRect = tablist.getBoundingClientRect();
           var btnRect = btn.getBoundingClientRect();
+          var offsetX = btnRect.left - listRect.left - getBorderLeft(tablist);
           rule.style.width = btnRect.width + 'px';
-          rule.style.transform = 'translate3d(' + (btnRect.left - listRect.left) + 'px, 0, 0)';
+          rule.style.transform = 'translate3d(' + offsetX + 'px, 0, 0)';
         }
 
         function activate(idx, shouldFocus) {
@@ -347,7 +358,11 @@
         }
         window.addEventListener('resize', moveRule);
         activate(0, false);
-        window.requestAnimationFrame(moveRule);
+        window.requestAnimationFrame(function () {
+          moveRule();
+          void rule.offsetWidth;
+          root.setAttribute('data-k24-ready', '1');
+        });
       });
     })();
   </script>

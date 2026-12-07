@@ -172,7 +172,8 @@ const STYLES = `
 
 function fmtValue(val: number, dec: number, pre: string, suf: string): string {
   const safeVal = Number.isFinite(val) ? val : 0;
-  if (dec > 0) return `${pre}${safeVal.toFixed(dec)}${suf}`;
+  const safeDec = Number.isFinite(dec) ? Math.max(0, Math.min(6, Math.floor(dec))) : 0;
+  if (safeDec > 0) return `${pre}${safeVal.toFixed(safeDec)}${suf}`;
   return `${pre}${Math.round(safeVal)}${suf}`;
 }
 

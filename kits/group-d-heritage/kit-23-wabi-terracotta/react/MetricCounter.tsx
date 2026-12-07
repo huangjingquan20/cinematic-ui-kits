@@ -175,7 +175,8 @@ const STYLES = `
 
 function formatMetric(value: number, decimals: number, suffix: string): string {
   const safeVal = Number.isFinite(value) ? value : 0;
-  if (decimals > 0) return `${safeVal.toFixed(decimals)}${suffix}`;
+  const safeDec = Number.isFinite(decimals) ? Math.max(0, Math.min(6, Math.floor(decimals))) : 0;
+  if (safeDec > 0) return `${safeVal.toFixed(safeDec)}${suffix}`;
   return `${Math.round(safeVal).toLocaleString('zh-CN')}${suffix}`;
 }
 

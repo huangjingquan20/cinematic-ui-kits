@@ -119,6 +119,10 @@
       border-radius: 1px 1px 4px 4px;
       pointer-events: none;
       transform: translate3d(0, 0, 0);
+      transition: none;
+    }
+
+    .k24-folio-nav[data-k24-ready="1"] .k24-folio-tassel {
       transition:
         transform 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1)),
         width 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1));
@@ -282,14 +286,21 @@
 
         var active = 0;
 
+        function getBorderLeft(el) {
+          var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+          var bl = cs ? parseFloat(cs.borderLeftWidth) : NaN;
+          return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+        }
+
         function placeTassel() {
           var btn = chaps[active];
           if (!btn) return;
           var barRect = bar.getBoundingClientRect();
           var btnRect = btn.getBoundingClientRect();
           var inset = Math.min(10, btnRect.width * 0.16);
+          var offsetX = btnRect.left - barRect.left - getBorderLeft(bar) + inset;
           tassel.style.width = Math.max(12, btnRect.width - inset * 2) + 'px';
-          tassel.style.transform = 'translate3d(' + (btnRect.left - barRect.left + inset) + 'px, 0, 0)';
+          tassel.style.transform = 'translate3d(' + offsetX + 'px, 0, 0)';
         }
 
         function setChap(idx, shouldFocus) {
@@ -343,7 +354,12 @@
           ro.observe(bar);
         }
         window.addEventListener('resize', placeTassel);
-        window.requestAnimationFrame(placeTassel);
+        placeTassel();
+        window.requestAnimationFrame(function () {
+          placeTassel();
+          void tassel.offsetWidth;
+          root.setAttribute('data-k24-ready', '1');
+        });
       });
     })();
   </script>

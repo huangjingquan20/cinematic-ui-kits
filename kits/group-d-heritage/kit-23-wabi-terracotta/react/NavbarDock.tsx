@@ -132,6 +132,9 @@ const STYLES = `
     0 4px 10px -4px rgba(138, 61, 32, 0.55),
     inset 0 1px 0 rgba(255, 240, 228, 0.25);
   pointer-events: none;
+  transition: none;
+}
+.k23-dock-root[data-k23-ready="1"] .k23-dock-pebble {
   transition:
     transform 260ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1)),
     width 260ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1));
@@ -167,7 +170,7 @@ const STYLES = `
 .k23-dock-code {
   font-family: var(--k23-font-mono, ui-monospace, monospace);
   font-size: 10px;
-  opacity: 0.78;
+  opacity: 0.9;
 }
 .k23-dock-root[data-compact="true"] .k23-dock-code {
   display: none;
@@ -252,6 +255,12 @@ function clampIndex(idx: number, len: number): number {
   return Math.max(0, Math.min(len - 1, Math.floor(idx)));
 }
 
+function getBorderLeft(el: HTMLElement): number {
+  const cs = typeof window !== 'undefined' && window.getComputedStyle ? window.getComputedStyle(el) : null;
+  const bl = cs ? parseFloat(cs.borderLeftWidth) : Number.NaN;
+  return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+}
+
 export function NavbarDock({
   brand = '素窑 · SUYAO KILN',
   items = DEFAULT_ITEMS,
@@ -267,6 +276,7 @@ export function NavbarDock({
   const [compact, setCompact] = useState<boolean>(defaultCompact);
   const [indicator, setIndicator] = useState<{ x: number; width: number }>({ x: 0, width: 0 });
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const trayRef = useRef<HTMLElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -279,12 +289,32 @@ export function NavbarDock({
     if (!tray || !btn) return;
     const trayRect = tray.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    setIndicator({ x: btnRect.left - trayRect.left, width: btnRect.width });
+    const nextX = btnRect.left - trayRect.left - getBorderLeft(tray);
+    const nextW = btnRect.width;
+    setIndicator((prev) =>
+      prev.x === nextX && prev.width === nextW ? prev : { x: nextX, width: nextW },
+    );
   }, [boundedIndex]);
 
   useLayoutEffect(() => {
     syncIndicator();
   }, [syncIndicator, compact, safeItems.length]);
+
+  useEffect(() => {
+    let raf2: number | null = null;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        raf2 = null;
+        if (rootRef.current) {
+          rootRef.current.setAttribute('data-k23-ready', '1');
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2 !== null) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   useEffect(() => {
     const tray = trayRef.current;
@@ -336,6 +366,7 @@ export function NavbarDock({
 
   return (
     <div
+      ref={rootRef}
       className={`k23-kiln-root k23-dock-root${className ? ` ${className}` : ''}`}
       data-compact={compact ? 'true' : 'false'}
     >

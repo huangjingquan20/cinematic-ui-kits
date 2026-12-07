@@ -55,6 +55,10 @@
         0 4px 10px -6px rgba(44, 34, 29, 0.28);
       pointer-events: none;
       transform: translate3d(0, 0, 0);
+      transition: none;
+    }
+
+    .k23-slab-root[data-k23-ready="1"] .k23-slab-glaze {
       transition:
         transform 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1)),
         width 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1));
@@ -282,13 +286,20 @@
           }
         });
 
+        function getBorderLeft(el) {
+          var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+          var bl = cs ? parseFloat(cs.borderLeftWidth) : NaN;
+          return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+        }
+
         function moveGlaze() {
           var btn = tabs[active];
           if (!btn) return;
           var listRect = tablist.getBoundingClientRect();
           var btnRect = btn.getBoundingClientRect();
+          var offsetX = btnRect.left - listRect.left - getBorderLeft(tablist);
           glaze.style.width = btnRect.width + 'px';
-          glaze.style.transform = 'translate3d(' + (btnRect.left - listRect.left) + 'px, 0, 0)';
+          glaze.style.transform = 'translate3d(' + offsetX + 'px, 0, 0)';
         }
 
         function activate(idx, shouldFocus) {
@@ -332,7 +343,11 @@
         }
         window.addEventListener('resize', moveGlaze);
         activate(0, false);
-        window.requestAnimationFrame(moveGlaze);
+        window.requestAnimationFrame(function () {
+          moveGlaze();
+          void glaze.offsetWidth;
+          root.setAttribute('data-k23-ready', '1');
+        });
       });
     })();
   </script>

@@ -344,9 +344,12 @@ const STYLES = `
 }
 `;
 
+function sanitizePrice(value: number): number {
+  return Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0;
+}
+
 function fmtRmb(value: number): string {
-  const safe = Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0;
-  return `¥${safe.toLocaleString('zh-CN')}`;
+  return `¥${sanitizePrice(value).toLocaleString('zh-CN')}`;
 }
 
 function clampIdx(idx: number, len: number): number {
@@ -384,8 +387,9 @@ export function PricingSkuCard({
 
   if (!edition || !clay) return null;
 
-  const total = edition.basePrice + clay.delta;
-  const origTotal = edition.origPrice + clay.delta;
+  const safeDelta = sanitizePrice(clay.delta);
+  const total = sanitizePrice(edition.basePrice) + safeDelta;
+  const origTotal = sanitizePrice(edition.origPrice) + safeDelta;
   const sku = `SY-${edition.code}-${clay.code}`;
 
   const onRadioKey = (

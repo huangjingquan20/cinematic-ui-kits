@@ -97,6 +97,9 @@ const STYLES = `
   background-color: var(--k24-accent, #8f251b);
   border-radius: 2px 2px 0 0;
   pointer-events: none;
+  transition: none;
+}
+.k24-quire-root[data-k24-ready="1"] .k24-quire-rule {
   transition:
     transform 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1)),
     width 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1));
@@ -223,6 +226,12 @@ function clampIdx(idx: number, len: number): number {
   return Math.max(0, Math.min(len - 1, Math.floor(idx)));
 }
 
+function getBorderLeft(el: HTMLElement): number {
+  const cs = typeof window !== 'undefined' && window.getComputedStyle ? window.getComputedStyle(el) : null;
+  const bl = cs ? parseFloat(cs.borderLeftWidth) : Number.NaN;
+  return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+}
+
 function QuireDiagram({ index }: { readonly index: number }) {
   const mod = index % 4;
   if (mod === 1) {
@@ -271,6 +280,7 @@ export function InteractiveTabs({
   const [active, setActive] = useState<number>(() => clampIdx(initialIndex, safeTabs.length));
   const [rule, setRule] = useState<{ x: number; width: number }>({ x: 0, width: 0 });
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const bounded = clampIdx(active, safeTabs.length);
@@ -281,12 +291,32 @@ export function InteractiveTabs({
     if (!list || !btn) return;
     const listRect = list.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    setRule({ x: btnRect.left - listRect.left, width: btnRect.width });
+    const nextX = btnRect.left - listRect.left - getBorderLeft(list);
+    const nextW = btnRect.width;
+    setRule((prev) =>
+      prev.x === nextX && prev.width === nextW ? prev : { x: nextX, width: nextW },
+    );
   }, [bounded]);
 
   useLayoutEffect(() => {
     syncRule();
   }, [syncRule, safeTabs.length]);
+
+  useEffect(() => {
+    let raf2: number | null = null;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        raf2 = null;
+        if (rootRef.current) {
+          rootRef.current.setAttribute('data-k24-ready', '1');
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2 !== null) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   useEffect(() => {
     const list = listRef.current;
@@ -328,7 +358,7 @@ export function InteractiveTabs({
   };
 
   return (
-    <div className={`k24-codex-root k24-quire-root${className ? ` ${className}` : ''}`}>
+    <div ref={rootRef} className={`k24-codex-root k24-quire-root${className ? ` ${className}` : ''}`}>
       <style>{STYLES}</style>
       <div className="k24-quire-tabs" role="tablist" aria-label="中世纪手抄本工艺分卷" ref={listRef}>
         <span
