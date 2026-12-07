@@ -1,0 +1,395 @@
+<style>
+  .k12-strip-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-strip-root *,
+  .k12-strip-root *::before,
+  .k12-strip-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-strip-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--k12-border, #d0d0ca);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .k12-strip-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--k12-mono, 'SFMono-Regular', ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-strip-mark {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: var(--k12-accent, #111111);
+    box-shadow: inset 3px 0 0 var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-strip-wedge-btn {
+    appearance: none;
+    padding: 4px 10px;
+    border: 1px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-accent, #111111);
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.18s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      color 0.18s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      transform 0.16s ease;
+  }
+
+  .k12-strip-wedge-btn:hover,
+  .k12-strip-wedge-btn[aria-expanded='true'] {
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-strip-wedge-btn:active {
+    transform: translateY(1px);
+  }
+
+  .k12-strip-wedge-btn:focus-visible,
+  .k12-strip-frame:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: 2px;
+  }
+
+  .k12-strip-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--k12-accent, #111111);
+    background-color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-strip-mask {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    background-color: var(--k12-accent, #111111);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.22s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      width 0.22s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      opacity 0.16s ease;
+  }
+
+  .k12-strip-mask[data-ready='true'] {
+    opacity: 1;
+  }
+
+  .k12-strip-frame {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: none;
+    border-right: 1px solid var(--k12-border, #d0d0ca);
+    background-color: transparent;
+    color: var(--k12-text, #151514);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    transition: color 0.18s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .k12-strip-frame:last-child {
+    border-right: none;
+  }
+
+  .k12-strip-frame:hover {
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-strip-frame[aria-current='page'] {
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-strip-code {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 10px;
+    opacity: 0.72;
+  }
+
+  .k12-strip-wedge-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.22s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .k12-strip-wedge-wrap[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .k12-strip-wedge-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .k12-strip-zones {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    border: 1px solid var(--k12-accent, #111111);
+  }
+
+  .k12-strip-z {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .k12-strip-foot {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-strip-readout {
+    color: var(--k12-text, #151514);
+    font-weight: 600;
+  }
+
+  @media (max-width: 440px) {
+    .k12-strip-root {
+      padding: 10px;
+    }
+
+    .k12-strip-code {
+      display: none;
+    }
+
+    .k12-strip-z {
+      font-size: 8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-strip-root *,
+    .k12-strip-root *::before,
+    .k12-strip-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<header class="k12-strip-root" data-k12-strip-root>
+  <div class="k12-strip-bar">
+    <div class="k12-strip-brand">
+      <span class="k12-strip-mark" aria-hidden="true"></span>
+      <span>ARGENTUM · 12A</span>
+    </div>
+    <button
+      type="button"
+      class="k12-strip-wedge-btn"
+      data-k12-wedge-btn
+      aria-expanded="false"
+      aria-controls="k12-wedge-panel"
+    >灰阶标尺 Z0–ZX</button>
+  </div>
+
+  <nav class="k12-strip-track" aria-label="银盐接触样片导航" data-k12-strip-track>
+    <span class="k12-strip-mask" data-k12-strip-mask aria-hidden="true"></span>
+    <button type="button" class="k12-strip-frame" data-k12-idx="0" data-meta="FRAME 12A · 硫酸钡纤维印相" aria-current="page" tabindex="0"><span class="k12-strip-code">12A</span><span>印相</span></button>
+    <button type="button" class="k12-strip-frame" data-k12-idx="1" data-meta="FRAME 13A · 十一阶分区测光" tabindex="-1"><span class="k12-strip-code">13A</span><span>分区</span></button>
+    <button type="button" class="k12-strip-frame" data-k12-idx="2" data-meta="FRAME 14A · 315g 收藏纸基" tabindex="-1"><span class="k12-strip-code">14A</span><span>纸基</span></button>
+    <button type="button" class="k12-strip-frame" data-k12-idx="3" data-meta="FRAME 15A · 硒调色限量典藏" tabindex="-1"><span class="k12-strip-code">15A</span><span>典藏</span></button>
+  </nav>
+
+  <div class="k12-strip-wedge-wrap" id="k12-wedge-panel" data-k12-wedge-panel data-open="false">
+    <div class="k12-strip-wedge-inner">
+      <div class="k12-strip-zones" aria-label="十一级分区曝光灰阶">
+        <span class="k12-strip-z" style="background-color:#0b0b0a;color:#fbfbf9;">0</span>
+        <span class="k12-strip-z" style="background-color:#1c1c1a;color:#fbfbf9;">I</span>
+        <span class="k12-strip-z" style="background-color:#30302d;color:#fbfbf9;">II</span>
+        <span class="k12-strip-z" style="background-color:#454541;color:#fbfbf9;">III</span>
+        <span class="k12-strip-z" style="background-color:#5c5c57;color:#fbfbf9;">IV</span>
+        <span class="k12-strip-z" style="background-color:#787872;color:#fbfbf9;">V</span>
+        <span class="k12-strip-z" style="background-color:#94948d;color:#111111;">VI</span>
+        <span class="k12-strip-z" style="background-color:#b2b2ab;color:#111111;">VII</span>
+        <span class="k12-strip-z" style="background-color:#cecec7;color:#111111;">VIII</span>
+        <span class="k12-strip-z" style="background-color:#e6e6e0;color:#111111;">IX</span>
+        <span class="k12-strip-z" style="background-color:#fbfbf9;color:#111111;">X</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="k12-strip-foot">
+    <span>BARYTA PRESS</span>
+    <span class="k12-strip-readout" data-k12-strip-readout aria-live="polite">FRAME 12A · 硫酸钡纤维印相</span>
+  </div>
+</header>
+
+<script>
+  (function () {
+    const mountStrip = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const seq = (Number(document.documentElement.dataset.k12UidSeq || '0') || 0) + 1;
+      document.documentElement.dataset.k12UidSeq = String(seq);
+
+      const track = root.querySelector('[data-k12-strip-track]');
+      const mask = root.querySelector('[data-k12-strip-mask]');
+      const wedgeBtn = root.querySelector('[data-k12-wedge-btn]');
+      const wedgePanel = root.querySelector('[data-k12-wedge-panel]');
+      const readout = root.querySelector('[data-k12-strip-readout]');
+      const buttons = Array.from(root.querySelectorAll('[data-k12-idx]'));
+
+      if (wedgeBtn && wedgePanel) {
+        const wid = 'k12-wedge-' + seq;
+        wedgePanel.id = wid;
+        wedgeBtn.setAttribute('aria-controls', wid);
+      }
+
+      const state = { index: 0, wedgeOpen: false, frameRaf: 0 };
+
+      const alignMask = () => {
+        const activeBtn = buttons[state.index];
+        if (!activeBtn || !mask) return;
+        mask.style.width = activeBtn.offsetWidth + 'px';
+        mask.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
+        mask.dataset.ready = 'true';
+      };
+
+      const queueAlign = () => {
+        if (state.frameRaf) cancelAnimationFrame(state.frameRaf);
+        state.frameRaf = requestAnimationFrame(() => {
+          state.frameRaf = 0;
+          alignMask();
+        });
+      };
+
+      const paint = (shouldFocus) => {
+        buttons.forEach((btn, idx) => {
+          const current = idx === state.index;
+          if (current) {
+            btn.setAttribute('aria-current', 'page');
+            btn.tabIndex = 0;
+          } else {
+            btn.removeAttribute('aria-current');
+            btn.tabIndex = -1;
+          }
+        });
+        if (wedgeBtn && wedgePanel) {
+          wedgeBtn.setAttribute('aria-expanded', String(state.wedgeOpen));
+          wedgePanel.dataset.open = String(state.wedgeOpen);
+        }
+        if (readout && buttons[state.index]) {
+          readout.textContent = buttons[state.index].dataset.meta || '';
+        }
+        alignMask();
+        if (shouldFocus && buttons[state.index]) {
+          buttons[state.index].focus({ preventScroll: true });
+        }
+      };
+
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          state.index = idx;
+          paint(false);
+        });
+        btn.addEventListener('keydown', (ev) => {
+          const len = buttons.length;
+          if (!len) return;
+          if (ev.key === 'ArrowRight') {
+            ev.preventDefault();
+            state.index = (state.index + 1) % len;
+            paint(true);
+          } else if (ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            state.index = (state.index - 1 + len) % len;
+            paint(true);
+          } else if (ev.key === 'Home') {
+            ev.preventDefault();
+            state.index = 0;
+            paint(true);
+          } else if (ev.key === 'End') {
+            ev.preventDefault();
+            state.index = len - 1;
+            paint(true);
+          }
+        });
+      });
+
+      if (wedgeBtn) {
+        wedgeBtn.addEventListener('click', () => {
+          state.wedgeOpen = !state.wedgeOpen;
+          paint(false);
+        });
+      }
+
+      if (typeof ResizeObserver !== 'undefined' && track) {
+        const observer = new ResizeObserver(() => {
+          if (!root.isConnected) {
+            if (state.frameRaf) cancelAnimationFrame(state.frameRaf);
+            observer.disconnect();
+            return;
+          }
+          queueAlign();
+        });
+        observer.observe(track);
+      }
+
+      queueAlign();
+    };
+
+    document.querySelectorAll('[data-k12-strip-root]').forEach(mountStrip);
+  })();
+</script>

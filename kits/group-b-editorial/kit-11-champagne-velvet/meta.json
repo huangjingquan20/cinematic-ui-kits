@@ -1,0 +1,118 @@
+{
+  "id": "kit-11-champagne-velvet",
+  "name": "香槟丝绒礼盒套装",
+  "nameEn": "Champagne Velvet Maison Kit",
+  "group": "group-b-editorial",
+  "cssPrefix": "k11",
+  "mode": "dark",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": [
+    "champagne",
+    "velvet",
+    "parfumerie",
+    "coffret",
+    "dark",
+    "香槟丝绒"
+  ],
+  "description": "格拉斯高定香氛与香槟丝绒礼匣美学：深梅紫丝绒绒面、香槟真丝滚边缝线、椭圆形火漆印章与柔缓丝绸垂坠动效。",
+  "palette": {
+    "bg": "#191216",
+    "surface": "#261c22",
+    "accent": "#e7cfa4",
+    "text": "#f8f1e9",
+    "border": "#45333d",
+    "muted": "#c2adb4"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "香槟丝带沙龙导航",
+      "nameEn": "Champagne Ribbon Salon Dock",
+      "category": "navbar",
+      "description": "软垫丝绒礼匣导航栏，带香槟真丝胶囊滑块、香调序幕展开条与全键盘 roving 导航。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "丝绒礼匣仪式按钮组",
+      "nameEn": "Velvet Cushion Ritual Buttons",
+      "category": "buttons",
+      "description": "香槟缎面斜扫主按钮、火漆印章封缄切换钮与中心展开丝线幽灵钮。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "香调金字塔礼匣展卡",
+      "nameEn": "Olfactory Pyramid Coffret Card",
+      "category": "card",
+      "description": "随指针柔光流动的丝绒展卡，内置切面水晶香水瓶矢量与三阶香调互动点亮。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "高定香氛礼盒选配卡",
+      "nameEn": "Coffret Size & Ribbon Boutique Card",
+      "category": "pricing",
+      "description": "3 档香精容量 × 3 种缎带/烫金定制共 9 组人民币 ¥ 实时计价与推荐丝带角标。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "调香工坊篇章选项卡",
+      "nameEn": "Atelier Craft Chapter Tabs",
+      "category": "tabs",
+      "description": "圆润丝绒导轨与拱形软垫指示器，平滑切换原料萃香、丝绒裱匣与烫金封缄篇章。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "火漆圆环工艺指标卡",
+      "nameEn": "Wax-Seal Arc Gauge Metrics",
+      "category": "metrics",
+      "description": "三枚丝绒圆章指标卡，配香槟圆弧 SVG 描边进度与可完全归零重演的数字递增。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "香槟缎带双轨口碑墙",
+      "nameEn": "Champagne Satin Ribbon Marquee",
+      "category": "marquee",
+      "description": "反向双轨香槟胶囊评语流，带丝结矢量分隔、轨道悬停缓停与减动效可横向滚动降级。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "木坯与香槟丝绒对比滑块",
+      "nameEn": "Raw Beechwood vs Velvet Coffret Compare",
+      "category": "compare",
+      "description": "原生矢量双景礼盒对比，配火漆徽章拖拽手柄、PointerEvents 捕获与键盘微调。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "香槟缝线沙龙问答手风琴",
+      "nameEn": "Stitched Velvet Salon FAQ",
+      "category": "accordion",
+      "description": "四张独立丝绒软垫折叠卡，展开呈现香槟顶边缝线与丝瓣矢标平滑旋转。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "丝绒礼袋抽屉与香槟通知组",
+      "nameEn": "Velvet Gift-Bag Drawer & Satin Toasts",
+      "category": "feedback",
+      "description": "右侧滑出丝绒礼袋模态抽屉、左下角香槟缎带通知堆栈与珍珠呼吸状态徽章。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

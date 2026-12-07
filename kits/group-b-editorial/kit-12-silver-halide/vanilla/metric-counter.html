@@ -1,0 +1,343 @@
+<style>
+  .k12-dens-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-dens-root *,
+  .k12-dens-root *::before,
+  .k12-dens-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-dens-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--k12-border, #d0d0ca);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .k12-dens-kicker {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-dens-reset {
+    appearance: none;
+    padding: 5px 11px;
+    border: 1px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-accent, #111111);
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  }
+
+  .k12-dens-reset:hover {
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-dens-reset:active {
+    transform: translateY(1px);
+  }
+
+  .k12-dens-reset:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: 2px;
+  }
+
+  .k12-dens-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--k12-accent, #111111);
+    background-color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-dens-cell {
+    padding: 12px 10px;
+    border-right: 1px solid var(--k12-border, #d0d0ca);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .k12-dens-cell:last-child {
+    border-right: none;
+  }
+
+  .k12-dens-code {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-dens-num-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k12-dens-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--k12-accent, #111111);
+    line-height: 1;
+  }
+
+  .k12-dens-unit {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-dens-bar-svg {
+    width: 100%;
+    height: 14px;
+    display: block;
+    border: 1px solid var(--k12-accent, #111111);
+    background-color: var(--k12-surface-recessed, #e7e7e2);
+  }
+
+  .k12-dens-meter {
+    stroke: var(--k12-accent, #111111);
+    stroke-width: 14;
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    transition: none;
+  }
+
+  .k12-dens-root[data-drawn='false'] .k12-dens-meter {
+    stroke-dashoffset: 120;
+    transition: none;
+  }
+
+  .k12-dens-root[data-drawn='true'] .k12-dens-meter {
+    stroke-dashoffset: var(--k12-dens-offset, 12);
+    transition: stroke-dashoffset 0.78s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .k12-dens-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--k12-text, #151514);
+  }
+
+  .k12-dens-sub {
+    font-size: 10px;
+    color: var(--k12-muted, #52524e);
+  }
+
+  @media (max-width: 440px) {
+    .k12-dens-root {
+      padding: 10px;
+    }
+
+    .k12-dens-ledger {
+      grid-template-columns: 1fr;
+    }
+
+    .k12-dens-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--k12-border, #d0d0ca);
+    }
+
+    .k12-dens-cell:last-child {
+      border-bottom: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-dens-root *,
+    .k12-dens-root *::before,
+    .k12-dens-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k12-dens-root" data-k12-dens-root data-drawn="false" aria-label="暗房分区密度计指标">
+  <div class="k12-dens-head">
+    <span class="k12-dens-kicker">DENSITOMETER LEDGER · 分区密测</span>
+    <button type="button" class="k12-dens-reset" data-k12-dens-reset>重置测光</button>
+  </div>
+
+  <div class="k12-dens-ledger">
+    <div class="k12-dens-cell">
+      <span class="k12-dens-code">CH-01 · BLACK</span>
+      <div class="k12-dens-num-row">
+        <span class="k12-dens-num" data-k12-val data-target="2.28" data-decimals="2">2.28</span>
+        <span class="k12-dens-unit">D-max</span>
+      </div>
+      <svg class="k12-dens-bar-svg" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+        <line class="k12-dens-meter" x1="0" y1="7" x2="120" y2="7" style="--k12-dens-offset: 12;" />
+        <g stroke="#fbfbf9" stroke-width="2">
+          <line x1="12" y1="0" x2="12" y2="14" /><line x1="24" y1="0" x2="24" y2="14" />
+          <line x1="36" y1="0" x2="36" y2="14" /><line x1="48" y1="0" x2="48" y2="14" />
+          <line x1="60" y1="0" x2="60" y2="14" /><line x1="72" y1="0" x2="72" y2="14" />
+          <line x1="84" y1="0" x2="84" y2="14" /><line x1="96" y1="0" x2="96" y2="14" />
+          <line x1="108" y1="0" x2="108" y2="14" />
+        </g>
+      </svg>
+      <span class="k12-dens-label">极黑反射密度</span>
+      <span class="k12-dens-sub">KRST 硒调色实测</span>
+    </div>
+
+    <div class="k12-dens-cell">
+      <span class="k12-dens-code">CH-02 · RANGE</span>
+      <div class="k12-dens-num-row">
+        <span class="k12-dens-num" data-k12-val data-target="11" data-decimals="0">11</span>
+        <span class="k12-dens-unit">级</span>
+      </div>
+      <svg class="k12-dens-bar-svg" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+        <line class="k12-dens-meter" x1="0" y1="7" x2="120" y2="7" style="--k12-dens-offset: 0;" />
+        <g stroke="#fbfbf9" stroke-width="2">
+          <line x1="12" y1="0" x2="12" y2="14" /><line x1="24" y1="0" x2="24" y2="14" />
+          <line x1="36" y1="0" x2="36" y2="14" /><line x1="48" y1="0" x2="48" y2="14" />
+          <line x1="60" y1="0" x2="60" y2="14" /><line x1="72" y1="0" x2="72" y2="14" />
+          <line x1="84" y1="0" x2="84" y2="14" /><line x1="96" y1="0" x2="96" y2="14" />
+          <line x1="108" y1="0" x2="108" y2="14" />
+        </g>
+      </svg>
+      <span class="k12-dens-label">分区影调跨度</span>
+      <span class="k12-dens-sub">Zone 0 至 Zone X</span>
+    </div>
+
+    <div class="k12-dens-cell">
+      <span class="k12-dens-code">CH-03 · ARCHIVE</span>
+      <div class="k12-dens-num-row">
+        <span class="k12-dens-num" data-k12-val data-target="120" data-decimals="0">120</span>
+        <span class="k12-dens-unit">年</span>
+      </div>
+      <svg class="k12-dens-bar-svg" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+        <line class="k12-dens-meter" x1="0" y1="7" x2="120" y2="7" style="--k12-dens-offset: 24;" />
+        <g stroke="#fbfbf9" stroke-width="2">
+          <line x1="12" y1="0" x2="12" y2="14" /><line x1="24" y1="0" x2="24" y2="14" />
+          <line x1="36" y1="0" x2="36" y2="14" /><line x1="48" y1="0" x2="48" y2="14" />
+          <line x1="60" y1="0" x2="60" y2="14" /><line x1="72" y1="0" x2="72" y2="14" />
+          <line x1="84" y1="0" x2="84" y2="14" /><line x1="96" y1="0" x2="96" y2="14" />
+          <line x1="108" y1="0" x2="108" y2="14" />
+        </g>
+      </svg>
+      <span class="k12-dens-label">馆藏抗褪色</span>
+      <span class="k12-dens-sub">60 分钟流水脱硫</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const bootDens = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const readouts = Array.from(root.querySelectorAll('[data-k12-val]'));
+      const resetBtn = root.querySelector('[data-k12-dens-reset]');
+      const motionMedia = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      const state = { bootRaf: 0, loopRaf: 0 };
+
+      const fmt = (val, dec) => (dec > 0 ? val.toFixed(dec) : String(Math.round(val)));
+
+      const stop = () => {
+        if (state.bootRaf) {
+          cancelAnimationFrame(state.bootRaf);
+          state.bootRaf = 0;
+        }
+        if (state.loopRaf) {
+          cancelAnimationFrame(state.loopRaf);
+          state.loopRaf = 0;
+        }
+      };
+
+      const snapDone = () => {
+        readouts.forEach((node) => {
+          const target = Number(node.dataset.target || '0') || 0;
+          const dec = Number(node.dataset.decimals || '0') || 0;
+          node.textContent = fmt(target, dec);
+        });
+        root.dataset.drawn = 'true';
+      };
+
+      const measure = () => {
+        stop();
+        if (motionMedia && motionMedia.matches) {
+          snapDone();
+          return;
+        }
+
+        root.dataset.drawn = 'false';
+        readouts.forEach((node) => {
+          const dec = Number(node.dataset.decimals || '0') || 0;
+          node.textContent = fmt(0, dec);
+        });
+        void root.offsetWidth;
+
+        state.bootRaf = requestAnimationFrame(() => {
+          state.bootRaf = 0;
+          if (!root.isConnected) return;
+          root.dataset.drawn = 'true';
+          const origin = performance.now();
+          const span = 780;
+
+          const frame = (ts) => {
+            if (!root.isConnected) {
+              state.loopRaf = 0;
+              return;
+            }
+            const dt = Math.max(0, ts - origin);
+            const ratio = Math.min(1, dt / span);
+            const curve = 1 - Math.pow(1 - ratio, 4);
+            readouts.forEach((node) => {
+              const target = Number(node.dataset.target || '0') || 0;
+              const dec = Number(node.dataset.decimals || '0') || 0;
+              node.textContent = fmt(target * curve, dec);
+            });
+            if (ratio < 1) {
+              state.loopRaf = requestAnimationFrame(frame);
+            } else {
+              state.loopRaf = 0;
+            }
+          };
+
+          state.loopRaf = requestAnimationFrame(frame);
+        });
+      };
+
+      if (resetBtn) resetBtn.addEventListener('click', measure);
+      measure();
+    };
+
+    document.querySelectorAll('[data-k12-dens-root]').forEach(bootDens);
+  })();
+</script>

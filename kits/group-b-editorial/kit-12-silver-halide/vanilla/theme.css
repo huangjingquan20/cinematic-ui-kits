@@ -1,0 +1,47 @@
+/* Kit 12 · Silver Halide Monochrome Theme (ATELIER ARGENTUM · BARYTA PRESS) */
+:root,
+.k12-theme {
+  --k12-bg: #f4f4f2;
+  --k12-surface: #fbfbf9;
+  --k12-surface-recessed: #e7e7e2;
+  --k12-accent: #111111;
+  --k12-text: #151514;
+  --k12-muted: #52524e;
+  --k12-border: #d0d0ca;
+  --k12-shadow: 0 12px 30px rgba(17, 17, 17, 0.12);
+  --k12-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --k12-sans: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Inter', system-ui, sans-serif;
+  --k12-mono: 'SFMono-Regular', 'JetBrains Mono', 'Menlo', ui-monospace, monospace;
+}
+
+.k12-theme {
+  color-scheme: light;
+  background-color: var(--k12-bg, #f4f4f2);
+  color: var(--k12-text, #151514);
+  font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.k12-theme *,
+.k12-theme *::before,
+.k12-theme *::after {
+  box-sizing: border-box;
+}
+
+.k12-theme :focus-visible {
+  outline: 2px solid var(--k12-accent, #111111);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k12-theme *,
+  .k12-theme *::before,
+  .k12-theme *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

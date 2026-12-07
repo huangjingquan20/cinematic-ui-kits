@@ -1,0 +1,352 @@
+<style>
+  .k12-mount-root {
+    --k12-mount-lx: 54%;
+    --k12-mount-ly: 46%;
+    --k12-mount-contrast: 1.08;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-mount-root *,
+  .k12-mount-root *::before,
+  .k12-mount-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-mount-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+
+  .k12-mount-plate {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-mount-zone {
+    padding: 2px 7px;
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k12-mount-easel {
+    position: relative;
+    padding: 8px;
+    background-color: var(--k12-surface, #fbfbf9);
+    border: 1px solid var(--k12-border, #d0d0ca);
+    margin-bottom: 10px;
+  }
+
+  .k12-mount-blade {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-color: var(--k12-accent, #111111);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .k12-mount-b1 { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .k12-mount-b2 { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .k12-mount-b3 { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .k12-mount-b4 { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  .k12-mount-print {
+    position: relative;
+    width: 100%;
+    height: 138px;
+    overflow: hidden;
+    background-color: #111111;
+    cursor: crosshair;
+  }
+
+  .k12-mount-art {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: contrast(var(--k12-mount-contrast, 1.08));
+    transition: filter 0.22s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .k12-mount-loupe {
+    position: absolute;
+    left: var(--k12-mount-lx, 54%);
+    top: var(--k12-mount-ly, 46%);
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid #fbfbf9;
+    box-shadow: 0 0 0 1px #111111, inset 0 0 0 1px #111111;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.92;
+  }
+
+  .k12-mount-loupe::before,
+  .k12-mount-loupe::after {
+    content: '';
+    position: absolute;
+    background-color: #fbfbf9;
+    box-shadow: 0 0 1px #111111;
+  }
+
+  .k12-mount-loupe::before {
+    left: 50%;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    transform: translateX(-0.5px);
+  }
+
+  .k12-mount-loupe::after {
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    height: 1px;
+    transform: translateY(-0.5px);
+  }
+
+  .k12-mount-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .k12-mount-caption {
+    min-width: 0;
+  }
+
+  .k12-mount-title {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--k12-text, #151514);
+  }
+
+  .k12-mount-desc {
+    margin: 0;
+    font-size: 11px;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-mount-grades {
+    display: inline-flex;
+    border: 1px solid var(--k12-accent, #111111);
+    background-color: var(--k12-surface, #fbfbf9);
+    flex-wrap: wrap;
+  }
+
+  .k12-mount-grade-btn {
+    appearance: none;
+    border: none;
+    border-right: 1px solid var(--k12-border, #d0d0ca);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--k12-text, #151514);
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 9px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .k12-mount-grade-btn:last-child {
+    border-right: none;
+  }
+
+  .k12-mount-grade-btn:hover {
+    background-color: var(--k12-surface-recessed, #e7e7e2);
+  }
+
+  .k12-mount-grade-btn[aria-pressed='true'] {
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-mount-grade-btn:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 440px) {
+    .k12-mount-root {
+      padding: 10px;
+    }
+
+    .k12-mount-print {
+      height: 122px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-mount-root *,
+    .k12-mount-root *::before,
+    .k12-mount-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<figure class="k12-mount-root" data-k12-mount-root style="margin:0;">
+  <div class="k12-mount-meta">
+    <span class="k12-mount-plate">PLATE 07 · SILVER GELATIN</span>
+    <span class="k12-mount-zone" data-k12-mount-zone aria-live="polite">ZONE V · D-MAX 2.28</span>
+  </div>
+
+  <div class="k12-mount-easel">
+    <span class="k12-mount-blade k12-mount-b1" aria-hidden="true"></span>
+    <span class="k12-mount-blade k12-mount-b2" aria-hidden="true"></span>
+    <span class="k12-mount-blade k12-mount-b3" aria-hidden="true"></span>
+    <span class="k12-mount-blade k12-mount-b4" aria-hidden="true"></span>
+
+    <div class="k12-mount-print" data-k12-mount-print>
+      <svg class="k12-mount-art" viewBox="0 0 420 150" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="k12-mnt-sky" x1="0" y1="0" x2="420" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#141413" />
+            <stop offset="48%" stop-color="#4e4e4a" />
+            <stop offset="100%" stop-color="#e9e9e3" />
+          </linearGradient>
+          <linearGradient id="k12-mnt-beam" x1="110" y1="0" x2="360" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fbfbf9" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#d2d2cc" stop-opacity="0.18" />
+          </linearGradient>
+        </defs>
+        <rect width="420" height="150" fill="url(#k12-mnt-sky)" />
+        <polygon points="150,0 310,0 410,150 210,150" fill="url(#k12-mnt-beam)" />
+        <rect x="0" y="0" width="96" height="150" fill="#121211" />
+        <rect x="112" y="18" width="28" height="132" fill="#232321" />
+        <rect x="140" y="18" width="6" height="132" fill="#ecece6" />
+        <rect x="206" y="12" width="24" height="138" fill="#1c1c1a" />
+        <rect x="230" y="12" width="7" height="138" fill="#f7f7f3" />
+        <polygon points="0,118 420,96 420,150 0,150" fill="#171716" fill-opacity="0.82" />
+        <polygon points="146,110 264,104 334,150 184,150" fill="#f4f4f0" fill-opacity="0.88" />
+        <circle cx="338" cy="42" r="22" fill="#fbfbf9" fill-opacity="0.92" />
+      </svg>
+      <div class="k12-mount-loupe" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <figcaption class="k12-mount-footer">
+    <div class="k12-mount-caption">
+      <h3 class="k12-mount-title">柱廊斜光 · 硫酸钡手工印相</h3>
+      <p class="k12-mount-desc" data-k12-mount-desc>标准 3 号滤镜 · 全灰阶过渡与高光保留</p>
+    </div>
+    <div class="k12-mount-grades" role="group" aria-label="相纸反差号数">
+      <button type="button" class="k12-mount-grade-btn" data-k12-g="0" data-contrast="0.84" data-desc="柔和 1 号滤镜 · 扩展暗部细微纹理" aria-pressed="false">柔和 G1</button>
+      <button type="button" class="k12-mount-grade-btn" data-k12-g="1" data-contrast="1.08" data-desc="标准 3 号滤镜 · 全灰阶过渡与高光保留" aria-pressed="true">标准 G3</button>
+      <button type="button" class="k12-mount-grade-btn" data-k12-g="2" data-contrast="1.42" data-desc="高反差 5 号滤镜 · 强化极黑剪影与亮部" aria-pressed="false">高反差 G5</button>
+    </div>
+  </figcaption>
+</figure>
+
+<script>
+  (function () {
+    const ZONES = ['ZONE II', 'ZONE III', 'ZONE IV', 'ZONE V', 'ZONE VI', 'ZONE VII', 'ZONE VIII'];
+
+    const attachMount = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const seq = (Number(document.documentElement.dataset.k12UidSeq || '0') || 0) + 1;
+      document.documentElement.dataset.k12UidSeq = String(seq);
+
+      const defsMap = new Map();
+      root.querySelectorAll('defs [id]').forEach((node) => {
+        const prevId = node.getAttribute('id');
+        if (!prevId) return;
+        const freshId = prevId + '-' + seq;
+        defsMap.set(prevId, freshId);
+        node.setAttribute('id', freshId);
+      });
+      if (defsMap.size > 0) {
+        root.querySelectorAll('svg *').forEach((node) => {
+          ['fill', 'stroke', 'clip-path', 'mask', 'filter'].forEach((attr) => {
+            const cur = node.getAttribute(attr);
+            if (!cur || cur.indexOf('url(#') === -1) return;
+            let out = cur;
+            defsMap.forEach((freshId, prevId) => {
+              out = out.replace('url(#' + prevId + ')', 'url(#' + freshId + ')');
+            });
+            if (out !== cur) node.setAttribute(attr, out);
+          });
+        });
+      }
+
+      const printBox = root.querySelector('[data-k12-mount-print]');
+      const zoneEl = root.querySelector('[data-k12-mount-zone]');
+      const descEl = root.querySelector('[data-k12-mount-desc]');
+      const btns = Array.from(root.querySelectorAll('[data-k12-g]'));
+
+      const state = { gradeIdx: 1, x: 54, y: 46 };
+
+      const paint = () => {
+        const activeBtn = btns[state.gradeIdx];
+        const c = activeBtn ? activeBtn.dataset.contrast || '1.08' : '1.08';
+        root.style.setProperty('--k12-mount-contrast', c);
+        root.style.setProperty('--k12-mount-lx', state.x.toFixed(1) + '%');
+        root.style.setProperty('--k12-mount-ly', state.y.toFixed(1) + '%');
+        btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.gradeIdx)));
+        if (descEl && activeBtn) descEl.textContent = activeBtn.dataset.desc || '';
+        const zIdx = Math.min(ZONES.length - 1, Math.max(0, Math.floor((state.x / 100) * ZONES.length)));
+        const dmax = (2.42 - (state.x / 100) * 0.28 + state.gradeIdx * 0.06).toFixed(2);
+        if (zoneEl) zoneEl.textContent = ZONES[zIdx] + ' · D-MAX ' + dmax;
+      };
+
+      btns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          state.gradeIdx = idx;
+          paint();
+        });
+      });
+
+      if (printBox) {
+        printBox.addEventListener('pointermove', (ev) => {
+          const rect = printBox.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          state.x = Math.max(8, Math.min(92, ((ev.clientX - rect.left) / rect.width) * 100));
+          state.y = Math.max(14, Math.min(86, ((ev.clientY - rect.top) / rect.height) * 100));
+          paint();
+        });
+
+        printBox.addEventListener('pointerleave', () => {
+          state.x = 54;
+          state.y = 46;
+          paint();
+        });
+      }
+
+      paint();
+    };
+
+    document.querySelectorAll('[data-k12-mount-root]').forEach(attachMount);
+  })();
+</script>

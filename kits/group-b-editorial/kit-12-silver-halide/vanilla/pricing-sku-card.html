@@ -1,0 +1,341 @@
+<style>
+  .k12-order-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-order-root *,
+  .k12-order-root *::before,
+  .k12-order-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-order-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--k12-accent, #111111);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .k12-order-code {
+    display: block;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-order-title {
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-order-total-box {
+    text-align: right;
+  }
+
+  .k12-order-total {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--k12-accent, #111111);
+    line-height: 1.1;
+  }
+
+  .k12-order-serial {
+    display: block;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 10px;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-order-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .k12-order-col-label {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--k12-muted, #52524e);
+    margin-bottom: 6px;
+  }
+
+  .k12-order-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .k12-order-opt {
+    appearance: none;
+    position: relative;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--k12-border, #d0d0ca);
+    border-radius: 0;
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-text, #151514);
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+    min-width: 0;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .k12-order-opt:hover {
+    border-color: var(--k12-accent, #111111);
+  }
+
+  .k12-order-opt[aria-pressed='true'] {
+    background-color: var(--k12-accent, #111111);
+    border-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-order-opt:focus-visible,
+  .k12-order-submit:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: 2px;
+  }
+
+  .k12-order-opt-main {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .k12-order-rec {
+    padding: 1px 5px;
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .k12-order-opt[aria-pressed='true'] .k12-order-rec {
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-order-opt-price {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .k12-order-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--k12-border, #d0d0ca);
+    flex-wrap: wrap;
+  }
+
+  .k12-order-spec {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-order-submit {
+    appearance: none;
+    padding: 8px 16px;
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  }
+
+  .k12-order-submit:hover {
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-order-submit:active {
+    transform: translateY(1px);
+  }
+
+  @media (max-width: 440px) {
+    .k12-order-root {
+      padding: 10px;
+    }
+
+    .k12-order-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-order-root *,
+    .k12-order-root *::before,
+    .k12-order-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k12-order-root" data-k12-order-root aria-label="银盐版画收藏规格征订">
+  <div class="k12-order-head">
+    <div>
+      <span class="k12-order-code">ARCHIVAL EDITION SHEET · ED. 04/25</span>
+      <h3 class="k12-order-title">手工银盐签名版画</h3>
+    </div>
+    <div class="k12-order-total-box">
+      <div class="k12-order-total" data-k12-order-total aria-live="polite">¥1,280</div>
+      <span class="k12-order-serial" data-k12-order-summary>16×20" 展览银盐版 · 硫酸钡亮面</span>
+    </div>
+  </div>
+
+  <div class="k12-order-cols">
+    <div>
+      <div class="k12-order-col-label">01 · PRINT FORMAT 画幅</div>
+      <div class="k12-order-stack" role="group" aria-label="印相画幅选择">
+        <button type="button" class="k12-order-opt" data-k12-fmt="0" data-price="420" data-label='8×10" 接触样片' aria-pressed="false">
+          <span class="k12-order-opt-main"><span>8×10" 接触样片</span></span>
+          <span class="k12-order-opt-price">¥420</span>
+        </button>
+        <button type="button" class="k12-order-opt" data-k12-fmt="1" data-price="1280" data-label='16×20" 展览银盐版' aria-pressed="true">
+          <span class="k12-order-opt-main"><span>16×20" 展览版</span><span class="k12-order-rec">推荐</span></span>
+          <span class="k12-order-opt-price">¥1,280</span>
+        </button>
+        <button type="button" class="k12-order-opt" data-k12-fmt="2" data-price="3200" data-label='24×30" 收藏大画幅' aria-pressed="false">
+          <span class="k12-order-opt-main"><span>24×30" 收藏幅</span></span>
+          <span class="k12-order-opt-price">¥3,200</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="k12-order-col-label">02 · PAPER &amp; MOUNT 装裱</div>
+      <div class="k12-order-stack" role="group" aria-label="相纸与装裱选择">
+        <button type="button" class="k12-order-opt" data-k12-mnt="0" data-delta="0" data-label="硫酸钡亮面" aria-pressed="true">
+          <span class="k12-order-opt-main"><span>硫酸钡亮面</span></span>
+          <span class="k12-order-opt-price">+¥0</span>
+        </button>
+        <button type="button" class="k12-order-opt" data-k12-mnt="1" data-delta="220" data-label="硒调色哑光" aria-pressed="false">
+          <span class="k12-order-opt-main"><span>硒调色哑光</span></span>
+          <span class="k12-order-opt-price">+¥220</span>
+        </button>
+        <button type="button" class="k12-order-opt" data-k12-mnt="2" data-delta="580" data-label="黑铝无酸装裱" aria-pressed="false">
+          <span class="k12-order-opt-main"><span>黑铝无酸装裱</span></span>
+          <span class="k12-order-opt-price">+¥580</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="k12-order-foot">
+    <span class="k12-order-spec" data-k12-order-spec>背面铅笔亲签 · 附暗房冲印证书</span>
+    <button type="button" class="k12-order-submit" data-k12-order-submit>预留签名版号</button>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const wireOrder = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const fmts = Array.from(root.querySelectorAll('[data-k12-fmt]'));
+      const mnts = Array.from(root.querySelectorAll('[data-k12-mnt]'));
+      const totalEl = root.querySelector('[data-k12-order-total]');
+      const summaryEl = root.querySelector('[data-k12-order-summary]');
+      const specEl = root.querySelector('[data-k12-order-spec]');
+      const submitBtn = root.querySelector('[data-k12-order-submit]');
+
+      const state = { fmt: 1, mnt: 0, timer: 0 };
+
+      const fmtYen = (val) => '¥' + val.toLocaleString('en-US');
+
+      const paint = () => {
+        fmts.forEach((el, i) => el.setAttribute('aria-pressed', String(i === state.fmt)));
+        mnts.forEach((el, i) => el.setAttribute('aria-pressed', String(i === state.mnt)));
+        const f = fmts[state.fmt];
+        const m = mnts[state.mnt];
+        const total = (Number(f ? f.dataset.price : 0) || 0) + (Number(m ? m.dataset.delta : 0) || 0);
+        if (totalEl) totalEl.textContent = fmtYen(total);
+        if (summaryEl && f && m) {
+          summaryEl.textContent = (f.dataset.label || '') + ' · ' + (m.dataset.label || '');
+        }
+      };
+
+      fmts.forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          state.fmt = idx;
+          paint();
+        });
+      });
+
+      mnts.forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          state.mnt = idx;
+          paint();
+        });
+      });
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          if (state.timer) clearTimeout(state.timer);
+          const f = fmts[state.fmt];
+          const m = mnts[state.mnt];
+          const total = (Number(f ? f.dataset.price : 0) || 0) + (Number(m ? m.dataset.delta : 0) || 0);
+          submitBtn.textContent = '已预留 ED. 04/25 · ' + fmtYen(total);
+          if (specEl) specEl.textContent = '已锁定暗房印相排期 · 72h 内寄出样片';
+          state.timer = setTimeout(() => {
+            state.timer = 0;
+            if (!root.isConnected) return;
+            submitBtn.textContent = '预留签名版号';
+            if (specEl) specEl.textContent = '背面铅笔亲签 · 附暗房冲印证书';
+          }, 2200);
+        });
+      }
+
+      paint();
+    };
+
+    document.querySelectorAll('[data-k12-order-root]').forEach(wireOrder);
+  })();
+</script>
