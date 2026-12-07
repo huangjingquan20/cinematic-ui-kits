@@ -73,13 +73,14 @@ const CRT_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-width: 0;
   font-size: 11px;
   color: var(--k06-accent, #39ff14);
   text-shadow: 0 0 6px rgba(57, 255, 20, 0.3);
   margin-bottom: 10px;
   white-space: nowrap;
-  overflow: hidden;
 }
+.k06-crt-frame-top > span { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
 .k06-crt-flags { display: inline-flex; gap: 5px; flex-shrink: 0; }
 .k06-crt-flag {
   appearance: none;
@@ -133,7 +134,7 @@ const CRT_CSS = `
   font-size: 10.5px;
   color: var(--k06-text, #dcfce2);
 }
-.k06-crt-sector { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k06-crt-sector { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .k06-crt-bus { color: var(--k06-accent-alt, #ffb000); flex-shrink: 0; white-space: nowrap; }
 .k06-crt-flag:focus-visible, .k06-crt-cell:focus-visible { outline: 2px solid var(--k06-accent-alt, #ffb000); outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) {
@@ -158,7 +159,7 @@ export function FeatureCard({
 
   const profile = MATRIX_PROFILES[mode];
   const selLvl = profile.levels[selectedIdx] ?? 1;
-  const addr = `0x0${(0x0f00 + selectedIdx * 16).toString(16).toUpperCase()}`;
+  const addr = `0x${(0x0f00 + selectedIdx * 16).toString(16).toUpperCase().padStart(4, '0')}`;
   const loadPct = Math.min(99, selLvl * 22 + ((selectedIdx * 7) % 12));
   const pid = 400 + selectedIdx;
 
@@ -183,7 +184,7 @@ export function FeatureCard({
           </div>
         </div>
 
-        <div className="k06-crt-matrix" role="grid" aria-label="8x5 磷光扇区密度矩阵">
+        <div className="k06-crt-matrix" role="group" aria-label="8x5 磷光扇区密度矩阵">
           {profile.levels.map((lvl, idx) => (
             <button
               key={idx}

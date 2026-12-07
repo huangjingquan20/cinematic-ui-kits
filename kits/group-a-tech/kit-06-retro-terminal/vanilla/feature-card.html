@@ -35,12 +35,19 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    min-width: 0;
     font-size: 11px;
     color: var(--k06-accent, #39ff14);
     text-shadow: 0 0 6px rgba(57, 255, 20, 0.3);
     margin-bottom: 10px;
     white-space: nowrap;
+  }
+
+  .k06-crt-frame-top > span {
+    min-width: 0;
+    flex: 1 1 auto;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .k06-crt-flags {
@@ -129,6 +136,7 @@
   }
 
   .k06-crt-sector {
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -171,7 +179,7 @@
     </div>
   </div>
 
-  <div class="k06-crt-matrix" data-k06-crt-grid role="grid" aria-label="8x5 磷光扇区密度矩阵"></div>
+  <div class="k06-crt-matrix" data-k06-crt-grid role="group" aria-label="8x5 磷光扇区密度矩阵"></div>
 
   <div class="k06-crt-inspect" aria-live="polite">
     <span class="k06-crt-sector" data-k06-crt-sector>ADDR 0x0F40 · 84% LOAD · PID 409</span>
@@ -233,7 +241,7 @@
           selectedIdx = idx;
           var data = MAPS[mode] || MAPS.mem;
           var lvl = data.levels[idx] || 1;
-          var addr = '0x0' + (0xF00 + idx * 16).toString(16).toUpperCase();
+          var addr = '0x' + ('0000' + (0xF00 + idx * 16).toString(16).toUpperCase()).slice(-4);
           var pct = lvl * 22 + ((idx * 7) % 12);
           var pid = 400 + idx;
           for (var c = 0; c < cells.length; c++) {

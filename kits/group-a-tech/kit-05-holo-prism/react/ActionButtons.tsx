@@ -242,13 +242,16 @@ export function ActionButtons({
 }: ActionButtonsProps) {
   const safeWaves = wavelengths.length > 0 ? wavelengths : DEFAULT_WAVES;
   const clamped = Math.max(0, Math.min(defaultWavelengthIndex, safeWaves.length - 1));
+  const initialWave = safeWaves[clamped] ?? FALLBACK_WAVE;
 
   const [waveIdx, setWaveIdx] = useState<number>(clamped);
   const [samples, setSamples] = useState<number>(3);
   const [calCount, setCalCount] = useState<number>(0);
   const [locked, setLocked] = useState<boolean>(false);
   const [glint, setGlint] = useState<{ x: string; y: string }>({ x: '50%', y: '50%' });
-  const [echo, setEcho] = useState<string>('READY · 532nm 绿光相干束就绪 · 偏振自由模式');
+  const [echo, setEcho] = useState<string>(
+    () => `READY · ${initialWave.nm.replace(/\s+/g, '')} ${initialWave.label}就绪 · 偏振自由模式`
+  );
 
   const safeIdx = Math.max(0, Math.min(waveIdx, safeWaves.length - 1));
   const currentWave = safeWaves[safeIdx] ?? FALLBACK_WAVE;

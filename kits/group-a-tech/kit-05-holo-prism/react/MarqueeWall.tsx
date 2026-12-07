@@ -92,6 +92,7 @@ const STYLES = `
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
+.k05-cst-lane:focus-visible { outline: 2px solid var(--k05-accent-alt, #38f2e6); outline-offset: 2px; border-radius: 10px; }
 .k05-cst-track { display: flex; width: max-content; animation: k05-cst-scroll 22s linear infinite; will-change: transform; }
 .k05-cst-lane:hover .k05-cst-track, .k05-cst-lane:focus-within .k05-cst-track, .k05-cst-root[data-paused="1"] .k05-cst-track {
   animation-play-state: paused;

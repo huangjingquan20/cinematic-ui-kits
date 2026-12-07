@@ -82,6 +82,7 @@ const LOG_CSS = `
   border-bottom: 1px solid var(--k06-border, #19381d);
   margin: 5px 0;
 }
+.k06-log-lane:focus-visible { outline: 2px solid var(--k06-accent-alt, #ffb000); outline-offset: 2px; }
 .k06-log-track { display: flex; width: max-content; animation: k06-log-feed var(--k06-speed, 22s) linear infinite; will-change: transform; }
 .k06-log-lane:hover .k06-log-track, .k06-log-lane:focus-within .k06-log-track, .k06-log-root[data-paused="1"] .k06-log-track { animation-play-state: paused; }
 .k06-log-list { display: flex; align-items: center; gap: 10px; padding: 0 10px 0 0; margin: 0; list-style: none; }
