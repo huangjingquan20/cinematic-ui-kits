@@ -1,0 +1,109 @@
+{
+  "id": "kit-16-dopamine-candy",
+  "name": "多巴胺糖果弹跳套装",
+  "nameEn": "Dopamine Candy Bounce Kit",
+  "group": "group-c-playful",
+  "mode": "light",
+  "cssPrefix": "k16",
+  "scenes": ["ecommerce"],
+  "styleTags": ["dopamine", "candy", "bounce", "vibrant", "ecommerce"],
+  "description": "面向高转化快闪电商、气泡饮品与糖果潮牌的多巴胺糖果弹跳微交互组件套装。融合果冻高光糖壳、弹簧过冲回弹动效、亮莓柠檬薄荷撞色徽章与点击糖珠火花，打造高能量且严格达标 WCAG 对比度的促销交互体验。",
+  "palette": {
+    "bg": "#fff5fa",
+    "surface": "#fffbfd",
+    "accent": "#ff3d9a",
+    "text": "#2a0f24"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "糖波快闪弹跳胶囊导航",
+      "nameEn": "Candy Bounce Flash Navbar",
+      "category": "navbar",
+      "description": "果冻高光糖果导航条配弹簧过冲葡萄紫指示胶囊与可点击买2送1快闪优惠条。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "多巴胺爆珠火花按钮组",
+      "nameEn": "Candy Sparkle Burst Buttons",
+      "category": "buttons",
+      "description": "莓果渐变高光主按钮自带 6 颗 CSS 糖珠径向火花爆裂动效，联动柠檬加购与薄荷领券按钮。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "爆珠气泡罐闪购特性卡",
+      "nameEn": "FizzPop Soda Can Showcase Card",
+      "category": "card",
+      "description": "双栏果冻光泽气泡罐展示卡，内置矢量冰镇气泡罐 SVG 与草莓/青柠/百香果实时换味体验。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "气泡水拼箱闪购 SKU 卡",
+      "nameEn": "Candy Pack Flash SKU Card",
+      "category": "pricing",
+      "description": "支持 6/12/24 罐拼箱切换、推荐角标、口味组合单选、满99减10券叠加与单罐折合价实时计算。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "果冻高光弹跳选项卡",
+      "nameEn": "Bouncy Jelly Interactive Tabs",
+      "category": "tabs",
+      "description": "草莓糖盘分段控制器配弹性过冲选中胶囊，键盘方向键无障碍切换营养成分、冰饮玩法与冷链时效。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "分段糖果燃料战报卡",
+      "nameEn": "Segmented Candy Fuel Metrics",
+      "category": "metrics",
+      "description": "三行 10 段多巴胺糖果胶囊燃料条配合 RAF 数字递增，实时可视化快闪销量、好评率与冷链时效。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "糖波快闪晒单弹幕墙",
+      "nameEn": "Candy Sticker Review Marquee",
+      "category": "marquee",
+      "description": "买手口味晒单贴纸与快闪福利双轨跑马灯，支持悬停、聚焦与按钮暂停，减弱动态自动切为横滑。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "静置果汁与爆珠气泡对比",
+      "nameEn": "Still Juice vs Fizz Compare Slider",
+      "category": "compare",
+      "description": "PointerEvents 顺滑拖拽与方向键调节对比滑块，直观感受普通果汁与 3.8 倍强气泡爆珠视觉反差。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "口味色标糖果条手风琴",
+      "nameEn": "Flavor Coded Candy FAQ Accordion",
+      "category": "accordion",
+      "description": "莓果、柠檬与薄荷色标编号 Q1-Q3 快闪问答折叠条，弹性旋转箭头与平滑网格高度展开。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "极速糖果购物袋抽屉与播报",
+      "nameEn": "Candy Express Cart Drawer & Toasts",
+      "category": "feedback",
+      "description": "零遮挡双轨道电商反馈组合，内置快闪状态徽章、三条紧凑抢单播报与带实时计价加减器的极速购物袋。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

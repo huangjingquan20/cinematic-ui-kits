@@ -1,0 +1,44 @@
+/* kit-04-obsidian-carbon — Design Tokens & Scoped Base Helpers */
+:root {
+  --k04-bg: #0a0a0c;
+  --k04-surface: #16171b;
+  --k04-surface-2: #1f2128;
+  --k04-accent: #f97316;
+  --k04-accent-alt: #fb923c;
+  --k04-ink-on-accent: #0a0a0c;
+  --k04-text: #f4f4f6;
+  --k04-muted: #a1a5b0;
+  --k04-border: #2c2f38;
+  --k04-ok: #4ade80;
+  --k04-danger: #ef4444;
+  --k04-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --k04-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, 'PingFang SC', monospace;
+  --k04-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
+}
+
+.k04-theme-scope {
+  color: var(--k04-text, #f4f4f6);
+  background: var(--k04-bg, #0a0a0c);
+  font-family: var(--k04-sans, system-ui, sans-serif);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k04-theme-scope :focus-visible {
+  outline: 2px solid var(--k04-accent, #f97316);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k04-theme-scope,
+  .k04-theme-scope *,
+  .k04-theme-scope *::before,
+  .k04-theme-scope *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

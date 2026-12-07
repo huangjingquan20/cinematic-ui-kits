@@ -1,0 +1,109 @@
+{
+  "id": "kit-15-clay-3d",
+  "name": "治愈奶油 3D 软泥套装",
+  "nameEn": "Soft Clay 3D Kit",
+  "group": "group-c-playful",
+  "mode": "light",
+  "cssPrefix": "k15",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["claymorphism", "3d", "soft", "pastel", "light"],
+  "description": "面向治愈系家居、香薰器皿与潮玩品牌的 3D 软泥捏塑风微交互组件套装。采用暖奶杏底色、多层内外柔光浮雕阴影、大圆角枕形曲率与软弹按压回弹手感，兼具双画布高对比可读性与丝滑无障碍交互。",
+  "palette": {
+    "bg": "#fdf6ec",
+    "surface": "#fff9f1",
+    "accent": "#ff7b6b",
+    "text": "#33201c"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "云陶凹槽软泥导航",
+      "nameEn": "Clay Groove Navbar Dock",
+      "category": "navbar",
+      "description": "凹槽面团滑轨配珊瑚软泥指示块，支持平滑切换工坊分区与紧凑模式切换。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "软泥捏塑触感按钮组",
+      "nameEn": "Squishy Clay Action Buttons",
+      "category": "buttons",
+      "description": "赤陶主按钮、珊瑚收藏枕、青苔雾化开关与奶油档位旋钮，自带软弹按压形变与窑光波纹。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "云朵扩香仪 3D 特性卡",
+      "nameEn": "Mochi Cloud Diffuser Card",
+      "category": "card",
+      "description": "柔和 3D 倾转软泥展示卡，内置手工云朵扩香仪 SVG 与奶杏/珊瑚/青苔实时换釉预览。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "云陶礼盒 SKU 选配卡",
+      "nameEn": "Clay Gift Box SKU Card",
+      "category": "pricing",
+      "description": "支持单品/推荐礼盒/双机装切换、3D 釉色圆珠单选与礼袋加购实时计算人民币价格。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "凹槽软泥分段选项卡",
+      "nameEn": "Dough Groove Interactive Tabs",
+      "category": "tabs",
+      "description": "嵌入式暖陶凹槽胶囊 Tabs，支持方向键无障碍切换泥料配方、扩香工艺与香调层次面板。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "窑烧圆环泥塑指标卡",
+      "nameEn": "Clay Ring Metric Counter",
+      "category": "metrics",
+      "description": "三联 3D 软泥数据垫配 SVG 圆环釉彩进度条与 RAF 缓动递增数字，支持随时重播。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "云陶买手暖评跑马灯",
+      "nameEn": "Clay Review Marquee Wall",
+      "category": "marquee",
+      "description": "双轨云朵卡片口碑跑马灯，支持悬停、聚焦与手动按钮暂停，严格兼容减弱动态横滑阅读。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "素坯与窑变釉对比滑块",
+      "nameEn": "Bisque vs Glaze Compare Slider",
+      "category": "compare",
+      "description": "支持鼠标/触屏 PointerEvents 拖拽与键盘方向键微调，直观对比未上釉素坯与窑变釉面光泽。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "软泥靠垫折叠手风琴",
+      "nameEn": "Clay Cushion FAQ Accordion",
+      "category": "accordion",
+      "description": "三层奶油软泥靠垫问答折叠面板，平滑网格高度展开与圆润加号旋钮交互。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "调香工坊抽屉与窑炉提示",
+      "nameEn": "Aroma Studio Drawer & Toasts",
+      "category": "feedback",
+      "description": "零遮挡双轨道架构，集合窑温动态徽章、最多三条精简软泥轻提示与右侧滑出调香抽屉。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

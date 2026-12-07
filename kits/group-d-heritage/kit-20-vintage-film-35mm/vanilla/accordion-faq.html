@@ -1,0 +1,311 @@
+<style>
+  .k20-acc-root,
+  .k20-acc-root *,
+  .k20-acc-root *::before,
+  .k20-acc-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k20-acc-root {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--k20-bg, #161311);
+    color: var(--k20-text, #f3e9dc);
+    font-family: var(--k20-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    border: 1px solid var(--k20-border, rgba(232, 156, 74, 0.24));
+    border-radius: var(--k20-radius-md, 8px);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+  }
+
+  .k20-acc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--k20-bg-deep, #0d0b0a);
+    border-bottom: 1px solid var(--k20-border, rgba(232, 156, 74, 0.2));
+  }
+
+  .k20-acc-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-acc-ref {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--k20-accent, #e89c4a);
+    flex-shrink: 0;
+  }
+
+  .k20-acc-list {
+    padding: 12px;
+    background: var(--k20-surface, #211c18);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .k20-acc-row {
+    background: var(--k20-bg-deep, #0d0b0a);
+    border: 1px solid var(--k20-border-subtle, rgba(243, 233, 220, 0.1));
+    border-radius: var(--k20-radius-sm, 4px);
+    transition: border-color 200ms ease;
+    overflow: hidden;
+  }
+
+  .k20-acc-row[data-open="true"] {
+    border-color: rgba(232, 156, 74, 0.45);
+  }
+
+  .k20-acc-btn {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    color: var(--k20-text, #f3e9dc);
+    cursor: pointer;
+  }
+
+  .k20-acc-btn-main {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .k20-acc-idx {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--k20-accent, #e89c4a);
+    flex-shrink: 0;
+  }
+
+  .k20-acc-q {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-acc-reel {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--k20-sepia, #8f7965);
+    transition: transform 260ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1)),
+      color 200ms ease;
+  }
+
+  .k20-acc-row[data-open="true"] .k20-acc-reel {
+    transform: rotate(90deg);
+    color: var(--k20-accent, #e89c4a);
+  }
+
+  .k20-acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 260ms var(--k20-ease-gate, cubic-bezier(0.25, 0.9, 0.3, 1));
+  }
+
+  .k20-acc-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+
+  .k20-acc-inner {
+    overflow: hidden;
+  }
+
+  .k20-acc-copy {
+    margin: 0;
+    padding: 0 12px 11px 32px;
+    font-size: 12px;
+    line-height: 1.62;
+    color: var(--k20-text-muted, #b5a28f);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .k20-acc-panel[data-open="true"] .k20-acc-copy {
+    opacity: 1;
+  }
+
+  .k20-acc-root :focus-visible {
+    outline: 2px solid var(--k20-halation, #f59e0b);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k20-acc-root *,
+    .k20-acc-root *::before,
+    .k20-acc-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div class="k20-acc-root" data-k20-accordion>
+  <div class="k20-acc-head">
+    <h3 class="k20-acc-title">JOB SPEC · 暗房冲扫与工艺问答</h3>
+    <span class="k20-acc-ref">REF #ECN2-2026</span>
+  </div>
+
+  <div class="k20-acc-list">
+    <div class="k20-acc-row" data-k20-acc-row="ecn2-vs-c41" data-open="true">
+      <button type="button" class="k20-acc-btn" id="k20-acc-btn-1" aria-expanded="true" aria-controls="k20-acc-panel-1" data-k20-acc-btn="ecn2-vs-c41">
+        <span class="k20-acc-btn-main">
+          <span class="k20-acc-idx">01</span>
+          <span class="k20-acc-q">ECN-2 电影原厂工艺与普通 C-41 冲印有何区别？</span>
+        </span>
+        <svg class="k20-acc-reel" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <circle cx="10" cy="10" r="2" />
+          <circle cx="10" cy="5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="7.5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="10" cy="15" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="7.5" r="1.2" fill="currentColor" />
+        </svg>
+      </button>
+      <div id="k20-acc-panel-1" role="region" aria-labelledby="k20-acc-btn-1" class="k20-acc-panel" data-k20-acc-panel="ecn2-vs-c41" data-open="true">
+        <div class="k20-acc-inner">
+          <p class="k20-acc-copy">ECN-2 采用 41.1°C 专配碱液除碳与低反差 CD-3 显影液，能够完整保留 Vision3 电影卷的 14 档宽容度与柔和阴影层次，避免 C-41 跨冲带来的高反差偏色。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k20-acc-row" data-k20-acc-row="halation" data-open="false">
+      <button type="button" class="k20-acc-btn" id="k20-acc-btn-2" aria-expanded="false" aria-controls="k20-acc-panel-2" data-k20-acc-btn="halation">
+        <span class="k20-acc-btn-main">
+          <span class="k20-acc-idx">02</span>
+          <span class="k20-acc-q">什么是 35mm 电影卷的「钨丝红晕（Halation）」？</span>
+        </span>
+        <svg class="k20-acc-reel" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <circle cx="10" cy="10" r="2" />
+          <circle cx="10" cy="5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="7.5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="10" cy="15" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="7.5" r="1.2" fill="currentColor" />
+        </svg>
+      </button>
+      <div id="k20-acc-panel-2" role="region" aria-labelledby="k20-acc-btn-2" class="k20-acc-panel" data-k20-acc-panel="halation" data-open="false">
+        <div class="k20-acc-inner">
+          <p class="k20-acc-copy">高强度点光源穿透片基反射回底层红色感光乳剂时，会在霓虹与街灯边缘形成迷人的琥珀与绯红光晕，是无碳层电影卷极具辨识度的光学签名。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k20-acc-row" data-k20-acc-row="scan-format" data-open="false">
+      <button type="button" class="k20-acc-btn" id="k20-acc-btn-3" aria-expanded="false" aria-controls="k20-acc-panel-3" data-k20-acc-btn="scan-format">
+        <span class="k20-acc-btn-main">
+          <span class="k20-acc-idx">03</span>
+          <span class="k20-acc-q">16-bit TIFF 哈苏精扫与标准暖调出片如何选择？</span>
+        </span>
+        <svg class="k20-acc-reel" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <circle cx="10" cy="10" r="2" />
+          <circle cx="10" cy="5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="7.5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="10" cy="15" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="7.5" r="1.2" fill="currentColor" />
+        </svg>
+      </button>
+      <div id="k20-acc-panel-3" role="region" aria-labelledby="k20-acc-btn-3" class="k20-acc-panel" data-k20-acc-panel="scan-format" data-open="false">
+        <div class="k20-acc-inner">
+          <p class="k20-acc-copy">若需进入达芬奇做独立 DI 调色与大画幅输出，推荐 16-bit LOG TIFF；日常直出分享可选用本室标定 Kodak 2383 暖调电影预设成片。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k20-acc-row" data-k20-acc-row="archive" data-open="false">
+      <button type="button" class="k20-acc-btn" id="k20-acc-btn-4" aria-expanded="false" aria-controls="k20-acc-panel-4" data-k20-acc-btn="archive">
+        <span class="k20-acc-btn-main">
+          <span class="k20-acc-idx">04</span>
+          <span class="k20-acc-q">冲扫完成后的原底片如何恒温防潮保存与寄回？</span>
+        </span>
+        <svg class="k20-acc-reel" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <circle cx="10" cy="10" r="2" />
+          <circle cx="10" cy="5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="7.5" r="1.2" fill="currentColor" />
+          <circle cx="14.3" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="10" cy="15" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="12.5" r="1.2" fill="currentColor" />
+          <circle cx="5.7" cy="7.5" r="1.2" fill="currentColor" />
+        </svg>
+      </button>
+      <div id="k20-acc-panel-4" role="region" aria-labelledby="k20-acc-btn-4" class="k20-acc-panel" data-k20-acc-panel="archive" data-open="false">
+        <div class="k20-acc-inner">
+          <p class="k20-acc-copy">底片按每条 6 格精裁后装入日本无酸档案保护袋，并附防弯瓦楞夹板与温湿度卡顺丰回寄，建议存放于 18°C / 40% RH 避光环境中。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k20-accordion]:not([data-k20-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k20-init', '1');
+      var rows = Array.prototype.slice.call(root.querySelectorAll('[data-k20-acc-row]'));
+      var btns = Array.prototype.slice.call(root.querySelectorAll('[data-k20-acc-btn]'));
+
+      function toggleRow(targetId) {
+        rows.forEach(function (row) {
+          var id = row.getAttribute('data-k20-acc-row');
+          var btn = row.querySelector('[data-k20-acc-btn]');
+          var panel = row.querySelector('[data-k20-acc-panel]');
+          var currentlyOpen = row.getAttribute('data-open') === 'true';
+          var nextOpen = id === targetId ? !currentlyOpen : false;
+          row.setAttribute('data-open', String(nextOpen));
+          if (btn) btn.setAttribute('aria-expanded', String(nextOpen));
+          if (panel) panel.setAttribute('data-open', String(nextOpen));
+        });
+      }
+
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          toggleRow(btn.getAttribute('data-k20-acc-btn'));
+        });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            btns[(idx + 1) % btns.length].focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            btns[(idx - 1 + btns.length) % btns.length].focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            btns[0].focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            btns[btns.length - 1].focus();
+          }
+        });
+      });
+    });
+  })();
+</script>

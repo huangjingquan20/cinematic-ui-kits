@@ -1,0 +1,52 @@
+/* Kit 11 · Champagne Velvet Maison Theme (MAISON SOLÉA · GRASSE) */
+:root,
+.k11-theme {
+  --k11-bg: #191216;
+  --k11-surface: #261c22;
+  --k11-surface-elevated: #33252d;
+  --k11-accent: #e7cfa4;
+  --k11-accent-bright: #f6e7c8;
+  --k11-text: #f8f1e9;
+  --k11-muted: #c2adb4;
+  --k11-border: #45333d;
+  --k11-stitch: rgba(231, 207, 164, 0.28);
+  --k11-shadow: 0 18px 42px rgba(9, 4, 8, 0.48), inset 0 1px 0 rgba(248, 241, 233, 0.08);
+  --k11-radius-lg: 16px;
+  --k11-radius-md: 12px;
+  --k11-radius-sm: 8px;
+  --k11-ease: cubic-bezier(0.25, 0.85, 0.35, 1);
+  --k11-serif: 'Baskerville', 'Palatino Linotype', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  --k11-sans: 'Optima', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
+}
+
+.k11-theme {
+  color-scheme: dark;
+  background-color: var(--k11-bg, #191216);
+  color: var(--k11-text, #f8f1e9);
+  font-family: var(--k11-sans, 'Optima', 'PingFang SC', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.k11-theme *,
+.k11-theme *::before,
+.k11-theme *::after {
+  box-sizing: border-box;
+}
+
+.k11-theme :focus-visible {
+  outline: 2px solid var(--k11-accent-bright, #f6e7c8);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k11-theme *,
+  .k11-theme *::before,
+  .k11-theme *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

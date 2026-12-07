@@ -1,0 +1,113 @@
+{
+  "id": "kit-23-wabi-terracotta",
+  "name": "侘寂赤陶自然肌理套装",
+  "nameEn": "Wabi-Sabi Terracotta Kit",
+  "group": "group-d-heritage",
+  "mode": "light",
+  "cssPrefix": "k23",
+  "description": "素窑 SUYAO KILN 柴烧粗陶与自然赤陶微交互套装，呈现无釉荒土砂砾肌理、松灰窑变、有机手捏圆角与暖陶土触感回弹。",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["wabi-sabi", "terracotta", "ceramic", "organic", "light", "侘寂赤陶"],
+  "palette": {
+    "bg": "#f2ebe3",
+    "surface": "#faf5ee",
+    "accent": "#b85d3b",
+    "text": "#2c221d",
+    "accentDeep": "#964628",
+    "accentAlt": "#526348",
+    "muted": "#5e4e44",
+    "border": "#d4c5b5"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "柴窑器物悬浮陶坞",
+      "nameEn": "Kiln Pebble Dock",
+      "category": "navbar",
+      "description": "有机卵石轮廓悬浮陶坞导航，带滑动压印赤陶指示片、精简窑签折叠与实时炉温状态条。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "手捏赤陶触感按钮组",
+      "nameEn": "Hand-Pressed Clay Buttons",
+      "category": "buttons",
+      "description": "含赤陶按压回弹主按钮（光标暖烬跟随）、松灰窑段切换次按钮与亚麻细线敲窑计数按钮。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "窑变肌理旋转器物卡",
+      "nameEn": "Kiln-Zone Vessel Card",
+      "category": "card",
+      "description": "非对称陶轮双区展品卡，支持切换火膛口、窑腹、烟道三个窑位实时改变器物落灰光泽与坯体参数。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "荒土柴烧器物选配卡",
+      "nameEn": "Stoneware Vessel Configurator",
+      "category": "pricing",
+      "description": "陶架式器型版本与胎土釉灰双轴选配卡，支持人民币 ¥ 实时算价、推荐角标与定窑回执快照。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "拉坯工序陶片分段卡",
+      "nameEn": "Pottery Craft Slab Tabs",
+      "category": "tabs",
+      "description": "粗陶片分段控制器配暖陶底釉滑动条，平滑切换炼泥揉土、手拉成型与七十二时柴烧图解。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "柴窑烧成度指标盘",
+      "nameEn": "Kiln Firing Telemetry",
+      "category": "metrics",
+      "description": "三枚有机陶瓦烧成指标卡片，配合 RAF 数字递增与同步窑温圆弧表盘，支持一键重新点窑。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "器物藏家与茶室手记墙",
+      "nameEn": "Collector Clay-Tag Marquee",
+      "category": "marquee",
+      "description": "无缝循环陶片手记跑马灯，支持悬停与聚焦缓停、手动暂停开关及减弱动效静态浏览回退。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "素坯湿土 / 柴烧成器滑块",
+      "nameEn": "Raw Clay vs Fired Vessel Slider",
+      "category": "compare",
+      "description": "触屏与键盘双支持拖拽对比滑块，直观对比未烧湿土拉坯纹与 1260°C 柴烧赤陶落灰金缮质感。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "器物养护与柴窑问录",
+      "nameEn": "Kiln Care & Craft FAQ",
+      "category": "accordion",
+      "description": "粗陶问录折叠手风琴，支持主题陶签筛选、0fr 至 1fr 平滑高度展开与手工陶绳节点旋转动效。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "陶窑装箱抽屉与窑态提醒",
+      "nameEn": "Kiln Tray Drawer & Toasts",
+      "category": "feedback",
+      "description": "容器内底部升起陶盘装箱抽屉、顶部零遮挡陶片提醒条（最多 3 条）及实时柴窑状态徽章组合。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

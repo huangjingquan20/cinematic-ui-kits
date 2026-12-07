@@ -1,0 +1,316 @@
+<div class="k17-dossier-root">
+  <style>
+    .k17-dossier-root,
+    .k17-dossier-root *,
+    .k17-dossier-root *::before,
+    .k17-dossier-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k17-dossier-root {
+      width: 100%;
+      max-width: 520px;
+      min-width: 0;
+      overflow: hidden;
+      overflow: clip;
+      padding: 15px;
+      border-radius: 14px;
+      color: var(--k17-text, #182234);
+      font-family: var(--k17-font, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0 1px, transparent 1px 7px),
+        linear-gradient(156deg, rgba(255, 255, 255, 0.94) 0%, var(--k17-surface, #f5f8fc) 55%, var(--k17-bg, #e9eff5) 100%);
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        0 3px 0 var(--k17-edge, #c9d6e5),
+        0 5px 0 var(--k17-edge-shadow, #b6c6d9),
+        0 14px 28px rgba(24, 34, 52, 0.12);
+    }
+
+    [data-canvas-theme="dark"] .k17-dossier-root {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        0 0 0 1px rgba(245, 248, 252, 0.72),
+        0 4px 0 #8fa3bc,
+        0 20px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    .k17-dossier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .k17-dossier-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .k17-dossier-mode {
+      appearance: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      background: linear-gradient(180deg, #ffffff 0%, var(--k17-surface, #f5f8fc) 100%);
+      color: var(--k17-accent-deep, #3730a3);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
+    }
+
+    .k17-dossier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .k17-dossier-item {
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, var(--k17-surface, #f5f8fc) 100%);
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
+      overflow: hidden;
+    }
+
+    .k17-dossier-trigger {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--k17-text, #182234);
+      font-family: inherit;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .k17-dossier-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .k17-dossier-code {
+      flex: 0 0 auto;
+      font-family: var(--k17-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--k17-accent, #4f46e5);
+      background: rgba(79, 70, 229, 0.09);
+      border: 1px solid rgba(79, 70, 229, 0.24);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .k17-dossier-q {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .k17-dossier-chev {
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: var(--k17-well, #dde6f0);
+      border: 1px solid var(--k17-edge-shadow, #b6c6d9);
+      color: var(--k17-accent-deep, #3730a3);
+      transition: transform 200ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-dossier-trigger[aria-expanded="true"] .k17-dossier-chev {
+      transform: rotate(180deg);
+    }
+
+    .k17-dossier-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-dossier-item[data-k17-open="1"] .k17-dossier-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .k17-dossier-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .k17-dossier-body {
+      padding: 0 12px 11px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--k17-muted, #4b5a73);
+      border-top: 1px dashed var(--k17-edge, #c9d6e5);
+      padding-top: 8px;
+    }
+
+    .k17-dossier-root :focus-visible {
+      outline: 2px solid var(--k17-accent-deep, #3730a3);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k17-dossier-root,
+      .k17-dossier-root * {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+      }
+    }
+  </style>
+
+  <div class="k17-dossier-head">
+    <span class="k17-dossier-title">亚克力工艺与维护档案</span>
+    <button type="button" class="k17-dossier-mode" data-k17-toggle-all aria-pressed="false">全部展开</button>
+  </div>
+
+  <div class="k17-dossier-list">
+    <article class="k17-dossier-item" data-k17-item data-k17-open="1">
+      <button type="button" class="k17-dossier-trigger" data-k17-trigger aria-expanded="true">
+        <span class="k17-dossier-left">
+          <span class="k17-dossier-code">S-01</span>
+          <span class="k17-dossier-q">长期室内光照下会泛黄或雾面发灰吗？</span>
+        </span>
+        <span class="k17-dossier-chev" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+      </button>
+      <div class="k17-dossier-panel" role="region" data-k17-panel>
+        <div class="k17-dossier-inner">
+          <div class="k17-dossier-body">采用全新浇铸级光学 PMMA 原料并加入 UV-400 稳定剂，室内常亮 10 年黄变指数 ΔYI &lt; 1.2，保持清透冰雾质感。</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="k17-dossier-item" data-k17-item data-k17-open="0">
+      <button type="button" class="k17-dossier-trigger" data-k17-trigger aria-expanded="false">
+        <span class="k17-dossier-left">
+          <span class="k17-dossier-code">S-02</span>
+          <span class="k17-dossier-q">微珠磨砂表面如何清洁防指纹？</span>
+        </span>
+        <span class="k17-dossier-chev" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+      </button>
+      <div class="k17-dossier-panel" role="region" data-k17-panel>
+        <div class="k17-dossier-inner">
+          <div class="k17-dossier-body">Ra 0.8μm 细密雾蚀面天然抗油污，日常仅需超细纤维布配合清水轻拭；严禁使用高浓度酒精或丙酮溶剂擦拭倒角边。</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="k17-dossier-item" data-k17-item data-k17-open="0">
+      <button type="button" class="k17-dossier-trigger" data-k17-trigger aria-expanded="false">
+        <span class="k17-dossier-left">
+          <span class="k17-dossier-code">S-03</span>
+          <span class="k17-dossier-q">CNC 浮雕铣槽公差与定制打样周期？</span>
+        </span>
+        <span class="k17-dossier-chev" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+      </button>
+      <div class="k17-dossier-panel" role="region" data-k17-panel>
+        <div class="k17-dossier-inner">
+          <div class="k17-dossier-body">五轴 CNC 定位孔与卡槽公差严格控制在 ±0.05mm，支持 DXF/STEP 图纸上传，工坊标准打样 72 小时内完成质检发出。</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="k17-dossier-item" data-k17-item data-k17-open="0">
+      <button type="button" class="k17-dossier-trigger" data-k17-trigger aria-expanded="false">
+        <span class="k17-dossier-left">
+          <span class="k17-dossier-code">S-04</span>
+          <span class="k17-dossier-q">激光微雕铭文支持哪些位置与深度？</span>
+        </span>
+        <span class="k17-dossier-chev" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+      </button>
+      <div class="k17-dossier-panel" role="region" data-k17-panel>
+        <div class="k17-dossier-inner">
+          <div class="k17-dossier-body">支持背板内雕与 45° 斜棱侧刻两种工艺，默认雕刻深度 0.35mm，配合侧入光可清晰呈现靛蓝或冰白铭文轮廓。</div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      var uidSeq = 0;
+      var roots = document.querySelectorAll('.k17-dossier-root:not([data-k17-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k17-init', '1');
+        uidSeq += 1;
+        var uid = 'k17-dos-' + uidSeq + '-' + Math.random().toString(36).slice(2, 6);
+        var items = Array.prototype.slice.call(root.querySelectorAll('[data-k17-item]'));
+        var toggleAllBtn = root.querySelector('[data-k17-toggle-all]');
+
+        items.forEach(function (item, idx) {
+          var btn = item.querySelector('[data-k17-trigger]');
+          var panel = item.querySelector('[data-k17-panel]');
+          var bId = uid + '-b-' + idx;
+          var pId = uid + '-p-' + idx;
+          if (btn && panel) {
+            btn.id = bId;
+            panel.id = pId;
+            btn.setAttribute('aria-controls', pId);
+            panel.setAttribute('aria-labelledby', bId);
+          }
+        });
+
+        function syncToggleAllLabel() {
+          if (!toggleAllBtn) return;
+          var allOpen = items.every(function (it) {
+            return it.getAttribute('data-k17-open') === '1';
+          });
+          toggleAllBtn.setAttribute('aria-pressed', String(allOpen));
+          toggleAllBtn.textContent = allOpen ? '全部折叠' : '全部展开';
+        }
+
+        function setItemOpen(item, open) {
+          item.setAttribute('data-k17-open', open ? '1' : '0');
+          var btn = item.querySelector('[data-k17-trigger]');
+          if (btn) btn.setAttribute('aria-expanded', String(open));
+        }
+
+        items.forEach(function (item) {
+          var btn = item.querySelector('[data-k17-trigger]');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            var isOpen = item.getAttribute('data-k17-open') === '1';
+            setItemOpen(item, !isOpen);
+            syncToggleAllLabel();
+          });
+        });
+
+        if (toggleAllBtn) {
+          toggleAllBtn.addEventListener('click', function () {
+            var allOpen = items.every(function (it) {
+              return it.getAttribute('data-k17-open') === '1';
+            });
+            items.forEach(function (it) {
+              setItemOpen(it, !allOpen);
+            });
+            syncToggleAllLabel();
+          });
+        }
+
+        syncToggleAllLabel();
+      });
+    })();
+  </script>
+</div>

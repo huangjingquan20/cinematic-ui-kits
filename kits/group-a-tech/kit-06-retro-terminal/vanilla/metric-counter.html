@@ -1,0 +1,314 @@
+<style>
+  .k06-sys-root {
+    color-scheme: dark;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 13px;
+    border-radius: 2px;
+    background-color: var(--k06-surface, #0b160c);
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(57, 255, 20, 0.032) 0px,
+      rgba(57, 255, 20, 0.032) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    color: var(--k06-text, #dcfce2);
+    font-family: var(--k06-font-term, "IBM Plex Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace);
+    border: 1px solid var(--k06-border, #19381d);
+    box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.7), 0 14px 30px -14px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k06-sys-root,
+  .k06-sys-root *,
+  .k06-sys-root *::before,
+  .k06-sys-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k06-sys-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--k06-border, #19381d);
+  }
+
+  .k06-sys-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--k06-accent, #39ff14);
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.3);
+  }
+
+  .k06-sys-ctrls {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .k06-sys-run {
+    font-size: 10.5px;
+    color: var(--k06-accent-alt, #ffb000);
+  }
+
+  .k06-sys-btn {
+    appearance: none;
+    border: 1px solid var(--k06-accent, #39ff14);
+    background: var(--k06-surface-2, #102112);
+    color: var(--k06-accent, #39ff14);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #19381d;
+  }
+
+  .k06-sys-btn:hover {
+    background: var(--k06-accent, #39ff14);
+    color: var(--k06-bg, #050a05);
+  }
+
+  .k06-sys-btn:focus-visible {
+    outline: 2px solid var(--k06-accent-alt, #ffb000);
+    outline-offset: 2px;
+  }
+
+  .k06-sys-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .k06-sys-row {
+    padding: 9px 10px;
+    background: var(--k06-bg, #050a05);
+    border: 1px solid var(--k06-border, #19381d);
+  }
+
+  .k06-sys-row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .k06-sys-key {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--k06-muted, #7ec989);
+  }
+
+  .k06-sys-val {
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--k06-text, #dcfce2);
+  }
+
+  .k06-sys-bar-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .k06-sys-ascii {
+    color: var(--k06-accent, #39ff14);
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.35);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .k06-sys-row[data-amber="1"] .k06-sys-ascii {
+    color: var(--k06-accent-alt, #ffb000);
+    text-shadow: 0 0 6px rgba(255, 176, 0, 0.35);
+  }
+
+  .k06-sys-note {
+    font-size: 10px;
+    color: var(--k06-muted, #7ec989);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k06-sys-root,
+    .k06-sys-root *,
+    .k06-sys-root *::before,
+    .k06-sys-root *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k06-sys-root" aria-label="ASCII 进度块内核指标台">
+  <div class="k06-sys-head">
+    <h3 class="k06-sys-title">SYSSTAT // KERN-84 TELEMETRY</h3>
+    <div class="k06-sys-ctrls">
+      <span class="k06-sys-run" data-k06-sys-run>BENCH #01</span>
+      <button type="button" class="k06-sys-btn" data-k06-sys-replay>[ &gt; RE_BENCH ]</button>
+    </div>
+  </div>
+
+  <div class="k06-sys-table">
+    <div class="k06-sys-row" data-k06-sys-row data-target="99.98" data-decimals="2" data-suffix="%" data-comma="0" data-cells="16">
+      <div class="k06-sys-row-top">
+        <span class="k06-sys-key">UPTIME_SLA</span>
+        <span class="k06-sys-val" data-k06-sys-val>0.00%</span>
+      </div>
+      <div class="k06-sys-bar-line">
+        <span class="k06-sys-ascii" data-k06-sys-bar>[░░░░░░░░░░░░░░░░]</span>
+        <span class="k06-sys-note">412d 09h 18m</span>
+      </div>
+    </div>
+
+    <div class="k06-sys-row" data-amber="1" data-k06-sys-row data-target="14.32" data-decimals="2" data-suffix=" MHz" data-comma="0" data-cells="13">
+      <div class="k06-sys-row-top">
+        <span class="k06-sys-key">BUS_CLK</span>
+        <span class="k06-sys-val" data-k06-sys-val>0.00 MHz</span>
+      </div>
+      <div class="k06-sys-bar-line">
+        <span class="k06-sys-ascii" data-k06-sys-bar>[░░░░░░░░░░░░░░░░]</span>
+        <span class="k06-sys-note">XTAL LOCKED</span>
+      </div>
+    </div>
+
+    <div class="k06-sys-row" data-k06-sys-row data-target="64280" data-decimals="0" data-suffix="" data-comma="1" data-cells="14">
+      <div class="k06-sys-row-top">
+        <span class="k06-sys-key">OPS/SEC</span>
+        <span class="k06-sys-val" data-k06-sys-val>0</span>
+      </div>
+      <div class="k06-sys-bar-line">
+        <span class="k06-sys-ascii" data-k06-sys-bar>[░░░░░░░░░░░░░░░░]</span>
+        <span class="k06-sys-note">DMA BURST OK</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    function buildBar(filled, total) {
+      var out = '[';
+      for (var i = 0; i < total; i++) {
+        out += i < filled ? '█' : '░';
+      }
+      return out + ']';
+    }
+
+    function fmtNum(val, decimals, comma) {
+      var str = val.toFixed(decimals);
+      if (comma) {
+        var parts = str.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.');
+      }
+      return str;
+    }
+
+    var roots = document.querySelectorAll('.k06-sys-root:not([data-k06-init])');
+    for (var r = 0; r < roots.length; r++) {
+      (function (root) {
+        root.setAttribute('data-k06-init', '1');
+        var rows = root.querySelectorAll('[data-k06-sys-row]');
+        var replayBtn = root.querySelector('[data-k06-sys-replay]');
+        var runEl = root.querySelector('[data-k06-sys-run]');
+        var rafId = 0;
+        var runCount = 1;
+
+        var items = [];
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          items.push({
+            target: parseFloat(row.getAttribute('data-target') || '0'),
+            decimals: parseInt(row.getAttribute('data-decimals') || '0', 10),
+            suffix: row.getAttribute('data-suffix') || '',
+            comma: row.getAttribute('data-comma') === '1',
+            cells: parseInt(row.getAttribute('data-cells') || '14', 10),
+            valEl: row.querySelector('[data-k06-sys-val]'),
+            barEl: row.querySelector('[data-k06-sys-bar]')
+          });
+        }
+
+        function isReduced() {
+          return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function render(p) {
+          var eased = 1 - Math.pow(1 - p, 2);
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            if (it.valEl) {
+              it.valEl.textContent = fmtNum(it.target * eased, it.decimals, it.comma) + it.suffix;
+            }
+            if (it.barEl) {
+              it.barEl.textContent = buildBar(Math.round(it.cells * eased), 16);
+            }
+          }
+        }
+
+        function play() {
+          if (rafId) cancelAnimationFrame(rafId);
+          if (isReduced()) {
+            render(1);
+            return;
+          }
+          render(0);
+          var start = performance.now();
+          var dur = 820;
+          function tick(now) {
+            var p = Math.min(1, (now - start) / dur);
+            render(p);
+            if (p < 1) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = 0;
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', function () {
+            runCount += 1;
+            if (runEl) runEl.textContent = 'BENCH #' + (runCount < 10 ? '0' : '') + runCount;
+            play();
+          });
+        }
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          var started = false;
+          var io = new IntersectionObserver(function (entries) {
+            if (!started && entries[0] && entries[0].isIntersecting) {
+              started = true;
+              play();
+              io.disconnect();
+            }
+          }, { threshold: 0.1 });
+          io.observe(root);
+        } else {
+          play();
+        }
+      })(roots[r]);
+    }
+  })();
+</script>

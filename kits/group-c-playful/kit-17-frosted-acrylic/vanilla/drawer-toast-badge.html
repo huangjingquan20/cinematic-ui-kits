@@ -1,0 +1,590 @@
+<div class="k17-tray-root" data-k17-drawer-root="1">
+  <style>
+    .k17-tray-root,
+    .k17-tray-root *,
+    .k17-tray-root *::before,
+    .k17-tray-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k17-tray-root {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      min-width: 0;
+      min-height: 298px;
+      padding: 12px 12px 112px;
+      overflow: hidden;
+      overflow: clip;
+      border-radius: 14px;
+      color: var(--k17-text, #182234);
+      font-family: var(--k17-font, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0 1px, transparent 1px 7px),
+        linear-gradient(156deg, rgba(255, 255, 255, 0.94) 0%, var(--k17-surface, #f5f8fc) 55%, var(--k17-bg, #e9eff5) 100%);
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        0 3px 0 var(--k17-edge, #c9d6e5),
+        0 5px 0 var(--k17-edge-shadow, #b6c6d9),
+        0 14px 28px rgba(24, 34, 52, 0.12);
+    }
+
+    [data-canvas-theme="dark"] .k17-tray-root {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        0 0 0 1px rgba(245, 248, 252, 0.72),
+        0 4px 0 #8fa3bc,
+        0 20px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    .k17-tray-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .k17-tray-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      background: linear-gradient(180deg, #ffffff 0%, var(--k17-surface, #f5f8fc) 100%);
+      color: var(--k17-text, #182234);
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
+    }
+
+    .k17-tray-badge-live {
+      color: var(--k17-mint-status, #046c4e);
+      border-color: rgba(4, 108, 78, 0.28);
+    }
+
+    .k17-tray-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--k17-mint-status, #046c4e);
+      animation: k17-calm-pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes k17-calm-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .k17-tray-deck {
+      padding: 10px;
+      border-radius: 11px;
+      background: var(--k17-well, #dde6f0);
+      border: 1px solid var(--k17-edge-shadow, #b6c6d9);
+      box-shadow: inset 0 2px 4px rgba(24, 34, 52, 0.11);
+    }
+
+    .k17-tray-deck-note {
+      font-size: 11px;
+      color: var(--k17-muted, #4b5a73);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .k17-tray-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .k17-tray-btn {
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      background: linear-gradient(180deg, #ffffff 0%, var(--k17-surface, #f5f8fc) 100%);
+      color: var(--k17-text, #182234);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
+      transition: transform 160ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+        box-shadow 160ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-tray-btn-primary {
+      border-color: var(--k17-accent-deep, #3730a3);
+      background: linear-gradient(180deg, #5b53ec 0%, var(--k17-accent, #4f46e5) 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 var(--k17-accent-deep, #3730a3);
+    }
+
+    .k17-tray-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Backdrop & Right-sliding Drawer */
+    .k17-tray-backdrop[hidden],
+    .k17-tray-drawer[hidden] {
+      display: none !important;
+    }
+
+    .k17-tray-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(24, 34, 52, 0.34);
+    }
+
+    .k17-tray-drawer {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      bottom: 108px;
+      width: min(256px, calc(100% - 20px));
+      z-index: 25;
+      padding: 10px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, var(--k17-surface, #f5f8fc) 100%);
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      box-shadow:
+        inset 1px 1px 0 #ffffff,
+        0 3px 0 var(--k17-edge-shadow, #b6c6d9),
+        -10px 10px 26px rgba(24, 34, 52, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-y: auto;
+      transform: translateX(14px);
+      opacity: 0;
+      transition: transform 200ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+        opacity 200ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-tray-drawer[data-open="1"] {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .k17-tray-drawer:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .k17-tray-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .k17-tray-drawer-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--k17-text, #182234);
+    }
+
+    .k17-tray-close {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      background: var(--k17-well, #dde6f0);
+      color: var(--k17-text, #182234);
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .k17-tray-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .k17-tray-opt {
+      appearance: none;
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      background: var(--k17-well, #dde6f0);
+      color: var(--k17-text, #182234);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .k17-tray-opt[aria-pressed="true"] {
+      border-color: var(--k17-accent, #4f46e5);
+      color: var(--k17-accent-deep, #3730a3);
+      background: rgba(79, 70, 229, 0.11);
+    }
+
+    /* Dedicated bottom 3-toast lane: 3*28 + 2*4 + 8 = 100px (< 108px drawer & 112px stage padding) */
+    .k17-tray-toasts {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .k17-tray-toast {
+      height: 28px;
+      max-height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, var(--k17-surface, #f5f8fc) 100%);
+      color: var(--k17-text, #182234);
+      box-shadow: 0 2px 0 var(--k17-edge-shadow, #b6c6d9), 0 4px 10px rgba(24, 34, 52, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
+    .k17-tray-toast-text {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k17-tray-toast-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      margin-right: 6px;
+      background: var(--k17-accent, #4f46e5);
+      vertical-align: middle;
+    }
+
+    .k17-tray-toast[data-tone="mint"] .k17-tray-toast-dot {
+      background: var(--k17-mint-status, #046c4e);
+    }
+
+    .k17-tray-toast[data-tone="cyan"] .k17-tray-toast-dot {
+      background: var(--k17-cyan-etch, #0c627a);
+    }
+
+    .k17-tray-toast-x {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: var(--k17-muted, #4b5a73);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .k17-tray-root :focus-visible {
+      outline: 2px solid var(--k17-accent-deep, #3730a3);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k17-tray-root,
+      .k17-tray-root * {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+      }
+    }
+  </style>
+
+  <div class="k17-tray-badges">
+    <span class="k17-tray-badge k17-tray-badge-live"><span class="k17-tray-pulse" aria-hidden="true"></span>光学台就绪</span>
+    <span class="k17-tray-badge">PMMA 8mm</span>
+    <span class="k17-tray-badge">Ra 0.8μm</span>
+  </div>
+
+  <div class="k17-tray-deck">
+    <div class="k17-tray-deck-note">
+      <span>工艺调光与微刻播报控制台</span>
+      <span data-k17-state-label>侧光：标准 4000K</span>
+    </div>
+    <div class="k17-tray-actions">
+      <button type="button" class="k17-tray-btn k17-tray-btn-primary" data-k17-open-drawer aria-haspopup="dialog" aria-expanded="false">打开工艺抽屉</button>
+      <button type="button" class="k17-tray-btn" data-k17-toast="试片入库：8mm 磨砂批次 #K17-42 已登记" data-tone="indigo">试片入库</button>
+      <button type="button" class="k17-tray-btn" data-k17-toast="校准完成：折射率 1.49 nD 质检通过" data-tone="mint">校准完成</button>
+      <button type="button" class="k17-tray-btn" data-k17-toast="激光排产：靛蓝倒角边雕刻已就绪" data-tone="cyan">激光排产</button>
+    </div>
+  </div>
+
+  <div class="k17-tray-backdrop" data-k17-backdrop hidden></div>
+
+  <aside class="k17-tray-drawer" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1" data-k17-drawer data-open="0" hidden>
+    <div>
+      <div class="k17-tray-drawer-head">
+        <h4 class="k17-tray-drawer-title" data-k17-drawer-heading>磨砂调光工艺抽屉</h4>
+        <button type="button" class="k17-tray-close" data-k17-close-drawer aria-label="关闭工艺抽屉">×</button>
+      </div>
+      <div class="k17-tray-opts" style="margin-top:8px;">
+        <button type="button" class="k17-tray-opt" data-k17-warmth aria-pressed="false">
+          <span>色温模式</span>
+          <strong data-k17-warmth-val>4000K 冷白</strong>
+        </button>
+        <button type="button" class="k17-tray-opt" data-k17-edge-glow aria-pressed="true">
+          <span>靛蓝边光折射</span>
+          <strong data-k17-glow-val>开启</strong>
+        </button>
+      </div>
+    </div>
+    <button type="button" class="k17-tray-btn k17-tray-btn-primary" data-k17-save-drawer>应用工艺参数</button>
+  </aside>
+
+  <div class="k17-tray-toasts" role="status" aria-live="polite" data-k17-toasts></div>
+
+  <script>
+    (function () {
+      var uidSeq = 0;
+      var roots = document.querySelectorAll('.k17-tray-root:not([data-k17-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k17-init', '1');
+        uidSeq += 1;
+        var uid = 'k17-tray-' + uidSeq + '-' + Math.random().toString(36).slice(2, 6);
+
+        var openBtn = root.querySelector('[data-k17-open-drawer]');
+        var closeBtn = root.querySelector('[data-k17-close-drawer]');
+        var saveBtn = root.querySelector('[data-k17-save-drawer]');
+        var backdrop = root.querySelector('[data-k17-backdrop]');
+        var drawer = root.querySelector('[data-k17-drawer]');
+        var heading = root.querySelector('[data-k17-drawer-heading]');
+        var toastHost = root.querySelector('[data-k17-toasts]');
+        var warmthBtn = root.querySelector('[data-k17-warmth]');
+        var warmthVal = root.querySelector('[data-k17-warmth-val]');
+        var glowBtn = root.querySelector('[data-k17-edge-glow]');
+        var glowVal = root.querySelector('[data-k17-glow-val]');
+        var stateLabel = root.querySelector('[data-k17-state-label]');
+        var toastTriggers = Array.prototype.slice.call(root.querySelectorAll('[data-k17-toast]'));
+
+        if (heading && drawer) {
+          heading.id = uid + '-title';
+          drawer.setAttribute('aria-labelledby', heading.id);
+        }
+
+        var isOpen = false;
+        var activeToasts = [];
+
+        function getDrawerFocusables() {
+          if (!drawer) return [];
+          return Array.prototype.slice.call(
+            drawer.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          );
+        }
+
+        function pushToast(message, tone) {
+          if (!toastHost) return;
+          while (activeToasts.length >= 3) {
+            var oldest = activeToasts.shift();
+            if (oldest) {
+              window.clearTimeout(oldest.timer);
+              if (oldest.el.parentNode) oldest.el.parentNode.removeChild(oldest.el);
+            }
+          }
+          var el = document.createElement('div');
+          el.className = 'k17-tray-toast';
+          el.setAttribute('data-tone', tone || 'indigo');
+
+          var textWrap = document.createElement('span');
+          textWrap.className = 'k17-tray-toast-text';
+          var dot = document.createElement('span');
+          dot.className = 'k17-tray-toast-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          textWrap.appendChild(dot);
+          textWrap.appendChild(document.createTextNode(message));
+
+          var dismiss = document.createElement('button');
+          dismiss.type = 'button';
+          dismiss.className = 'k17-tray-toast-x';
+          dismiss.setAttribute('aria-label', '关闭播报');
+          dismiss.textContent = '×';
+
+          el.appendChild(textWrap);
+          el.appendChild(dismiss);
+          toastHost.appendChild(el);
+
+          var entry = { el: el, timer: 0 };
+          function removeEntry() {
+            window.clearTimeout(entry.timer);
+            var idx = activeToasts.indexOf(entry);
+            if (idx !== -1) activeToasts.splice(idx, 1);
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }
+
+          dismiss.addEventListener('click', removeEntry);
+          entry.timer = window.setTimeout(removeEntry, 3600);
+          activeToasts.push(entry);
+        }
+
+        function getNextModalSeq() {
+          var openRoots = document.querySelectorAll('[data-modal-seq]');
+          var maxSeq = 0;
+          for (var i = 0; i < openRoots.length; i += 1) {
+            if (openRoots[i] === root) continue;
+            var n = Number(openRoots[i].getAttribute('data-modal-seq') || 0);
+            if (Number.isFinite(n) && n > maxSeq) maxSeq = n;
+          }
+          return String(maxSeq + 1);
+        }
+
+        function isActiveModalOwner() {
+          var active = document.activeElement;
+          if (active && root.contains(active)) return true;
+          if (active instanceof Element) {
+            var otherOpen = active.closest('[data-modal-seq]');
+            if (otherOpen && otherOpen !== root) return false;
+          }
+          var openRoots = document.querySelectorAll('[data-modal-seq]');
+          var maxSeq = -1;
+          var topRoot = null;
+          for (var i = 0; i < openRoots.length; i += 1) {
+            var node = openRoots[i];
+            var seq = Number(node.getAttribute('data-modal-seq') || 0);
+            if (Number.isFinite(seq) && seq >= maxSeq) {
+              maxSeq = seq;
+              topRoot = node;
+            }
+          }
+          return topRoot === root;
+        }
+
+        function openDrawer() {
+          if (isOpen || !drawer || !backdrop) return;
+          isOpen = true;
+          var seq = getNextModalSeq();
+          root.setAttribute('data-k17-open-seq', seq);
+          root.setAttribute('data-modal-seq', seq);
+          backdrop.hidden = false;
+          drawer.hidden = false;
+          void drawer.offsetHeight;
+          drawer.setAttribute('aria-hidden', 'false');
+          drawer.setAttribute('data-open', '1');
+          if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+          if (closeBtn) closeBtn.focus({ preventScroll: true });
+        }
+
+        function closeDrawer(restoreFocus) {
+          if (!isOpen || !drawer || !backdrop) return;
+          isOpen = false;
+          root.removeAttribute('data-k17-open-seq');
+          root.removeAttribute('data-modal-seq');
+          if (restoreFocus && openBtn) openBtn.focus({ preventScroll: true });
+          drawer.setAttribute('data-open', '0');
+          drawer.setAttribute('aria-hidden', 'true');
+          drawer.hidden = true;
+          backdrop.hidden = true;
+          if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openDrawer);
+        if (closeBtn) closeBtn.addEventListener('click', function () { closeDrawer(true); });
+        if (backdrop) backdrop.addEventListener('click', function () { closeDrawer(true); });
+
+        if (warmthBtn) {
+          warmthBtn.addEventListener('click', function () {
+            var warm = warmthBtn.getAttribute('aria-pressed') !== 'true';
+            warmthBtn.setAttribute('aria-pressed', String(warm));
+            if (warmthVal) warmthVal.textContent = warm ? '3000K 暖雾' : '4000K 冷白';
+          });
+        }
+
+        if (glowBtn) {
+          glowBtn.addEventListener('click', function () {
+            var on = glowBtn.getAttribute('aria-pressed') !== 'true';
+            glowBtn.setAttribute('aria-pressed', String(on));
+            if (glowVal) glowVal.textContent = on ? '开启' : '关闭';
+          });
+        }
+
+        if (saveBtn) {
+          saveBtn.addEventListener('click', function () {
+            var w = warmthVal ? warmthVal.textContent : '4000K 冷白';
+            var g = glowVal ? glowVal.textContent : '开启';
+            if (stateLabel) stateLabel.textContent = '侧光：' + w + ' · 边光' + g;
+            pushToast('工艺已同步：' + w + ' / 边光' + g, 'mint');
+          });
+        }
+
+        toastTriggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            pushToast(btn.getAttribute('data-k17-toast') || '工坊播报已记录', btn.getAttribute('data-tone') || 'indigo');
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (!isOpen || !drawer) return;
+          if (e.key !== 'Escape' && e.key !== 'Tab') return;
+          if (!isActiveModalOwner()) return;
+
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            closeDrawer(true);
+            return;
+          }
+          if (e.key === 'Tab') {
+            var focusables = getDrawerFocusables();
+            if (focusables.length === 0) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              drawer.focus({ preventScroll: true });
+              return;
+            }
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            var active = document.activeElement;
+            if (!active || !drawer.contains(active) || active === drawer) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              (e.shiftKey ? last : first).focus({ preventScroll: true });
+              return;
+            }
+            if (e.shiftKey && active === first) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              last.focus({ preventScroll: true });
+            } else if (!e.shiftKey && active === last) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              first.focus({ preventScroll: true });
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</div>

@@ -1,0 +1,89 @@
+{
+  "id": "kit-22-walnut-brass",
+  "name": "胡桃木黄铜声学套装",
+  "nameEn": "Walnut & Brass Hi-Fi Kit",
+  "group": "group-d-heritage",
+  "cssPrefix": "k22",
+  "mode": "dark",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["walnut", "brass", "hifi", "acoustic", "dark"],
+  "description": "灵感源自中世纪高定胡桃木胆机工坊与模拟 Hi-Fi 声学控制台：北美黑胡桃木纹层叠肌理、拉丝缎面黄铜倒角、奶油背光模拟 VU 表针、滚花旋钮刻度与温暖琥珀灯丝微光。",
+  "palette": {
+    "bg": "#1d140f",
+    "surface": "#2a1d16",
+    "accent": "#d4a853",
+    "text": "#f5ecdf"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "胆机面板讯源选择器",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "黄铜功放机械操控台",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "胡桃木模拟 VU 表头声学卡",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "声学系统版本与胆管选配卡",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "黄铜声道分频面板标签",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "声学实验室电平指标组",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "黑胶聆听手记与母带师铭牌",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "数码干声与甲类胆韵示波对比",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "黄铜铭牌声学参数问答",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "试听室跳线抽屉与播报台",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

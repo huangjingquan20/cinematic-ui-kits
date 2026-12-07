@@ -1,0 +1,393 @@
+<style>
+  .k11-sku-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: dark;
+    background-color: var(--k11-bg, #191216);
+    background-image: radial-gradient(ellipse at 82% 8%, rgba(231, 207, 164, 0.14), transparent 56%);
+    color: var(--k11-text, #f8f1e9);
+    border: 1px solid var(--k11-border, #45333d);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 20px 44px rgba(9, 4, 8, 0.5), inset 0 1px 0 rgba(248, 241, 233, 0.08);
+    font-family: var(--k11-sans, 'Optima', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k11-sku-root *,
+  .k11-sku-root *::before,
+  .k11-sku-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k11-sku-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .k11-sku-kicker {
+    display: block;
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--k11-accent, #e7cfa4);
+    margin-bottom: 3px;
+  }
+
+  .k11-sku-title {
+    margin: 0;
+    font-family: var(--k11-serif, 'Baskerville', 'Songti SC', Georgia, serif);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-sku-price-box {
+    text-align: right;
+  }
+
+  .k11-sku-price {
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--k11-accent-bright, #f6e7c8);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  .k11-sku-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--k11-muted, #c2adb4);
+    margin-top: 2px;
+  }
+
+  .k11-sku-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .k11-sku-tier {
+    appearance: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 11px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--k11-border, #45333d);
+    background-color: var(--k11-surface, #261c22);
+    color: var(--k11-text, #f8f1e9);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+    transition: border-color 0.28s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      background-color 0.28s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      transform 0.22s ease;
+  }
+
+  .k11-sku-tier:hover {
+    border-color: rgba(231, 207, 164, 0.58);
+    background-color: var(--k11-surface-elevated, #33252d);
+  }
+
+  .k11-sku-tier:active {
+    transform: scale(0.98);
+  }
+
+  .k11-sku-tier[aria-pressed='true'] {
+    border-color: var(--k11-accent, #e7cfa4);
+    background-color: #362730;
+    box-shadow: inset 0 0 0 1px rgba(231, 207, 164, 0.34);
+  }
+
+  .k11-sku-tier:focus-visible,
+  .k11-sku-ribbon:focus-visible,
+  .k11-sku-cta:focus-visible {
+    outline: 2px solid var(--k11-accent-bright, #f6e7c8);
+    outline-offset: 2px;
+  }
+
+  .k11-sku-rec {
+    position: absolute;
+    top: -1px;
+    right: 8px;
+    padding: 2px 7px;
+    border-radius: 0 0 7px 7px;
+    background-color: var(--k11-accent, #e7cfa4);
+    color: #191216;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .k11-sku-tier-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-sku-tier-base {
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 13px;
+    color: var(--k11-accent, #e7cfa4);
+  }
+
+  .k11-sku-tier-note {
+    font-size: 10px;
+    color: var(--k11-muted, #c2adb4);
+  }
+
+  .k11-sku-addon-label {
+    font-size: 11px;
+    color: var(--k11-muted, #c2adb4);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .k11-sku-ribbons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .k11-sku-ribbon {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--k11-border, #45333d);
+    background-color: var(--k11-surface, #261c22);
+    color: var(--k11-muted, #c2adb4);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 0.26s ease, background-color 0.26s ease, color 0.26s ease, transform 0.2s ease;
+  }
+
+  .k11-sku-ribbon:hover {
+    border-color: rgba(231, 207, 164, 0.56);
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-sku-ribbon:active {
+    transform: scale(0.96);
+  }
+
+  .k11-sku-ribbon[aria-pressed='true'] {
+    border-color: var(--k11-accent, #e7cfa4);
+    background-color: rgba(231, 207, 164, 0.16);
+    color: var(--k11-accent-bright, #f6e7c8);
+    font-weight: 600;
+  }
+
+  .k11-sku-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(248, 241, 233, 0.45);
+    flex-shrink: 0;
+  }
+
+  .k11-sku-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(231, 207, 164, 0.26);
+    flex-wrap: wrap;
+  }
+
+  .k11-sku-summary {
+    font-size: 11px;
+    color: var(--k11-muted, #c2adb4);
+    min-width: 0;
+  }
+
+  .k11-sku-cta {
+    appearance: none;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--k11-accent-bright, #f6e7c8);
+    background-color: var(--k11-accent, #e7cfa4);
+    color: #191216;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.26s ease, transform 0.22s ease;
+  }
+
+  .k11-sku-cta:hover {
+    background-color: var(--k11-accent-bright, #f6e7c8);
+  }
+
+  .k11-sku-cta:active {
+    transform: scale(0.97);
+  }
+
+  @media (max-width: 440px) {
+    .k11-sku-root {
+      padding: 12px;
+    }
+
+    .k11-sku-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k11-sku-root *,
+    .k11-sku-root *::before,
+    .k11-sku-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k11-sku-root" data-k11-sku-root aria-label="香槟丝绒礼盒规格选配">
+  <div class="k11-sku-head">
+    <div>
+      <span class="k11-sku-kicker">COFFRET BOUTIQUE · 礼匣选配</span>
+      <h3 class="k11-sku-title">Soléa 丝绒香精礼盒</h3>
+    </div>
+    <div class="k11-sku-price-box">
+      <div class="k11-sku-price" data-k11-sku-total aria-live="polite">¥1,480</div>
+      <span class="k11-sku-sub" data-k11-sku-sub>75ml 典藏礼盒 · 香槟真丝缎带</span>
+    </div>
+  </div>
+
+  <div class="k11-sku-grid" role="group" aria-label="礼盒容量规格">
+    <button type="button" class="k11-sku-tier" data-k11-tier="0" data-price="680" data-name="30ml 探索匣" aria-pressed="false">
+      <span class="k11-sku-tier-name">30ml 探索匣</span>
+      <span class="k11-sku-tier-base">¥680</span>
+      <span class="k11-sku-tier-note">随行丝绒套</span>
+    </button>
+
+    <button type="button" class="k11-sku-tier" data-k11-tier="1" data-price="1480" data-name="75ml 典藏礼盒" aria-pressed="true">
+      <span class="k11-sku-rec">推荐</span>
+      <span class="k11-sku-tier-name">75ml 典藏礼盒</span>
+      <span class="k11-sku-tier-base">¥1,480</span>
+      <span class="k11-sku-tier-note">梅紫丝绒手裱</span>
+    </button>
+
+    <button type="button" class="k11-sku-tier" data-k11-tier="2" data-price="2880" data-name="150ml 沙龙全席" aria-pressed="false">
+      <span class="k11-sku-tier-name">150ml 沙龙全席</span>
+      <span class="k11-sku-tier-base">¥2,880</span>
+      <span class="k11-sku-tier-note">含水晶分装漏斗</span>
+    </button>
+  </div>
+
+  <div class="k11-sku-addon-label">缎带与烫金私印定制</div>
+  <div class="k11-sku-ribbons" role="group" aria-label="缎带定制选项">
+    <button type="button" class="k11-sku-ribbon" data-k11-ribbon="0" data-delta="0" data-name="香槟真丝缎带" aria-pressed="true">
+      <span class="k11-sku-swatch" style="background-color: #e7cfa4;"></span>
+      <span>香槟真丝缎带 +¥0</span>
+    </button>
+    <button type="button" class="k11-sku-ribbon" data-k11-ribbon="1" data-delta="120" data-name="勃艮第丝绒结" aria-pressed="false">
+      <span class="k11-sku-swatch" style="background-color: #6b2638;"></span>
+      <span>勃艮第丝绒结 +¥120</span>
+    </button>
+    <button type="button" class="k11-sku-ribbon" data-k11-ribbon="2" data-delta="260" data-name="24K 烫金私印" aria-pressed="false">
+      <span class="k11-sku-swatch" style="background-color: #f6e7c8;"></span>
+      <span>24K 烫金私印 +¥260</span>
+    </button>
+  </div>
+
+  <div class="k11-sku-foot">
+    <span class="k11-sku-summary" data-k11-sku-summary>含格拉斯火漆礼卡与恒温配送</span>
+    <button type="button" class="k11-sku-cta" data-k11-sku-cta>加入高定礼袋</button>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const roots = document.querySelectorAll('[data-k11-sku-root]');
+    roots.forEach((root) => {
+      if (root.dataset.k11Bound === '1') return;
+      root.dataset.k11Bound = '1';
+
+      const tiers = Array.from(root.querySelectorAll('[data-k11-tier]'));
+      const ribbons = Array.from(root.querySelectorAll('[data-k11-ribbon]'));
+      const totalEl = root.querySelector('[data-k11-sku-total]');
+      const subEl = root.querySelector('[data-k11-sku-sub]');
+      const summaryEl = root.querySelector('[data-k11-sku-summary]');
+      const ctaBtn = root.querySelector('[data-k11-sku-cta]');
+
+      let tierIdx = 1;
+      let ribbonIdx = 0;
+      let confirmTimer = 0;
+
+      const formatRmb = (n) => '¥' + n.toLocaleString('en-US');
+
+      const render = () => {
+        tiers.forEach((el, i) => el.setAttribute('aria-pressed', String(i === tierIdx)));
+        ribbons.forEach((el, i) => el.setAttribute('aria-pressed', String(i === ribbonIdx)));
+        const t = tiers[tierIdx];
+        const r = ribbons[ribbonIdx];
+        const base = Number(t ? t.dataset.price : 0) || 0;
+        const delta = Number(r ? r.dataset.delta : 0) || 0;
+        const total = base + delta;
+        if (totalEl) totalEl.textContent = formatRmb(total);
+        if (subEl && t && r) {
+          subEl.textContent = (t.dataset.name || '') + ' · ' + (r.dataset.name || '');
+        }
+      };
+
+      tiers.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          tierIdx = idx;
+          render();
+        });
+      });
+
+      ribbons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          ribbonIdx = idx;
+          render();
+        });
+      });
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+          if (confirmTimer) clearTimeout(confirmTimer);
+          const t = tiers[tierIdx];
+          const r = ribbons[ribbonIdx];
+          const total = (Number(t ? t.dataset.price : 0) || 0) + (Number(r ? r.dataset.delta : 0) || 0);
+          ctaBtn.textContent = '已入礼袋 · ' + formatRmb(total);
+          if (summaryEl) {
+            summaryEl.textContent = '已锁定 ' + (t ? t.dataset.name : '') + ' + ' + (r ? r.dataset.name : '');
+          }
+          confirmTimer = setTimeout(() => {
+            confirmTimer = 0;
+            if (!root.isConnected) return;
+            ctaBtn.textContent = '加入高定礼袋';
+            if (summaryEl) summaryEl.textContent = '含格拉斯火漆礼卡与恒温配送';
+          }, 2200);
+        });
+      }
+
+      render();
+    });
+  })();
+</script>

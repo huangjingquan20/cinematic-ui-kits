@@ -1,0 +1,76 @@
+/* --------------------------------------------------------------------------
+ * kit-06-retro-terminal :: DEC VT-906 / TTY-06 P31 Phosphor CRT Stylesheet
+ * Strict prefix isolation: --k06-* and .k06-* only (zero global selectors)
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --k06-bg: #050a05;
+  --k06-surface: #0b160c;
+  --k06-surface-2: #102112;
+  --k06-accent: #39ff14;
+  --k06-accent-alt: #ffb000;
+  --k06-phosphor-dim: #1db954;
+  --k06-danger: #ff4d4d;
+  --k06-text: #dcfce2;
+  --k06-muted: #7ec989;
+  --k06-border: #19381d;
+
+  --k06-font-term: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  --k06-scanlines: repeating-linear-gradient(
+    0deg,
+    rgba(57, 255, 20, 0.035) 0px,
+    rgba(57, 255, 20, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  --k06-glow-txt: 0 0 6px rgba(57, 255, 20, 0.3);
+  --k06-key-lip: 0 3px 0 #19381d;
+}
+
+.k06-crt-bezel {
+  color-scheme: dark;
+  font-family: var(--k06-font-term, ui-monospace, Menlo, Consolas, monospace);
+  background-color: var(--k06-surface, #0b160c);
+  background-image: var(--k06-scanlines, none);
+  color: var(--k06-text, #dcfce2);
+  border: 1px solid var(--k06-border, #19381d);
+  border-radius: 2px;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65), 0 12px 28px -12px rgba(0, 0, 0, 0.85);
+}
+
+.k06-crt-bezel *,
+.k06-crt-bezel *::before,
+.k06-crt-bezel *::after {
+  box-sizing: border-box;
+}
+
+.k06-crt-bezel :focus-visible {
+  outline: 2px solid var(--k06-accent-alt, #ffb000);
+  outline-offset: 2px;
+}
+
+.k06-crt-invert {
+  background-color: var(--k06-accent, #39ff14);
+  color: var(--k06-bg, #050a05);
+  font-weight: 700;
+}
+
+.k06-crt-rule {
+  border: 0;
+  border-top: 1px dashed var(--k06-border, #19381d);
+  margin: 8px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k06-crt-bezel,
+  .k06-crt-bezel *,
+  .k06-crt-bezel *::before,
+  .k06-crt-bezel *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

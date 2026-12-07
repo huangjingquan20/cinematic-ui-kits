@@ -1,0 +1,379 @@
+<style>
+  .k19-met-root,
+  .k19-met-root *,
+  .k19-met-root *::before,
+  .k19-met-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k19-met-root {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px;
+    color: var(--k19-text, #1c1917);
+    font-family: var(--k19-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    background-color: var(--k19-bg, #f6f1e7);
+    background-image:
+      radial-gradient(120% 90% at 12% 8%, rgba(255, 252, 245, 0.72), transparent 55%),
+      radial-gradient(90% 80% at 92% 94%, rgba(184, 155, 106, 0.14), transparent 60%),
+      repeating-linear-gradient(112deg, rgba(28, 25, 23, 0.016) 0 1px, transparent 1px 11px);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+    border-radius: var(--k19-radius-lg, 6px);
+    box-shadow: var(--k19-shadow, 0 10px 26px -14px rgba(28, 25, 23, 0.2), 0 1px 2px rgba(28, 25, 23, 0.06));
+    overflow: hidden;
+  }
+
+  .k19-met-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .k19-met-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k19-met-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+  }
+
+  .k19-met-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .k19-met-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    background: var(--k19-accent, #b83227);
+    color: var(--k19-surface, #fbf8f2);
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--k19-accent-deep, #94251c);
+    border-radius: 2px 1px 2px 1.5px;
+    box-shadow: inset 0 0 0 1px rgba(251, 248, 242, 0.4);
+    transform: rotate(-2.5deg);
+  }
+
+  .k19-met-title {
+    margin: 0;
+    font-family: var(--k19-font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--k19-text, #1c1917);
+  }
+
+  .k19-met-replay {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    background: var(--k19-surface, #fbf8f2);
+    color: var(--k19-ink-mid, #3b3530);
+    border: 1px solid var(--k19-border-strong, rgba(28, 25, 23, 0.24));
+    border-radius: var(--k19-radius-sm, 2px);
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 180ms ease, color 180ms ease, transform 150ms ease;
+  }
+
+  .k19-met-replay:hover {
+    border-color: var(--k19-accent, #b83227);
+    color: var(--k19-accent, #b83227);
+  }
+
+  .k19-met-replay:active {
+    transform: translateY(1px);
+  }
+
+  .k19-met-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--k19-surface, #fbf8f2);
+    border: 1px solid var(--k19-border, rgba(28, 25, 23, 0.16));
+    border-radius: var(--k19-radius-md, 4px);
+  }
+
+  .k19-met-cell {
+    padding: 14px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .k19-met-cell + .k19-met-cell {
+    border-left: 1px solid var(--k19-border, rgba(28, 25, 23, 0.14));
+  }
+
+  .k19-met-label {
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-size: 11.5px;
+    color: var(--k19-muted, #625950);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k19-met-num-row {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+
+  .k19-met-val {
+    font-family: var(--k19-font-serif, "Songti SC", Georgia, serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--k19-text, #1c1917);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k19-met-unit {
+    font-size: 11.5px;
+    color: var(--k19-accent, #b83227);
+    font-family: var(--k19-font-serif, "Songti SC", serif);
+    font-weight: 700;
+  }
+
+  .k19-met-spark {
+    display: block;
+    width: 100%;
+    height: 32px;
+    margin-top: 2px;
+  }
+
+  .k19-met-stroke {
+    stroke-dasharray: 160;
+    stroke-dashoffset: 160;
+    transition: none;
+  }
+
+  .k19-met-root[data-drawn="true"] .k19-met-stroke {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1050ms var(--k19-ease-brush, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .k19-met-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--k19-muted, #625950);
+    padding-top: 2px;
+  }
+
+  .k19-met-rule {
+    width: 100%;
+    height: 3px;
+    border-top: 1px solid rgba(28, 25, 23, 0.2);
+    border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+  }
+
+  .k19-met-root :focus-visible {
+    outline: 2px solid var(--k19-accent, #b83227);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(184, 50, 39, 0.14);
+  }
+
+  @media (max-width: 390px) {
+    .k19-met-val {
+      font-size: 18px;
+    }
+    .k19-met-cell {
+      padding: 12px 7px 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k19-met-root *,
+    .k19-met-root *::before,
+    .k19-met-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .k19-met-stroke {
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
+
+<div class="k19-met-root" data-k19-metrics data-drawn="false">
+  <svg class="k19-met-grain" aria-hidden="true">
+    <defs>
+      <filter id="k19-grain-metric">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" filter="url(#k19-grain-metric)" />
+  </svg>
+
+  <div class="k19-met-wrap">
+    <div class="k19-met-head">
+      <div class="k19-met-brand">
+        <span class="k19-met-seal" aria-hidden="true">录</span>
+        <h3 class="k19-met-title">松烟斋 · 工坊年度纪实</h3>
+      </div>
+      <button type="button" class="k19-met-replay" data-k19-replay aria-label="重新播放指标递增动画">
+        <span>重演墨迹</span>
+      </button>
+    </div>
+
+    <div class="k19-met-grid">
+      <div class="k19-met-cell">
+        <span class="k19-met-label">手工宣纸年产</span>
+        <div class="k19-met-num-row">
+          <span class="k19-met-val" data-k19-count-value data-target="12840" data-decimals="0" aria-label="12,840">0</span>
+          <span class="k19-met-unit">刀</span>
+        </div>
+        <svg class="k19-met-spark" viewBox="0 0 120 32" fill="none" aria-hidden="true">
+          <path class="k19-met-stroke" d="M4 26 C22 24 34 19 52 17 C72 15 88 9 112 6" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="112" cy="6" r="2.6" fill="#b83227" />
+        </svg>
+      </div>
+
+      <div class="k19-met-cell">
+        <span class="k19-met-label">古法制墨工序</span>
+        <div class="k19-met-num-row">
+          <span class="k19-met-val" data-k19-count-value data-target="108" data-decimals="0" aria-label="108">0</span>
+          <span class="k19-met-unit">道</span>
+        </div>
+        <svg class="k19-met-spark" viewBox="0 0 120 32" fill="none" aria-hidden="true">
+          <path class="k19-met-stroke" d="M4 25 L26 25 L34 19 L58 19 L68 13 L92 13 L112 7" stroke="#4b6358" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="112" cy="7" r="2.6" fill="#b83227" />
+        </svg>
+      </div>
+
+      <div class="k19-met-cell">
+        <span class="k19-met-label">典藏藏家复购</span>
+        <div class="k19-met-num-row">
+          <span class="k19-met-val" data-k19-count-value data-target="98.6" data-decimals="1" aria-label="98.6">0.0</span>
+          <span class="k19-met-unit">%</span>
+        </div>
+        <svg class="k19-met-spark" viewBox="0 0 120 32" fill="none" aria-hidden="true">
+          <path class="k19-met-stroke" d="M4 24 Q28 22 46 15 T82 11 T112 5" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="112" cy="5" r="2.6" fill="#b83227" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="k19-met-rule" aria-hidden="true"></div>
+    <div class="k19-met-foot">
+      <span>宣城泾县工坊 · 丙午岁次造册</span>
+      <span data-k19-met-pass>已演 01 回</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k19-metrics]:not([data-k19-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k19-init', '1');
+      var valueEls = Array.prototype.slice.call(root.querySelectorAll('[data-k19-count-value]'));
+      var replayBtn = root.querySelector('[data-k19-replay]');
+      var passEl = root.querySelector('[data-k19-met-pass]');
+      var rafId = null;
+      var drawRafId = null;
+      var passCount = 0;
+
+      function formatValue(num, decimals) {
+        if (decimals > 0) {
+          return num.toFixed(decimals);
+        }
+        return Math.round(num).toLocaleString('zh-CN');
+      }
+
+      function runAnimation() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (drawRafId !== null) {
+          cancelAnimationFrame(drawRafId);
+          drawRafId = null;
+        }
+        passCount += 1;
+        if (passEl) passEl.textContent = '已演 ' + String(passCount).padStart(2, '0') + ' 回';
+
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+          valueEls.forEach(function (el) {
+            var target = parseFloat(el.getAttribute('data-target') || '0');
+            var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            el.textContent = formatValue(target, decimals);
+          });
+          root.setAttribute('data-drawn', 'true');
+          return;
+        }
+
+        root.setAttribute('data-drawn', 'false');
+        void root.offsetWidth;
+        drawRafId = requestAnimationFrame(function () {
+          drawRafId = null;
+          root.setAttribute('data-drawn', 'true');
+        });
+
+        var duration = 1100;
+        var start = performance.now();
+
+        function tick(now) {
+          var elapsed = now - start;
+          var t = Math.min(1, elapsed / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          valueEls.forEach(function (el) {
+            var target = parseFloat(el.getAttribute('data-target') || '0');
+            var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            el.textContent = formatValue(target * eased, decimals);
+          });
+          if (t < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+          }
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function () {
+          runAnimation();
+        });
+      }
+
+      runAnimation();
+    });
+  })();
+</script>

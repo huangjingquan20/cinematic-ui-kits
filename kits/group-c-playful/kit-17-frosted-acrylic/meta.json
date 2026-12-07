@@ -1,0 +1,109 @@
+{
+  "id": "kit-17-frosted-acrylic",
+  "name": "磨砂亚克力浮雕套装",
+  "nameEn": "Frosted Acrylic Relief Kit",
+  "group": "group-c-playful",
+  "mode": "light",
+  "scenes": ["ecommerce", "showcase"],
+  "cssPrefix": ".k17-",
+  "styleTags": ["acrylic", "frosted", "relief", "embossed", "tactile", "磨砂浮雕"],
+  "description": "面向折光造物所与工业美学品牌的磨砂 PMMA 亚克力浮雕微交互套装：以 CNC 铣削 3–4px 实体倒角板边、双高光折射斜棱、凹刻铣槽与靛蓝激光微雕刻度构筑克制而温润的实体浮雕手感，零弹跳精准光学定位阻尼。",
+  "palette": {
+    "bg": "#e9eff5",
+    "surface": "#f5f8fc",
+    "accent": "#4f46e5",
+    "text": "#182234"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "磨砂浮雕铣槽导航坞",
+      "nameEn": "Milled Acrylic Relief Dock",
+      "category": "navbar",
+      "description": "内凹铣槽轨道配实体浮雕键帽滑块，支持 4mm 薄片 / 8mm 厚板厚度切换与 4 章节精密定位。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "亚克力浮雕按键阵列",
+      "nameEn": "Embossed Acrylic Key Array",
+      "category": "buttons",
+      "description": "4 种实体亚克力按压控件：激光靛蓝主浮雕键、双倒角磨砂副键、凹槽自锁拨钮与微刻线框指令键。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "折光导板浮雕特性卡",
+      "nameEn": "Refractive Light-Guide Slab Card",
+      "category": "card",
+      "description": "LUMEN-06 导光板剖面矢量图与 3 档板厚（4mm/8mm/12mm）实时雾度、透光率与斜棱扫光响应。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "亚克力造物工坊 SKU 卡",
+      "nameEn": "Acrylic Studio Configurator SKU",
+      "category": "pricing",
+      "description": "人民币 ¥ 实时算价，覆盖 3 档造物套装、3 种铣削透光边色、激光微雕铭文开关与浮雕工坊推荐铭牌。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "浮雕试片索引标签页",
+      "nameEn": "Interlocking Acrylic Index Tabs",
+      "category": "tabs",
+      "description": "浮雕联锁标签页配靛蓝激光底轨滑条、三格微雕光学参数矩阵与实时透光率比例标尺。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "光学台浮雕柱状指标卡",
+      "nameEn": "Optical Bench Relief Gauge Metrics",
+      "category": "metrics",
+      "description": "三根竖向棱纹磨砂柱状液位表配毫米刻度与数字递增值动画，支持视口自动触发与校准重测。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "磨砂材质铭片与口碑带",
+      "nameEn": "Frosted Swatch & Review Strip",
+      "category": "marquee",
+      "description": "上轨展示亚克力板材规格铭片，下轨滚动照明与工业设计师实测口碑，支持悬停与按钮暂停。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "裸板眩光与磨砂匀光对比尺",
+      "nameEn": "Glare vs Satin Diffusion Compare",
+      "category": "compare",
+      "description": "支持触屏拖拽、键盘方向键与 25%/50%/75% 快捷档位，直观对比裸板点状眩光与 K17 微珠磨砂匀光效果。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "亚克力工艺档案手风琴",
+      "nameEn": "Acrylic Craft Dossier Accordion",
+      "category": "accordion",
+      "description": "带 S-01..S-04 激光编号的磨砂工艺档案折叠板，支持单项自由折叠与一键全展/全折切换及 0fr→1fr 丝滑展开。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "浮雕调光抽屉与微刻播报",
+      "nameEn": "Relief Optics Drawer & Etched Toasts",
+      "category": "feedback",
+      "description": "右侧滑出亚克力工艺抽屉（支持调光与边光开关）、顶部工艺状态徽章与底部防遮挡三层微刻播报轨。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

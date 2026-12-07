@@ -1,0 +1,310 @@
+<style>
+  .k13-met-root,
+  .k13-met-root *,
+  .k13-met-root *::before,
+  .k13-met-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k13-met-stage {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px;
+    background-color: var(--k13-bg, #fffbeb);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    border: 2.5px solid var(--k13-border, #111111);
+    border-radius: var(--k13-radius-md, 6px);
+    box-shadow: var(--k13-shadow-md, 5px 5px 0 #111111);
+    color: var(--k13-text, #111111);
+    font-family: var(--k13-font-sans, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  [data-canvas-theme="dark"] .k13-met-stage {
+    box-shadow: 0 0 0 2px var(--k13-accent, #ffde00), 6px 6px 0 var(--k13-accent-alt, #ff2e93);
+  }
+
+  .k13-met-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k13-met-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    background: var(--k13-border, #111111);
+    color: var(--k13-accent, #ffde00);
+    border-radius: 4px;
+    font-family: var(--k13-font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .k13-met-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background: var(--k13-accent, #ffde00);
+    color: var(--k13-text, #111111);
+    border: 2.5px solid var(--k13-border, #111111);
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 var(--k13-border, #111111);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 90ms var(--k13-ease-snap, cubic-bezier(0.2, 0.9, 0.3, 1.15)),
+      box-shadow 90ms ease;
+  }
+
+  .k13-met-replay:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--k13-border, #111111);
+  }
+
+  .k13-met-replay:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--k13-border, #111111);
+  }
+
+  .k13-met-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .k13-met-card {
+    background: var(--k13-surface, #ffffff);
+    border: 2.5px solid var(--k13-border, #111111);
+    border-radius: 5px;
+    box-shadow: 4px 4px 0 var(--k13-border, #111111);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .k13-met-band {
+    height: 10px;
+    border-bottom: 2px solid var(--k13-border, #111111);
+  }
+
+  .k13-met-inner {
+    padding: 11px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .k13-met-val {
+    font-family: var(--k13-font-mono, ui-monospace, monospace);
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .k13-met-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--k13-muted, #4b5563);
+  }
+
+  .k13-met-spark {
+    width: 100%;
+    height: 28px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .k13-met-bar {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transform: scaleY(var(--k13-bar-scale, 1));
+    transition: transform 280ms var(--k13-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .k13-met-root :focus-visible {
+    outline: 3px solid var(--k13-accent-blue, #2563eb);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 410px) {
+    .k13-met-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k13-met-root *,
+    .k13-met-root *::before,
+    .k13-met-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+
+<div class="k13-root k13-met-root k13-stage k13-met-stage" data-k13-metrics>
+  <div class="k13-met-top">
+    <span class="k13-met-heading">DROP #09 · 实时战报</span>
+    <button type="button" class="k13-met-replay" data-k13-replay>
+      <span>重播数据</span>
+      <span aria-hidden="true">↻</span>
+    </button>
+  </div>
+
+  <div class="k13-met-grid">
+    <div class="k13-met-card">
+      <div class="k13-met-band" style="background:#ffde00"></div>
+      <div class="k13-met-inner">
+        <div class="k13-met-val" data-k13-target="98.4" data-k13-decimals="1" data-k13-suffix="%">98.4%</div>
+        <div class="k13-met-label">3分钟售罄率</div>
+        <svg class="k13-met-spark" viewBox="0 0 96 28" aria-hidden="true">
+          <rect class="k13-met-bar" x="2" y="18" width="12" height="9" fill="#ffde00" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="18" y="14" width="12" height="13" fill="#ffde00" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="34" y="11" width="12" height="16" fill="#ffde00" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="50" y="7" width="12" height="20" fill="#ffde00" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="66" y="4" width="12" height="23" fill="#ffde00" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="82" y="2" width="12" height="25" fill="#111111" stroke="#111111" stroke-width="1.8" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="k13-met-card">
+      <div class="k13-met-band" style="background:#ff2e93"></div>
+      <div class="k13-met-inner">
+        <div class="k13-met-val" data-k13-target="1420" data-k13-decimals="0" data-k13-comma="true" data-k13-suffix="">1,420</div>
+        <div class="k13-met-label">已认领独立编号</div>
+        <svg class="k13-met-spark" viewBox="0 0 96 28" aria-hidden="true">
+          <rect class="k13-met-bar" x="2" y="20" width="12" height="7" fill="#ff2e93" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="18" y="16" width="12" height="11" fill="#ff2e93" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="34" y="13" width="12" height="14" fill="#ff2e93" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="50" y="9" width="12" height="18" fill="#ff2e93" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="66" y="6" width="12" height="21" fill="#ff2e93" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="82" y="3" width="12" height="24" fill="#111111" stroke="#111111" stroke-width="1.8" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="k13-met-card">
+      <div class="k13-met-band" style="background:#00e599"></div>
+      <div class="k13-met-inner">
+        <div class="k13-met-val" data-k13-target="48" data-k13-decimals="0" data-k13-suffix="h">48h</div>
+        <div class="k13-met-label">顺丰硬盒发出</div>
+        <svg class="k13-met-spark" viewBox="0 0 96 28" aria-hidden="true">
+          <rect class="k13-met-bar" x="2" y="10" width="12" height="17" fill="#00e599" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="18" y="8" width="12" height="19" fill="#00e599" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="34" y="6" width="12" height="21" fill="#00e599" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="50" y="5" width="12" height="22" fill="#00e599" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="66" y="4" width="12" height="23" fill="#00e599" stroke="#111111" stroke-width="1.8" />
+          <rect class="k13-met-bar" x="82" y="3" width="12" height="24" fill="#111111" stroke="#111111" stroke-width="1.8" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-k13-metrics]');
+    roots.forEach((root) => {
+      if (root.dataset.k13Init === '1') return;
+      root.dataset.k13Init = '1';
+
+      const vals = Array.from(root.querySelectorAll('[data-k13-target]'));
+      const bars = Array.from(root.querySelectorAll('.k13-met-bar'));
+      const replayBtn = root.querySelector('[data-k13-replay]');
+      let rafId = 0;
+
+      const reduced = () =>
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const formatVal = (num, decimals, comma, suffix) => {
+        const fixed = decimals > 0 ? num.toFixed(decimals) : String(Math.round(num));
+        const parts = fixed.split('.');
+        if (comma) {
+          parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+        return parts.join('.') + suffix;
+      };
+
+      const renderProgress = (p) => {
+        vals.forEach((el) => {
+          const target = parseFloat(el.dataset.k13Target || '0');
+          const decimals = parseInt(el.dataset.k13Decimals || '0', 10);
+          const comma = el.dataset.k13Comma === 'true';
+          const suffix = el.dataset.k13Suffix || '';
+          el.textContent = formatVal(target * p, decimals, comma, suffix);
+        });
+        const scale = (0.15 + 0.85 * p).toFixed(3);
+        bars.forEach((bar) => {
+          bar.style.setProperty('--k13-bar-scale', scale);
+        });
+      };
+
+      const play = () => {
+        window.cancelAnimationFrame(rafId);
+        if (reduced()) {
+          renderProgress(1);
+          return;
+        }
+        const duration = 900;
+        const start = performance.now();
+        renderProgress(0);
+        const step = (now) => {
+          const t = Math.min(1, Math.max(0, now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          renderProgress(eased);
+          if (t < 1) {
+            rafId = window.requestAnimationFrame(step);
+          }
+        };
+        rafId = window.requestAnimationFrame(step);
+      };
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', play);
+      }
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        let triggered = false;
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (!triggered && entries.some((e) => e.isIntersecting)) {
+              triggered = true;
+              io.disconnect();
+              play();
+            }
+          },
+          { threshold: 0.15 }
+        );
+        io.observe(root);
+        window.setTimeout(() => {
+          if (!triggered) {
+            triggered = true;
+            io.disconnect();
+            play();
+          }
+        }, 200);
+      } else {
+        play();
+      }
+    });
+  })();
+</script>

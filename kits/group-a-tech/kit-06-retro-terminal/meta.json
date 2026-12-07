@@ -1,0 +1,112 @@
+{
+  "id": "kit-06-retro-terminal",
+  "name": "复古终端绿光矩阵套装",
+  "nameEn": "Retro Terminal Matrix Kit",
+  "group": "group-a-tech",
+  "cssPrefix": "k06",
+  "mode": "dark",
+  "scenes": ["showcase"],
+  "styleTags": ["terminal", "crt", "phosphor", "matrix", "cli", "复古终端"],
+  "description": "致敬 DEC VT 系列磷绿荧光屏与 UNIX 大型机集群控制台的复古终端套装，以纯等宽排版、0px 硬朗直角、CRT 细扫描线、机械键帽按压与 ASCII 矩阵仪表构建高识别度极客交互。",
+  "palette": {
+    "bg": "#050a05",
+    "surface": "#0b160c",
+    "accent": "#39ff14",
+    "text": "#dcfce2",
+    "accentAlt": "#ffb000",
+    "border": "#19381d",
+    "muted": "#7ec989"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "终端命令提示导航栏",
+      "nameEn": "TTY Command-Line Navbar",
+      "category": "navbar",
+      "description": "全宽 CRT 终端命令导航条，方括号路径切换联动反色磷绿高亮、滑动下划线游标与实时命令行提示符，可切换 CRT 扫描线模式。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "机械键轴终端指令组",
+      "nameEn": "Keystroke CLI Command Deck",
+      "category": "buttons",
+      "description": "3px 硬朗机械键帽指令按钮组与双联硬件拨码 DIP 开关，点击触发键程下压反馈并输出实时 stdout 状态回显。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "CRT 绿光矩阵系统监控卡",
+      "nameEn": "CRT Phosphor Matrix Node Card",
+      "category": "card",
+      "description": "UNIX 终端框体内的 8×5 可交互磷光密度字符矩阵（░▒▓█），悬停或点选任意扇区即刻检视十六进制内存地址与负载，支持 --mem/--cpu/--io 视图切换。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "复古终端机架硬件选配单",
+      "nameEn": "Retro Mainframe Hardware Order Card",
+      "category": "pricing",
+      "description": "针式打印 ORDER.SH 风格大型机终端采购单，内置 ASCII 单选框、推荐机架徽章、荧光管/串口升级项与人民币总价实时核算。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "终端复用器标签面板",
+      "nameEn": "TMUX Terminal Multiplexer Tabs",
+      "category": "tabs",
+      "description": "经典 tmux 多窗口复用标签栏，反色磷绿选中态联动行号 stdout 缓冲区与底部波特率状态条，支持方向键快速切窗。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "ASCII 进度块内核指标台",
+      "nameEn": "ASCII Block-Bar Telemetry Deck",
+      "category": "metrics",
+      "description": "sysstat 风格内核遥测表，三组核心指标同步执行 RAF 数值跳增与 16 格 ASCII 方块进度槽步进填充，支持 RE_BENCH 重测。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "串口内核日志流跑马带",
+      "nameEn": "Serial Kernel Syslog Ticker",
+      "category": "marquee",
+      "description": "RS-232 串口时间戳 syslog 内核报文连续流，支持暂停控制、9600/19200 波特率切速、悬停缓停及减少动效滚动降级。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "原始十六进制 / 示波解码对比尺",
+      "nameEn": "Raw HEX vs. Decoded CRT Scope Compare",
+      "category": "compare",
+      "description": "左侧原始 HEX 内存转储与右侧 CRT 示波器波形及寄存器映射拖拽对比视窗，配备 ASCII 括号游标与键盘精准微调。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "UNIX 手册页折叠索引",
+      "nameEn": "MAN-PAGE Terminal Accordion",
+      "category": "accordion",
+      "description": "零 SVG 纯字符 man(1) 技术文档手风琴，使用 [+]/[-] 展开符与竖线管道缩进展示说明，内置 SINGLE/MULTI 展开模式开关。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "右侧终端抽屉与硬件状态灯组",
+      "nameEn": "Right TTY Drawer & Hardware LED Stack",
+      "category": "feedback",
+      "description": "顶部四联硬件机架 LED 状态灯、左上 CLI 指令台、右侧滑出 TTY 诊断窗格与底部预留 syslog 通知通道组合，零重叠交互。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

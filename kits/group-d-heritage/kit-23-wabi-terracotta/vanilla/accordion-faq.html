@@ -1,0 +1,321 @@
+<div class="k23-kiln-root k23-faq-root" data-k23-accordion>
+  <style>
+    .k23-faq-root,
+    .k23-faq-root *,
+    .k23-faq-root *::before,
+    .k23-faq-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k23-faq-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 20px 14px 22px 16px;
+      background-color: var(--k23-bg, #f2ebe3);
+      background-image:
+        radial-gradient(rgba(150, 70, 40, 0.07) 1px, transparent 1px),
+        linear-gradient(155deg, rgba(250, 245, 238, 0.88) 0%, rgba(230, 220, 208, 0.42) 100%);
+      background-size: 20px 20px, 100% 100%;
+      border: 1px solid var(--k23-border, #d4c5b5);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 14px 28px -16px rgba(44, 34, 29, 0.34),
+        0 2px 6px rgba(44, 34, 29, 0.08);
+      color: var(--k23-text, #2c221d);
+      font-family: var(--k23-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k23-faq-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .k23-faq-title {
+      font-family: var(--k23-font-serif, "Songti SC", Georgia, serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--k23-text, #2c221d);
+    }
+
+    .k23-faq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .k23-faq-chip {
+      appearance: none;
+      border: 1px solid var(--k23-border, #d4c5b5);
+      background-color: var(--k23-surface, #faf5ee);
+      color: var(--k23-muted, #5e4e44);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .k23-faq-chip[aria-pressed="true"] {
+      background-color: var(--k23-accent-alt, #526348);
+      border-color: var(--k23-accent-alt, #526348);
+      color: #ffffff;
+    }
+
+    .k23-faq-chip:focus-visible,
+    .k23-faq-trigger:focus-visible {
+      outline: 2px solid var(--k23-accent-deep, #964628);
+      outline-offset: 2px;
+    }
+
+    .k23-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .k23-faq-item {
+      border-radius: 14px 10px 16px 12px;
+      background-color: var(--k23-surface, #faf5ee);
+      border: 1px solid var(--k23-border, #d4c5b5);
+      transition: border-color 180ms ease;
+    }
+
+    .k23-faq-item[hidden] {
+      display: none;
+    }
+
+    .k23-faq-item[data-open="true"] {
+      border-color: var(--k23-accent, #b85d3b);
+    }
+
+    .k23-faq-trigger {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--k23-text, #2c221d);
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .k23-faq-qwrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .k23-faq-tag {
+      flex-shrink: 0;
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--k23-surface-deep, #e6dcd0);
+      color: var(--k23-accent-deep, #964628);
+    }
+
+    .k23-faq-qtext {
+      min-width: 0;
+    }
+
+    .k23-faq-knot {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--k23-accent-deep, #964628);
+      transition: transform 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1));
+    }
+
+    .k23-faq-item[data-open="true"] .k23-faq-knot {
+      transform: rotate(135deg);
+    }
+
+    .k23-faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 240ms var(--k23-ease, cubic-bezier(0.24, 0.82, 0.34, 1));
+    }
+
+    .k23-faq-item[data-open="true"] .k23-faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .k23-faq-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .k23-faq-ans {
+      padding: 0 12px 12px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--k23-muted, #5e4e44);
+      border-top: 1px dashed var(--k23-border, #d4c5b5);
+      padding-top: 9px;
+      margin: 0;
+    }
+
+    @media (max-width: 420px) {
+      .k23-faq-root {
+        padding: 12px 10px;
+      }
+
+      .k23-faq-trigger {
+        font-size: 12.5px;
+        padding: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k23-faq-root,
+      .k23-faq-root *,
+      .k23-faq-root *::before,
+      .k23-faq-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k23-faq-head">
+    <span class="k23-faq-title">器物养护与柴窑问录</span>
+    <div class="k23-faq-chips" role="group" aria-label="按主题筛选问答">
+      <button type="button" class="k23-faq-chip" data-k23-topic="all" aria-pressed="true">全部</button>
+      <button type="button" class="k23-faq-chip" data-k23-topic="care" aria-pressed="false">养器</button>
+      <button type="button" class="k23-faq-chip" data-k23-topic="kiln" aria-pressed="false">窑变</button>
+      <button type="button" class="k23-faq-chip" data-k23-topic="kintsugi" aria-pressed="false">金缮</button>
+    </div>
+  </div>
+
+  <div class="k23-faq-list">
+    <div class="k23-faq-item" data-k23-faq-item data-topic="care" data-open="true">
+      <button type="button" class="k23-faq-trigger" aria-expanded="true" data-k23-faq-btn>
+        <span class="k23-faq-qwrap">
+          <span class="k23-faq-tag">养器</span>
+          <span class="k23-faq-qtext">无釉荒土赤陶首次注水为何会轻微渗湿？</span>
+        </span>
+        <svg class="k23-faq-knot" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2" />
+          <path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="k23-faq-panel" role="region" data-k23-faq-panel>
+        <div class="k23-faq-inner">
+          <p class="k23-faq-ans">粗砂胎体具微透气孔隙，首次使用建议以温淘米水浸泡 4 小时并自然阴干，淀粉微粒可温和闭合胎孔并养出温润包浆。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k23-faq-item" data-k23-faq-item data-topic="kiln" data-open="false">
+      <button type="button" class="k23-faq-trigger" aria-expanded="false" data-k23-faq-btn>
+        <span class="k23-faq-qwrap">
+          <span class="k23-faq-tag">窑变</span>
+          <span class="k23-faq-qtext">每件柴烧器物的松灰斑纹为何皆不相同？</span>
+        </span>
+        <svg class="k23-faq-knot" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2" />
+          <path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="k23-faq-panel" role="region" data-k23-faq-panel>
+        <div class="k23-faq-inner">
+          <p class="k23-faq-ans">柴窑不施人工化学釉，完全依靠 72 小时松木火焰流向与自然落灰方向熔融成釉，火膛口偏厚玻青灰，窑腹偏暖赭胡麻点。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k23-faq-item" data-k23-faq-item data-topic="kintsugi" data-open="false">
+      <button type="button" class="k23-faq-trigger" aria-expanded="false" data-k23-faq-btn>
+        <span class="k23-faq-qwrap">
+          <span class="k23-faq-tag">金缮</span>
+          <span class="k23-faq-qtext">若器物日后磕损，能否寄回素窑做大漆金缮？</span>
+        </span>
+        <svg class="k23-faq-knot" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2" />
+          <path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="k23-faq-panel" role="region" data-k23-faq-panel>
+        <div class="k23-faq-inner">
+          <p class="k23-faq-ans">支持终身回窑修缮。工坊采用天然生漆调瓦灰补平后扫绘纯金粉，修缮周期约 21 日，让器物延续新的时光肌理。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var roots = document.querySelectorAll('[data-k23-accordion]:not([data-k23-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k23-init', '1');
+        var uid = (parseInt(document.documentElement.dataset.k23Uid || '0', 10) || 0) + 1;
+        document.documentElement.dataset.k23Uid = String(uid);
+
+        var items = Array.prototype.slice.call(root.querySelectorAll('[data-k23-faq-item]'));
+        var topicBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k23-topic]'));
+
+        items.forEach(function (item, idx) {
+          var btn = item.querySelector('[data-k23-faq-btn]');
+          var panel = item.querySelector('[data-k23-faq-panel]');
+          if (!btn || !panel) return;
+          var btnId = 'k23-faq-b-' + uid + '-' + idx;
+          var panelId = 'k23-faq-p-' + uid + '-' + idx;
+          btn.setAttribute('id', btnId);
+          btn.setAttribute('aria-controls', panelId);
+          panel.setAttribute('id', panelId);
+          panel.setAttribute('aria-labelledby', btnId);
+
+          btn.addEventListener('click', function () {
+            var willOpen = item.getAttribute('data-open') !== 'true';
+            item.setAttribute('data-open', willOpen ? 'true' : 'false');
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          });
+        });
+
+        topicBtns.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var topic = chip.getAttribute('data-k23-topic') || 'all';
+            topicBtns.forEach(function (c) {
+              c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+            });
+            items.forEach(function (item) {
+              var match = topic === 'all' || item.getAttribute('data-topic') === topic;
+              item.hidden = !match;
+              if (match && topic !== 'all') {
+                item.setAttribute('data-open', 'true');
+                var b = item.querySelector('[data-k23-faq-btn]');
+                if (b) b.setAttribute('aria-expanded', 'true');
+              }
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</div>

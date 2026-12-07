@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Kit 01 — Cyber Pulse Kit (赛博脉冲流光套装)
+   Namespace: .k01-* | Variables: --k01-* | Keyframes: k01-*
+   Zero bare global selectors; safe on both dark and light host canvases.
+   ========================================================================== */
+
+:root,
+.k01-root {
+  --k01-bg: #070b14;
+  --k01-surface: #0f172a;
+  --k01-surface-elevated: #131d33;
+  --k01-accent: #22d3ee;
+  --k01-accent-alt: #a855f7;
+  --k01-accent-rgb: 34, 211, 238;
+  --k01-accent-alt-rgb: 168, 85, 247;
+  --k01-text: #f1f5f9;
+  --k01-muted: #94a3b8;
+  --k01-border: #1e293b;
+  --k01-border-glow: rgba(34, 211, 238, 0.28);
+  --k01-success: #34d399;
+  --k01-warning: #fbbf24;
+  --k01-danger: #fb7185;
+  --k01-radius-sm: 8px;
+  --k01-radius-md: 14px;
+  --k01-radius-lg: 20px;
+  --k01-radius-pill: 999px;
+  --k01-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --k01-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --k01-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --k01-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --k01-shadow-glow: 0 18px 42px rgba(2, 6, 23, 0.62), 0 0 0 1px rgba(34, 211, 238, 0.16);
+}
+
+.k01-root,
+.k01-root *,
+.k01-root *::before,
+.k01-root *::after {
+  box-sizing: border-box;
+}
+
+.k01-root {
+  font-family: var(--k01-font-sans);
+  color: var(--k01-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k01-stage {
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.k01-shell {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(280px circle at 12% -10%, rgba(var(--k01-accent-rgb), 0.14), transparent 62%),
+    radial-gradient(240px circle at 92% 110%, rgba(var(--k01-accent-alt-rgb), 0.15), transparent 62%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(7, 11, 20, 0.99) 100%);
+  border: 1px solid var(--k01-border-glow);
+  border-radius: var(--k01-radius-lg);
+  box-shadow: var(--k01-shadow-glow);
+  color: var(--k01-text);
+  overflow: hidden;
+}
+
+.k01-grid-bg {
+  background-image:
+    linear-gradient(rgba(var(--k01-accent-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--k01-accent-rgb), 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.k01-mono {
+  font-family: var(--k01-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.k01-root :focus-visible {
+  outline: 2px solid var(--k01-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(var(--k01-accent-rgb), 0.22);
+}
+
+@keyframes k01-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes k01-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k01-root *,
+  .k01-root *::before,
+  .k01-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

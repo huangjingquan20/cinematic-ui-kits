@@ -1,0 +1,191 @@
+{
+  "tokenPriority": [
+    "pricing",
+    "compare",
+    "marquee",
+    "accordion",
+    "metrics",
+    "tabs",
+    "feedback",
+    "navbar",
+    "buttons",
+    "card"
+  ],
+  "categories": [
+    {
+      "id": "navbar",
+      "label": "悬浮导航 / Dock",
+      "labelEn": "Navbar & Dock",
+      "slotSlug": "navbar-dock",
+      "aliases": [
+        "navbar",
+        "navbar-dock",
+        "nav",
+        "navigation",
+        "dock",
+        "header",
+        "topbar",
+        "nav-bar",
+        "floating-nav",
+        "navigation-bar"
+      ]
+    },
+    {
+      "id": "buttons",
+      "label": "交互按钮组",
+      "labelEn": "Action Buttons",
+      "slotSlug": "action-buttons",
+      "aliases": [
+        "buttons",
+        "button",
+        "action-buttons",
+        "action-button",
+        "btn",
+        "btns",
+        "cta",
+        "cta-buttons",
+        "button-group"
+      ]
+    },
+    {
+      "id": "card",
+      "label": "特性展示卡",
+      "labelEn": "Feature Card",
+      "slotSlug": "feature-card",
+      "aliases": [
+        "card",
+        "cards",
+        "feature-card",
+        "feature-cards",
+        "feature",
+        "features",
+        "bento",
+        "bento-card",
+        "spotlight-card",
+        "showcase-card"
+      ]
+    },
+    {
+      "id": "pricing",
+      "label": "价格 / SKU 卡",
+      "labelEn": "Pricing & SKU",
+      "slotSlug": "pricing-sku-card",
+      "aliases": [
+        "pricing",
+        "pricing-sku-card",
+        "pricing-card",
+        "price",
+        "price-card",
+        "sku",
+        "sku-card",
+        "plan",
+        "plans",
+        "commerce",
+        "product-card"
+      ]
+    },
+    {
+      "id": "tabs",
+      "label": "分段控制器 / Tabs",
+      "labelEn": "Interactive Tabs",
+      "slotSlug": "interactive-tabs",
+      "aliases": [
+        "tabs",
+        "tab",
+        "interactive-tabs",
+        "segmented",
+        "segmented-control",
+        "tab-bar",
+        "pill-tabs",
+        "switcher"
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "动态数据指标",
+      "labelEn": "Metric Counter",
+      "slotSlug": "metric-counter",
+      "aliases": [
+        "metrics",
+        "metric",
+        "metric-counter",
+        "counter",
+        "counters",
+        "stats",
+        "stat",
+        "kpi",
+        "kpi-card",
+        "numbers",
+        "telemetry"
+      ]
+    },
+    {
+      "id": "marquee",
+      "label": "无限跑马灯",
+      "labelEn": "Marquee Wall",
+      "slotSlug": "marquee-wall",
+      "aliases": [
+        "marquee",
+        "marquee-wall",
+        "ticker",
+        "wall",
+        "logo-wall",
+        "testimonial-marquee",
+        "ribbon",
+        "scroll-wall"
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "拖拽对比滑块",
+      "labelEn": "Compare Slider",
+      "slotSlug": "compare-slider",
+      "aliases": [
+        "compare",
+        "compare-slider",
+        "comparison",
+        "slider",
+        "before-after",
+        "split-slider",
+        "diff-slider",
+        "image-compare"
+      ]
+    },
+    {
+      "id": "accordion",
+      "label": "折叠手风琴 / FAQ",
+      "labelEn": "Accordion & FAQ",
+      "slotSlug": "accordion-faq",
+      "aliases": [
+        "accordion",
+        "accordion-faq",
+        "faq",
+        "faqs",
+        "collapse",
+        "collapsible",
+        "disclosure",
+        "specs-accordion"
+      ]
+    },
+    {
+      "id": "feedback",
+      "label": "抽屉 / Toast / 徽章",
+      "labelEn": "Drawer, Toast & Badge",
+      "slotSlug": "drawer-toast-badge",
+      "aliases": [
+        "feedback",
+        "drawer-toast-badge",
+        "drawer",
+        "toast",
+        "toasts",
+        "badge",
+        "badges",
+        "overlay",
+        "notification",
+        "notifications",
+        "alert",
+        "status"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+<!-- Kit 01 — Cyber Pulse | Slot 7: marquee-wall -->
+<style>
+  .k01-root[data-k01-marquee],
+  .k01-root[data-k01-marquee] *,
+  .k01-root[data-k01-marquee] *::before,
+  .k01-root[data-k01-marquee] *::after {
+    box-sizing: border-box;
+  }
+
+  .k01-root[data-k01-marquee] {
+    --k01-bg: #070b14;
+    --k01-surface: #0f172a;
+    --k01-accent: #22d3ee;
+    --k01-accent-alt: #a855f7;
+    --k01-text: #f1f5f9;
+    --k01-muted: #94a3b8;
+    --k01-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --k01-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--k01-font-sans);
+    color: var(--k01-text);
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .k01-mq-shell {
+    width: 100%;
+    max-width: 560px;
+    padding: 16px 0 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    background:
+      radial-gradient(240px circle at 12% 0%, rgba(34, 211, 238, 0.14), transparent 62%),
+      radial-gradient(240px circle at 92% 105%, rgba(168, 85, 247, 0.16), transparent 62%),
+      linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(7, 11, 20, 0.99));
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .k01-mq-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .k01-mq-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .k01-mq-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--k01-accent);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+  }
+
+  .k01-mq-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .k01-mq-state {
+    font-family: var(--k01-font-mono);
+    font-size: 11px;
+    color: var(--k01-muted);
+  }
+
+  .k01-mq-btn {
+    appearance: none;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 211, 238, 0.42);
+    background: rgba(15, 23, 42, 0.9);
+    color: #cffafe;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .k01-mq-btn:hover {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: var(--k01-accent);
+  }
+
+  .k01-mq-btn[aria-pressed="true"] {
+    border-color: rgba(168, 85, 247, 0.65);
+    background: rgba(168, 85, 247, 0.2);
+    color: #f3e8ff;
+  }
+
+  .k01-mq-viewport {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  .k01-mq-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    will-change: transform;
+  }
+
+  .k01-mq-track--left {
+    animation: k01-mq-scroll-left 28s linear infinite;
+  }
+
+  .k01-mq-track--right {
+    animation: k01-mq-scroll-right 24s linear infinite;
+  }
+
+  .k01-mq-viewport:hover .k01-mq-track,
+  .k01-mq-viewport:focus-within .k01-mq-track,
+  .k01-mq-shell.k01-marquee--paused .k01-mq-track {
+    animation-play-state: paused;
+  }
+
+  .k01-mq-group {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding-right: 12px;
+    flex-shrink: 0;
+  }
+
+  .k01-mq-card {
+    width: 224px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: rgba(7, 11, 20, 0.84);
+    border: 1px solid rgba(34, 211, 238, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .k01-mq-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .k01-mq-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-family: var(--k01-font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #070b14;
+    background: linear-gradient(135deg, #22d3ee, #a855f7);
+    flex-shrink: 0;
+  }
+
+  .k01-mq-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .k01-mq-role {
+    display: block;
+    font-size: 10.5px;
+    color: var(--k01-muted);
+  }
+
+  .k01-mq-quote {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  .k01-mq-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(168, 85, 247, 0.34);
+    color: #e9d5ff;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .k01-mq-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #22d3ee;
+    box-shadow: 0 0 8px #22d3ee;
+  }
+
+  .k01-root[data-k01-marquee] :focus-visible {
+    outline: 2px solid var(--k01-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.22);
+  }
+
+  @keyframes k01-mq-scroll-left {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @keyframes k01-mq-scroll-right {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k01-mq-viewport {
+      -webkit-mask-image: none;
+      mask-image: none;
+      padding: 0 16px;
+    }
+    .k01-mq-track {
+      animation: none !important;
+      width: 100%;
+    }
+    .k01-mq-group[aria-hidden="true"] {
+      display: none;
+    }
+    .k01-mq-group--cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      width: 100%;
+      padding-right: 0;
+    }
+    .k01-mq-card {
+      width: auto;
+    }
+    .k01-mq-group--pills {
+      flex-wrap: wrap;
+      padding-right: 0;
+    }
+  }
+</style>
+
+<div class="k01-root k01-stage" data-k01-marquee>
+  <section class="k01-mq-shell" aria-label="生态口碑无限跑马灯" data-k01-shell>
+    <div class="k01-mq-head">
+      <span class="k01-mq-title">
+        <span class="k01-mq-dot" aria-hidden="true"></span>
+        生态实测口碑 · 2,400+ 节点
+      </span>
+      <div class="k01-mq-controls">
+        <span class="k01-mq-state" data-k01-state>滚动中</span>
+        <button type="button" class="k01-mq-btn" aria-pressed="false" data-k01-pause>暂停</button>
+      </div>
+    </div>
+
+    <div class="k01-mq-viewport">
+      <div class="k01-mq-track k01-mq-track--left">
+        <div class="k01-mq-group k01-mq-group--cards">
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar" aria-hidden="true">LX</span>
+              <div>
+                <span class="k01-mq-name">林序 · 算法架构师</span>
+                <span class="k01-mq-role">星云渲染实验室</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">本地跑 70B 推理首字延迟稳在 0.4ms 级，桌面液冷几乎零存在感。</p>
+          </article>
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar" aria-hidden="true">CY</span>
+              <div>
+                <span class="k01-mq-name">陈砚 · 光追引擎负责人</span>
+                <span class="k01-mq-role">量子视觉引擎</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">双雷电 5 串联 4 台 AETHER-X1，8K 实时着色渲染速度直接翻倍。</p>
+          </article>
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar" aria-hidden="true">ZH</span>
+              <div>
+                <span class="k01-mq-name">周衡 · 硬件评测主理</span>
+                <span class="k01-mq-role">零度声学工坊</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">满载 240 TOPS 实测仅 18 dBA，深夜放在显示器旁完全听不到风噪。</p>
+          </article>
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar" aria-hidden="true">SW</span>
+              <div>
+                <span class="k01-mq-name">沈微 · 安全架构总监</span>
+                <span class="k01-mq-role">极光神经网络</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">独立 AES-256 加密飞地让私密模型全程本地闭环，审计一次通过。</p>
+          </article>
+        </div>
+
+        <div class="k01-mq-group k01-mq-group--cards" aria-hidden="true">
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar">LX</span>
+              <div>
+                <span class="k01-mq-name">林序 · 算法架构师</span>
+                <span class="k01-mq-role">星云渲染实验室</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">本地跑 70B 推理首字延迟稳在 0.4ms 级，桌面液冷几乎零存在感。</p>
+          </article>
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar">CY</span>
+              <div>
+                <span class="k01-mq-name">陈砚 · 光追引擎负责人</span>
+                <span class="k01-mq-role">量子视觉引擎</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">双雷电 5 串联 4 台 AETHER-X1，8K 实时着色渲染速度直接翻倍。</p>
+          </article>
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar">ZH</span>
+              <div>
+                <span class="k01-mq-name">周衡 · 硬件评测主理</span>
+                <span class="k01-mq-role">零度声学工坊</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">满载 240 TOPS 实测仅 18 dBA，深夜放在显示器旁完全听不到风噪。</p>
+          </article>
+          <article class="k01-mq-card">
+            <div class="k01-mq-author">
+              <span class="k01-mq-avatar">SW</span>
+              <div>
+                <span class="k01-mq-name">沈微 · 安全架构总监</span>
+                <span class="k01-mq-role">极光神经网络</span>
+              </div>
+            </div>
+            <p class="k01-mq-quote">独立 AES-256 加密飞地让私密模型全程本地闭环，审计一次通过。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="k01-mq-viewport">
+      <div class="k01-mq-track k01-mq-track--right">
+        <div class="k01-mq-group k01-mq-group--pills">
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot" aria-hidden="true"></span>星云渲染实验室</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot" aria-hidden="true"></span>量子视觉引擎</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot" aria-hidden="true"></span>零度声学工坊</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot" aria-hidden="true"></span>脉冲开源算力</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot" aria-hidden="true"></span>极光神经网络</span>
+        </div>
+        <div class="k01-mq-group k01-mq-group--pills" aria-hidden="true">
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot"></span>星云渲染实验室</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot"></span>量子视觉引擎</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot"></span>零度声学工坊</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot"></span>脉冲开源算力</span>
+          <span class="k01-mq-pill"><span class="k01-mq-pill-dot"></span>极光神经网络</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const roots = document.querySelectorAll('[data-k01-marquee]:not([data-k01-init])');
+    roots.forEach((root) => {
+      root.setAttribute('data-k01-init', '1');
+      const shell = root.querySelector('[data-k01-shell]');
+      const btn = root.querySelector('[data-k01-pause]');
+      const stateEl = root.querySelector('[data-k01-state]');
+      if (!shell || !btn) return;
+
+      let paused = false;
+      btn.addEventListener('click', () => {
+        paused = !paused;
+        shell.classList.toggle('k01-marquee--paused', paused);
+        btn.setAttribute('aria-pressed', String(paused));
+        btn.textContent = paused ? '继续' : '暂停';
+        if (stateEl) stateEl.textContent = paused ? '已暂停' : '滚动中';
+      });
+    });
+  })();
+</script>

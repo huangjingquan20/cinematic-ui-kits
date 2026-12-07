@@ -1,0 +1,322 @@
+<style>
+  .k05-lum-root {
+    color-scheme: dark;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 18px;
+    background-color: var(--k05-surface, #15112a);
+    background-image: linear-gradient(165deg, rgba(192, 132, 252, 0.1) 0%, var(--k05-bg, #0b0918) 100%);
+    color: var(--k05-text, #f3eeff);
+    font-family: var(--k05-font-sans, "Inter", "PingFang SC", system-ui, sans-serif);
+    border: 1px solid var(--k05-border, #2c2452);
+    box-shadow: 0 20px 42px -18px rgba(5, 3, 18, 0.92), inset 0 1px 0 rgba(243, 238, 255, 0.2);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k05-lum-root,
+  .k05-lum-root *,
+  .k05-lum-root *::before,
+  .k05-lum-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k05-lum-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .k05-lum-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-lum-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .k05-lum-run {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    color: var(--k05-accent-alt, #38f2e6);
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(56, 242, 230, 0.12);
+    border: 1px solid rgba(56, 242, 230, 0.34);
+  }
+
+  .k05-lum-replay {
+    appearance: none;
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    background: var(--k05-surface-2, #1d173a);
+    color: var(--k05-text, #f3eeff);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .k05-lum-replay:hover {
+    border-color: var(--k05-accent-alt, #38f2e6);
+    background: #271f4d;
+  }
+
+  .k05-lum-replay:focus-visible {
+    outline: 2px solid var(--k05-accent-alt, #38f2e6);
+    outline-offset: 2px;
+  }
+
+  .k05-lum-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .k05-lum-card {
+    padding: 12px 10px;
+    border-radius: 14px;
+    background: var(--k05-surface-2, #1d173a);
+    border: 1px solid var(--k05-border, #2c2452);
+    box-shadow: inset 0 1px 0 rgba(243, 238, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .k05-lum-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--k05-muted, #b4a9d6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k05-lum-eq {
+    height: 62px;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--k05-bg, #0b0918);
+    border: 1px solid rgba(44, 36, 82, 0.85);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    align-items: end;
+  }
+
+  .k05-lum-col {
+    position: relative;
+    height: 100%;
+    border-radius: 3px;
+    background: rgba(192, 132, 252, 0.08);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .k05-lum-bar {
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    transform-origin: bottom center;
+    transform: scaleY(0.08);
+    background: linear-gradient(180deg, #f3eeff 0%, var(--k05-bar-top, #38f2e6) 14%, var(--k05-bar-bot, #c084fc) 100%);
+  }
+
+  .k05-lum-val {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--k05-text, #f3eeff);
+    white-space: nowrap;
+  }
+
+  .k05-lum-sub {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10px;
+    color: var(--k05-muted, #b4a9d6);
+    margin-top: -6px;
+  }
+
+  @media (max-width: 420px) {
+    .k05-lum-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .k05-lum-eq {
+      height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k05-lum-root,
+    .k05-lum-root *,
+    .k05-lum-root *::before,
+    .k05-lum-root *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k05-lum-root" aria-label="光子通量光谱指标矩阵">
+  <div class="k05-lum-top">
+    <h3 class="k05-lum-title">光子通量与波前遥测</h3>
+    <div class="k05-lum-actions">
+      <span class="k05-lum-run" data-k05-lum-run>CAL #01</span>
+      <button type="button" class="k05-lum-replay" data-k05-lum-replay>重新校准</button>
+    </div>
+  </div>
+
+  <div class="k05-lum-grid">
+    <article class="k05-lum-card" data-k05-lum-item data-target="98.4" data-decimals="1" data-suffix="%" data-weights="0.56,0.78,0.98,0.88,0.72" style="--k05-bar-top: #38f2e6; --k05-bar-bot: #c084fc;">
+      <div class="k05-lum-label">衍射效率</div>
+      <div class="k05-lum-eq" aria-hidden="true">
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+      </div>
+      <div class="k05-lum-val" data-k05-lum-val>0.0%</div>
+      <div class="k05-lum-sub">532nm 一级衍射峰值</div>
+    </article>
+
+    <article class="k05-lum-card" data-k05-lum-item data-target="0.04" data-decimals="2" data-suffix=" λ" data-weights="0.42,0.68,0.82,0.64,0.48" style="--k05-bar-top: #f6cf57; --k05-bar-bot: #f26bb8;">
+      <div class="k05-lum-label">波前误差</div>
+      <div class="k05-lum-eq" aria-hidden="true">
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+      </div>
+      <div class="k05-lum-val" data-k05-lum-val>0.00 λ</div>
+      <div class="k05-lum-sub">RMS 干涉相位残差</div>
+    </article>
+
+    <article class="k05-lum-card" data-k05-lum-item data-target="240" data-decimals="0" data-suffix=" Hz" data-weights="0.62,0.84,0.92,0.96,0.80" style="--k05-bar-top: #f26bb8; --k05-bar-bot: #c084fc;">
+      <div class="k05-lum-label">全息帧率</div>
+      <div class="k05-lum-eq" aria-hidden="true">
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+        <span class="k05-lum-col"><span class="k05-lum-bar" data-k05-lum-bar></span></span>
+      </div>
+      <div class="k05-lum-val" data-k05-lum-val>0 Hz</div>
+      <div class="k05-lum-sub">空间光调制刷新率</div>
+    </article>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var roots = document.querySelectorAll('.k05-lum-root:not([data-k05-init])');
+    for (var r = 0; r < roots.length; r++) {
+      (function (root) {
+        root.setAttribute('data-k05-init', '1');
+        var cards = root.querySelectorAll('[data-k05-lum-item]');
+        var replayBtn = root.querySelector('[data-k05-lum-replay]');
+        var runEl = root.querySelector('[data-k05-lum-run]');
+        var rafId = 0;
+        var runCount = 1;
+
+        var items = [];
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var weights = (card.getAttribute('data-weights') || '0.6,0.8,0.9,0.7,0.5').split(',').map(Number);
+          items.push({
+            target: parseFloat(card.getAttribute('data-target') || '0'),
+            decimals: parseInt(card.getAttribute('data-decimals') || '0', 10),
+            suffix: card.getAttribute('data-suffix') || '',
+            valEl: card.querySelector('[data-k05-lum-val]'),
+            bars: card.querySelectorAll('[data-k05-lum-bar]'),
+            weights: weights
+          });
+        }
+
+        function reducedMotion() {
+          return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function render(progress) {
+          var eased = 1 - Math.pow(1 - progress, 3);
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            var cur = it.target * eased;
+            if (it.valEl) it.valEl.textContent = cur.toFixed(it.decimals) + it.suffix;
+            for (var b = 0; b < it.bars.length; b++) {
+              var w = it.weights[b] || 0.7;
+              var sc = Math.max(0.08, Math.min(1, w * eased));
+              it.bars[b].style.transform = 'scaleY(' + sc.toFixed(3) + ')';
+            }
+          }
+        }
+
+        function play() {
+          if (rafId) cancelAnimationFrame(rafId);
+          if (reducedMotion()) {
+            render(1);
+            return;
+          }
+          render(0);
+          var start = performance.now();
+          var duration = 860;
+          function tick(now) {
+            var p = Math.min(1, (now - start) / duration);
+            render(p);
+            if (p < 1) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = 0;
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', function () {
+            runCount += 1;
+            if (runEl) runEl.textContent = 'CAL #' + (runCount < 10 ? '0' : '') + runCount;
+            play();
+          });
+        }
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          var started = false;
+          var io = new IntersectionObserver(function (entries) {
+            if (!started && entries[0] && entries[0].isIntersecting) {
+              started = true;
+              play();
+              io.disconnect();
+            }
+          }, { threshold: 0.1 });
+          io.observe(root);
+        } else {
+          play();
+        }
+      })(roots[r]);
+    }
+  })();
+</script>

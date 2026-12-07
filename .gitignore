@@ -6,6 +6,7 @@ dist/
 dist-ssr/
 *.tsbuildinfo
 .vite/
+showcase/public/vault.enc.json
 
 # Secrets & local env
 .env

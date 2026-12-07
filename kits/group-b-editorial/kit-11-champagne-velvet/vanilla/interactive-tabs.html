@@ -1,0 +1,325 @@
+<style>
+  .k11-tab-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: dark;
+    background-color: var(--k11-bg, #191216);
+    background-image: radial-gradient(ellipse at 50% 100%, rgba(231, 207, 164, 0.1), transparent 62%);
+    color: var(--k11-text, #f8f1e9);
+    border: 1px solid var(--k11-border, #45333d);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(9, 4, 8, 0.48), inset 0 1px 0 rgba(248, 241, 233, 0.08);
+    font-family: var(--k11-sans, 'Optima', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k11-tab-root *,
+  .k11-tab-root *::before,
+  .k11-tab-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k11-tab-list {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background-color: var(--k11-surface, #261c22);
+    border: 1px solid var(--k11-border, #45333d);
+    margin-bottom: 12px;
+  }
+
+  .k11-tab-cushion {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    border-radius: 10px 10px 6px 6px;
+    background: linear-gradient(180deg, rgba(231, 207, 164, 0.24) 0%, rgba(51, 37, 45, 0.96) 100%);
+    border: 1px solid rgba(231, 207, 164, 0.56);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.36s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      width 0.36s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      opacity 0.22s ease;
+  }
+
+  .k11-tab-cushion[data-ready='true'] {
+    opacity: 1;
+  }
+
+  .k11-tab-btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    flex: 1 1 0;
+    min-width: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--k11-muted, #c2adb4);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 9px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.28s ease, transform 0.2s ease;
+  }
+
+  .k11-tab-btn:hover {
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-tab-btn:active {
+    transform: scale(0.97);
+  }
+
+  .k11-tab-btn[aria-selected='true'] {
+    color: var(--k11-accent-bright, #f6e7c8);
+    font-weight: 600;
+  }
+
+  .k11-tab-btn:focus-visible {
+    outline: 2px solid var(--k11-accent-bright, #f6e7c8);
+    outline-offset: 2px;
+  }
+
+  .k11-tab-panel {
+    border-radius: 12px;
+    background-color: var(--k11-surface, #261c22);
+    border: 1px dashed rgba(231, 207, 164, 0.28);
+    padding: 14px;
+    animation: k11-tab-fade 0.34s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-tab-panel[hidden] {
+    display: none;
+  }
+
+  @keyframes k11-tab-fade {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .k11-tab-chapter {
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--k11-accent, #e7cfa4);
+    margin-bottom: 5px;
+  }
+
+  .k11-tab-heading {
+    margin: 0 0 6px;
+    font-family: var(--k11-serif, 'Baskerville', 'Songti SC', Georgia, serif);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-tab-essay {
+    margin: 0 0 11px;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--k11-muted, #c2adb4);
+  }
+
+  .k11-tab-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .k11-tab-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: var(--k11-bg, #191216);
+    border: 1px solid var(--k11-border, #45333d);
+    font-size: 11px;
+    color: var(--k11-accent, #e7cfa4);
+  }
+
+  @media (max-width: 440px) {
+    .k11-tab-root {
+      padding: 10px;
+    }
+
+    .k11-tab-panel {
+      padding: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k11-tab-root *,
+    .k11-tab-root *::before,
+    .k11-tab-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+
+    .k11-tab-panel {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="k11-tab-root" data-k11-tab-root>
+  <div class="k11-tab-list" role="tablist" aria-label="调香工坊工艺篇章" data-k11-tab-list>
+    <span class="k11-tab-cushion" data-k11-tab-cushion aria-hidden="true"></span>
+    <button type="button" role="tab" class="k11-tab-btn" id="k11-tab-0" aria-selected="true" aria-controls="k11-panel-0" tabindex="0" data-k11-tab-idx="0">原料萃香</button>
+    <button type="button" role="tab" class="k11-tab-btn" id="k11-tab-1" aria-selected="false" aria-controls="k11-panel-1" tabindex="-1" data-k11-tab-idx="1">丝绒裱匣</button>
+    <button type="button" role="tab" class="k11-tab-btn" id="k11-tab-2" aria-selected="false" aria-controls="k11-panel-2" tabindex="-1" data-k11-tab-idx="2">烫金封缄</button>
+  </div>
+
+  <div class="k11-tab-panel" role="tabpanel" id="k11-panel-0" aria-labelledby="k11-tab-0" data-k11-panel="0">
+    <div class="k11-tab-chapter">CHAPITRE I · 冷脂吸香</div>
+    <h3 class="k11-tab-heading">格拉斯清晨采撷与 360 天暗窖陈酿</h3>
+    <p class="k11-tab-essay">仅在五月清晨露水未干前手工采摘百叶玫瑰花瓣，经超临界低温萃取后入紫晶玻璃坛静置十二月，保留最柔润的蜜桃与丝绒花韵。</p>
+    <div class="k11-tab-chips">
+      <span class="k11-tab-chip">香精浓度 32%</span>
+      <span class="k11-tab-chip">天然花原精 94.6%</span>
+    </div>
+  </div>
+
+  <div class="k11-tab-panel" role="tabpanel" id="k11-panel-1" aria-labelledby="k11-tab-1" data-k11-panel="1" hidden>
+    <div class="k11-tab-chapter">CHAPITRE II · 手工裱匣</div>
+    <h3 class="k11-tab-heading">深梅紫桑蚕丝绒与香槟双股缝线</h3>
+    <p class="k11-tab-essay">每一只榉木内胆均由里昂织坊高密丝绒手工包覆，盒缘采用香槟色蜡线细密回针锁边，开启阻尼经三次手工调校，如掀开珠宝匣般柔和沉稳。</p>
+    <div class="k11-tab-chips">
+      <span class="k11-tab-chip">420g/m² 桑蚕丝绒</span>
+      <span class="k11-tab-chip">阻尼开合 1.8s</span>
+    </div>
+  </div>
+
+  <div class="k11-tab-panel" role="tabpanel" id="k11-panel-2" aria-labelledby="k11-tab-2" data-k11-panel="2" hidden>
+    <div class="k11-tab-chapter">CHAPITRE III · 私印蜡封</div>
+    <h3 class="k11-tab-heading">24K 香槟金箔压印与椭圆火漆落款</h3>
+    <p class="k11-tab-essay">工坊铜模以 118°C 恒温将礼赠姓名缩写烫印于丝绒内盖，并在香槟真丝缎带交汇处手滴珠光火漆，为每一份赠礼留下不可复制的仪式落款。</p>
+    <div class="k11-tab-chips">
+      <span class="k11-tab-chip">最多 6 位字母私印</span>
+      <span class="k11-tab-chip">手工香槟珠光蜡</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const roots = document.querySelectorAll('[data-k11-tab-root]');
+    roots.forEach((root) => {
+      if (root.dataset.k11Bound === '1') return;
+      root.dataset.k11Bound = '1';
+
+      const docEl = document.documentElement;
+      const seq = (Number(docEl.dataset.k11UidSeq || '0') || 0) + 1;
+      docEl.dataset.k11UidSeq = String(seq);
+
+      const listEl = root.querySelector('[data-k11-tab-list]');
+      const cushion = root.querySelector('[data-k11-tab-cushion]');
+      const tabs = Array.from(root.querySelectorAll('[data-k11-tab-idx]'));
+      const panels = Array.from(root.querySelectorAll('[data-k11-panel]'));
+
+      tabs.forEach((tab, idx) => {
+        const tId = 'k11-tab-' + seq + '-' + idx;
+        const pId = 'k11-panel-' + seq + '-' + idx;
+        tab.id = tId;
+        tab.setAttribute('aria-controls', pId);
+        if (panels[idx]) {
+          panels[idx].id = pId;
+          panels[idx].setAttribute('aria-labelledby', tId);
+        }
+      });
+
+      let activeIdx = 0;
+      let rafId = 0;
+
+      const syncCushion = () => {
+        const btn = tabs[activeIdx];
+        if (!btn || !cushion) return;
+        cushion.style.width = btn.offsetWidth + 'px';
+        cushion.style.transform = 'translate3d(' + btn.offsetLeft + 'px, 0, 0)';
+        cushion.dataset.ready = 'true';
+      };
+
+      const scheduleSync = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          syncCushion();
+        });
+      };
+
+      const activate = (nextIdx, moveFocus) => {
+        if (!tabs.length) return;
+        activeIdx = ((nextIdx % tabs.length) + tabs.length) % tabs.length;
+        tabs.forEach((btn, i) => {
+          const sel = i === activeIdx;
+          btn.setAttribute('aria-selected', String(sel));
+          btn.tabIndex = sel ? 0 : -1;
+        });
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== activeIdx;
+        });
+        syncCushion();
+        if (moveFocus && tabs[activeIdx]) {
+          tabs[activeIdx].focus({ preventScroll: true });
+        }
+      };
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activate(idx, false));
+        btn.addEventListener('keydown', (ev) => {
+          if (ev.key === 'ArrowRight') {
+            ev.preventDefault();
+            activate(activeIdx + 1, true);
+          } else if (ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            activate(activeIdx - 1, true);
+          } else if (ev.key === 'Home') {
+            ev.preventDefault();
+            activate(0, true);
+          } else if (ev.key === 'End') {
+            ev.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+
+      if (typeof ResizeObserver !== 'undefined' && listEl) {
+        const ro = new ResizeObserver(() => {
+          if (!root.isConnected) {
+            if (rafId) cancelAnimationFrame(rafId);
+            ro.disconnect();
+            return;
+          }
+          scheduleSync();
+        });
+        ro.observe(listEl);
+      }
+
+      scheduleSync();
+    });
+  })();
+</script>

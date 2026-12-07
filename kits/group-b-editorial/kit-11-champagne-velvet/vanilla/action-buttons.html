@@ -1,0 +1,343 @@
+<style>
+  .k11-btn-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: dark;
+    background-color: var(--k11-bg, #191216);
+    background-image: radial-gradient(circle at 18% 12%, rgba(231, 207, 164, 0.1), transparent 58%);
+    color: var(--k11-text, #f8f1e9);
+    border: 1px solid var(--k11-border, #45333d);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 18px 40px rgba(9, 4, 8, 0.45), inset 0 1px 0 rgba(248, 241, 233, 0.08);
+    font-family: var(--k11-sans, 'Optima', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k11-btn-root *,
+  .k11-btn-root *::before,
+  .k11-btn-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k11-btn-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .k11-btn-kicker {
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--k11-accent, #e7cfa4);
+  }
+
+  .k11-btn-counter {
+    font-size: 11px;
+    color: var(--k11-muted, #c2adb4);
+  }
+
+  .k11-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .k11-btn-primary,
+  .k11-btn-seal,
+  .k11-btn-ghost {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .k11-btn-primary:focus-visible,
+  .k11-btn-seal:focus-visible,
+  .k11-btn-ghost:focus-visible {
+    outline: 2px solid var(--k11-accent-bright, #f6e7c8);
+    outline-offset: 3px;
+  }
+
+  .k11-btn-primary {
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--k11-accent-bright, #f6e7c8);
+    background-color: var(--k11-accent, #e7cfa4);
+    color: #191216;
+    box-shadow: 0 8px 22px rgba(231, 207, 164, 0.22);
+    transition: transform 0.26s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      box-shadow 0.3s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      background-color 0.28s ease;
+  }
+
+  .k11-btn-primary:hover {
+    background-color: var(--k11-accent-bright, #f6e7c8);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(231, 207, 164, 0.32);
+  }
+
+  .k11-btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .k11-btn-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.56) 48%, transparent 72%);
+    transform: translate3d(-120%, 0, 0);
+    pointer-events: none;
+  }
+
+  .k11-btn-primary:hover .k11-btn-sheen,
+  .k11-btn-sheen[data-sweep='1'] {
+    animation: k11-btn-sweep 0.68s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)) forwards;
+  }
+
+  @keyframes k11-btn-sweep {
+    from {
+      transform: translate3d(-120%, 0, 0);
+    }
+    to {
+      transform: translate3d(130%, 0, 0);
+    }
+  }
+
+  .k11-btn-seal {
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(231, 207, 164, 0.44);
+    background-color: var(--k11-surface, #261c22);
+    color: var(--k11-text, #f8f1e9);
+    transition: border-color 0.3s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      background-color 0.3s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      transform 0.24s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-btn-seal:hover {
+    border-color: var(--k11-accent, #e7cfa4);
+    background-color: var(--k11-surface-elevated, #33252d);
+  }
+
+  .k11-btn-seal:active {
+    transform: scale(0.96);
+  }
+
+  .k11-btn-seal[aria-pressed='true'] {
+    background-color: #3a2932;
+    border-color: var(--k11-accent-bright, #f6e7c8);
+    color: var(--k11-accent-bright, #f6e7c8);
+  }
+
+  .k11-btn-wax-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--k11-accent, #e7cfa4);
+    transition: transform 0.36s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-btn-seal[aria-pressed='true'] .k11-btn-wax-icon {
+    transform: scale(1.12) rotate(-10deg);
+  }
+
+  .k11-btn-wax-ring {
+    transform-origin: center;
+    opacity: 0;
+  }
+
+  .k11-btn-seal[aria-pressed='true'] .k11-btn-wax-ring {
+    animation: k11-btn-ring 0.65s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)) forwards;
+  }
+
+  @keyframes k11-btn-ring {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.7);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+  }
+
+  .k11-btn-ghost {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--k11-accent, #e7cfa4);
+    transition: color 0.28s ease, background-color 0.28s ease, transform 0.22s ease;
+  }
+
+  .k11-btn-ghost:hover {
+    color: var(--k11-accent-bright, #f6e7c8);
+    background-color: rgba(231, 207, 164, 0.08);
+  }
+
+  .k11-btn-ghost:active {
+    transform: scale(0.97);
+  }
+
+  .k11-btn-thread {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+    height: 1px;
+    background-color: var(--k11-accent, #e7cfa4);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.34s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-btn-ghost:hover .k11-btn-thread,
+  .k11-btn-ghost:focus-visible .k11-btn-thread {
+    transform: scaleX(1);
+  }
+
+  .k11-btn-log {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: var(--k11-surface, #261c22);
+    border: 1px dashed rgba(231, 207, 164, 0.28);
+    font-size: 12px;
+    color: var(--k11-muted, #c2adb4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .k11-btn-log-text {
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  @media (max-width: 440px) {
+    .k11-btn-root {
+      padding: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k11-btn-root *,
+    .k11-btn-root *::before,
+    .k11-btn-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+
+    .k11-btn-sheen,
+    .k11-btn-wax-ring {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="k11-btn-root" data-k11-btn-root>
+  <div class="k11-btn-header">
+    <span class="k11-btn-kicker">RITUAL CONTROLS · 礼匣仪式</span>
+    <span class="k11-btn-counter" data-k11-btn-count>已封缄 0 枚火漆</span>
+  </div>
+
+  <div class="k11-btn-row">
+    <button type="button" class="k11-btn-primary" data-k11-btn-primary>
+      <span class="k11-btn-sheen" data-k11-btn-sheen aria-hidden="true"></span>
+      <span>定制丝绒礼盒</span>
+    </button>
+
+    <button type="button" class="k11-btn-seal" data-k11-btn-seal aria-pressed="false">
+      <svg class="k11-btn-wax-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle class="k11-btn-wax-ring" cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.2" />
+        <path d="M12 4.2L14.4 5.4L17 5.2L18.2 7.6L19.8 9.8L18.8 12.2L19.6 14.8L17.4 16.4L16.2 18.8L13.6 18.6L11.4 19.8L9.2 18.4L6.6 18.4L5.6 15.8L4.2 13.8L5.2 11.4L4.4 8.8L6.8 7.4L8 5L10.4 5.4L12 4.2Z" stroke="currentColor" stroke-width="1.35" />
+        <circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.3" />
+      </svg>
+      <span data-k11-btn-seal-label>封缄礼匣</span>
+    </button>
+
+    <button type="button" class="k11-btn-ghost" data-k11-btn-ghost>
+      <span>索取试香卡</span>
+      <span class="k11-btn-thread" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="k11-btn-log">
+    <span class="k11-btn-log-text" data-k11-btn-log aria-live="polite">待命 · 轻触按钮体验香槟缎面与蜡封反馈</span>
+    <span>GRASSE ATELIER</span>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const roots = document.querySelectorAll('[data-k11-btn-root]');
+    roots.forEach((root) => {
+      if (root.dataset.k11Bound === '1') return;
+      root.dataset.k11Bound = '1';
+
+      const primaryBtn = root.querySelector('[data-k11-btn-primary]');
+      const sheenEl = root.querySelector('[data-k11-btn-sheen]');
+      const sealBtn = root.querySelector('[data-k11-btn-seal]');
+      const sealLabel = root.querySelector('[data-k11-btn-seal-label]');
+      const ghostBtn = root.querySelector('[data-k11-btn-ghost]');
+      const logEl = root.querySelector('[data-k11-btn-log]');
+      const countEl = root.querySelector('[data-k11-btn-count]');
+
+      let sealedCount = 0;
+      let sampleCount = 0;
+
+      if (primaryBtn && sheenEl) {
+        primaryBtn.addEventListener('click', () => {
+          sheenEl.dataset.sweep = '0';
+          void sheenEl.offsetWidth;
+          sheenEl.dataset.sweep = '1';
+          if (logEl) logEl.textContent = '已开启香槟丝绒礼盒高定配装流程';
+        });
+      }
+
+      if (sealBtn) {
+        sealBtn.addEventListener('click', () => {
+          const next = sealBtn.getAttribute('aria-pressed') !== 'true';
+          sealBtn.setAttribute('aria-pressed', String(next));
+          if (next) sealedCount += 1;
+          if (sealLabel) sealLabel.textContent = next ? '已落香槟蜡封' : '封缄礼匣';
+          if (countEl) countEl.textContent = '已封缄 ' + sealedCount + ' 枚火漆';
+          if (logEl) {
+            logEl.textContent = next
+              ? '椭圆形香槟火漆已压印于丝带交汇处'
+              : '已启封礼匣丝带，可重新调整贺卡落款';
+          }
+        });
+      }
+
+      if (ghostBtn) {
+        ghostBtn.addEventListener('click', () => {
+          sampleCount += 1;
+          if (logEl) {
+            logEl.textContent = '已登记第 ' + sampleCount + ' 份格拉斯棉纸试香卡寄送';
+          }
+        });
+      }
+    });
+  })();
+</script>

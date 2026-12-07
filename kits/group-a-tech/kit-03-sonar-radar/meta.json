@@ -1,0 +1,112 @@
+{
+  "id": "kit-03-sonar-radar",
+  "name": "雷达声呐精密仪表套装",
+  "nameEn": "Sonar Radar Telemetry Kit",
+  "group": "group-a-tech",
+  "cssPrefix": "k03",
+  "mode": "dark",
+  "scenes": ["showcase"],
+  "styleTags": ["sonar", "radar", "telemetry", "precision", "dark", "声呐仪表"],
+  "description": "深渊声呐与相控阵雷达遥测仪表套装：同心测距环、荧光绿扫频光束、直角瞄准刻度与等宽遥测读数。",
+  "palette": {
+    "bg": "#041114",
+    "surface": "#082026",
+    "accent": "#10f5a0",
+    "accentAlt": "#38e8ff",
+    "text": "#e2fdf4",
+    "border": "#13424c",
+    "muted": "#7eb8b2"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "方位刻度声呐导航栏",
+      "nameEn": "Azimuth Sonar Navbar",
+      "category": "navbar",
+      "description": "顶部方位角刻度尺搭配滑动荧光瞄准框与精简 HUD 模式切换。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "声呐发射指令按钮组",
+      "nameEn": "Sonar Ping Command Buttons",
+      "category": "buttons",
+      "description": "主动声呐脉冲波纹发射钮、四角内收锁定开关、扫频描边钮与分贝增益步进器。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "极坐标雷达视界卡",
+      "nameEn": "Polar Radar Scope Card",
+      "category": "card",
+      "description": "交互式极坐标扫描视界与指针十字准星坐标追踪，支持主动声呐与被动监听模式切换。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "声呐阵列规格选配卡",
+      "nameEn": "Sonar Array SKU Configurator",
+      "category": "pricing",
+      "description": "双轴规格与频段实时计算人民币价格，含脉冲荧光推荐角标与部署单生成反馈。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "侧轨声学通道选项卡",
+      "nameEn": "Vertical Channel Rail Tabs",
+      "category": "tabs",
+      "description": "宽屏垂直侧轨滑动游标、窄屏自适应顶轨切换的声学通道频谱面板，支持全键盘导航。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "径向弧形遥测仪表卡",
+      "nameEn": "Radial Arc Telemetry Gauges",
+      "category": "metrics",
+      "description": "三联 SVG 径向弧形刻度表盘联动 RAF 等宽数字递增，支持一键重新扫描回放。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "水听器坐标报文跑马灯",
+      "nameEn": "Hydrophone Dispatch Tape",
+      "category": "marquee",
+      "description": "深海接触目标坐标报文无缝滚动带，支持悬停缓停、暂停/继续与 1x/0.5x 速率调节。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "声学杂波降噪对比滑块",
+      "nameEn": "Acoustic Bathymetry Compare",
+      "category": "compare",
+      "description": "原始声学散射杂波与降噪海底地形等高线实时拖拽对比，支持 PointerEvents 与键盘微调。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "声学协议档案手风琴",
+      "nameEn": "Acoustic Protocol Dossier",
+      "category": "accordion",
+      "description": "精密平齐协议档案条目、三角准星旋转指示与 0fr-1fr 丝滑折叠展开，支持全部展开/收起。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "左侧浮窗抽屉与回波告警组",
+      "nameEn": "HUD Drawer, Toasts & Badges",
+      "category": "feedback",
+      "description": "左滑悬浮目标档案抽屉、右下角单行回波通知栈与声呐状态徽章的零遮挡协同反馈组。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

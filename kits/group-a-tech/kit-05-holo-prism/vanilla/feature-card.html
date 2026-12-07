@@ -1,0 +1,292 @@
+<style>
+  .k05-lns-root {
+    --k05-mx: 50%;
+    --k05-my: 44%;
+    color-scheme: dark;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 20px;
+    background-color: var(--k05-surface, #15112a);
+    background-image:
+      radial-gradient(240px circle at var(--k05-mx, 50%) var(--k05-my, 44%), rgba(192, 132, 252, 0.16), transparent 68%),
+      linear-gradient(160deg, rgba(29, 23, 58, 0.92) 0%, var(--k05-bg, #0b0918) 100%);
+    color: var(--k05-text, #f3eeff);
+    font-family: var(--k05-font-sans, "Inter", "PingFang SC", system-ui, sans-serif);
+    border: 1px solid var(--k05-border, #2c2452);
+    box-shadow: 0 22px 46px -20px rgba(4, 2, 14, 0.92), inset 0 1px 0 rgba(243, 238, 255, 0.22);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k05-lns-root,
+  .k05-lns-root *,
+  .k05-lns-root *::before,
+  .k05-lns-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k05-lns-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .k05-lns-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-lns-badge {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(56, 242, 230, 0.14);
+    border: 1px solid rgba(56, 242, 230, 0.4);
+    color: var(--k05-accent-alt, #38f2e6);
+    white-space: nowrap;
+  }
+
+  .k05-lns-bench {
+    position: relative;
+    border-radius: 14px;
+    background: var(--k05-bg, #0b0918);
+    border: 1px solid var(--k05-border, #2c2452);
+    padding: 8px;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+
+  .k05-lns-bench::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, transparent 22%, rgba(192, 132, 252, 0.08) 44%, rgba(56, 242, 230, 0.09) 56%, transparent 78%);
+    pointer-events: none;
+  }
+
+  .k05-lns-svg {
+    display: block;
+    width: 100%;
+    height: 122px;
+  }
+
+  .k05-lns-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(44, 36, 82, 0.8);
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11px;
+    color: var(--k05-muted, #b4a9d6);
+  }
+
+  .k05-lns-hud strong {
+    color: var(--k05-text, #f3eeff);
+    font-weight: 600;
+  }
+
+  .k05-lns-media {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .k05-lns-pill {
+    appearance: none;
+    border: 1px solid var(--k05-border, #2c2452);
+    background: var(--k05-surface-2, #1d173a);
+    color: var(--k05-muted, #b4a9d6);
+    border-radius: 11px;
+    padding: 8px 6px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+
+  .k05-lns-pill:hover {
+    color: var(--k05-text, #f3eeff);
+    border-color: rgba(192, 132, 252, 0.55);
+  }
+
+  .k05-lns-pill[aria-pressed="true"] {
+    color: var(--k05-text, #f3eeff);
+    border-color: var(--k05-accent, #c084fc);
+    background: linear-gradient(135deg, rgba(192, 132, 252, 0.24), rgba(56, 242, 230, 0.14));
+    box-shadow: inset 0 1px 0 rgba(243, 238, 255, 0.26);
+  }
+
+  .k05-lns-pill:focus-visible {
+    outline: 2px solid var(--k05-accent-alt, #38f2e6);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k05-lns-root,
+    .k05-lns-root *,
+    .k05-lns-root *::before,
+    .k05-lns-root *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k05-lns-root" aria-label="全息棱镜折射光路卡">
+  <div class="k05-lns-top">
+    <h3 class="k05-lns-title">衍射晶体棱镜光具座</h3>
+    <span class="k05-lns-badge" data-k05-lns-abbe>nD 1.52 · Vd 64.2</span>
+  </div>
+
+  <div class="k05-lns-bench" data-k05-lns-bench>
+    <svg class="k05-lns-svg" viewBox="0 0 420 122" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient data-k05-lns-grad x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c084fc" stop-opacity="0.34" />
+          <stop offset="50%" stop-color="#38f2e6" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#f26bb8" stop-opacity="0.32" />
+        </linearGradient>
+      </defs>
+      <line x1="14" y1="78" x2="165" y2="62" stroke="#f3eeff" stroke-width="2.2" stroke-linecap="round" data-k05-lns-in />
+      <polygon points="165,62 246,42 254,78" fill="rgba(243,238,255,0.12)" data-k05-lns-core />
+      <line x1="242" y1="48" x2="404" y2="24" stroke="#c084fc" stroke-width="2.1" stroke-linecap="round" data-k05-lns-ray="0" />
+      <line x1="245" y1="56" x2="404" y2="48" stroke="#38f2e6" stroke-width="2.1" stroke-linecap="round" data-k05-lns-ray="1" />
+      <line x1="248" y1="64" x2="404" y2="74" stroke="#f6cf57" stroke-width="2.1" stroke-linecap="round" data-k05-lns-ray="2" />
+      <line x1="251" y1="72" x2="404" y2="98" stroke="#f26bb8" stroke-width="2.1" stroke-linecap="round" data-k05-lns-ray="3" />
+      <polygon points="210,12 276,108 144,108" stroke="#f3eeff" stroke-opacity="0.72" stroke-width="1.4" data-k05-lns-prism />
+      <line x1="210" y1="15" x2="210" y2="106" stroke="#38f2e6" stroke-opacity="0.24" stroke-dasharray="3 3" />
+    </svg>
+
+    <div class="k05-lns-hud" aria-live="polite">
+      <span>入射角 <strong data-k05-lns-theta>θi 32.0°</strong></span>
+      <span>色散角 <strong data-k05-lns-delta>Δλ 14.8°</strong></span>
+      <span data-k05-lns-mat>BK7 光学玻璃</span>
+    </div>
+  </div>
+
+  <div class="k05-lns-media" role="group" aria-label="选择棱镜介质">
+    <button type="button" class="k05-lns-pill" data-k05-lns-medium="0" aria-pressed="true">BK7 光学玻璃</button>
+    <button type="button" class="k05-lns-pill" data-k05-lns-medium="1" aria-pressed="false">SF11 高色散火石</button>
+    <button type="button" class="k05-lns-pill" data-k05-lns-medium="2" aria-pressed="false">LiNbO₃ 铌酸锂</button>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var MEDIA = [
+      { name: 'BK7 光学玻璃', nd: '1.52', vd: '64.2', spread: 1.0, baseDelta: 14.8 },
+      { name: 'SF11 高色散火石', nd: '1.78', vd: '25.8', spread: 1.48, baseDelta: 24.6 },
+      { name: 'LiNbO₃ 铌酸锂', nd: '2.21', vd: '18.4', spread: 1.85, baseDelta: 33.2 }
+    ];
+
+    var roots = document.querySelectorAll('.k05-lns-root:not([data-k05-init])');
+    for (var r = 0; r < roots.length; r++) {
+      (function (root) {
+        root.setAttribute('data-k05-init', '1');
+        window.__k05Seq = (window.__k05Seq || 0) + 1;
+        var uid = 'k05-lns-g-' + window.__k05Seq;
+
+        var grad = root.querySelector('[data-k05-lns-grad]');
+        var prism = root.querySelector('[data-k05-lns-prism]');
+        if (grad && prism) {
+          grad.setAttribute('id', uid);
+          prism.setAttribute('fill', 'url(#' + uid + ')');
+        }
+
+        var bench = root.querySelector('[data-k05-lns-bench]');
+        var inRay = root.querySelector('[data-k05-lns-in]');
+        var corePoly = root.querySelector('[data-k05-lns-core]');
+        var rays = root.querySelectorAll('[data-k05-lns-ray]');
+        var abbeEl = root.querySelector('[data-k05-lns-abbe]');
+        var thetaEl = root.querySelector('[data-k05-lns-theta]');
+        var deltaEl = root.querySelector('[data-k05-lns-delta]');
+        var matEl = root.querySelector('[data-k05-lns-mat]');
+        var pills = root.querySelectorAll('[data-k05-lns-medium]');
+
+        var mediumIdx = 0;
+        var tiltNorm = 0;
+
+        function renderOptics() {
+          var m = MEDIA[mediumIdx] || MEDIA[0];
+          var inY = Math.round(78 + tiltNorm * 22);
+          var hitY = Math.round(62 + tiltNorm * 10);
+          if (inRay) {
+            inRay.setAttribute('y1', String(inY));
+            inRay.setAttribute('y2', String(hitY));
+          }
+          var offsets = [-32, -11, 11, 32];
+          var centerExit = 60 - tiltNorm * 14;
+          for (var i = 0; i < rays.length; i++) {
+            var y2 = Math.max(10, Math.min(112, Math.round(centerExit + offsets[i] * m.spread)));
+            var y1 = Math.round(48 + i * 8 + tiltNorm * 4);
+            rays[i].setAttribute('y1', String(y1));
+            rays[i].setAttribute('y2', String(y2));
+          }
+          if (corePoly) {
+            corePoly.setAttribute('points', '165,' + hitY + ' 242,' + Math.round(48 + tiltNorm * 4) + ' 251,' + Math.round(72 + tiltNorm * 4));
+          }
+          var theta = (32 + tiltNorm * 16).toFixed(1);
+          var delta = (m.baseDelta + Math.abs(tiltNorm) * 4.2).toFixed(1);
+          if (abbeEl) abbeEl.textContent = 'nD ' + m.nd + ' · Vd ' + m.vd;
+          if (thetaEl) thetaEl.textContent = 'θi ' + theta + '°';
+          if (deltaEl) deltaEl.textContent = 'Δλ ' + delta + '°';
+          if (matEl) matEl.textContent = m.name;
+        }
+
+        if (bench) {
+          bench.addEventListener('pointermove', function (e) {
+            var rect = bench.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var rx = (e.clientX - rect.left) / rect.width;
+            var ry = (e.clientY - rect.top) / rect.height;
+            tiltNorm = Math.max(-1, Math.min(1, (ry - 0.5) * 2));
+            root.style.setProperty('--k05-mx', Math.round(rx * 100) + '%');
+            root.style.setProperty('--k05-my', Math.round(ry * 100) + '%');
+            renderOptics();
+          });
+          bench.addEventListener('pointerleave', function () {
+            tiltNorm = 0;
+            root.style.setProperty('--k05-mx', '50%');
+            root.style.setProperty('--k05-my', '44%');
+            renderOptics();
+          });
+        }
+
+        for (var j = 0; j < pills.length; j++) {
+          (function (idx) {
+            pills[idx].addEventListener('click', function () {
+              mediumIdx = idx;
+              for (var k = 0; k < pills.length; k++) {
+                pills[k].setAttribute('aria-pressed', k === idx ? 'true' : 'false');
+              }
+              renderOptics();
+            });
+          })(j);
+        }
+
+        renderOptics();
+      })(roots[r]);
+    }
+  })();
+</script>

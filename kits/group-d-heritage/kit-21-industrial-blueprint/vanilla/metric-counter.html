@@ -1,0 +1,335 @@
+<div class="k21-met-root" data-k21-met>
+  <style>
+    .k21-met-root,
+    .k21-met-root *,
+    .k21-met-root *::before,
+    .k21-met-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k21-met-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+      background-color: var(--k21-bg, #0a2240);
+      background-image:
+        linear-gradient(rgba(103, 232, 249, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.14) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.36));
+      border-radius: var(--k21-radius, 2px);
+      color: var(--k21-text, #eef8ff);
+      font-family: var(--k21-font-sans, 'DIN Alternate', 'Helvetica Neue', 'PingFang SC', sans-serif);
+      box-shadow: 0 12px 28px rgba(3, 12, 26, 0.42);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k21-met-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--k21-line, rgba(103, 232, 249, 0.32));
+    }
+
+    .k21-met-title {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--k21-accent, #67e8f9);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .k21-met-replay {
+      appearance: none;
+      border: 1px solid var(--k21-line, rgba(103, 232, 249, 0.42));
+      background: var(--k21-surface-deep, #071930);
+      color: var(--k21-text, #eef8ff);
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      padding: 4px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .k21-met-replay:hover {
+      background: rgba(103, 232, 249, 0.16);
+      border-color: var(--k21-accent, #67e8f9);
+      color: var(--k21-accent, #67e8f9);
+    }
+
+    .k21-met-replay:focus-visible {
+      outline: 2px solid var(--k21-warn, #facc15);
+      outline-offset: 2px;
+    }
+
+    .k21-met-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .k21-met-card {
+      position: relative;
+      padding: 10px 8px;
+      background: var(--k21-surface, #0e2d54);
+      border: 1px solid var(--k21-line-soft, rgba(103, 232, 249, 0.28));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .k21-met-gauge {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      margin-bottom: 6px;
+      display: grid;
+      place-items: center;
+    }
+
+    .k21-met-svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+      display: block;
+    }
+
+    .k21-met-track {
+      fill: none;
+      stroke: rgba(103, 232, 249, 0.16);
+      stroke-width: 4;
+    }
+
+    .k21-met-arc {
+      fill: none;
+      stroke: var(--k21-accent, #67e8f9);
+      stroke-width: 4;
+      stroke-linecap: butt;
+    }
+
+    .k21-met-pct {
+      position: absolute;
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--k21-warn, #facc15);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .k21-met-val {
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--k21-text, #eef8ff);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .k21-met-label {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--k21-text-muted, #9bc3e4);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .k21-met-code {
+      margin-top: 3px;
+      font-family: var(--k21-font-mono, ui-monospace, monospace);
+      font-size: 9px;
+      color: rgba(103, 232, 249, 0.72);
+    }
+
+    @media (max-width: 390px) {
+      .k21-met-root {
+        padding: 11px;
+      }
+      .k21-met-grid {
+        gap: 6px;
+      }
+      .k21-met-card {
+        padding: 8px 4px;
+      }
+      .k21-met-gauge,
+      .k21-met-svg {
+        width: 56px;
+        height: 56px;
+      }
+      .k21-met-val {
+        font-size: 12.5px;
+      }
+      .k21-met-label {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k21-met-root *,
+      .k21-met-root *::before,
+      .k21-met-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k21-met-head">
+    <span class="k21-met-title">CMM TELEMETRY · 径向公差遥测</span>
+    <button type="button" class="k21-met-replay" data-k21-met-replay>重新标定</button>
+  </div>
+
+  <div class="k21-met-grid">
+    <div class="k21-met-card" data-k21-met-item data-target="0.002" data-decimals="3" data-suffix=" mm" data-ratio="0.96">
+      <div class="k21-met-gauge">
+        <svg class="k21-met-svg" viewBox="0 0 68 68" aria-hidden="true">
+          <circle class="k21-met-track" cx="34" cy="34" r="27" />
+          <circle class="k21-met-arc" cx="34" cy="34" r="27" stroke-dasharray="169.65" stroke-dashoffset="169.65" data-k21-met-arc />
+        </svg>
+        <span class="k21-met-pct" data-k21-met-pct>0%</span>
+      </div>
+      <div class="k21-met-val" data-k21-met-val>0.000 mm</div>
+      <div class="k21-met-label">重复定位精度</div>
+      <div class="k21-met-code">ISO 230-2</div>
+    </div>
+
+    <div class="k21-met-card" data-k21-met-item data-target="18400" data-decimals="0" data-suffix=" RPM" data-ratio="0.88">
+      <div class="k21-met-gauge">
+        <svg class="k21-met-svg" viewBox="0 0 68 68" aria-hidden="true">
+          <circle class="k21-met-track" cx="34" cy="34" r="27" />
+          <circle class="k21-met-arc" cx="34" cy="34" r="27" stroke-dasharray="169.65" stroke-dashoffset="169.65" data-k21-met-arc />
+        </svg>
+        <span class="k21-met-pct" data-k21-met-pct>0%</span>
+      </div>
+      <div class="k21-met-val" data-k21-met-val>0 RPM</div>
+      <div class="k21-met-label">主轴最高转速</div>
+      <div class="k21-met-code">HSK-A63</div>
+    </div>
+
+    <div class="k21-met-card" data-k21-met-item data-target="99.92" data-decimals="2" data-suffix=" %" data-ratio="0.99">
+      <div class="k21-met-gauge">
+        <svg class="k21-met-svg" viewBox="0 0 68 68" aria-hidden="true">
+          <circle class="k21-met-track" cx="34" cy="34" r="27" />
+          <circle class="k21-met-arc" cx="34" cy="34" r="27" stroke-dasharray="169.65" stroke-dashoffset="169.65" data-k21-met-arc />
+        </svg>
+        <span class="k21-met-pct" data-k21-met-pct>0%</span>
+      </div>
+      <div class="k21-met-val" data-k21-met-val>0.00 %</div>
+      <div class="k21-met-label">首检合格率</div>
+      <div class="k21-met-code">ZEISS CMM</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CIRC = 2 * Math.PI * 27;
+      var roots = document.querySelectorAll('[data-k21-met]:not([data-k21-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k21-init', '1');
+        var cards = Array.prototype.slice.call(root.querySelectorAll('[data-k21-met-item]'));
+        var replayBtn = root.querySelector('[data-k21-met-replay]');
+        var rafId = null;
+        var hasRun = false;
+
+        function formatVal(val, decimals, suffix) {
+          if (decimals > 0) {
+            return val.toFixed(decimals) + suffix;
+          }
+          return Math.round(val).toLocaleString('en-US') + suffix;
+        }
+
+        function applyProgress(t) {
+          cards.forEach(function (card) {
+            var target = Number(card.getAttribute('data-target') || '0');
+            var decimals = Number(card.getAttribute('data-decimals') || '0');
+            var suffix = card.getAttribute('data-suffix') || '';
+            var ratio = Number(card.getAttribute('data-ratio') || '0.9');
+            var valEl = card.querySelector('[data-k21-met-val]');
+            var arcEl = card.querySelector('[data-k21-met-arc]');
+            var pctEl = card.querySelector('[data-k21-met-pct]');
+            var cur = target * t;
+            if (valEl) valEl.textContent = formatVal(cur, decimals, suffix);
+            if (arcEl) {
+              arcEl.style.strokeDasharray = CIRC.toFixed(2);
+              arcEl.style.strokeDashoffset = (CIRC * (1 - ratio * t)).toFixed(2);
+            }
+            if (pctEl) pctEl.textContent = Math.round(ratio * t * 100) + '%';
+          });
+        }
+
+        function runAnimation() {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) {
+            applyProgress(1);
+            return;
+          }
+          var start = performance.now();
+          var duration = 950;
+          function tick(now) {
+            var elapsed = Math.max(0, now - start);
+            var raw = Math.min(1, elapsed / duration);
+            var eased = 1 - Math.pow(1 - raw, 3);
+            applyProgress(eased);
+            if (raw < 1) {
+              rafId = window.requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+            }
+          }
+          applyProgress(0);
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', function () {
+            hasRun = true;
+            runAnimation();
+          });
+        }
+
+        if (typeof IntersectionObserver === 'function') {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && !hasRun) {
+                hasRun = true;
+                runAnimation();
+                io.disconnect();
+              }
+            });
+          }, { threshold: 0.15 });
+          io.observe(root);
+        }
+
+        window.setTimeout(function () {
+          if (!hasRun) {
+            hasRun = true;
+            runAnimation();
+          }
+        }, 200);
+      });
+    })();
+  </script>
+</div>

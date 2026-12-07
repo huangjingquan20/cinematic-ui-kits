@@ -1,0 +1,368 @@
+<style>
+  .k05-flt-root {
+    --k05-band-color: #c084fc;
+    --k05-needle-pos: 18%;
+    color-scheme: dark;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 18px;
+    background-color: var(--k05-surface, #15112a);
+    background-image: linear-gradient(170deg, rgba(29, 23, 58, 0.9) 0%, var(--k05-bg, #0b0918) 100%);
+    color: var(--k05-text, #f3eeff);
+    font-family: var(--k05-font-sans, "Inter", "PingFang SC", system-ui, sans-serif);
+    border: 1px solid var(--k05-border, #2c2452);
+    box-shadow: 0 18px 40px -16px rgba(5, 3, 18, 0.9), inset 0 1px 0 rgba(243, 238, 255, 0.18);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k05-flt-root,
+  .k05-flt-root *,
+  .k05-flt-root *::before,
+  .k05-flt-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k05-flt-tablist {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--k05-bg, #0b0918);
+    border: 1px solid var(--k05-border, #2c2452);
+  }
+
+  .k05-flt-pill {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    height: calc(100% - 8px);
+    width: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(192, 132, 252, 0.24), rgba(56, 242, 230, 0.18));
+    border: 1px solid var(--k05-band-color, #c084fc);
+    box-shadow: 0 0 14px -4px var(--k05-band-color, #c084fc), inset 0 1px 0 rgba(243, 238, 255, 0.28);
+    transform: translateX(0);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+    pointer-events: none;
+  }
+
+  .k05-flt-tab {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--k05-muted, #b4a9d6);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    transition: color 180ms ease;
+  }
+
+  .k05-flt-tab:hover,
+  .k05-flt-tab[aria-selected="true"] {
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-flt-tab:focus-visible {
+    outline: 2px solid var(--k05-accent-alt, #38f2e6);
+    outline-offset: 2px;
+  }
+
+  .k05-flt-panel {
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 14px;
+    background: var(--k05-surface-2, #1d173a);
+    border: 1px solid var(--k05-border, #2c2452);
+  }
+
+  .k05-flt-panel[hidden] {
+    display: none;
+  }
+
+  .k05-flt-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .k05-flt-heading {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--k05-text, #f3eeff);
+  }
+
+  .k05-flt-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--k05-muted, #b4a9d6);
+  }
+
+  .k05-flt-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .k05-flt-stat {
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: var(--k05-bg, #0b0918);
+    border: 1px solid var(--k05-border, #2c2452);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .k05-flt-stat-k {
+    font-size: 11px;
+    color: var(--k05-muted, #b4a9d6);
+  }
+
+  .k05-flt-stat-v {
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--k05-band-color, #c084fc);
+  }
+
+  .k05-flt-spectrum-wrap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(44, 36, 82, 0.78);
+  }
+
+  .k05-flt-spectrum-bar {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #c084fc 0%, #38f2e6 36%, #f6cf57 68%, #f26bb8 100%);
+    box-shadow: inset 0 1px 2px rgba(11, 9, 24, 0.55);
+  }
+
+  .k05-flt-needle {
+    position: absolute;
+    top: -4px;
+    left: var(--k05-needle-pos, 18%);
+    width: 14px;
+    height: 16px;
+    margin-left: -7px;
+    border-radius: 4px;
+    background: var(--k05-text, #f3eeff);
+    border: 2px solid var(--k05-bg, #0b0918);
+    box-shadow: 0 0 10px var(--k05-band-color, #c084fc);
+    transition: left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .k05-flt-scale {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--k05-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10px;
+    color: var(--k05-muted, #b4a9d6);
+  }
+
+  @media (max-width: 440px) {
+    .k05-flt-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k05-flt-root,
+    .k05-flt-root *,
+    .k05-flt-root *::before,
+    .k05-flt-root *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k05-flt-root" aria-label="光谱折射分层标签器">
+  <div class="k05-flt-tablist" role="tablist" aria-label="光学通道标签" data-k05-flt-list>
+    <span class="k05-flt-pill" data-k05-flt-pill aria-hidden="true"></span>
+    <button type="button" class="k05-flt-tab" role="tab" aria-selected="true" tabindex="0" data-k05-flt-tab="0" data-color="#c084fc" data-pos="18%">衍射光栅</button>
+    <button type="button" class="k05-flt-tab" role="tab" aria-selected="false" tabindex="-1" data-k05-flt-tab="1" data-color="#38f2e6" data-pos="44%">空间波导</button>
+    <button type="button" class="k05-flt-tab" role="tab" aria-selected="false" tabindex="-1" data-k05-flt-tab="2" data-color="#f6cf57" data-pos="68%">干涉校准</button>
+    <button type="button" class="k05-flt-tab" role="tab" aria-selected="false" tabindex="-1" data-k05-flt-tab="3" data-color="#f26bb8" data-pos="88%">色散补偿</button>
+  </div>
+
+  <div class="k05-flt-panel" role="tabpanel" data-k05-flt-panel="0">
+    <div class="k05-flt-grid">
+      <div>
+        <h4 class="k05-flt-heading">纳米压印表面浮雕光栅</h4>
+        <p class="k05-flt-desc">以 450nm 蓝紫相干入射光在 410nm 周期微槽内实现高一级衍射效率，兼顾宽视场与边缘亮度均匀。</p>
+      </div>
+      <div class="k05-flt-stats">
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">峰值波长</span><span class="k05-flt-stat-v">450 nm</span></div>
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">光栅周期</span><span class="k05-flt-stat-v">410 nm</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="k05-flt-panel" role="tabpanel" data-k05-flt-panel="1" hidden>
+    <div class="k05-flt-grid">
+      <div>
+        <h4 class="k05-flt-heading">高折射率全内反射波导</h4>
+        <p class="k05-flt-desc">采用 nD 1.92 稀土光学基底，在 0.7mm 超薄镜片中实现全反射无损耗扩瞳输出与 532nm 绿光锁定。</p>
+      </div>
+      <div class="k05-flt-stats">
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">峰值波长</span><span class="k05-flt-stat-v">532 nm</span></div>
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">透过率</span><span class="k05-flt-stat-v">94.8%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="k05-flt-panel" role="tabpanel" data-k05-flt-panel="2" hidden>
+    <div class="k05-flt-grid">
+      <div>
+        <h4 class="k05-flt-heading">迈克尔逊激光干涉校准</h4>
+        <p class="k05-flt-desc">以 589nm 钠 D 线双参考光束实时解算波前相位差，自动补偿微米级热漂移与压电微动误差。</p>
+      </div>
+      <div class="k05-flt-stats">
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">峰值波长</span><span class="k05-flt-stat-v">589 nm</span></div>
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">波前精度</span><span class="k05-flt-stat-v">λ / 25</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="k05-flt-panel" role="tabpanel" data-k05-flt-panel="3" hidden>
+    <div class="k05-flt-grid">
+      <div>
+        <h4 class="k05-flt-heading">双胶合棱镜消色差补偿</h4>
+        <p class="k05-flt-desc">组合冕牌与重火石棱镜对 638nm 红光边缘色散进行二次折返抑制，消除全息像面彩色镶边。</p>
+      </div>
+      <div class="k05-flt-stats">
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">峰值波长</span><span class="k05-flt-stat-v">638 nm</span></div>
+        <div class="k05-flt-stat"><span class="k05-flt-stat-k">色差残余</span><span class="k05-flt-stat-v">&lt; 0.6 px</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="k05-flt-spectrum-wrap" aria-hidden="true">
+    <div class="k05-flt-spectrum-bar">
+      <span class="k05-flt-needle"></span>
+    </div>
+    <div class="k05-flt-scale">
+      <span>400 nm</span>
+      <span>500 nm</span>
+      <span>600 nm</span>
+      <span>700 nm</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var roots = document.querySelectorAll('.k05-flt-root:not([data-k05-init])');
+    for (var r = 0; r < roots.length; r++) {
+      (function (root) {
+        root.setAttribute('data-k05-init', '1');
+        window.__k05Seq = (window.__k05Seq || 0) + 1;
+        var uid = 'k05-flt-' + window.__k05Seq;
+
+        var list = root.querySelector('[data-k05-flt-list]');
+        var pill = root.querySelector('[data-k05-flt-pill]');
+        var tabs = root.querySelectorAll('[data-k05-flt-tab]');
+        var panels = root.querySelectorAll('[data-k05-flt-panel]');
+        if (!list || !pill || !tabs.length) return;
+
+        for (var i = 0; i < tabs.length; i++) {
+          var tId = uid + '-t-' + i;
+          var pId = uid + '-p-' + i;
+          tabs[i].setAttribute('id', tId);
+          tabs[i].setAttribute('aria-controls', pId);
+          if (panels[i]) {
+            panels[i].setAttribute('id', pId);
+            panels[i].setAttribute('aria-labelledby', tId);
+          }
+        }
+
+        var activeIdx = 0;
+
+        function movePill() {
+          var cur = tabs[activeIdx];
+          if (!cur) return;
+          pill.style.width = cur.offsetWidth + 'px';
+          pill.style.transform = 'translateX(' + cur.offsetLeft + 'px)';
+        }
+
+        function selectTab(idx, focusTab) {
+          activeIdx = idx;
+          for (var j = 0; j < tabs.length; j++) {
+            var sel = j === idx;
+            tabs[j].setAttribute('aria-selected', sel ? 'true' : 'false');
+            tabs[j].setAttribute('tabindex', sel ? '0' : '-1');
+            if (panels[j]) panels[j].hidden = !sel;
+          }
+          var cur = tabs[idx];
+          if (cur) {
+            root.style.setProperty('--k05-band-color', cur.getAttribute('data-color') || '#c084fc');
+            root.style.setProperty('--k05-needle-pos', cur.getAttribute('data-pos') || '18%');
+            if (focusTab) cur.focus({ preventScroll: true });
+          }
+          movePill();
+        }
+
+        for (var k = 0; k < tabs.length; k++) {
+          (function (idx) {
+            tabs[idx].addEventListener('click', function () {
+              selectTab(idx, false);
+            });
+            tabs[idx].addEventListener('keydown', function (e) {
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                selectTab((idx + 1) % tabs.length, true);
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                selectTab((idx + tabs.length - 1) % tabs.length, true);
+              } else if (e.key === 'Home') {
+                e.preventDefault();
+                selectTab(0, true);
+              } else if (e.key === 'End') {
+                e.preventDefault();
+                selectTab(tabs.length - 1, true);
+              }
+            });
+          })(k);
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+          var ro = new ResizeObserver(function () {
+            movePill();
+          });
+          ro.observe(list);
+        } else {
+          window.addEventListener('resize', movePill);
+        }
+
+        selectTab(0, false);
+        requestAnimationFrame(movePill);
+      })(roots[r]);
+    }
+  })();
+</script>

@@ -1,0 +1,341 @@
+<style>
+.k03-met-root,
+.k03-met-root *,
+.k03-met-root *::before,
+.k03-met-root *::after {
+  box-sizing: border-box;
+}
+
+.k03-met-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--k03-surface, #082026);
+  background-image: linear-gradient(180deg, var(--k03-surface, #082026) 0%, var(--k03-bg, #041114) 100%);
+  color: var(--k03-text, #e2fdf4);
+  color-scheme: dark;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: var(--k03-radius, 4px);
+  padding: 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(16, 245, 160, 0.14);
+  font-family: var(--k03-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k03-met-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(19, 66, 76, 0.8);
+}
+
+.k03-met-title-wrap {
+  min-width: 0;
+}
+
+.k03-met-title {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--k03-text, #e2fdf4);
+}
+
+.k03-met-sub {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-muted, #7eb8b2);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-met-replay {
+  appearance: none;
+  border: 1px solid rgba(16, 245, 160, 0.45);
+  background: rgba(16, 245, 160, 0.1);
+  color: var(--k03-accent, #10f5a0);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.k03-met-replay:hover {
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+}
+
+.k03-met-replay:focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: 2px;
+}
+
+.k03-met-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.k03-met-card {
+  background: rgba(4, 17, 20, 0.9);
+  border: 1px solid rgba(19, 66, 76, 0.88);
+  border-radius: 3px;
+  padding: 10px 6px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.k03-met-gauge {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k03-met-svg {
+  width: 68px;
+  height: 68px;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.k03-met-track {
+  fill: none;
+  stroke: rgba(19, 66, 76, 0.72);
+  stroke-width: 5;
+}
+
+.k03-met-arc {
+  fill: none;
+  stroke: var(--k03-accent, #10f5a0);
+  stroke-width: 5;
+  stroke-linecap: butt;
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 163.36;
+}
+
+.k03-met-card[data-tone="alt"] .k03-met-arc {
+  stroke: var(--k03-accent-alt, #38e8ff);
+}
+
+.k03-met-pct {
+  position: absolute;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--k03-text, #e2fdf4);
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-met-val {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--k03-accent, #10f5a0);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.k03-met-card[data-tone="alt"] .k03-met-val {
+  color: var(--k03-accent-alt, #38e8ff);
+}
+
+.k03-met-lbl {
+  font-size: 10px;
+  color: var(--k03-muted, #7eb8b2);
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .k03-met-grid {
+    gap: 6px;
+  }
+  .k03-met-card {
+    padding: 8px 4px;
+  }
+  .k03-met-gauge,
+  .k03-met-svg {
+    width: 58px;
+    height: 58px;
+  }
+  .k03-met-val {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-met-root,
+  .k03-met-root *,
+  .k03-met-root *::before,
+  .k03-met-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<section class="k03-met-root" aria-label="径向弧形遥测仪表卡">
+  <div class="k03-met-head">
+    <div class="k03-met-title-wrap">
+      <div class="k03-met-title">深渊遥测仪表盘 · TELEMETRY DECK</div>
+      <div class="k03-met-sub">周期 <span class="k03-met-cycle">SCAN #01</span> · 采样率 40 Hz</div>
+    </div>
+    <button type="button" class="k03-met-replay">重新扫描</button>
+  </div>
+  <div class="k03-met-grid">
+    <article class="k03-met-card" data-target="6420" data-prefix="-" data-suffix=" m" data-decimals="0" data-pct="88">
+      <div class="k03-met-gauge">
+        <svg class="k03-met-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="k03-met-track" cx="32" cy="32" r="26" />
+          <circle class="k03-met-arc" cx="32" cy="32" r="26" />
+        </svg>
+        <span class="k03-met-pct">88%</span>
+      </div>
+      <div class="k03-met-val">-6,420 m</div>
+      <div class="k03-met-lbl">最大潜深</div>
+    </article>
+
+    <article class="k03-met-card" data-target="99.94" data-prefix="" data-suffix=" %" data-decimals="2" data-pct="96">
+      <div class="k03-met-gauge">
+        <svg class="k03-met-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="k03-met-track" cx="32" cy="32" r="26" />
+          <circle class="k03-met-arc" cx="32" cy="32" r="26" />
+        </svg>
+        <span class="k03-met-pct">96%</span>
+      </div>
+      <div class="k03-met-val">99.94 %</div>
+      <div class="k03-met-lbl">回波锁定率</div>
+    </article>
+
+    <article class="k03-met-card" data-tone="alt" data-target="0.38" data-prefix="" data-suffix=" ms" data-decimals="2" data-pct="76">
+      <div class="k03-met-gauge">
+        <svg class="k03-met-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="k03-met-track" cx="32" cy="32" r="26" />
+          <circle class="k03-met-arc" cx="32" cy="32" r="26" />
+        </svg>
+        <span class="k03-met-pct">76%</span>
+      </div>
+      <div class="k03-met-val">0.38 ms</div>
+      <div class="k03-met-lbl">相位延迟</div>
+    </article>
+  </div>
+</section>
+
+<script>
+(function () {
+  var CIRC = 2 * Math.PI * 26;
+  var roots = document.querySelectorAll('.k03-met-root:not([data-k03-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k03-init', '1');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.k03-met-card'));
+    var replayBtn = root.querySelector('.k03-met-replay');
+    var cycleEl = root.querySelector('.k03-met-cycle');
+    var rafId = 0;
+    var scanCount = 0;
+    var started = false;
+    var durationMs = 900;
+
+    function formatValue(val, decimals, prefix, suffix) {
+      var fixed = val.toFixed(decimals);
+      var parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return prefix + parts.join('.') + suffix;
+    }
+
+    function renderProgress(p) {
+      var eased = 1 - Math.pow(1 - p, 3);
+      cards.forEach(function (card) {
+        var target = parseFloat(card.getAttribute('data-target') || '0');
+        var prefix = card.getAttribute('data-prefix') || '';
+        var suffix = card.getAttribute('data-suffix') || '';
+        var decimals = parseInt(card.getAttribute('data-decimals') || '0', 10);
+        var pct = parseFloat(card.getAttribute('data-pct') || '0');
+        var arc = card.querySelector('.k03-met-arc');
+        var valEl = card.querySelector('.k03-met-val');
+        var pctEl = card.querySelector('.k03-met-pct');
+
+        var currentVal = target * eased;
+        var currentPct = pct * eased;
+        if (valEl) valEl.textContent = formatValue(currentVal, decimals, prefix, suffix);
+        if (pctEl) pctEl.textContent = Math.round(currentPct) + '%';
+        if (arc) {
+          var offset = CIRC * (1 - currentPct / 100);
+          arc.style.strokeDasharray = CIRC.toFixed(2);
+          arc.style.strokeDashoffset = offset.toFixed(2);
+        }
+      });
+    }
+
+    function runScan() {
+      started = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      scanCount += 1;
+      if (cycleEl) {
+        cycleEl.textContent = 'SCAN #' + (scanCount < 10 ? '0' + scanCount : scanCount);
+      }
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !Number.isFinite(durationMs) || durationMs <= 0) {
+        renderProgress(1);
+        return;
+      }
+      renderProgress(0);
+      var start = performance.now();
+      function tick(now) {
+        var elapsed = Math.max(0, now - start);
+        var p = Math.max(0, Math.min(1, elapsed / durationMs));
+        renderProgress(p);
+        if (p < 1) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = 0;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        runScan();
+      });
+    }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !started) {
+              runScan();
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(root);
+    } else {
+      runScan();
+    }
+  });
+})();
+</script>

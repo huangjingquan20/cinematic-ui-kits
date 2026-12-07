@@ -1,0 +1,520 @@
+<div class="k23-kiln-root k23-shelf-root" data-k23-pricing>
+  <style>
+    .k23-shelf-root,
+    .k23-shelf-root *,
+    .k23-shelf-root *::before,
+    .k23-shelf-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k23-shelf-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 22px 14px 20px 16px;
+      background-color: var(--k23-bg, #f2ebe3);
+      background-image:
+        radial-gradient(rgba(150, 70, 40, 0.07) 1px, transparent 1px),
+        linear-gradient(155deg, rgba(250, 245, 238, 0.88) 0%, rgba(230, 220, 208, 0.42) 100%);
+      background-size: 20px 20px, 100% 100%;
+      border: 1px solid var(--k23-border, #d4c5b5);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 16px 32px -18px rgba(44, 34, 29, 0.34),
+        0 2px 6px rgba(44, 34, 29, 0.08);
+      color: var(--k23-text, #2c221d);
+      font-family: var(--k23-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k23-shelf-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .k23-shelf-title-wrap {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .k23-shelf-kicker {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--k23-accent-deep, #964628);
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .k23-shelf-title {
+      margin: 0;
+      font-family: var(--k23-font-serif, "Songti SC", Georgia, serif);
+      font-size: 16.5px;
+      line-height: 1.3;
+      color: var(--k23-text, #2c221d);
+    }
+
+    .k23-shelf-rec {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 10px 8px 12px 9px;
+      background-color: var(--k23-accent-alt, #526348);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .k23-shelf-rec[data-active="false"] {
+      background-color: var(--k23-surface-deep, #e6dcd0);
+      color: var(--k23-muted, #5e4e44);
+    }
+
+    .k23-shelf-split {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .k23-shelf-claycol {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px 10px 16px 12px;
+      background-color: var(--k23-surface, #faf5ee);
+      border: 1px solid var(--k23-border, #d4c5b5);
+    }
+
+    .k23-shelf-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--k23-muted, #5e4e44);
+      margin-bottom: 4px;
+    }
+
+    .k23-shelf-swatches {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .k23-shelf-swatch {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--k23-border, #d4c5b5);
+      background-color: var(--k23-bg, #f2ebe3);
+      color: var(--k23-text, #2c221d);
+      padding: 6px 8px;
+      border-radius: 10px 7px 11px 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 170ms ease, background-color 170ms ease, color 170ms ease;
+    }
+
+    .k23-shelf-swatch[aria-checked="true"] {
+      border-color: var(--k23-accent-deep, #964628);
+      background-color: var(--k23-accent-deep, #964628);
+      color: #ffffff;
+    }
+
+    .k23-shelf-swatch-l {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .k23-shelf-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(44, 34, 29, 0.28);
+    }
+
+    .k23-shelf-swatch[aria-checked="true"] .k23-shelf-dot {
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .k23-shelf-delta {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      flex-shrink: 0;
+    }
+
+    .k23-shelf-meta {
+      padding-top: 7px;
+      border-top: 1px dashed var(--k23-border, #d4c5b5);
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      color: var(--k23-muted, #5e4e44);
+      line-height: 1.5;
+    }
+
+    .k23-shelf-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .k23-shelf-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .k23-shelf-tier {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--k23-border, #d4c5b5);
+      background-color: var(--k23-surface, #faf5ee);
+      color: var(--k23-text, #2c221d);
+      padding: 8px 10px;
+      border-radius: 12px 9px 14px 10px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 170ms ease, background-color 170ms ease, box-shadow 170ms ease;
+    }
+
+    .k23-shelf-tier[aria-checked="true"] {
+      border-color: var(--k23-accent, #b85d3b);
+      background-color: #fffaf3;
+      box-shadow: inset 3px 0 0 var(--k23-accent-deep, #964628);
+    }
+
+    .k23-shelf-tier-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--k23-text, #2c221d);
+    }
+
+    .k23-shelf-tier-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--k23-muted, #5e4e44);
+      margin-top: 1px;
+    }
+
+    .k23-shelf-tier-price {
+      flex-shrink: 0;
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--k23-accent-deep, #964628);
+    }
+
+    .k23-shelf-ledger {
+      padding: 10px 12px;
+      border-radius: 14px 10px 16px 11px;
+      background-color: var(--k23-surface, #faf5ee);
+      border: 1px solid var(--k23-border, #d4c5b5);
+    }
+
+    .k23-shelf-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .k23-shelf-price-now {
+      font-family: var(--k23-font-serif, "Songti SC", Georgia, serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--k23-text, #2c221d);
+      line-height: 1;
+    }
+
+    .k23-shelf-price-orig {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 11.5px;
+      color: var(--k23-muted, #5e4e44);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+
+    .k23-shelf-sku {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--k23-accent-deep, #964628);
+    }
+
+    .k23-shelf-cta {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--k23-btn-bot, #8a3d20);
+      background: linear-gradient(180deg, var(--k23-btn-top, #a44d2d) 0%, var(--k23-btn-bot, #8a3d20) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 12px 9px 14px 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 16px -8px rgba(138, 61, 32, 0.6);
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+
+    .k23-shelf-cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .k23-shelf-cta:active {
+      transform: translateY(1px);
+    }
+
+    .k23-shelf-cta:focus-visible,
+    .k23-shelf-swatch:focus-visible,
+    .k23-shelf-tier:focus-visible {
+      outline: 2px solid var(--k23-accent-deep, #964628);
+      outline-offset: 2px;
+    }
+
+    .k23-shelf-receipt {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--k23-accent-alt, #526348);
+      font-weight: 600;
+      min-height: 17px;
+    }
+
+    @media (max-width: 440px) {
+      .k23-shelf-root {
+        padding: 12px 10px;
+      }
+
+      .k23-shelf-split {
+        grid-template-columns: 1fr;
+      }
+
+      .k23-shelf-swatches {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .k23-shelf-swatch {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6px;
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k23-shelf-root,
+      .k23-shelf-root *,
+      .k23-shelf-root *::before,
+      .k23-shelf-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k23-shelf-top">
+    <div class="k23-shelf-title-wrap">
+      <div class="k23-shelf-kicker">SUYAO KILN · 荒土柴烧器物选配</div>
+      <h3 class="k23-shelf-title" data-k23-heading>枯山水器物三件套</h3>
+    </div>
+    <span class="k23-shelf-rec" data-k23-rec data-active="true">窑主推荐</span>
+  </div>
+
+  <div class="k23-shelf-split">
+    <div class="k23-shelf-claycol">
+      <div>
+        <div class="k23-shelf-label">胎土与落灰</div>
+        <div class="k23-shelf-swatches" role="radiogroup" aria-label="胎土与落灰选配" data-k23-clay-group>
+          <button type="button" class="k23-shelf-swatch" role="radio" aria-checked="true" data-k23-clay="0">
+            <span class="k23-shelf-swatch-l"><span class="k23-shelf-dot" style="background-color:#b85d3b;"></span><span>红砂原陶</span></span>
+            <span class="k23-shelf-delta">+¥0</span>
+          </button>
+          <button type="button" class="k23-shelf-swatch" role="radio" aria-checked="false" data-k23-clay="1">
+            <span class="k23-shelf-swatch-l"><span class="k23-shelf-dot" style="background-color:#526348;"></span><span>松灰窑变</span></span>
+            <span class="k23-shelf-delta">+¥120</span>
+          </button>
+          <button type="button" class="k23-shelf-swatch" role="radio" aria-checked="false" data-k23-clay="2">
+            <span class="k23-shelf-swatch-l"><span class="k23-shelf-dot" style="background-color:#4b3a32;"></span><span>铁泥焦胎</span></span>
+            <span class="k23-shelf-delta">+¥240</span>
+          </button>
+        </div>
+      </div>
+      <div class="k23-shelf-meta" data-k23-meta>烧程 72h · 净重 1.4kg<br />附原木烧印窑签</div>
+    </div>
+
+    <div class="k23-shelf-main">
+      <div class="k23-shelf-tiers" role="radiogroup" aria-label="器物版本选配" data-k23-tier-group>
+        <button type="button" class="k23-shelf-tier" role="radio" aria-checked="false" data-k23-tier="0">
+          <span>
+            <span class="k23-shelf-tier-name">独枝赤陶瓶</span>
+            <span class="k23-shelf-tier-sub">手拉细口花入 · 单件礼袋</span>
+          </span>
+          <span class="k23-shelf-tier-price">¥380</span>
+        </button>
+        <button type="button" class="k23-shelf-tier" role="radio" aria-checked="true" data-k23-tier="1">
+          <span>
+            <span class="k23-shelf-tier-name">枯山水器物三件套</span>
+            <span class="k23-shelf-tier-sub">主花器 + 荒砂盘 + 香插（推荐）</span>
+          </span>
+          <span class="k23-shelf-tier-price">¥860</span>
+        </button>
+        <button type="button" class="k23-shelf-tier" role="radio" aria-checked="false" data-k23-tier="2">
+          <span>
+            <span class="k23-shelf-tier-name">金缮柴窑孤品匣</span>
+            <span class="k23-shelf-tier-sub">火膛孤品 + 大漆金缮桐木箱</span>
+          </span>
+          <span class="k23-shelf-tier-price">¥1,980</span>
+        </button>
+      </div>
+
+      <div class="k23-shelf-ledger">
+        <div class="k23-shelf-price-row">
+          <div>
+            <span class="k23-shelf-price-now" data-k23-price>¥860</span>
+            <span class="k23-shelf-price-orig" data-k23-orig>¥1,020</span>
+          </div>
+          <span class="k23-shelf-sku" data-k23-sku>SY-SET3-RED</span>
+        </div>
+        <button type="button" class="k23-shelf-cta" data-k23-cta>预订此窑器 · ¥860</button>
+        <div class="k23-shelf-receipt" role="status" aria-live="polite" data-k23-receipt>支持 72 小时柴烧出窑实拍选件</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var TIERS = [
+        { name: '独枝赤陶瓶', base: 380, orig: 460, code: 'VASE1', hours: '48h', weight: '0.6kg', rec: false },
+        { name: '枯山水器物三件套', base: 860, orig: 1020, code: 'SET3', hours: '72h', weight: '1.4kg', rec: true },
+        { name: '金缮柴窑孤品匣', base: 1980, orig: 2360, code: 'KINT', hours: '96h', weight: '2.3kg', rec: false }
+      ];
+      var CLAYS = [
+        { name: '红砂原陶', delta: 0, code: 'RED' },
+        { name: '松灰窑变', delta: 120, code: 'ASH' },
+        { name: '铁泥焦胎', delta: 240, code: 'IRN' }
+      ];
+
+      function fmtRmb(n) {
+        return '¥' + n.toLocaleString('zh-CN');
+      }
+
+      var roots = document.querySelectorAll('[data-k23-pricing]:not([data-k23-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k23-init', '1');
+        var tierBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k23-tier]'));
+        var clayBtns = Array.prototype.slice.call(root.querySelectorAll('[data-k23-clay]'));
+        var headingEl = root.querySelector('[data-k23-heading]');
+        var recEl = root.querySelector('[data-k23-rec]');
+        var priceEl = root.querySelector('[data-k23-price]');
+        var origEl = root.querySelector('[data-k23-orig]');
+        var skuEl = root.querySelector('[data-k23-sku]');
+        var metaEl = root.querySelector('[data-k23-meta]');
+        var ctaBtn = root.querySelector('[data-k23-cta]');
+        var receiptEl = root.querySelector('[data-k23-receipt]');
+
+        var tierIdx = 1;
+        var clayIdx = 0;
+
+        function render() {
+          var t = TIERS[tierIdx];
+          var c = CLAYS[clayIdx];
+          var total = t.base + c.delta;
+          var orig = t.orig + c.delta;
+          var sku = 'SY-' + t.code + '-' + c.code;
+
+          tierBtns.forEach(function (btn, i) {
+            btn.setAttribute('aria-checked', i === tierIdx ? 'true' : 'false');
+            btn.setAttribute('tabindex', i === tierIdx ? '0' : '-1');
+          });
+          clayBtns.forEach(function (btn, i) {
+            btn.setAttribute('aria-checked', i === clayIdx ? 'true' : 'false');
+            btn.setAttribute('tabindex', i === clayIdx ? '0' : '-1');
+          });
+
+          if (headingEl) headingEl.textContent = t.name;
+          if (recEl) {
+            recEl.textContent = t.rec ? '窑主推荐' : '手工定制';
+            recEl.setAttribute('data-active', t.rec ? 'true' : 'false');
+          }
+          if (priceEl) priceEl.textContent = fmtRmb(total);
+          if (origEl) origEl.textContent = fmtRmb(orig);
+          if (skuEl) skuEl.textContent = sku;
+          if (metaEl) {
+            metaEl.textContent = '烧程 ' + t.hours + ' · 净重 ' + t.weight + ' · 胎土：' + c.name;
+          }
+          if (ctaBtn) ctaBtn.textContent = '预订此窑器 · ' + fmtRmb(total);
+        }
+
+        function bindRadioGroup(btns, getIdx, setIdx) {
+          btns.forEach(function (btn, idx) {
+            btn.addEventListener('click', function () {
+              setIdx(idx);
+              render();
+            });
+            btn.addEventListener('keydown', function (e) {
+              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                var next = (getIdx() + 1) % btns.length;
+                setIdx(next);
+                render();
+                btns[next].focus({ preventScroll: true });
+              } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                var prev = (getIdx() - 1 + btns.length) % btns.length;
+                setIdx(prev);
+                render();
+                btns[prev].focus({ preventScroll: true });
+              }
+            });
+          });
+        }
+
+        bindRadioGroup(tierBtns, function () { return tierIdx; }, function (v) { tierIdx = v; });
+        bindRadioGroup(clayBtns, function () { return clayIdx; }, function (v) { clayIdx = v; });
+
+        if (ctaBtn && receiptEl) {
+          ctaBtn.addEventListener('click', function () {
+            var t = TIERS[tierIdx];
+            var c = CLAYS[clayIdx];
+            var snapTotal = fmtRmb(t.base + c.delta);
+            var snapSku = 'SY-' + t.code + '-' + c.code;
+            receiptEl.textContent = '已锁定窑单 ' + snapSku + '（' + t.name + ' / ' + c.name + ' ' + snapTotal + '）';
+          });
+        }
+
+        render();
+      });
+    })();
+  </script>
+</div>

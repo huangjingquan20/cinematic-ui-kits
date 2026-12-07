@@ -1,0 +1,17 @@
+# Build-generated encrypted vault
+public/vault.enc.json
+
+# Dependencies
+node_modules/
+
+# Build outputs & caches
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Local env files
+.env
+.env.*
+!.env.example
+*.local

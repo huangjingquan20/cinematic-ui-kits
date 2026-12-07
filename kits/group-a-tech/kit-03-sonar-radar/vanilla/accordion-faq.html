@@ -1,0 +1,315 @@
+<style>
+.k03-acc-root,
+.k03-acc-root *,
+.k03-acc-root *::before,
+.k03-acc-root *::after {
+  box-sizing: border-box;
+}
+
+.k03-acc-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--k03-surface, #082026);
+  background-image: linear-gradient(180deg, var(--k03-surface, #082026) 0%, var(--k03-bg, #041114) 100%);
+  color: var(--k03-text, #e2fdf4);
+  color-scheme: dark;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: var(--k03-radius, 4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(16, 245, 160, 0.14);
+  font-family: var(--k03-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k03-acc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(3, 13, 16, 0.85);
+  border-bottom: 1px solid var(--k03-border, #13424c);
+}
+
+.k03-acc-title {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--k03-text, #e2fdf4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k03-acc-toggle-all {
+  appearance: none;
+  border: 1px solid rgba(16, 245, 160, 0.42);
+  background: rgba(16, 245, 160, 0.09);
+  color: var(--k03-accent, #10f5a0);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.k03-acc-toggle-all:hover {
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+}
+
+.k03-acc-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.k03-acc-item {
+  border-bottom: 1px solid rgba(19, 66, 76, 0.82);
+}
+
+.k03-acc-item:last-child {
+  border-bottom: 0;
+}
+
+.k03-acc-trigger {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--k03-text, #e2fdf4);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.k03-acc-trigger:hover {
+  background: rgba(16, 245, 160, 0.06);
+}
+
+.k03-acc-trigger[aria-expanded="true"] {
+  background: rgba(16, 245, 160, 0.09);
+  color: var(--k03-accent, #10f5a0);
+}
+
+.k03-acc-trigger:focus-visible,
+.k03-acc-toggle-all:focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: -2px;
+}
+
+.k03-acc-qwrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.k03-acc-code {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-accent-alt, #38e8ff);
+  flex-shrink: 0;
+}
+
+.k03-acc-q {
+  line-height: 1.35;
+}
+
+.k03-acc-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--k03-muted, #7eb8b2);
+  transition: transform 0.22s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.16s ease;
+}
+
+.k03-acc-trigger[aria-expanded="true"] .k03-acc-chevron {
+  transform: rotate(90deg);
+  color: var(--k03-accent, #10f5a0);
+}
+
+.k03-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.k03-acc-item[data-open="1"] .k03-acc-panel {
+  grid-template-rows: 1fr;
+}
+
+.k03-acc-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.k03-acc-body {
+  padding: 0 12px 11px 48px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--k03-muted, #7eb8b2);
+}
+
+@media (max-width: 400px) {
+  .k03-acc-body {
+    padding: 0 12px 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-acc-root,
+  .k03-acc-root *,
+  .k03-acc-root *::before,
+  .k03-acc-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<section class="k03-acc-root" aria-label="声学协议档案手风琴">
+  <div class="k03-acc-head">
+    <span class="k03-acc-title">声学协议档案 · PROTOCOL DOSSIER</span>
+    <button type="button" class="k03-acc-toggle-all">全部展开</button>
+  </div>
+  <div class="k03-acc-list">
+    <div class="k03-acc-item" data-open="1">
+      <button type="button" class="k03-acc-trigger" aria-expanded="true">
+        <span class="k03-acc-qwrap"><span class="k03-acc-code">SIG-01</span><span class="k03-acc-q">多波束相控阵如何抑制深海多径混响？</span></span>
+        <svg class="k03-acc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L11.5 8 6 12.5V3.5z" fill="currentColor" /></svg>
+      </button>
+      <div class="k03-acc-panel" role="region">
+        <div class="k03-acc-inner">
+          <div class="k03-acc-body">采用 64 阵元自适应零点波束成形算法，在 14.8 kHz 主频下实时剥离海沟岩壁二次反射，使有效回波信噪比提升 18.4 dB。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k03-acc-item" data-open="0">
+      <button type="button" class="k03-acc-trigger" aria-expanded="false">
+        <span class="k03-acc-qwrap"><span class="k03-acc-code">SIG-02</span><span class="k03-acc-q">7,000 米耐压钛合金舱的声窗损耗参数？</span></span>
+        <svg class="k03-acc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L11.5 8 6 12.5V3.5z" fill="currentColor" /></svg>
+      </button>
+      <div class="k03-acc-panel" role="region">
+        <div class="k03-acc-inner">
+          <div class="k03-acc-body">声窗采用低阻抗透声聚氨酯复合层，在 70 MPa 静水压下双程插入损耗低于 0.35 dB，保证全海深相位一致性。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k03-acc-item" data-open="0">
+      <button type="button" class="k03-acc-trigger" aria-expanded="false">
+        <span class="k03-acc-qwrap"><span class="k03-acc-code">SIG-03</span><span class="k03-acc-q">主动发射与被动监听模式切换延迟是多少？</span></span>
+        <svg class="k03-acc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L11.5 8 6 12.5V3.5z" fill="currentColor" /></svg>
+      </button>
+      <div class="k03-acc-panel" role="region">
+        <div class="k03-acc-inner">
+          <div class="k03-acc-body">固态发射机闸门可在 1.8 ms 内彻底关断功放并切入高灵敏水听前级，满足零辐射静默探测需求。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k03-acc-item" data-open="0">
+      <button type="button" class="k03-acc-trigger" aria-expanded="false">
+        <span class="k03-acc-qwrap"><span class="k03-acc-code">SIG-04</span><span class="k03-acc-q">遥测报文如何保证弱声道下的校验完整性？</span></span>
+        <svg class="k03-acc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L11.5 8 6 12.5V3.5z" fill="currentColor" /></svg>
+      </button>
+      <div class="k03-acc-panel" role="region">
+        <div class="k03-acc-inner">
+          <div class="k03-acc-body">每帧声学报文均附带 LDPC 前向纠错与 CRC-32 校验码，可在误码率 1e-2 的极端散射环境中自动无损恢复坐标数据。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k03-acc-root:not([data-k03-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k03-init', '1');
+    var seq = (window.__k03Seq = (window.__k03Seq || 0) + 1);
+    var uid = 'k03-acc-' + seq;
+
+    var items = Array.prototype.slice.call(root.querySelectorAll('.k03-acc-item'));
+    var triggers = items.map(function (it) { return it.querySelector('.k03-acc-trigger'); });
+    var toggleAllBtn = root.querySelector('.k03-acc-toggle-all');
+
+    items.forEach(function (item, idx) {
+      var btn = item.querySelector('.k03-acc-trigger');
+      var panel = item.querySelector('.k03-acc-panel');
+      var bId = uid + '-b-' + idx;
+      var pId = uid + '-p-' + idx;
+      if (btn) {
+        btn.id = bId;
+        btn.setAttribute('aria-controls', pId);
+      }
+      if (panel) {
+        panel.id = pId;
+        panel.setAttribute('aria-labelledby', bId);
+      }
+    });
+
+    function syncToggleAllLabel() {
+      if (!toggleAllBtn) return;
+      var allOpen = items.every(function (it) { return it.getAttribute('data-open') === '1'; });
+      toggleAllBtn.textContent = allOpen ? '全部收起' : '全部展开';
+    }
+
+    function setItemOpen(item, open) {
+      item.setAttribute('data-open', open ? '1' : '0');
+      var btn = item.querySelector('.k03-acc-trigger');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    items.forEach(function (item, idx) {
+      var btn = item.querySelector('.k03-acc-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var open = item.getAttribute('data-open') !== '1';
+        setItemOpen(item, open);
+        syncToggleAllLabel();
+      });
+      btn.addEventListener('keydown', function (e) {
+        var nextIdx = -1;
+        if (e.key === 'ArrowDown') nextIdx = (idx + 1) % triggers.length;
+        else if (e.key === 'ArrowUp') nextIdx = (idx - 1 + triggers.length) % triggers.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = triggers.length - 1;
+        if (nextIdx >= 0 && triggers[nextIdx]) {
+          e.preventDefault();
+          triggers[nextIdx].focus({ preventScroll: true });
+        }
+      });
+    });
+
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function () {
+        var allOpen = items.every(function (it) { return it.getAttribute('data-open') === '1'; });
+        items.forEach(function (it) { setItemOpen(it, !allOpen); });
+        syncToggleAllLabel();
+      });
+    }
+
+    syncToggleAllLabel();
+  });
+})();
+</script>

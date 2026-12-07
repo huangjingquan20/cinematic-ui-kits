@@ -1,0 +1,449 @@
+<style>
+  .k11-nav-root {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: dark;
+    background-color: var(--k11-bg, #191216);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(231, 207, 164, 0.12), transparent 64%);
+    color: var(--k11-text, #f8f1e9);
+    border: 1px solid var(--k11-border, #45333d);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(9, 4, 8, 0.45), inset 0 1px 0 rgba(248, 241, 233, 0.08);
+    font-family: var(--k11-sans, 'Optima', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k11-nav-root *,
+  .k11-nav-root *::before,
+  .k11-nav-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k11-nav-frame {
+    border: 1px dashed rgba(231, 207, 164, 0.28);
+    border-radius: 12px;
+    background-color: var(--k11-surface, #261c22);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k11-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .k11-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .k11-nav-bow {
+    width: 22px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--k11-accent, #e7cfa4);
+  }
+
+  .k11-nav-title {
+    font-family: var(--k11-serif, 'Baskerville', 'Palatino Linotype', 'Songti SC', Georgia, serif);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--k11-accent, #e7cfa4);
+    white-space: nowrap;
+  }
+
+  .k11-nav-toggle {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(231, 207, 164, 0.34);
+    background-color: var(--k11-surface-elevated, #33252d);
+    color: var(--k11-text, #f8f1e9);
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: border-color 0.32s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      background-color 0.32s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      transform 0.24s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-nav-toggle:hover {
+    border-color: var(--k11-accent, #e7cfa4);
+    background-color: #3d2c36;
+  }
+
+  .k11-nav-toggle:active {
+    transform: scale(0.97);
+  }
+
+  .k11-nav-toggle:focus-visible,
+  .k11-nav-item:focus-visible {
+    outline: 2px solid var(--k11-accent-bright, #f6e7c8);
+    outline-offset: 2px;
+  }
+
+  .k11-nav-caret {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--k11-accent, #e7cfa4);
+    border-bottom: 1.5px solid var(--k11-accent, #e7cfa4);
+    transform: translateY(-1px) rotate(45deg);
+    transition: transform 0.34s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-nav-toggle[aria-expanded='true'] .k11-nav-caret {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  .k11-nav-rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background-color: var(--k11-bg, #191216);
+    border: 1px solid var(--k11-border, #45333d);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .k11-nav-capsule {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(231, 207, 164, 0.24), rgba(246, 231, 200, 0.12));
+    border: 1px solid rgba(231, 207, 164, 0.56);
+    box-shadow: 0 4px 14px rgba(231, 207, 164, 0.14), inset 0 1px 0 rgba(248, 241, 233, 0.2);
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.38s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      width 0.38s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      opacity 0.24s ease;
+    opacity: 0;
+  }
+
+  .k11-nav-capsule[data-ready='true'] {
+    opacity: 1;
+  }
+
+  .k11-nav-item {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    flex: 1 1 0;
+    min-width: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--k11-muted, #c2adb4);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 8px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.3s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1)),
+      transform 0.22s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-nav-item:hover {
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-nav-item:active {
+    transform: scale(0.97);
+  }
+
+  .k11-nav-item[aria-current='page'] {
+    color: var(--k11-accent-bright, #f6e7c8);
+    font-weight: 600;
+  }
+
+  .k11-nav-notes-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-nav-notes-wrap[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .k11-nav-notes-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .k11-nav-notes-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(231, 207, 164, 0.16);
+  }
+
+  .k11-nav-note-pill {
+    padding: 7px 9px;
+    border-radius: 10px;
+    background-color: var(--k11-bg, #191216);
+    border: 1px solid var(--k11-border, #45333d);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .k11-nav-note-tier {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--k11-accent, #e7cfa4);
+  }
+
+  .k11-nav-note-val {
+    font-size: 12px;
+    color: var(--k11-text, #f8f1e9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k11-nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--k11-muted, #c2adb4);
+  }
+
+  .k11-nav-status {
+    color: var(--k11-accent, #e7cfa4);
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+  }
+
+  @media (max-width: 440px) {
+    .k11-nav-root {
+      padding: 10px;
+    }
+
+    .k11-nav-frame {
+      padding: 10px;
+    }
+
+    .k11-nav-item {
+      font-size: 12px;
+      padding: 7px 4px;
+    }
+
+    .k11-nav-notes-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k11-nav-root *,
+    .k11-nav-root *::before,
+    .k11-nav-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<div class="k11-nav-root" data-k11-nav-root>
+  <div class="k11-nav-frame">
+    <div class="k11-nav-top">
+      <div class="k11-nav-brand">
+        <svg class="k11-nav-bow" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+          <path d="M14 10C10.5 5 4.2 3.6 2.8 7.4C1.6 10.8 6.4 13.6 14 10Z" stroke="currentColor" stroke-width="1.35" />
+          <path d="M14 10C17.5 5 23.8 3.6 25.2 7.4C26.4 10.8 21.6 13.6 14 10Z" stroke="currentColor" stroke-width="1.35" />
+          <path d="M14 10L9.8 18M14 10L18.2 18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          <circle cx="14" cy="10" r="2.1" fill="currentColor" />
+        </svg>
+        <span class="k11-nav-title">MAISON SOLÉA · GRASSE</span>
+      </div>
+      <button
+        type="button"
+        class="k11-nav-toggle"
+        data-k11-nav-toggle
+        aria-expanded="false"
+        aria-controls="k11-nav-notes-panel"
+      >
+        <span>香调序幕</span>
+        <span class="k11-nav-caret" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <nav class="k11-nav-rail" aria-label="香氛沙龙导航" data-k11-nav-rail>
+      <span class="k11-nav-capsule" data-k11-nav-capsule aria-hidden="true"></span>
+      <button type="button" class="k11-nav-item" data-k11-nav-idx="0" data-k11-nav-caption="格拉斯私享沙龙 · 预约品香" aria-current="page" tabindex="0">沙龙</button>
+      <button type="button" class="k11-nav-item" data-k11-nav-idx="1" data-k11-nav-caption="32% 高浓度纯香精 · 静置陈酿" tabindex="-1">香精</button>
+      <button type="button" class="k11-nav-item" data-k11-nav-idx="2" data-k11-nav-caption="梅紫丝绒手裱礼匣 · 定制内衬" tabindex="-1">礼匣</button>
+      <button type="button" class="k11-nav-item" data-k11-nav-idx="3" data-k11-nav-caption="24K 香槟金箔私印 · 蜡封落款" tabindex="-1">烫金</button>
+    </nav>
+
+    <div class="k11-nav-notes-wrap" id="k11-nav-notes-panel" data-k11-nav-notes data-open="false">
+      <div class="k11-nav-notes-inner">
+        <div class="k11-nav-notes-bar">
+          <div class="k11-nav-note-pill">
+            <span class="k11-nav-note-tier">TOP · 前调</span>
+            <span class="k11-nav-note-val">佛手柑与白桃香槟</span>
+          </div>
+          <div class="k11-nav-note-pill">
+            <span class="k11-nav-note-tier">HEART · 中调</span>
+            <span class="k11-nav-note-val">五月玫瑰与鸢尾脂</span>
+          </div>
+          <div class="k11-nav-note-pill">
+            <span class="k11-nav-note-tier">BASE · 尾调</span>
+            <span class="k11-nav-note-val">丝绒檀香与安息香</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k11-nav-footer">
+      <span>当前篇章</span>
+      <span class="k11-nav-status" data-k11-nav-status aria-live="polite">格拉斯私享沙龙 · 预约品香</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const roots = document.querySelectorAll('[data-k11-nav-root]');
+    roots.forEach((root) => {
+      if (root.dataset.k11Bound === '1') return;
+      root.dataset.k11Bound = '1';
+
+      const docEl = document.documentElement;
+      const seq = (Number(docEl.dataset.k11UidSeq || '0') || 0) + 1;
+      docEl.dataset.k11UidSeq = String(seq);
+      const panelId = 'k11-nav-notes-' + seq;
+
+      const toggleBtn = root.querySelector('[data-k11-nav-toggle]');
+      const notesWrap = root.querySelector('[data-k11-nav-notes]');
+      const rail = root.querySelector('[data-k11-nav-rail]');
+      const capsule = root.querySelector('[data-k11-nav-capsule]');
+      const statusEl = root.querySelector('[data-k11-nav-status]');
+      const items = Array.from(root.querySelectorAll('[data-k11-nav-idx]'));
+
+      if (notesWrap && toggleBtn) {
+        notesWrap.id = panelId;
+        toggleBtn.setAttribute('aria-controls', panelId);
+      }
+
+      let activeIdx = 0;
+      let rafId = 0;
+
+      const syncCapsule = () => {
+        if (!rail || !capsule || !items[activeIdx]) return;
+        const btn = items[activeIdx];
+        const left = btn.offsetLeft;
+        const width = btn.offsetWidth;
+        capsule.style.width = width + 'px';
+        capsule.style.transform = 'translate3d(' + left + 'px, 0, 0)';
+        capsule.dataset.ready = 'true';
+      };
+
+      const scheduleSync = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          syncCapsule();
+        });
+      };
+
+      const activate = (nextIdx, moveFocus) => {
+        if (!items.length) return;
+        activeIdx = ((nextIdx % items.length) + items.length) % items.length;
+        items.forEach((btn, idx) => {
+          const isCurrent = idx === activeIdx;
+          if (isCurrent) {
+            btn.setAttribute('aria-current', 'page');
+            btn.tabIndex = 0;
+          } else {
+            btn.removeAttribute('aria-current');
+            btn.tabIndex = -1;
+          }
+        });
+        if (statusEl && items[activeIdx]) {
+          statusEl.textContent = items[activeIdx].dataset.k11NavCaption || items[activeIdx].textContent || '';
+        }
+        syncCapsule();
+        if (moveFocus && items[activeIdx]) {
+          items[activeIdx].focus({ preventScroll: true });
+        }
+      };
+
+      items.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activate(idx, false));
+        btn.addEventListener('keydown', (ev) => {
+          if (ev.key === 'ArrowRight') {
+            ev.preventDefault();
+            activate(activeIdx + 1, true);
+          } else if (ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            activate(activeIdx - 1, true);
+          } else if (ev.key === 'Home') {
+            ev.preventDefault();
+            activate(0, true);
+          } else if (ev.key === 'End') {
+            ev.preventDefault();
+            activate(items.length - 1, true);
+          }
+        });
+      });
+
+      if (toggleBtn && notesWrap) {
+        toggleBtn.addEventListener('click', () => {
+          const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+          const next = !isOpen;
+          toggleBtn.setAttribute('aria-expanded', String(next));
+          notesWrap.dataset.open = String(next);
+          scheduleSync();
+        });
+      }
+
+      if (typeof ResizeObserver !== 'undefined' && rail) {
+        const ro = new ResizeObserver(() => {
+          if (!root.isConnected) {
+            if (rafId) cancelAnimationFrame(rafId);
+            ro.disconnect();
+            return;
+          }
+          scheduleSync();
+        });
+        ro.observe(rail);
+      }
+
+      scheduleSync();
+    });
+  })();
+</script>

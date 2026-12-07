@@ -1,0 +1,99 @@
+/* kit-20-vintage-film-35mm · 35mm 暖调复古胶片套装 (暗房纪 · ANFANG FILM LAB)
+ * Namespace-isolated darkroom tokens & 35mm cinema filmstrip primitives (.k20-*)
+ */
+
+:root {
+  --k20-bg: #161311;
+  --k20-bg-deep: #0d0b0a;
+  --k20-surface: #211c18;
+  --k20-surface-hi: #2a231e;
+  --k20-accent: #e89c4a;
+  --k20-halation: #f59e0b;
+  --k20-safelight: #c94030;
+  --k20-sepia: #8f7965;
+  --k20-brass: #c89b54;
+  --k20-text: #f3e9dc;
+  --k20-text-muted: #b5a28f;
+  --k20-border: rgba(232, 156, 74, 0.22);
+  --k20-border-subtle: rgba(243, 233, 220, 0.1);
+
+  --k20-radius-xs: 2px;
+  --k20-radius-sm: 4px;
+  --k20-radius-md: 8px;
+
+  --k20-font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --k20-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --k20-ease-shutter: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --k20-ease-gate: cubic-bezier(0.25, 0.9, 0.3, 1);
+  --k20-dur-snap: 140ms;
+  --k20-dur-gate: 260ms;
+}
+
+.k20-root,
+.k20-root *,
+.k20-root *::before,
+.k20-root *::after {
+  box-sizing: border-box;
+}
+
+.k20-root {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  background: var(--k20-bg, #161311);
+  color: var(--k20-text, #f3e9dc);
+  font-family: var(--k20-font-sans, "PingFang SC", system-ui, sans-serif);
+  border: 1px solid var(--k20-border, rgba(232, 156, 74, 0.22));
+  border-radius: var(--k20-radius-md, 8px);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(243, 233, 220, 0.06);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k20-sprocket-rail {
+  height: 14px;
+  width: 100%;
+  background-color: var(--k20-bg-deep, #0d0b0a);
+  background-image:
+    linear-gradient(180deg, rgba(13, 11, 10, 0.95) 0 3px, transparent 3px 11px, rgba(13, 11, 10, 0.95) 11px 14px),
+    repeating-linear-gradient(90deg, transparent 0 6px, #211c18 6px 14px, transparent 14px 22px);
+  border-top: 1px solid rgba(232, 156, 74, 0.16);
+  border-bottom: 1px solid rgba(232, 156, 74, 0.16);
+}
+
+.k20-sprocket-col {
+  width: 14px;
+  flex-shrink: 0;
+  background-color: var(--k20-bg-deep, #0d0b0a);
+  background-image:
+    linear-gradient(90deg, rgba(13, 11, 10, 0.95) 0 3px, transparent 3px 11px, rgba(13, 11, 10, 0.95) 11px 14px),
+    repeating-linear-gradient(180deg, transparent 0 6px, #211c18 6px 14px, transparent 14px 22px);
+  border-right: 1px solid rgba(232, 156, 74, 0.16);
+}
+
+.k20-edge-code {
+  font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--k20-accent, #e89c4a);
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.38);
+  text-transform: uppercase;
+}
+
+.k20-root :focus-visible {
+  outline: 2px solid var(--k20-halation, #f59e0b);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k20-root *,
+  .k20-root *::before,
+  .k20-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,460 @@
+<style>
+.k03-btn-root,
+.k03-btn-root *,
+.k03-btn-root *::before,
+.k03-btn-root *::after {
+  box-sizing: border-box;
+}
+
+.k03-btn-root {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--k03-surface, #082026);
+  background-image: linear-gradient(180deg, var(--k03-surface, #082026) 0%, var(--k03-bg, #041114) 100%);
+  color: var(--k03-text, #e2fdf4);
+  color-scheme: dark;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: var(--k03-radius, 4px);
+  padding: 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(16, 245, 160, 0.12);
+  font-family: var(--k03-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', system-ui, sans-serif);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k03-btn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(19, 66, 76, 0.8);
+}
+
+.k03-btn-title {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--k03-text, #e2fdf4);
+  white-space: nowrap;
+}
+
+.k03-btn-badge {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-accent, #10f5a0);
+  background: rgba(16, 245, 160, 0.1);
+  border: 1px solid rgba(16, 245, 160, 0.32);
+  padding: 2px 7px;
+  border-radius: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.k03-btn-ping {
+  position: relative;
+  appearance: none;
+  border: 1px solid var(--k03-accent, #10f5a0);
+  background: var(--k03-accent, #10f5a0);
+  color: var(--k03-ink-on-accent, #041114);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  overflow: clip;
+  transition: transform 0.14s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.2s ease;
+}
+
+.k03-btn-ping:hover {
+  box-shadow: 0 0 18px rgba(16, 245, 160, 0.42);
+}
+
+.k03-btn-ping:active {
+  transform: scale(0.98);
+}
+
+.k03-btn-ripple {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(4, 17, 20, 0.65);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.k03-btn-ping[data-pulsing="1"] .k03-btn-ripple {
+  animation: k03-btn-ping-wave 0.55s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+
+@keyframes k03-btn-ping-wave {
+  0% { opacity: 0.9; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(11); }
+}
+
+.k03-btn-lock {
+  position: relative;
+  appearance: none;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(4, 17, 20, 0.88);
+  color: var(--k03-text, #e2fdf4);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.k03-btn-lock::before,
+.k03-btn-lock::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: var(--k03-accent-alt, #38e8ff);
+  border-style: solid;
+  transition: transform 0.22s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s ease;
+  pointer-events: none;
+}
+
+.k03-btn-lock::before {
+  top: 4px;
+  left: 4px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.k03-btn-lock::after {
+  right: 4px;
+  bottom: 4px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.k03-btn-lock[aria-pressed="true"] {
+  border-color: var(--k03-accent, #10f5a0);
+  background: rgba(16, 245, 160, 0.14);
+  color: var(--k03-accent, #10f5a0);
+}
+
+.k03-btn-lock[aria-pressed="true"]::before {
+  border-color: var(--k03-accent, #10f5a0);
+  transform: translate(3px, 3px);
+}
+
+.k03-btn-lock[aria-pressed="true"]::after {
+  border-color: var(--k03-accent, #10f5a0);
+  transform: translate(-3px, -3px);
+}
+
+.k03-btn-lock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--k03-muted, #7eb8b2);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.k03-btn-lock[aria-pressed="true"] .k03-btn-lock-dot {
+  background: var(--k03-accent, #10f5a0);
+  box-shadow: 0 0 8px rgba(16, 245, 160, 0.85);
+}
+
+.k03-btn-sweep {
+  position: relative;
+  appearance: none;
+  border: 1px solid rgba(56, 232, 255, 0.45);
+  background: rgba(8, 32, 38, 0.72);
+  color: var(--k03-accent-alt, #38e8ff);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  overflow: clip;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.k03-btn-sweep::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -35%;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(56, 232, 255, 0.35), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.k03-btn-sweep:hover::before,
+.k03-btn-sweep[data-sweeping="1"]::before {
+  opacity: 1;
+  animation: k03-btn-scan 0.65s linear forwards;
+}
+
+@keyframes k03-btn-scan {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(460%); }
+}
+
+.k03-btn-sweep:hover {
+  border-color: var(--k03-accent-alt, #38e8ff);
+  background: rgba(56, 232, 255, 0.12);
+}
+
+.k03-btn-stepper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--k03-border, #13424c);
+  border-radius: 3px;
+  background: rgba(4, 17, 20, 0.9);
+}
+
+.k03-btn-step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.k03-btn-step-op {
+  appearance: none;
+  width: 24px;
+  height: 22px;
+  border: 1px solid var(--k03-border, #13424c);
+  background: rgba(8, 32, 38, 0.95);
+  color: var(--k03-text, #e2fdf4);
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.k03-btn-step-op:hover {
+  border-color: var(--k03-accent, #10f5a0);
+  color: var(--k03-accent, #10f5a0);
+}
+
+.k03-btn-step-val {
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--k03-accent, #10f5a0);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.k03-btn-snr-track {
+  height: 4px;
+  background: rgba(19, 66, 76, 0.72);
+  border-radius: 2px;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.k03-btn-snr-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--k03-accent-alt, #38e8ff), var(--k03-accent, #10f5a0));
+  transform-origin: left center;
+  transform: scaleX(0.67);
+  transition: transform 0.22s var(--k03-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.k03-btn-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(19, 66, 76, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--k03-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--k03-muted, #7eb8b2);
+  font-variant-numeric: tabular-nums;
+}
+
+.k03-btn-log {
+  color: var(--k03-text, #e2fdf4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k03-btn-ping:focus-visible,
+.k03-btn-lock:focus-visible,
+.k03-btn-sweep:focus-visible,
+.k03-btn-step-op:focus-visible {
+  outline: 2px solid var(--k03-accent, #10f5a0);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k03-btn-root,
+  .k03-btn-root *,
+  .k03-btn-root *::before,
+  .k03-btn-root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<div class="k03-btn-root">
+  <div class="k03-btn-head">
+    <span class="k03-btn-title">STA-03 · 声学指令台</span>
+    <span class="k03-btn-badge">PING #00</span>
+  </div>
+  <div class="k03-btn-grid">
+    <button type="button" class="k03-btn-ping">
+      <span class="k03-btn-ripple" aria-hidden="true"></span>
+      <span>主动发射</span>
+    </button>
+    <button type="button" class="k03-btn-lock" aria-pressed="false">
+      <span class="k03-btn-lock-dot" aria-hidden="true"></span>
+      <span class="k03-btn-lock-txt">锁定方位</span>
+    </button>
+    <button type="button" class="k03-btn-sweep">
+      <span>扇区扫频</span>
+    </button>
+    <div class="k03-btn-stepper" role="group" aria-label="接收增益调节">
+      <div class="k03-btn-step-row">
+        <button type="button" class="k03-btn-step-op" data-step="-3" aria-label="减少3分贝">-</button>
+        <span class="k03-btn-step-val">+12 dB</span>
+        <button type="button" class="k03-btn-step-op" data-step="3" aria-label="增加3分贝">+</button>
+      </div>
+      <div class="k03-btn-snr-track" aria-hidden="true">
+        <div class="k03-btn-snr-fill"></div>
+      </div>
+    </div>
+  </div>
+  <div class="k03-btn-foot" aria-live="polite">
+    <span class="k03-btn-log">系统待命 · 准备发射声呐脉冲</span>
+    <span class="k03-btn-snr-num">SNR 38 dB</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var roots = document.querySelectorAll('.k03-btn-root:not([data-k03-init])');
+  roots.forEach(function (root) {
+    root.setAttribute('data-k03-init', '1');
+    var pingBtn = root.querySelector('.k03-btn-ping');
+    var lockBtn = root.querySelector('.k03-btn-lock');
+    var lockTxt = root.querySelector('.k03-btn-lock-txt');
+    var sweepBtn = root.querySelector('.k03-btn-sweep');
+    var stepOps = root.querySelectorAll('.k03-btn-step-op');
+    var stepVal = root.querySelector('.k03-btn-step-val');
+    var snrFill = root.querySelector('.k03-btn-snr-fill');
+    var snrNum = root.querySelector('.k03-btn-snr-num');
+    var badge = root.querySelector('.k03-btn-badge');
+    var log = root.querySelector('.k03-btn-log');
+
+    var pings = 0;
+    var scans = 0;
+    var gain = 12;
+    var pingTimer = null;
+    var sweepTimer = null;
+
+    function updateGain() {
+      var sign = gain > 0 ? '+' : '';
+      if (stepVal) stepVal.textContent = sign + gain + ' dB';
+      var ratio = Math.max(0.08, Math.min(1, (gain + 12) / 36));
+      if (snrFill) snrFill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+      if (snrNum) snrNum.textContent = 'SNR ' + (26 + gain) + ' dB';
+    }
+
+    if (pingBtn) {
+      pingBtn.addEventListener('click', function () {
+        pings += 1;
+        var num = pings < 10 ? '0' + pings : '' + pings;
+        if (badge) badge.textContent = 'PING #' + num;
+        if (log) log.textContent = '脉冲 #' + num + ' 已发射 · 回波延迟 0.38 ms';
+        pingBtn.setAttribute('data-pulsing', '0');
+        void pingBtn.offsetWidth;
+        pingBtn.setAttribute('data-pulsing', '1');
+        if (pingTimer) clearTimeout(pingTimer);
+        pingTimer = setTimeout(function () {
+          pingBtn.setAttribute('data-pulsing', '0');
+        }, 560);
+      });
+    }
+
+    if (lockBtn) {
+      lockBtn.addEventListener('click', function () {
+        var locked = lockBtn.getAttribute('aria-pressed') !== 'true';
+        lockBtn.setAttribute('aria-pressed', locked ? 'true' : 'false');
+        if (lockTxt) lockTxt.textContent = locked ? '已锁 042°' : '锁定方位';
+        if (log) log.textContent = locked ? '方位角 042° 已锁定 · 目标追踪中' : '方位锁定已解除 · 自由扫描';
+      });
+    }
+
+    if (sweepBtn) {
+      sweepBtn.addEventListener('click', function () {
+        scans += 1;
+        if (log) log.textContent = '第 ' + scans + ' 轮扇区扫频完成 · 发现 3 处回波';
+        sweepBtn.setAttribute('data-sweeping', '0');
+        void sweepBtn.offsetWidth;
+        sweepBtn.setAttribute('data-sweeping', '1');
+        if (sweepTimer) clearTimeout(sweepTimer);
+        sweepTimer = setTimeout(function () {
+          sweepBtn.setAttribute('data-sweeping', '0');
+        }, 680);
+      });
+    }
+
+    stepOps.forEach(function (op) {
+      op.addEventListener('click', function () {
+        var delta = parseInt(op.getAttribute('data-step') || '0', 10);
+        gain = Math.max(-12, Math.min(24, gain + delta));
+        updateGain();
+        if (log) log.textContent = '接收机增益校准至 ' + (gain > 0 ? '+' : '') + gain + ' dB';
+      });
+    });
+
+    updateGain();
+  });
+})();
+</script>

@@ -1,0 +1,400 @@
+<style>
+  .k20-marq-root,
+  .k20-marq-root *,
+  .k20-marq-root *::before,
+  .k20-marq-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k20-marq-root {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--k20-bg, #161311);
+    color: var(--k20-text, #f3e9dc);
+    font-family: var(--k20-font-sans, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif);
+    border: 1px solid var(--k20-border, rgba(232, 156, 74, 0.24));
+    border-radius: var(--k20-radius-md, 8px);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+  }
+
+  .k20-marq-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--k20-bg-deep, #0d0b0a);
+    border-bottom: 1px solid var(--k20-border, rgba(232, 156, 74, 0.18));
+  }
+
+  .k20-marq-meta {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--k20-accent, #e89c4a);
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.36);
+  }
+
+  .k20-marq-btn {
+    appearance: none;
+    padding: 4px 10px;
+    background: var(--k20-surface, #211c18);
+    color: var(--k20-text, #f3e9dc);
+    border: 1px solid rgba(200, 155, 84, 0.45);
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .k20-marq-btn[aria-pressed="true"] {
+    background: var(--k20-safelight, #c94030);
+    border-color: var(--k20-safelight, #c94030);
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-marq-sprocket {
+    height: 13px;
+    width: 100%;
+    background-color: var(--k20-bg-deep, #0d0b0a);
+    background-image:
+      linear-gradient(180deg, #0d0b0a 0 2.5px, transparent 2.5px 10.5px, #0d0b0a 10.5px 13px),
+      repeating-linear-gradient(90deg, transparent 0 6px, #251f1a 6px 14px, transparent 14px 22px);
+    border-top: 1px solid rgba(232, 156, 74, 0.14);
+    border-bottom: 1px solid rgba(232, 156, 74, 0.14);
+  }
+
+  .k20-marq-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0;
+    background: var(--k20-bg, #161311);
+  }
+
+  .k20-marq-viewport::before,
+  .k20-marq-viewport::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .k20-marq-viewport::before {
+    left: 0;
+    background: linear-gradient(90deg, #161311, rgba(22, 19, 17, 0));
+  }
+
+  .k20-marq-viewport::after {
+    right: 0;
+    background: linear-gradient(270deg, #161311, rgba(22, 19, 17, 0));
+  }
+
+  .k20-marq-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: k20-marquee-scroll 28s linear infinite;
+  }
+
+  .k20-marq-root:hover .k20-marq-track,
+  .k20-marq-root:focus-within .k20-marq-track,
+  .k20-marq-root[data-paused="true"] .k20-marq-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes k20-marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .k20-marq-strip {
+    display: flex;
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .k20-frame {
+    width: 215px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+    background: var(--k20-surface, #211c18);
+    border: 1px solid rgba(232, 156, 74, 0.24);
+    border-radius: var(--k20-radius-sm, 4px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k20-frame-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .k20-frame-code {
+    font-family: var(--k20-font-mono, ui-monospace, Menlo, monospace);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--k20-accent, #e89c4a);
+  }
+
+  .k20-swatches {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .k20-swatch {
+    width: 10px;
+    height: 6px;
+    border-radius: 1px;
+  }
+
+  .k20-frame-quote {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--k20-text, #f3e9dc);
+  }
+
+  .k20-frame-author {
+    font-size: 11px;
+    color: var(--k20-text-muted, #b5a28f);
+    padding-top: 6px;
+    border-top: 1px solid var(--k20-border-subtle, rgba(243, 233, 220, 0.1));
+  }
+
+  .k20-marq-root :focus-visible {
+    outline: 2px solid var(--k20-halation, #f59e0b);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k20-marq-root *,
+    .k20-marq-root *::before,
+    .k20-marq-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .k20-marq-viewport {
+      overflow-x: auto;
+    }
+    .k20-marq-track {
+      animation: none !important;
+    }
+    .k20-marq-strip[aria-hidden="true"] {
+      display: none;
+    }
+    .k20-marq-viewport::before,
+    .k20-marq-viewport::after {
+      display: none;
+    }
+  }
+</style>
+
+<div class="k20-marq-root" data-k20-marquee data-paused="false">
+  <div class="k20-marq-head">
+    <span class="k20-marq-meta">CONTACT SHEET · 35MM REVIEWS · 24 FPS</span>
+    <button type="button" class="k20-marq-btn" data-k20-marquee-toggle aria-pressed="false">
+      <span data-k20-marquee-text>暂停走片</span>
+    </button>
+  </div>
+
+  <div class="k20-marq-sprocket" aria-hidden="true"></div>
+
+  <div class="k20-marq-viewport">
+    <div class="k20-marq-track">
+      <div class="k20-marq-strip">
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 01A · 5219 500T</span>
+            <span class="k20-swatches" aria-hidden="true">
+              <span class="k20-swatch" style="background:#1c1614"></span>
+              <span class="k20-swatch" style="background:#c94030"></span>
+              <span class="k20-swatch" style="background:#f59e0b"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“夜景霓虹的钨丝红晕干净克制，暗部颗粒如丝绒般绵密。”</p>
+          <span class="k20-frame-author">林澈 · 电影摄影指导</span>
+        </article>
+
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 02A · 5207 250D</span>
+            <span class="k20-swatches" aria-hidden="true">
+              <span class="k20-swatch" style="background:#26211c"></span>
+              <span class="k20-swatch" style="background:#8f7965"></span>
+              <span class="k20-swatch" style="background:#f3e9dc"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“原厂 ECN-2 除碳极干净，6K 扫描直出就有 2383 影院质感。”</p>
+          <span class="k20-frame-author">周予白 · 纪实摄影师</span>
+        </article>
+
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 03A · ARCHIVE</span>
+            <span class="k20-swatches" aria-hidden="true">
+              <span class="k20-swatch" style="background:#161311"></span>
+              <span class="k20-swatch" style="background:#c89b54"></span>
+              <span class="k20-swatch" style="background:#f3e9dc"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“手工巴莱塔放相的中间灰过渡极细腻，高光层次完整留存。”</p>
+          <span class="k20-frame-author">沈砚 · 暗房印相师</span>
+        </article>
+
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 04A · 5219 PUSH</span>
+            <span class="k20-swatches" aria-hidden="true">
+              <span class="k20-swatch" style="background:#1b1512"></span>
+              <span class="k20-swatch" style="background:#e89c4a"></span>
+              <span class="k20-swatch" style="background:#c94030"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“迫冲两档仍无死黑，雨夜街灯反光氛围像极了九十年代胶片电影。”</p>
+          <span class="k20-frame-author">陆知行 · 独立导演</span>
+        </article>
+
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 05A · 16-BIT</span>
+            <span class="k20-swatches" aria-hidden="true">
+              <span class="k20-swatch" style="background:#211c18"></span>
+              <span class="k20-swatch" style="background:#e89c4a"></span>
+              <span class="k20-swatch" style="background:#f59e0b"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“附赠的接触印相编号小样太具仪式感，客户选片效率提升一倍。”</p>
+          <span class="k20-frame-author">苏明澜 · 视觉总监</span>
+        </article>
+
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 06A · 35MM LAB</span>
+            <span class="k20-swatches" aria-hidden="true">
+              <span class="k20-swatch" style="background:#0d0b0a"></span>
+              <span class="k20-swatch" style="background:#8f7965"></span>
+              <span class="k20-swatch" style="background:#e89c4a"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“回寄的无酸底片档案袋严密平整，每一格齿孔都零划痕。”</p>
+          <span class="k20-frame-author">陈默 · 胶片藏家</span>
+        </article>
+      </div>
+
+      <div class="k20-marq-strip" aria-hidden="true">
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 01A · 5219 500T</span>
+            <span class="k20-swatches">
+              <span class="k20-swatch" style="background:#1c1614"></span>
+              <span class="k20-swatch" style="background:#c94030"></span>
+              <span class="k20-swatch" style="background:#f59e0b"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“夜景霓虹的钨丝红晕干净克制，暗部颗粒如丝绒般绵密。”</p>
+          <span class="k20-frame-author">林澈 · 电影摄影指导</span>
+        </article>
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 02A · 5207 250D</span>
+            <span class="k20-swatches">
+              <span class="k20-swatch" style="background:#26211c"></span>
+              <span class="k20-swatch" style="background:#8f7965"></span>
+              <span class="k20-swatch" style="background:#f3e9dc"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“原厂 ECN-2 除碳极干净，6K 扫描直出就有 2383 影院质感。”</p>
+          <span class="k20-frame-author">周予白 · 纪实摄影师</span>
+        </article>
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 03A · ARCHIVE</span>
+            <span class="k20-swatches">
+              <span class="k20-swatch" style="background:#161311"></span>
+              <span class="k20-swatch" style="background:#c89b54"></span>
+              <span class="k20-swatch" style="background:#f3e9dc"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“手工巴莱塔放相的中间灰过渡极细腻，高光层次完整留存。”</p>
+          <span class="k20-frame-author">沈砚 · 暗房印相师</span>
+        </article>
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 04A · 5219 PUSH</span>
+            <span class="k20-swatches">
+              <span class="k20-swatch" style="background:#1b1512"></span>
+              <span class="k20-swatch" style="background:#e89c4a"></span>
+              <span class="k20-swatch" style="background:#c94030"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“迫冲两档仍无死黑，雨夜街灯反光氛围像极了九十年代胶片电影。”</p>
+          <span class="k20-frame-author">陆知行 · 独立导演</span>
+        </article>
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 05A · 16-BIT</span>
+            <span class="k20-swatches">
+              <span class="k20-swatch" style="background:#211c18"></span>
+              <span class="k20-swatch" style="background:#e89c4a"></span>
+              <span class="k20-swatch" style="background:#f59e0b"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“附赠的接触印相编号小样太具仪式感，客户选片效率提升一倍。”</p>
+          <span class="k20-frame-author">苏明澜 · 视觉总监</span>
+        </article>
+        <article class="k20-frame">
+          <div class="k20-frame-top">
+            <span class="k20-frame-code">▶ 06A · 35MM LAB</span>
+            <span class="k20-swatches">
+              <span class="k20-swatch" style="background:#0d0b0a"></span>
+              <span class="k20-swatch" style="background:#8f7965"></span>
+              <span class="k20-swatch" style="background:#e89c4a"></span>
+            </span>
+          </div>
+          <p class="k20-frame-quote">“回寄的无酸底片档案袋严密平整，每一格齿孔都零划痕。”</p>
+          <span class="k20-frame-author">陈默 · 胶片藏家</span>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="k20-marq-sprocket" aria-hidden="true"></div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var roots = document.querySelectorAll('[data-k20-marquee]:not([data-k20-init])');
+    roots.forEach(function (root) {
+      root.setAttribute('data-k20-init', '1');
+      var btn = root.querySelector('[data-k20-marquee-toggle]');
+      var label = root.querySelector('[data-k20-marquee-text]');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-paused') !== 'true';
+          root.setAttribute('data-paused', String(next));
+          btn.setAttribute('aria-pressed', String(next));
+          if (label) label.textContent = next ? '继续走片' : '暂停走片';
+        });
+      }
+    });
+  })();
+</script>
