@@ -197,7 +197,7 @@ export function CompareSlider({
 }: CompareSliderProps = {}) {
   const safePresets =
     presets && presets.length > 0
-      ? presets.filter((p) => Number.isFinite(p)).map((p) => clampPos(p))
+      ? Array.from(new Set(presets.filter((p) => Number.isFinite(p)).map((p) => clampPos(p))))
       : DEFAULT_PRESETS;
   const finalPresets = safePresets.length > 0 ? safePresets : DEFAULT_PRESETS;
 
@@ -250,7 +250,7 @@ export function CompareSlider({
   };
 
   const handlePointerDown = (ev: PointerEvent<HTMLDivElement>) => {
-    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    if (ev.button !== 0) return;
     endDrag();
     draggingRef.current = true;
     pointerIdRef.current = ev.pointerId;
@@ -274,11 +274,17 @@ export function CompareSlider({
 
   const handlePointerMove = (ev: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current) return;
+    if (pointerIdRef.current !== null && ev.pointerId !== pointerIdRef.current) return;
     if (ev.pointerType === 'mouse' && ev.buttons === 0) {
       endDrag();
       return;
     }
     updateFromClientX(ev.clientX);
+  };
+
+  const handlePointerEnd = (ev: PointerEvent<HTMLDivElement>) => {
+    if (pointerIdRef.current !== null && ev.pointerId !== pointerIdRef.current) return;
+    endDrag();
   };
 
   const handleKeyDown = (ev: KeyboardEvent<HTMLButtonElement>) => {
@@ -318,8 +324,8 @@ export function CompareSlider({
         ref={stageRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
       >
         <div className="k11-cmp-layer k11-cmp-after" aria-hidden="true">
           <svg viewBox="0 0 420 180" preserveAspectRatio="xMidYMid slice" fill="none">

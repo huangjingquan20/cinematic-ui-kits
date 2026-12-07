@@ -372,6 +372,10 @@
       };
 
       const releaseWin = (ev) => {
+        if (!root.isConnected) {
+          stopDrag();
+          return;
+        }
         if (!state.active) return;
         if (state.pid !== null && ev.pointerId !== undefined && ev.pointerId !== state.pid) return;
         stopDrag();
@@ -394,7 +398,7 @@
 
       if (stage) {
         stage.addEventListener('pointerdown', (ev) => {
-          if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+          if (ev.button !== 0) return;
           stopDrag();
           state.active = true;
           state.pid = ev.pointerId;
@@ -410,6 +414,7 @@
 
         stage.addEventListener('pointermove', (ev) => {
           if (!state.active) return;
+          if (state.pid !== null && ev.pointerId !== undefined && ev.pointerId !== state.pid) return;
           if (ev.pointerType === 'mouse' && ev.buttons === 0) {
             stopDrag();
             return;

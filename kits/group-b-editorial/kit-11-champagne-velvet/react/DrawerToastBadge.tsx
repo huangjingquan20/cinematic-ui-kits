@@ -183,7 +183,7 @@ const STYLES = `
   animation: k11-fbk-slide-in 0.3s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
 }
 @keyframes k11-fbk-slide-in {
-  from { opacity: 0; transform: translate3d(18px, 0, 0); }
+  from { opacity: 0; transform: translate3d(8px, 0, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .k11-fbk-drawer-head {

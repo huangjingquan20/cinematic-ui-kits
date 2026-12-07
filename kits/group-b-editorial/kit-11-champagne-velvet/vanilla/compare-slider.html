@@ -361,6 +361,10 @@
       };
 
       const onWindowUp = (ev) => {
+        if (!root.isConnected) {
+          endDrag();
+          return;
+        }
         if (!dragging) return;
         if (activePointerId !== null && ev.pointerId !== undefined && ev.pointerId !== activePointerId) return;
         endDrag();
@@ -383,7 +387,7 @@
 
       if (stage) {
         stage.addEventListener('pointerdown', (ev) => {
-          if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+          if (ev.button !== 0) return;
           endDrag();
           dragging = true;
           activePointerId = ev.pointerId;
@@ -399,6 +403,7 @@
 
         stage.addEventListener('pointermove', (ev) => {
           if (!dragging) return;
+          if (activePointerId !== null && ev.pointerId !== undefined && ev.pointerId !== activePointerId) return;
           if (ev.pointerType === 'mouse' && ev.buttons === 0) {
             endDrag();
             return;
