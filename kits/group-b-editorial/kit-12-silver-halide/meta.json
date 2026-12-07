@@ -1,0 +1,118 @@
+{
+  "id": "kit-12-silver-halide",
+  "name": "银盐黑白高对比套装",
+  "nameEn": "Silver Halide Monochrome Kit",
+  "group": "group-b-editorial",
+  "cssPrefix": "k12",
+  "mode": "light",
+  "scenes": ["showcase"],
+  "styleTags": [
+    "monochrome",
+    "silver-halide",
+    "baryta",
+    "photography",
+    "high-contrast",
+    "银盐黑白"
+  ],
+  "description": "暗房硫酸钡银盐印相与分区曝光美学：零圆角收藏级纸基、硒调色极黑反差线条、十一阶灰阶标尺与干脆机械快门阻尼。",
+  "palette": {
+    "bg": "#f4f4f2",
+    "surface": "#fbfbf9",
+    "accent": "#111111",
+    "text": "#151514",
+    "border": "#d0d0ca",
+    "muted": "#52524e"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "接触样片遮幅导航条",
+      "nameEn": "Contact-Sheet Masking Strip",
+      "category": "navbar",
+      "description": "零圆角银盐编号导航条，配备极黑反白滑动遮幅块与可展开十一级分区灰阶标尺。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "暗房快门与滤镜按钮组",
+      "nameEn": "Darkroom Proof-Strip Actuators",
+      "category": "buttons",
+      "description": "对开快门帘幕主按钮、反差滤镜档位步进器与四角压片框收紧幽灵钮。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "分区曝光银盐装裱展卡",
+      "nameEn": "Zone-System Baryta Mount Card",
+      "category": "card",
+      "description": "带四角压片遮刀与指针放大镜十字准星的银盐展卡，支持实时测光与三档相纸反差切换。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "收藏级银盐版画征订卡",
+      "nameEn": "Archival Print Edition Order Sheet",
+      "category": "pricing",
+      "description": "双栏画廊征订表：3 档画幅 × 3 种纸基/装裱共 9 组人民币 ¥ 实时报价与反白推荐章。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "暗房药液配方台账标签",
+      "nameEn": "Darkroom Chemistry Ledger Tabs",
+      "category": "tabs",
+      "description": "三格硬边框暗房药液台账，顶部 3px 极黑快门条平移指示，内置矢量特性曲线图。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "分区密度计阶梯指标条",
+      "nameEn": "Zone-System Densitometer Ledger",
+      "category": "metrics",
+      "description": "三项暗房密测核心读数配十阶离散灰阶密度条，支持归零重置与减动效直达终值。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "正负片高反差双轨跑马灯",
+      "nameEn": "Positive & Negative Film-Edge Ticker",
+      "category": "marquee",
+      "description": "上行白纸黑字与下行极黑反白双轨暗房信息带，带十字对位标与独立轨道悬停缓停。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "负片与硒调正像对比滑块",
+      "nameEn": "Silver Negative vs Selenium Positive Compare",
+      "category": "compare",
+      "description": "原创建筑光影黑白负片与硫酸钡正像矢量对比，配黑白双拼裂像方钮与全键盘微调。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "暗房工艺规格表手风琴",
+      "nameEn": "Archival Darkroom Spec Ledger FAQ",
+      "category": "accordion",
+      "description": "硬线表格化暗房问答台账，展开项瞬间极黑反白并切换等宽 [+]/[−] 标记。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "左侧印相抽屉与暗房印戳通知",
+      "nameEn": "Left Contact-Sheet Drawer & Stamp Toasts",
+      "category": "feedback",
+      "description": "左侧零圆角印相核验抽屉、右下角黑白印戳日志堆栈与方点闪烁状态徽章。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

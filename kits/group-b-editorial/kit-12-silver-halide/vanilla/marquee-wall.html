@@ -1,0 +1,254 @@
+<style>
+  .k12-tick-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-tick-root *,
+  .k12-tick-root *::before,
+  .k12-tick-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-tick-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .k12-tick-kicker {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-tick-toggle {
+    appearance: none;
+    padding: 5px 11px;
+    border: 1px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-accent, #111111);
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  }
+
+  .k12-tick-toggle:hover,
+  .k12-tick-toggle[aria-pressed='true'] {
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-tick-toggle:active {
+    transform: translateY(1px);
+  }
+
+  .k12-tick-toggle:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: 2px;
+  }
+
+  .k12-tick-lanes {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--k12-accent, #111111);
+    overflow: hidden;
+  }
+
+  .k12-tick-band {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    padding: 9px 0;
+  }
+
+  .k12-tick-band-pos {
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-accent, #111111);
+    border-bottom: 1px solid var(--k12-accent, #111111);
+  }
+
+  .k12-tick-band-neg {
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-tick-belt {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 14px;
+    padding-right: 14px;
+    will-change: transform;
+    animation: k12-tick-fwd 24s linear infinite;
+  }
+
+  .k12-tick-band-neg .k12-tick-belt {
+    animation-name: k12-tick-rev;
+    animation-duration: 28s;
+  }
+
+  .k12-tick-lanes:hover .k12-tick-belt,
+  .k12-tick-lanes:focus-within .k12-tick-belt,
+  .k12-tick-root[data-paused='true'] .k12-tick-belt {
+    animation-play-state: paused;
+  }
+
+  @keyframes k12-tick-fwd {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+
+  @keyframes k12-tick-rev {
+    from {
+      transform: translate3d(-100%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .k12-tick-entry {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .k12-tick-plus {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 12px;
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 440px) {
+    .k12-tick-root {
+      padding: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-tick-root *,
+    .k12-tick-root *::before,
+    .k12-tick-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+
+    .k12-tick-belt {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    .k12-tick-clone {
+      display: none !important;
+    }
+
+    .k12-tick-band {
+      overflow-x: auto;
+      padding: 9px 10px;
+    }
+  }
+</style>
+
+<section class="k12-tick-root" data-k12-tick-root data-paused="false" aria-label="银盐暗房正负片信息带">
+  <div class="k12-tick-head">
+    <span class="k12-tick-kicker">FILM-EDGE TICKER · 正负双轨片带</span>
+    <button type="button" class="k12-tick-toggle" data-k12-tick-toggle aria-pressed="false">暂停片带</button>
+  </div>
+
+  <div class="k12-tick-lanes">
+    <div class="k12-tick-band k12-tick-band-pos">
+      <div class="k12-tick-belt">
+        <span class="k12-tick-entry">ILFORD MULTIGRADE FB CLASSIC 315G</span>
+        <span class="k12-tick-plus" aria-hidden="true">+</span>
+        <span class="k12-tick-entry">SELENIUM TONED D-MAX 2.28</span>
+        <span class="k12-tick-plus" aria-hidden="true">+</span>
+        <span class="k12-tick-entry">ZONE SYSTEM 0–X CALIBRATED</span>
+        <span class="k12-tick-plus" aria-hidden="true">+</span>
+      </div>
+      <div class="k12-tick-belt k12-tick-clone" aria-hidden="true">
+        <span class="k12-tick-entry">ILFORD MULTIGRADE FB CLASSIC 315G</span>
+        <span class="k12-tick-plus">+</span>
+        <span class="k12-tick-entry">SELENIUM TONED D-MAX 2.28</span>
+        <span class="k12-tick-plus">+</span>
+        <span class="k12-tick-entry">ZONE SYSTEM 0–X CALIBRATED</span>
+        <span class="k12-tick-plus">+</span>
+      </div>
+    </div>
+
+    <div class="k12-tick-band k12-tick-band-neg">
+      <div class="k12-tick-belt">
+        <span class="k12-tick-entry">ARLES PHOTOGRAPHY ARCHIVE</span>
+        <span class="k12-tick-plus" aria-hidden="true">+</span>
+        <span class="k12-tick-entry">TOKYO METROPOLITAN MUSEUM</span>
+        <span class="k12-tick-plus" aria-hidden="true">+</span>
+        <span class="k12-tick-entry">BASEL BARYTA MONOGRAPH</span>
+        <span class="k12-tick-plus" aria-hidden="true">+</span>
+        <span class="k12-tick-entry">ATELIER ARGENTUM · 2026</span>
+        <span class="k12-tick-plus" aria-hidden="true">+</span>
+      </div>
+      <div class="k12-tick-belt k12-tick-clone" aria-hidden="true">
+        <span class="k12-tick-entry">ARLES PHOTOGRAPHY ARCHIVE</span>
+        <span class="k12-tick-plus">+</span>
+        <span class="k12-tick-entry">TOKYO METROPOLITAN MUSEUM</span>
+        <span class="k12-tick-plus">+</span>
+        <span class="k12-tick-entry">BASEL BARYTA MONOGRAPH</span>
+        <span class="k12-tick-plus">+</span>
+        <span class="k12-tick-entry">ATELIER ARGENTUM · 2026</span>
+        <span class="k12-tick-plus">+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const wireTicker = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const toggle = root.querySelector('[data-k12-tick-toggle]');
+      if (!toggle) return;
+
+      const state = { paused: false };
+      toggle.addEventListener('click', () => {
+        state.paused = !state.paused;
+        root.dataset.paused = String(state.paused);
+        toggle.setAttribute('aria-pressed', String(state.paused));
+        toggle.textContent = state.paused ? '继续片带' : '暂停片带';
+      });
+    };
+
+    document.querySelectorAll('[data-k12-tick-root]').forEach(wireTicker);
+  })();
+</script>

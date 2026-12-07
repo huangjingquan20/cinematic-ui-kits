@@ -1,0 +1,595 @@
+<style>
+  .k11-fbk-root {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-height: 336px;
+    box-sizing: border-box;
+    color-scheme: dark;
+    background-color: var(--k11-bg, #191216);
+    background-image: radial-gradient(ellipse at 75% 15%, rgba(231, 207, 164, 0.12), transparent 62%);
+    color: var(--k11-text, #f8f1e9);
+    border: 1px solid var(--k11-border, #45333d);
+    border-radius: 16px;
+    box-shadow: 0 20px 44px rgba(9, 4, 8, 0.52), inset 0 1px 0 rgba(248, 241, 233, 0.08);
+    font-family: var(--k11-sans, 'Optima', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k11-fbk-root *,
+  .k11-fbk-root *::before,
+  .k11-fbk-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k11-fbk-root [hidden] {
+    display: none !important;
+  }
+
+  .k11-fbk-main {
+    padding: 16px 16px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .k11-fbk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .k11-fbk-kicker {
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--k11-accent, #e7cfa4);
+  }
+
+  .k11-fbk-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .k11-fbk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--k11-surface, #261c22);
+    border: 1px solid rgba(231, 207, 164, 0.34);
+    font-size: 11px;
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-fbk-pearl {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--k11-accent, #e7cfa4);
+    box-shadow: 0 0 0 0 rgba(231, 207, 164, 0.55);
+    animation: k11-fbk-pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes k11-fbk-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(231, 207, 164, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgba(231, 207, 164, 0);
+    }
+  }
+
+  .k11-fbk-console {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: var(--k11-surface, #261c22);
+    border: 1px dashed rgba(231, 207, 164, 0.28);
+  }
+
+  .k11-fbk-open,
+  .k11-fbk-toast-btn {
+    appearance: none;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.26s ease, border-color 0.26s ease, transform 0.2s ease;
+  }
+
+  .k11-fbk-open {
+    background-color: var(--k11-accent, #e7cfa4);
+    border: 1px solid var(--k11-accent-bright, #f6e7c8);
+    color: #191216;
+  }
+
+  .k11-fbk-open:hover {
+    background-color: var(--k11-accent-bright, #f6e7c8);
+  }
+
+  .k11-fbk-toast-btn {
+    background-color: var(--k11-bg, #191216);
+    border: 1px solid rgba(231, 207, 164, 0.44);
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-fbk-toast-btn:hover {
+    border-color: var(--k11-accent, #e7cfa4);
+    background-color: var(--k11-surface-elevated, #33252d);
+  }
+
+  .k11-fbk-open:active,
+  .k11-fbk-toast-btn:active,
+  .k11-fbk-close:active,
+  .k11-fbk-seal-cta:active {
+    transform: scale(0.97);
+  }
+
+  .k11-fbk-open:focus-visible,
+  .k11-fbk-toast-btn:focus-visible,
+  .k11-fbk-close:focus-visible,
+  .k11-fbk-seal-cta:focus-visible,
+  .k11-fbk-drawer:focus-visible {
+    outline: 2px solid var(--k11-accent-bright, #f6e7c8);
+    outline-offset: 2px;
+  }
+
+  .k11-fbk-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--k11-muted, #c2adb4);
+  }
+
+  .k11-fbk-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background-color: rgba(11, 6, 10, 0.62);
+    animation: k11-fbk-fade 0.24s ease;
+  }
+
+  @keyframes k11-fbk-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .k11-fbk-drawer {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    bottom: 112px;
+    width: min(272px, calc(100% - 20px));
+    z-index: 12;
+    border-radius: 12px;
+    background-color: var(--k11-surface, #261c22);
+    border: 1px solid rgba(231, 207, 164, 0.56);
+    box-shadow: -10px 14px 32px rgba(5, 2, 4, 0.65);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    animation: k11-fbk-slide-in 0.3s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  @keyframes k11-fbk-slide-in {
+    from {
+      opacity: 0;
+      transform: translate3d(8px, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .k11-fbk-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .k11-fbk-drawer-title {
+    margin: 0;
+    font-family: var(--k11-serif, 'Baskerville', 'Songti SC', Georgia, serif);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--k11-accent-bright, #f6e7c8);
+  }
+
+  .k11-fbk-close {
+    appearance: none;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--k11-border, #45333d);
+    background-color: var(--k11-bg, #191216);
+    color: var(--k11-text, #f8f1e9);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 0.22s ease, transform 0.2s ease;
+  }
+
+  .k11-fbk-close:hover {
+    border-color: var(--k11-accent, #e7cfa4);
+  }
+
+  .k11-fbk-seal-cta {
+    appearance: none;
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--k11-accent-bright, #f6e7c8);
+    background-color: var(--k11-accent, #e7cfa4);
+    color: #191216;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.24s ease, transform 0.2s ease;
+  }
+
+  .k11-fbk-seal-cta:hover {
+    background-color: var(--k11-accent-bright, #f6e7c8);
+  }
+
+  .k11-fbk-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .k11-fbk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background-color: var(--k11-bg, #191216);
+    border: 1px solid var(--k11-border, #45333d);
+    font-size: 11px;
+  }
+
+  .k11-fbk-item-name {
+    color: var(--k11-text, #f8f1e9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .k11-fbk-item-meta {
+    color: var(--k11-accent, #e7cfa4);
+    flex-shrink: 0;
+  }
+
+  .k11-fbk-toasts {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    z-index: 20;
+    max-width: min(286px, calc(100% - 20px));
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    pointer-events: none;
+  }
+
+  .k11-fbk-toast {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background-color: var(--k11-surface-elevated, #33252d);
+    border: 1px solid rgba(231, 207, 164, 0.56);
+    color: var(--k11-text, #f8f1e9);
+    box-shadow: 0 8px 18px rgba(7, 3, 6, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    pointer-events: none;
+    animation: k11-fbk-toast-in 0.24s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  @keyframes k11-fbk-toast-in {
+    from {
+      opacity: 0;
+      transform: translate3d(-10px, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .k11-fbk-toast-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--k11-accent, #e7cfa4);
+    flex-shrink: 0;
+  }
+
+  .k11-fbk-toast-msg {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  @media (max-width: 440px) {
+    .k11-fbk-main {
+      padding: 12px 12px 120px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k11-fbk-root *,
+    .k11-fbk-root *::before,
+    .k11-fbk-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+
+    .k11-fbk-pearl,
+    .k11-fbk-drawer,
+    .k11-fbk-backdrop,
+    .k11-fbk-toast {
+      animation: none !important;
+    }
+  }
+</style>
+
+<section class="k11-fbk-root" data-k11-fbk-root aria-label="香槟丝绒礼袋抽屉与沙龙通知">
+  <div class="k11-fbk-main" data-k11-fbk-main>
+    <div class="k11-fbk-head">
+      <span class="k11-fbk-kicker">COFFRET CONCIERGE · 礼袋与通知</span>
+    </div>
+
+    <div class="k11-fbk-badges">
+      <span class="k11-fbk-badge">
+        <span class="k11-fbk-pearl" aria-hidden="true"></span>
+        <span>沙龙现货</span>
+      </span>
+      <span class="k11-fbk-badge">GRASSE · NO. 11</span>
+      <span class="k11-fbk-badge">手工烫金</span>
+    </div>
+
+    <div class="k11-fbk-console">
+      <button type="button" class="k11-fbk-open" data-k11-fbk-open aria-haspopup="dialog" aria-expanded="false">打开丝绒礼袋</button>
+      <button type="button" class="k11-fbk-toast-btn" data-k11-fbk-toast-trigger>推送香槟通知</button>
+    </div>
+
+    <p class="k11-fbk-note">右侧礼袋抽屉支持 Esc 与焦点锁闭，左下角缎带通知上限 3 条自动顶替，永不遮挡主操作。</p>
+  </div>
+
+  <div class="k11-fbk-backdrop" data-k11-fbk-backdrop hidden></div>
+
+  <aside
+    class="k11-fbk-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="k11-fbk-title"
+    aria-hidden="true"
+    tabindex="-1"
+    data-k11-fbk-drawer
+    hidden
+  >
+    <div class="k11-fbk-drawer-head">
+      <h3 class="k11-fbk-drawer-title" id="k11-fbk-title" data-k11-fbk-title>丝绒高定礼袋 (3)</h3>
+      <button type="button" class="k11-fbk-close" data-k11-fbk-close>收起</button>
+    </div>
+    <button type="button" class="k11-fbk-seal-cta" data-k11-fbk-seal-cta>确认礼袋封缄</button>
+    <ul class="k11-fbk-list">
+      <li class="k11-fbk-item">
+        <span class="k11-fbk-item-name">75ml 典藏礼盒 · 五月玫瑰</span>
+        <span class="k11-fbk-item-meta">¥1,480</span>
+      </li>
+      <li class="k11-fbk-item">
+        <span class="k11-fbk-item-name">24K 香槟金箔私印落款</span>
+        <span class="k11-fbk-item-meta">¥260</span>
+      </li>
+      <li class="k11-fbk-item">
+        <span class="k11-fbk-item-name">格拉斯棉纸试香卡组</span>
+        <span class="k11-fbk-item-meta">赠礼</span>
+      </li>
+    </ul>
+  </aside>
+
+  <div class="k11-fbk-toasts" data-k11-fbk-toasts role="status" aria-live="polite"></div>
+</section>
+
+<script>
+  (function () {
+    const roots = document.querySelectorAll('[data-k11-fbk-root]');
+    roots.forEach((root) => {
+      if (root.dataset.k11Bound === '1') return;
+      root.dataset.k11Bound = '1';
+
+      const docEl = document.documentElement;
+      const seq = (Number(docEl.dataset.k11UidSeq || '0') || 0) + 1;
+      docEl.dataset.k11UidSeq = String(seq);
+
+      const mainEl = root.querySelector('[data-k11-fbk-main]');
+      const openBtn = root.querySelector('[data-k11-fbk-open]');
+      const toastBtn = root.querySelector('[data-k11-fbk-toast-trigger]');
+      const backdrop = root.querySelector('[data-k11-fbk-backdrop]');
+      const drawer = root.querySelector('[data-k11-fbk-drawer]');
+      const titleEl = root.querySelector('[data-k11-fbk-title]');
+      const closeBtn = root.querySelector('[data-k11-fbk-close]');
+      const sealCta = root.querySelector('[data-k11-fbk-seal-cta]');
+      const toastRail = root.querySelector('[data-k11-fbk-toasts]');
+
+      if (titleEl && drawer) {
+        const titleId = 'k11-fbk-t-' + seq;
+        titleEl.id = titleId;
+        drawer.setAttribute('aria-labelledby', titleId);
+      }
+
+      if (drawer) drawer.inert = true;
+
+      const messages = [
+        '已系好香槟真丝缎带并登记恒温礼送',
+        '火漆铜模已预热至 118°C · 准备落款',
+        '2ml 同香型玻璃试香管已随匣入袋',
+        '格拉斯调香师签章礼卡已归入内盖',
+      ];
+      let toastSeq = 0;
+      const timerMap = new Map();
+      let isOpen = false;
+
+      const getFocusable = () => {
+        if (!drawer) return [];
+        return Array.from(
+          drawer.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        );
+      };
+
+      const pushToast = (customText) => {
+        if (!toastRail) return;
+        toastSeq += 1;
+        const msg = customText || messages[(toastSeq - 1) % messages.length];
+
+        while (toastRail.children.length >= 3) {
+          const oldest = toastRail.firstElementChild;
+          if (!oldest) break;
+          const oldTimer = timerMap.get(oldest);
+          if (oldTimer) {
+            clearTimeout(oldTimer);
+            timerMap.delete(oldest);
+          }
+          oldest.remove();
+        }
+
+        const pill = document.createElement('div');
+        pill.className = 'k11-fbk-toast';
+        const dot = document.createElement('span');
+        dot.className = 'k11-fbk-toast-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        const textSpan = document.createElement('span');
+        textSpan.className = 'k11-fbk-toast-msg';
+        textSpan.textContent = '#' + toastSeq + ' ' + msg;
+        pill.appendChild(dot);
+        pill.appendChild(textSpan);
+        toastRail.appendChild(pill);
+
+        const tid = setTimeout(() => {
+          timerMap.delete(pill);
+          if (pill.isConnected) pill.remove();
+        }, 3800);
+        timerMap.set(pill, tid);
+      };
+
+      const onDocKeyDown = (ev) => {
+        if (!root.isConnected) {
+          document.removeEventListener('keydown', onDocKeyDown);
+          return;
+        }
+        const active = document.activeElement;
+        if (active && !root.contains(active) && active.closest && active.closest('[role="dialog"]')) {
+          return;
+        }
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (ev.key === 'Tab' && drawer) {
+          const focusables = getFocusable();
+          if (!focusables.length) {
+            ev.preventDefault();
+            drawer.focus({ preventScroll: true });
+            return;
+          }
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (ev.shiftKey) {
+            if (!drawer.contains(active) || active === first || active === drawer) {
+              ev.preventDefault();
+              last.focus({ preventScroll: true });
+            }
+          } else if (!drawer.contains(active) || active === last) {
+            ev.preventDefault();
+            first.focus({ preventScroll: true });
+          }
+        }
+      };
+
+      const openDrawer = () => {
+        if (isOpen || !drawer || !backdrop) return;
+        isOpen = true;
+        backdrop.hidden = false;
+        drawer.hidden = false;
+        drawer.inert = false;
+        drawer.setAttribute('aria-hidden', 'false');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+        if (closeBtn) {
+          closeBtn.focus({ preventScroll: true });
+        } else {
+          drawer.focus({ preventScroll: true });
+        }
+        if (mainEl) {
+          mainEl.inert = true;
+          mainEl.setAttribute('aria-hidden', 'true');
+        }
+        document.addEventListener('keydown', onDocKeyDown);
+      };
+
+      const closeDrawer = () => {
+        if (!isOpen || !drawer || !backdrop) return;
+        isOpen = false;
+        document.removeEventListener('keydown', onDocKeyDown);
+        if (mainEl) {
+          mainEl.inert = false;
+          mainEl.removeAttribute('aria-hidden');
+        }
+        if (openBtn) {
+          openBtn.setAttribute('aria-expanded', 'false');
+          openBtn.focus({ preventScroll: true });
+        }
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.inert = true;
+        drawer.hidden = true;
+        backdrop.hidden = true;
+      };
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+      if (toastBtn) toastBtn.addEventListener('click', () => pushToast());
+      if (sealCta) {
+        sealCta.addEventListener('click', () => {
+          pushToast('已确认封缄 3 件香槟丝绒礼袋');
+        });
+      }
+    });
+  })();
+</script>

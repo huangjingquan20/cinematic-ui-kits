@@ -1,0 +1,280 @@
+<style>
+  .k12-ledger-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-ledger-root *,
+  .k12-ledger-root *::before,
+  .k12-ledger-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-ledger-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+
+  .k12-ledger-title {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-ledger-meta {
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-ledger-table {
+    border: 1px solid var(--k12-accent, #111111);
+    background-color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-ledger-row {
+    border-bottom: 1px solid var(--k12-accent, #111111);
+  }
+
+  .k12-ledger-row:last-child {
+    border-bottom: none;
+  }
+
+  .k12-ledger-btn {
+    appearance: none;
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-text, #151514);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      color 0.16s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .k12-ledger-btn:hover {
+    background-color: var(--k12-surface-recessed, #e7e7e2);
+  }
+
+  .k12-ledger-row[data-open='true'] .k12-ledger-btn {
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-ledger-btn:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: -2px;
+  }
+
+  .k12-ledger-row[data-open='true'] .k12-ledger-btn:focus-visible {
+    outline-color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-ledger-qgroup {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .k12-ledger-code {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+
+  .k12-ledger-q {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .k12-ledger-sign {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .k12-ledger-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.22s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .k12-ledger-row[data-open='true'] .k12-ledger-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .k12-ledger-clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .k12-ledger-body {
+    margin: 0;
+    padding: 10px 12px 12px 46px;
+    font-size: 12px;
+    line-height: 1.62;
+    color: var(--k12-muted, #52524e);
+    background-color: var(--k12-surface, #fbfbf9);
+    border-top: 1px solid var(--k12-border, #d0d0ca);
+  }
+
+  @media (max-width: 440px) {
+    .k12-ledger-root {
+      padding: 10px;
+    }
+
+    .k12-ledger-body {
+      padding: 10px 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-ledger-root *,
+    .k12-ledger-root *::before,
+    .k12-ledger-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k12-ledger-root" data-k12-ledger-root aria-label="暗房印相工艺规格问答">
+  <div class="k12-ledger-head">
+    <span class="k12-ledger-title">DARKROOM SPEC LEDGER</span>
+    <span class="k12-ledger-meta">F-01 — F-04</span>
+  </div>
+
+  <div class="k12-ledger-table">
+    <div class="k12-ledger-row" data-k12-row="0" data-open="true">
+      <button type="button" class="k12-ledger-btn" id="k12-lq-0" aria-expanded="true" aria-controls="k12-la-0" data-k12-row-btn>
+        <span class="k12-ledger-qgroup">
+          <span class="k12-ledger-code">F-01</span>
+          <span class="k12-ledger-q">硫酸钡纤维纸基与普通 RC 涂塑相纸有何区别？</span>
+        </span>
+        <span class="k12-ledger-sign" data-k12-sign aria-hidden="true">[−]</span>
+      </button>
+      <div class="k12-ledger-panel" id="k12-la-0" role="region" aria-labelledby="k12-lq-0" data-k12-row-panel>
+        <div class="k12-ledger-clip">
+          <p class="k12-ledger-body">315g 硫酸钡（Baryta）纤维纸基不含塑料夹层，高光呈自然冷白光泽，暗部最大反射密度可达 2.28 D-max，满足博物馆百年恒温馆藏规范。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k12-ledger-row" data-k12-row="1" data-open="false">
+      <button type="button" class="k12-ledger-btn" id="k12-lq-1" aria-expanded="false" aria-controls="k12-la-1" data-k12-row-btn>
+        <span class="k12-ledger-qgroup">
+          <span class="k12-ledger-code">F-02</span>
+          <span class="k12-ledger-q">KRST 硒调色工序是否会改变黑白中性色调？</span>
+        </span>
+        <span class="k12-ledger-sign" data-k12-sign aria-hidden="true">[+]</span>
+      </button>
+      <div class="k12-ledger-panel" id="k12-la-1" role="region" aria-labelledby="k12-lq-1" data-k12-row-panel>
+        <div class="k12-ledger-clip">
+          <p class="k12-ledger-body">采用 1+19 低浓度短时硒调色仅把银离子转化为稳定的硒化银，在保持纯正冷灰阶的前提下显著加深 Zone I–II 极黑层次并防止氧化泛黄。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k12-ledger-row" data-k12-row="2" data-open="false">
+      <button type="button" class="k12-ledger-btn" id="k12-lq-2" aria-expanded="false" aria-controls="k12-la-2" data-k12-row-btn>
+        <span class="k12-ledger-qgroup">
+          <span class="k12-ledger-code">F-03</span>
+          <span class="k12-ledger-q">为什么每张展览版都保留 12mm 手工黑色毛边？</span>
+        </span>
+        <span class="k12-ledger-sign" data-k12-sign aria-hidden="true">[+]</span>
+      </button>
+      <div class="k12-ledger-panel" id="k12-la-2" role="region" aria-labelledby="k12-lq-2" data-k12-row-panel>
+        <div class="k12-ledger-clip">
+          <p class="k12-ledger-body">黑色边缘源自暗房手动锉磨的金属片夹，证明画面未经二次裁切且为全画幅原始底片直接放大印相，也是收藏级原作的重要防伪印记。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k12-ledger-row" data-k12-row="3" data-open="false">
+      <button type="button" class="k12-ledger-btn" id="k12-lq-3" aria-expanded="false" aria-controls="k12-la-3" data-k12-row-btn>
+        <span class="k12-ledger-qgroup">
+          <span class="k12-ledger-code">F-04</span>
+          <span class="k12-ledger-q">装裱选用何种玻璃与背板以防止紫外线损伤？</span>
+        </span>
+        <span class="k12-ledger-sign" data-k12-sign aria-hidden="true">[+]</span>
+      </button>
+      <div class="k12-ledger-panel" id="k12-la-3" role="region" aria-labelledby="k12-lq-3" data-k12-row-panel>
+        <div class="k12-ledger-clip">
+          <p class="k12-ledger-body">标配 4 层纯棉无酸卡纸与 99% UV 阻隔低反射博物馆玻璃，背部配可逆式日本宣纸胶带装裱，确保数十年后仍可无损拆框检查。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const wireLedger = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const seq = (Number(document.documentElement.dataset.k12UidSeq || '0') || 0) + 1;
+      document.documentElement.dataset.k12UidSeq = String(seq);
+
+      const rows = Array.from(root.querySelectorAll('[data-k12-row]'));
+      const state = { openIndex: 0 };
+
+      rows.forEach((row, idx) => {
+        const btn = row.querySelector('[data-k12-row-btn]');
+        const panel = row.querySelector('[data-k12-row-panel]');
+        if (!btn || !panel) return;
+        const qid = 'k12-lq-' + seq + '-' + idx;
+        const aid = 'k12-la-' + seq + '-' + idx;
+        btn.id = qid;
+        btn.setAttribute('aria-controls', aid);
+        panel.id = aid;
+        panel.setAttribute('aria-labelledby', qid);
+
+        btn.addEventListener('click', () => {
+          state.openIndex = state.openIndex === idx ? -1 : idx;
+          rows.forEach((r, i) => {
+            const open = i === state.openIndex;
+            r.dataset.open = String(open);
+            const b = r.querySelector('[data-k12-row-btn]');
+            const s = r.querySelector('[data-k12-sign]');
+            if (b) b.setAttribute('aria-expanded', String(open));
+            if (s) s.textContent = open ? '[−]' : '[+]';
+          });
+        });
+      });
+    };
+
+    document.querySelectorAll('[data-k12-ledger-root]').forEach(wireLedger);
+  })();
+</script>

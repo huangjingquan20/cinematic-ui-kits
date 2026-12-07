@@ -1,0 +1,459 @@
+<style>
+  .k12-proof-root {
+    --k12-proof-pos: 50%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-proof-root *,
+  .k12-proof-root *::before,
+  .k12-proof-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-proof-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+
+  .k12-proof-kicker {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-proof-readout {
+    color: var(--k12-muted, #52524e);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .k12-proof-stage {
+    position: relative;
+    width: 100%;
+    height: 174px;
+    border: 2px solid var(--k12-accent, #111111);
+    background-color: #111111;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    cursor: ew-resize;
+  }
+
+  .k12-proof-pane {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .k12-proof-pane svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .k12-proof-neg {
+    clip-path: inset(0 calc(100% - var(--k12-proof-pos, 50%)) 0 0);
+  }
+
+  .k12-proof-label {
+    position: absolute;
+    bottom: 8px;
+    padding: 3px 8px;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+  }
+
+  .k12-proof-label-l {
+    left: 8px;
+    background-color: #fbfbf9;
+    color: #111111;
+    border: 1px solid #111111;
+  }
+
+  .k12-proof-label-r {
+    right: 8px;
+    background-color: #111111;
+    color: #fbfbf9;
+    border: 1px solid #fbfbf9;
+  }
+
+  .k12-proof-rule {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--k12-proof-pos, 50%);
+    width: 2px;
+    background-color: #111111;
+    box-shadow: 0 0 0 1px #fbfbf9;
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+
+  .k12-proof-knob {
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    left: var(--k12-proof-pos, 50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 0;
+    border: 2px solid #111111;
+    background: linear-gradient(90deg, #111111 0%, #111111 50%, #fbfbf9 50%, #fbfbf9 100%);
+    box-shadow: 0 0 0 1px #fbfbf9;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    cursor: ew-resize;
+    transition: transform 0.16s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .k12-proof-knob:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .k12-proof-knob:active {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  .k12-proof-knob:focus-visible,
+  .k12-proof-stop:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: 2px;
+  }
+
+  .k12-proof-arrow-l {
+    color: #fbfbf9;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .k12-proof-arrow-r {
+    color: #111111;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .k12-proof-bar {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .k12-proof-stops {
+    display: inline-flex;
+    border: 1px solid var(--k12-accent, #111111);
+    background-color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-proof-stop {
+    appearance: none;
+    border: none;
+    border-right: 1px solid var(--k12-border, #d0d0ca);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--k12-text, #151514);
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .k12-proof-stop:last-child {
+    border-right: none;
+  }
+
+  .k12-proof-stop:hover {
+    background-color: var(--k12-surface-recessed, #e7e7e2);
+  }
+
+  .k12-proof-stop[aria-pressed='true'] {
+    background-color: var(--k12-accent, #111111);
+    color: var(--k12-surface, #fbfbf9);
+  }
+
+  .k12-proof-tip {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 10px;
+    color: var(--k12-muted, #52524e);
+  }
+
+  @media (max-width: 440px) {
+    .k12-proof-root {
+      padding: 10px;
+    }
+
+    .k12-proof-stage {
+      height: 156px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-proof-root *,
+    .k12-proof-root *::before,
+    .k12-proof-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k12-proof-root" data-k12-proof-root aria-label="银盐负片与硒调正像对比">
+  <div class="k12-proof-top">
+    <span class="k12-proof-kicker">NEGATIVE / POSITIVE SPLIT</span>
+    <span class="k12-proof-readout" data-k12-proof-readout aria-live="polite">银盐负片 50% / 硒调正像 50%</span>
+  </div>
+
+  <div class="k12-proof-stage" data-k12-proof-stage>
+    <div class="k12-proof-pane k12-proof-pos" aria-hidden="true">
+      <svg viewBox="0 0 420 180" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <linearGradient id="k12-pf-pos-bg" x1="0" y1="0" x2="420" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f6f6f2" />
+            <stop offset="65%" stop-color="#b8b8b0" />
+            <stop offset="100%" stop-color="#363632" />
+          </linearGradient>
+        </defs>
+        <rect width="420" height="180" fill="url(#k12-pf-pos-bg)" />
+        <polygon points="0,180 180,22 420,22 420,180" fill="#181817" />
+        <polygon points="118,180 210,70 420,70 420,180" fill="#ecece6" />
+        <polygon points="172,180 242,102 420,102 420,180" fill="#121211" />
+        <polygon points="228,180 278,134 420,134 420,180" fill="#fbfbf9" />
+        <rect x="44" y="26" width="52" height="154" fill="#111111" />
+        <rect x="96" y="26" width="12" height="154" fill="#fbfbf9" />
+        <circle cx="330" cy="48" r="18" fill="#fbfbf9" />
+      </svg>
+    </div>
+
+    <div class="k12-proof-pane k12-proof-neg" aria-hidden="true">
+      <svg viewBox="0 0 420 180" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <linearGradient id="k12-pf-neg-bg" x1="0" y1="0" x2="420" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#141413" />
+            <stop offset="65%" stop-color="#565651" />
+            <stop offset="100%" stop-color="#d4d4ce" />
+          </linearGradient>
+        </defs>
+        <rect width="420" height="180" fill="url(#k12-pf-neg-bg)" />
+        <polygon points="0,180 180,22 420,22 420,180" fill="#e8e8e2" />
+        <polygon points="118,180 210,70 420,70 420,180" fill="#1d1d1b" />
+        <polygon points="172,180 242,102 420,102 420,180" fill="#efefea" />
+        <polygon points="228,180 278,134 420,134 420,180" fill="#111111" />
+        <rect x="44" y="26" width="52" height="154" fill="#f3f3ee" />
+        <rect x="96" y="26" width="12" height="154" fill="#151514" />
+        <circle cx="330" cy="48" r="18" fill="#111111" />
+      </svg>
+    </div>
+
+    <span class="k12-proof-label k12-proof-label-l">银盐负片</span>
+    <span class="k12-proof-label k12-proof-label-r">硒调正像</span>
+
+    <div class="k12-proof-rule" aria-hidden="true"></div>
+    <button
+      type="button"
+      class="k12-proof-knob"
+      role="slider"
+      tabindex="0"
+      aria-label="拖动对比银盐负片与硒调正像"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="50"
+      aria-valuetext="银盐负片 50%，硒调正像 50%"
+      data-k12-proof-knob
+    >
+      <span class="k12-proof-arrow-l" aria-hidden="true">‹</span>
+      <span class="k12-proof-arrow-r" aria-hidden="true">›</span>
+    </button>
+  </div>
+
+  <div class="k12-proof-bar">
+    <div class="k12-proof-stops" role="group" aria-label="快速定位比例">
+      <button type="button" class="k12-proof-stop" data-k12-stop="25" aria-pressed="false">25%</button>
+      <button type="button" class="k12-proof-stop" data-k12-stop="50" aria-pressed="true">50%</button>
+      <button type="button" class="k12-proof-stop" data-k12-stop="75" aria-pressed="false">75%</button>
+    </div>
+    <span class="k12-proof-tip">SHIFT + ARROW = ±10%</span>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const wireCompare = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const seq = (Number(document.documentElement.dataset.k12UidSeq || '0') || 0) + 1;
+      document.documentElement.dataset.k12UidSeq = String(seq);
+
+      const idTable = new Map();
+      root.querySelectorAll('defs [id]').forEach((el) => {
+        const orig = el.getAttribute('id');
+        if (!orig) return;
+        const fresh = orig + '-' + seq;
+        idTable.set(orig, fresh);
+        el.setAttribute('id', fresh);
+      });
+      if (idTable.size > 0) {
+        root.querySelectorAll('svg *').forEach((node) => {
+          ['fill', 'stroke', 'clip-path', 'mask', 'filter'].forEach((attr) => {
+            const val = node.getAttribute(attr);
+            if (!val || val.indexOf('url(#') === -1) return;
+            let rewritten = val;
+            idTable.forEach((fresh, orig) => {
+              rewritten = rewritten.replace('url(#' + orig + ')', 'url(#' + fresh + ')');
+            });
+            if (rewritten !== val) node.setAttribute(attr, rewritten);
+          });
+        });
+      }
+
+      const stage = root.querySelector('[data-k12-proof-stage]');
+      const knob = root.querySelector('[data-k12-proof-knob]');
+      const readout = root.querySelector('[data-k12-proof-readout]');
+      const stops = Array.from(root.querySelectorAll('[data-k12-stop]'));
+
+      const state = { pct: 50, active: false, pid: null };
+
+      const commit = (raw) => {
+        const clamped = Number.isFinite(raw) ? Math.max(0, Math.min(100, Math.round(raw))) : 50;
+        state.pct = clamped;
+        root.style.setProperty('--k12-proof-pos', clamped + '%');
+        if (knob) {
+          knob.setAttribute('aria-valuenow', String(clamped));
+          knob.setAttribute('aria-valuetext', '银盐负片 ' + clamped + '%，硒调正像 ' + (100 - clamped) + '%');
+        }
+        if (readout) {
+          readout.textContent = '银盐负片 ' + clamped + '% / 硒调正像 ' + (100 - clamped) + '%';
+        }
+        stops.forEach((s) => {
+          s.setAttribute('aria-pressed', String(Number(s.dataset.k12Stop) === clamped));
+        });
+      };
+
+      const project = (clientX) => {
+        if (!stage) return;
+        const box = stage.getBoundingClientRect();
+        if (!box.width) return;
+        commit(((clientX - box.left) / box.width) * 100);
+      };
+
+      const releaseWin = (ev) => {
+        if (!root.isConnected) {
+          stopDrag();
+          return;
+        }
+        if (!state.active) return;
+        if (state.pid !== null && ev.pointerId !== undefined && ev.pointerId !== state.pid) return;
+        stopDrag();
+      };
+
+      const stopDrag = () => {
+        if (!state.active) return;
+        state.active = false;
+        if (stage && state.pid !== null) {
+          try {
+            stage.releasePointerCapture(state.pid);
+          } catch (_err) {
+            /* ignore synthetic capture release */
+          }
+        }
+        state.pid = null;
+        window.removeEventListener('pointerup', releaseWin);
+        window.removeEventListener('pointercancel', releaseWin);
+      };
+
+      if (stage) {
+        stage.addEventListener('pointerdown', (ev) => {
+          if (ev.button !== 0) return;
+          stopDrag();
+          state.active = true;
+          state.pid = ev.pointerId;
+          try {
+            stage.setPointerCapture(ev.pointerId);
+          } catch (_err) {
+            /* ignore synthetic capture error */
+          }
+          window.addEventListener('pointerup', releaseWin);
+          window.addEventListener('pointercancel', releaseWin);
+          project(ev.clientX);
+        });
+
+        stage.addEventListener('pointermove', (ev) => {
+          if (!state.active) return;
+          if (state.pid !== null && ev.pointerId !== undefined && ev.pointerId !== state.pid) return;
+          if (ev.pointerType === 'mouse' && ev.buttons === 0) {
+            stopDrag();
+            return;
+          }
+          project(ev.clientX);
+        });
+
+        stage.addEventListener('pointerup', releaseWin);
+        stage.addEventListener('pointercancel', releaseWin);
+      }
+
+      if (knob) {
+        knob.addEventListener('keydown', (ev) => {
+          const delta = ev.shiftKey ? 10 : 2;
+          if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') {
+            ev.preventDefault();
+            commit(state.pct - delta);
+          } else if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            commit(state.pct + delta);
+          } else if (ev.key === 'Home') {
+            ev.preventDefault();
+            commit(0);
+          } else if (ev.key === 'End') {
+            ev.preventDefault();
+            commit(100);
+          }
+        });
+      }
+
+      stops.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          commit(Number(btn.dataset.k12Stop || '50'));
+        });
+      });
+
+      commit(50);
+    };
+
+    document.querySelectorAll('[data-k12-proof-root]').forEach(wireCompare);
+  })();
+</script>

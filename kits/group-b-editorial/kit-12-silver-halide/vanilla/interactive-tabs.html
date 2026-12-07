@@ -1,0 +1,358 @@
+<style>
+  .k12-chem-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: light;
+    background-color: var(--k12-bg, #f4f4f2);
+    color: var(--k12-text, #151514);
+    border: 2px solid var(--k12-accent, #111111);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+    font-family: var(--k12-sans, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k12-chem-root *,
+  .k12-chem-root *::before,
+  .k12-chem-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k12-chem-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--k12-accent, #111111);
+    background-color: var(--k12-surface-recessed, #e7e7e2);
+  }
+
+  .k12-chem-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background-color: var(--k12-accent, #111111);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.22s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      width 0.22s var(--k12-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      opacity 0.16s ease;
+  }
+
+  .k12-chem-bar[data-ready='true'] {
+    opacity: 1;
+  }
+
+  .k12-chem-tab {
+    appearance: none;
+    border: none;
+    border-right: 1px solid var(--k12-border, #d0d0ca);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--k12-muted, #52524e);
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 10px 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .k12-chem-tab:last-child {
+    border-right: none;
+  }
+
+  .k12-chem-tab:hover {
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-chem-tab[aria-selected='true'] {
+    background-color: var(--k12-surface, #fbfbf9);
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-chem-tab:focus-visible {
+    outline: 2px solid var(--k12-accent, #111111);
+    outline-offset: -2px;
+  }
+
+  .k12-chem-panel {
+    border: 1px solid var(--k12-accent, #111111);
+    border-top: none;
+    background-color: var(--k12-surface, #fbfbf9);
+    padding: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .k12-chem-panel[hidden] {
+    display: none;
+  }
+
+  .k12-chem-name {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--k12-accent, #111111);
+  }
+
+  .k12-chem-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 11px;
+  }
+
+  .k12-chem-table tr {
+    border-top: 1px solid var(--k12-border, #d0d0ca);
+  }
+
+  .k12-chem-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--k12-muted, #52524e);
+    padding: 4px 0;
+  }
+
+  .k12-chem-table td {
+    text-align: right;
+    font-weight: 700;
+    color: var(--k12-text, #151514);
+    padding: 4px 0;
+  }
+
+  .k12-chem-curve-box {
+    border: 1px solid var(--k12-border, #d0d0ca);
+    background-color: var(--k12-bg, #f4f4f2);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .k12-chem-curve-cap {
+    font-family: var(--k12-mono, ui-monospace, monospace);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--k12-muted, #52524e);
+  }
+
+  .k12-chem-curve-svg {
+    width: 100%;
+    height: 76px;
+    display: block;
+  }
+
+  @media (max-width: 440px) {
+    .k12-chem-root {
+      padding: 10px;
+    }
+
+    .k12-chem-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k12-chem-root *,
+    .k12-chem-root *::before,
+    .k12-chem-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<div class="k12-chem-root" data-k12-chem-root>
+  <div class="k12-chem-list" role="tablist" aria-label="暗房化学冲印工序" data-k12-chem-list>
+    <span class="k12-chem-bar" data-k12-chem-bar aria-hidden="true"></span>
+    <button type="button" role="tab" class="k12-chem-tab" id="k12-ct-0" aria-selected="true" aria-controls="k12-cp-0" tabindex="0" data-k12-ct="0">01 显影 DEV</button>
+    <button type="button" role="tab" class="k12-chem-tab" id="k12-ct-1" aria-selected="false" aria-controls="k12-cp-1" tabindex="-1" data-k12-ct="1">02 定影 FIX</button>
+    <button type="button" role="tab" class="k12-chem-tab" id="k12-ct-2" aria-selected="false" aria-controls="k12-cp-2" tabindex="-1" data-k12-ct="2">03 硒调 TONER</button>
+  </div>
+
+  <div class="k12-chem-panel" role="tabpanel" id="k12-cp-0" aria-labelledby="k12-ct-0" data-k12-cp="0">
+    <div>
+      <h3 class="k12-chem-name">中灰显影液 · D-76 原液配方</h3>
+      <table class="k12-chem-table">
+        <tbody>
+          <tr><th>液温 TEMP</th><td>20.0°C ±0.2</td></tr>
+          <tr><th>稀释 DILUTION</th><td>1 + 9</td></tr>
+          <tr><th>搅动 AGITATION</th><td>每 30s 翻槽 5s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="k12-chem-curve-box">
+      <span class="k12-chem-curve-cap">H&amp;D CURVE · LINEAR</span>
+      <svg class="k12-chem-curve-svg" viewBox="0 0 120 76" fill="none" aria-hidden="true">
+        <line x1="12" y1="66" x2="112" y2="66" stroke="#b5b5ae" stroke-width="1" />
+        <line x1="12" y1="10" x2="12" y2="66" stroke="#b5b5ae" stroke-width="1" />
+        <path d="M14 64 C38 62, 56 44, 78 26 C92 15, 102 12, 112 11" stroke="#111111" stroke-width="2" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="k12-chem-panel" role="tabpanel" id="k12-cp-1" aria-labelledby="k12-ct-1" data-k12-cp="1" hidden>
+    <div>
+      <h3 class="k12-chem-name">双浴快速定影 · 无酸收藏级</h3>
+      <table class="k12-chem-table">
+        <tbody>
+          <tr><th>液温 TEMP</th><td>20.0°C ±0.5</td></tr>
+          <tr><th>稀释 DILUTION</th><td>1 + 4</td></tr>
+          <tr><th>时长 TIME</th><td>60s + 60s 双槽</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="k12-chem-curve-box">
+      <span class="k12-chem-curve-cap">HALIDE CLEARANCE</span>
+      <svg class="k12-chem-curve-svg" viewBox="0 0 120 76" fill="none" aria-hidden="true">
+        <line x1="12" y1="66" x2="112" y2="66" stroke="#b5b5ae" stroke-width="1" />
+        <line x1="12" y1="10" x2="12" y2="66" stroke="#b5b5ae" stroke-width="1" />
+        <path d="M14 16 C32 42, 56 58, 112 63" stroke="#111111" stroke-width="2" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="k12-chem-panel" role="tabpanel" id="k12-cp-2" aria-labelledby="k12-ct-2" data-k12-cp="2" hidden>
+    <div>
+      <h3 class="k12-chem-name">KRST 硒调色 · 极黑深度强化</h3>
+      <table class="k12-chem-table">
+        <tbody>
+          <tr><th>液温 TEMP</th><td>22.0°C ±0.3</td></tr>
+          <tr><th>稀释 DILUTION</th><td>1 + 19</td></tr>
+          <tr><th>密度增益 GAIN</th><td>+0.18 D-MAX</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="k12-chem-curve-box">
+      <span class="k12-chem-curve-cap">D-MAX TOE BOOST</span>
+      <svg class="k12-chem-curve-svg" viewBox="0 0 120 76" fill="none" aria-hidden="true">
+        <line x1="12" y1="66" x2="112" y2="66" stroke="#b5b5ae" stroke-width="1" />
+        <line x1="12" y1="10" x2="12" y2="66" stroke="#b5b5ae" stroke-width="1" />
+        <path d="M14 64 C32 63, 48 52, 66 28 C82 11, 98 9, 112 8" stroke="#111111" stroke-width="2" />
+        <path d="M14 64 C38 62, 56 44, 78 26 C92 15, 102 12, 112 11" stroke="#7d7d76" stroke-width="1" stroke-dasharray="3 2" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const mountChem = (root) => {
+      if (root.dataset.k12Init === '1') return;
+      root.dataset.k12Init = '1';
+
+      const seq = (Number(document.documentElement.dataset.k12UidSeq || '0') || 0) + 1;
+      document.documentElement.dataset.k12UidSeq = String(seq);
+
+      const listEl = root.querySelector('[data-k12-chem-list]');
+      const bar = root.querySelector('[data-k12-chem-bar]');
+      const tabs = Array.from(root.querySelectorAll('[data-k12-ct]'));
+      const panels = Array.from(root.querySelectorAll('[data-k12-cp]'));
+
+      tabs.forEach((tab, idx) => {
+        const tid = 'k12-ct-' + seq + '-' + idx;
+        const pid = 'k12-cp-' + seq + '-' + idx;
+        tab.id = tid;
+        tab.setAttribute('aria-controls', pid);
+        if (panels[idx]) {
+          panels[idx].id = pid;
+          panels[idx].setAttribute('aria-labelledby', tid);
+        }
+      });
+
+      const state = { idx: 0, raf: 0 };
+
+      const alignBar = () => {
+        const activeTab = tabs[state.idx];
+        if (!activeTab || !bar) return;
+        bar.style.width = activeTab.offsetWidth + 'px';
+        bar.style.transform = 'translate3d(' + activeTab.offsetLeft + 'px, 0, 0)';
+        bar.dataset.ready = 'true';
+      };
+
+      const queueAlign = () => {
+        if (state.raf) cancelAnimationFrame(state.raf);
+        state.raf = requestAnimationFrame(() => {
+          state.raf = 0;
+          alignBar();
+        });
+      };
+
+      const render = (focusTab) => {
+        tabs.forEach((t, i) => {
+          const on = i === state.idx;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach((p, i) => {
+          p.hidden = i !== state.idx;
+        });
+        alignBar();
+        if (focusTab && tabs[state.idx]) {
+          tabs[state.idx].focus({ preventScroll: true });
+        }
+      };
+
+      tabs.forEach((t, idx) => {
+        t.addEventListener('click', () => {
+          state.idx = idx;
+          render(false);
+        });
+        t.addEventListener('keydown', (ev) => {
+          const len = tabs.length;
+          if (!len) return;
+          if (ev.key === 'ArrowRight') {
+            ev.preventDefault();
+            state.idx = (state.idx + 1) % len;
+            render(true);
+          } else if (ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            state.idx = (state.idx - 1 + len) % len;
+            render(true);
+          } else if (ev.key === 'Home') {
+            ev.preventDefault();
+            state.idx = 0;
+            render(true);
+          } else if (ev.key === 'End') {
+            ev.preventDefault();
+            state.idx = len - 1;
+            render(true);
+          }
+        });
+      });
+
+      if (typeof ResizeObserver !== 'undefined' && listEl) {
+        const ro = new ResizeObserver(() => {
+          if (!root.isConnected) {
+            if (state.raf) cancelAnimationFrame(state.raf);
+            ro.disconnect();
+            return;
+          }
+          queueAlign();
+        });
+        ro.observe(listEl);
+      }
+
+      queueAlign();
+    };
+
+    document.querySelectorAll('[data-k12-chem-root]').forEach(mountChem);
+  })();
+</script>

@@ -1,0 +1,346 @@
+<style>
+  .k11-met-root {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color-scheme: dark;
+    background-color: var(--k11-bg, #191216);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(231, 207, 164, 0.11), transparent 62%);
+    color: var(--k11-text, #f8f1e9);
+    border: 1px solid var(--k11-border, #45333d);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(9, 4, 8, 0.48), inset 0 1px 0 rgba(248, 241, 233, 0.08);
+    font-family: var(--k11-sans, 'Optima', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .k11-met-root *,
+  .k11-met-root *::before,
+  .k11-met-root *::after {
+    box-sizing: border-box;
+  }
+
+  .k11-met-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .k11-met-kicker {
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--k11-accent, #e7cfa4);
+  }
+
+  .k11-met-replay {
+    appearance: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(231, 207, 164, 0.42);
+    background-color: var(--k11-surface, #261c22);
+    color: var(--k11-accent-bright, #f6e7c8);
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.22s ease;
+  }
+
+  .k11-met-replay:hover {
+    border-color: var(--k11-accent, #e7cfa4);
+    background-color: var(--k11-surface-elevated, #33252d);
+  }
+
+  .k11-met-replay:active {
+    transform: scale(0.96);
+  }
+
+  .k11-met-replay:focus-visible {
+    outline: 2px solid var(--k11-accent-bright, #f6e7c8);
+    outline-offset: 2px;
+  }
+
+  .k11-met-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .k11-met-tile {
+    border-radius: 14px;
+    background-color: var(--k11-surface, #261c22);
+    border: 1px dashed rgba(231, 207, 164, 0.28);
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .k11-met-gauge {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .k11-met-svg {
+    width: 72px;
+    height: 72px;
+    transform: rotate(-90deg);
+    display: block;
+  }
+
+  .k11-met-track {
+    fill: none;
+    stroke: var(--k11-border, #45333d);
+    stroke-width: 3.5;
+  }
+
+  .k11-met-arc {
+    fill: none;
+    stroke: var(--k11-accent, #e7cfa4);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 188.5;
+    stroke-dashoffset: 188.5;
+    transition: none;
+  }
+
+  .k11-met-root[data-drawn='false'] .k11-met-arc {
+    stroke-dashoffset: 188.5;
+    transition: none;
+  }
+
+  .k11-met-root[data-drawn='true'] .k11-met-arc {
+    stroke-dashoffset: var(--k11-met-offset, 38);
+    transition: stroke-dashoffset 0.9s var(--k11-ease, cubic-bezier(0.25, 0.85, 0.35, 1));
+  }
+
+  .k11-met-val {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--k11-serif, 'Baskerville', Georgia, serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--k11-text, #f8f1e9);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .k11-met-unit {
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--k11-accent, #e7cfa4);
+    margin-top: 2px;
+  }
+
+  .k11-met-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--k11-text, #f8f1e9);
+  }
+
+  .k11-met-note {
+    font-size: 10px;
+    color: var(--k11-muted, #c2adb4);
+  }
+
+  @media (max-width: 440px) {
+    .k11-met-root {
+      padding: 12px;
+    }
+
+    .k11-met-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .k11-met-tile {
+      flex-direction: row;
+      text-align: left;
+      padding: 10px 12px;
+      gap: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k11-met-root *,
+    .k11-met-root *::before,
+    .k11-met-root *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="k11-met-root" data-k11-met-root data-drawn="false" aria-label="格拉斯工坊工艺数据">
+  <div class="k11-met-head">
+    <span class="k11-met-kicker">ATELIER METRICS · 工艺印鉴</span>
+    <button type="button" class="k11-met-replay" data-k11-met-replay>重演工艺数据</button>
+  </div>
+
+  <div class="k11-met-grid">
+    <div class="k11-met-tile">
+      <div class="k11-met-gauge">
+        <svg class="k11-met-svg" viewBox="0 0 72 72" aria-hidden="true">
+          <circle class="k11-met-track" cx="36" cy="36" r="30" />
+          <circle class="k11-met-arc" cx="36" cy="36" r="30" style="--k11-met-offset: 26.4;" />
+        </svg>
+        <div class="k11-met-val">
+          <span data-k11-num data-target="360" data-decimals="0">360</span>
+          <span class="k11-met-unit">天</span>
+        </div>
+      </div>
+      <div>
+        <div class="k11-met-label">静置陈酿</div>
+        <div class="k11-met-note">紫晶坛暗窖熟成</div>
+      </div>
+    </div>
+
+    <div class="k11-met-tile">
+      <div class="k11-met-gauge">
+        <svg class="k11-met-svg" viewBox="0 0 72 72" aria-hidden="true">
+          <circle class="k11-met-track" cx="36" cy="36" r="30" />
+          <circle class="k11-met-arc" cx="36" cy="36" r="30" style="--k11-met-offset: 10.2;" />
+        </svg>
+        <div class="k11-met-val">
+          <span data-k11-num data-target="94.6" data-decimals="1">94.6</span>
+          <span class="k11-met-unit">%</span>
+        </div>
+      </div>
+      <div>
+        <div class="k11-met-label">天然花精</div>
+        <div class="k11-met-note">格拉斯庄园直采</div>
+      </div>
+    </div>
+
+    <div class="k11-met-tile">
+      <div class="k11-met-gauge">
+        <svg class="k11-met-svg" viewBox="0 0 72 72" aria-hidden="true">
+          <circle class="k11-met-track" cx="36" cy="36" r="30" />
+          <circle class="k11-met-arc" cx="36" cy="36" r="30" style="--k11-met-offset: 41.5;" />
+        </svg>
+        <div class="k11-met-val">
+          <span data-k11-num data-target="1200" data-decimals="0">1,200</span>
+          <span class="k11-met-unit">匣</span>
+        </div>
+      </div>
+      <div>
+        <div class="k11-met-label">年度手裱</div>
+        <div class="k11-met-note">独立编码蜡封</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const roots = document.querySelectorAll('[data-k11-met-root]');
+    roots.forEach((root) => {
+      if (root.dataset.k11Bound === '1') return;
+      root.dataset.k11Bound = '1';
+
+      const nums = Array.from(root.querySelectorAll('[data-k11-num]'));
+      const replayBtn = root.querySelector('[data-k11-met-replay]');
+      const reducedQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      let animRaf = 0;
+      let startRaf = 0;
+
+      const formatVal = (val, decimals) => {
+        if (decimals > 0) return val.toFixed(decimals);
+        return Math.round(val).toLocaleString('en-US');
+      };
+
+      const cancelAll = () => {
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
+        if (startRaf) {
+          cancelAnimationFrame(startRaf);
+          startRaf = 0;
+        }
+      };
+
+      const setFinal = () => {
+        nums.forEach((el) => {
+          const target = Number(el.dataset.target || '0') || 0;
+          const decimals = Number(el.dataset.decimals || '0') || 0;
+          el.textContent = formatVal(target, decimals);
+        });
+        root.dataset.drawn = 'true';
+      };
+
+      const run = () => {
+        cancelAll();
+        if (reducedQuery && reducedQuery.matches) {
+          setFinal();
+          return;
+        }
+
+        root.dataset.drawn = 'false';
+        nums.forEach((el) => {
+          const decimals = Number(el.dataset.decimals || '0') || 0;
+          el.textContent = formatVal(0, decimals);
+        });
+        void root.offsetWidth;
+
+        startRaf = requestAnimationFrame(() => {
+          startRaf = 0;
+          if (!root.isConnected) return;
+          root.dataset.drawn = 'true';
+          const startedAt = performance.now();
+          const duration = 900;
+
+          const tick = (now) => {
+            if (!root.isConnected) {
+              animRaf = 0;
+              return;
+            }
+            const elapsed = Math.max(0, now - startedAt);
+            const t = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            nums.forEach((el) => {
+              const target = Number(el.dataset.target || '0') || 0;
+              const decimals = Number(el.dataset.decimals || '0') || 0;
+              el.textContent = formatVal(target * eased, decimals);
+            });
+            if (t < 1) {
+              animRaf = requestAnimationFrame(tick);
+            } else {
+              animRaf = 0;
+            }
+          };
+
+          animRaf = requestAnimationFrame(tick);
+        });
+      };
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', run);
+      }
+
+      run();
+    });
+  })();
+</script>
