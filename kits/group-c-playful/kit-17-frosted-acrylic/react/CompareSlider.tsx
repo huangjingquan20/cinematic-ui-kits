@@ -168,6 +168,10 @@ const STYLES = `
 }
 `;
 
+function clampPos(value: number, fallback = 50): number {
+  return Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : fallback;
+}
+
 export function CompareSlider({
   title = '裸板眩光 vs K17 微珠磨砂匀光',
   beforeLabel = '未蚀刻裸板眩光',
@@ -182,13 +186,15 @@ export function CompareSlider({
   const satinGlowId = `${uid}-sglow`;
   const rawBgId = `${uid}-rbg`;
 
-  const [pos, setPos] = useState<number>(Math.max(0, Math.min(100, Math.round(defaultPosition))));
+  const [pos, setPos] = useState<number>(() => clampPos(defaultPosition, 50));
   const draggingRef = useRef<boolean>(false);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const handleRef = useRef<HTMLDivElement | null>(null);
 
+  const safePresets = presets.filter((p) => Number.isFinite(p)).map((p) => clampPos(p, 50));
+
   const commitPos = (next: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(next)));
+    const clamped = clampPos(next, pos);
     setPos(clamped);
     if (onPositionChange) onPositionChange(clamped);
   };
@@ -261,9 +267,9 @@ export function CompareSlider({
       <div className="k17-optics-head">
         <span className="k17-optics-title">{title}</span>
         <div className="k17-optics-presets" role="group" aria-label="快捷对比位置">
-          {presets.map((p) => (
+          {safePresets.map((p, idx) => (
             <button
-              key={p}
+              key={`${p}-${idx}`}
               type="button"
               className="k17-optics-chip"
               aria-pressed={pos === p}

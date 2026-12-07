@@ -215,7 +215,6 @@ const STYLES = `
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 9px;
   letter-spacing: 0.06em;
-  opacity: 0.78;
 }
 .k17-slab-dock-root[data-k17-depth="4mm"] .k17-slab-item-idx {
   display: none;
@@ -271,6 +270,14 @@ const STYLES = `
 }
 `;
 
+function clampIdx(value: number, len: number, fallback = 0): number {
+  if (len <= 0) return 0;
+  const safeFallback = Math.max(0, Math.min(Math.trunc(fallback), len - 1));
+  return Number.isFinite(value)
+    ? Math.max(0, Math.min(Math.trunc(value), len - 1))
+    : safeFallback;
+}
+
 export function NavbarDock({
   brandTitle = '折光造物所 · K17',
   brandCode = 'PMMA-CAST',
@@ -281,7 +288,7 @@ export function NavbarDock({
   className,
 }: NavbarDockProps) {
   const safeChapters = chapters.length > 0 ? chapters : DEFAULT_CHAPTERS;
-  const clampedInit = Math.max(0, Math.min(defaultActiveIndex, safeChapters.length - 1));
+  const clampedInit = clampIdx(defaultActiveIndex, safeChapters.length, 0);
   const [activeIdx, setActiveIdx] = useState<number>(clampedInit);
   const [depth, setDepth] = useState<'4mm' | '8mm'>(defaultDepth);
   const [sliderGeom, setSliderGeom] = useState<{ x: number; w: number } | null>(null);
@@ -296,7 +303,7 @@ export function NavbarDock({
     const wellRect = well.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
     if (wellRect.width > 0 && btnRect.width > 0) {
-      setSliderGeom({ x: btnRect.left - wellRect.left - 4, w: btnRect.width });
+      setSliderGeom({ x: btnRect.left - wellRect.left - well.clientLeft - 4, w: btnRect.width });
     }
   }, []);
 

@@ -311,12 +311,17 @@
         var edIdx = 1;
         var sizeIdx = 2;
         var colorIdx = 0;
+        var ctaTimer = null;
 
         function fmt(n) {
           return '¥' + n.toLocaleString('en-US');
         }
 
         function sync() {
+          if (ctaTimer !== null) {
+            window.clearTimeout(ctaTimer);
+            ctaTimer = null;
+          }
           var ed = edBtns[edIdx];
           var sz = sizeBtns[sizeIdx];
           var col = colorBtns[colorIdx];
@@ -352,9 +357,13 @@
 
         if (ctaEl) {
           ctaEl.addEventListener('click', function () {
+            if (ctaTimer !== null) window.clearTimeout(ctaTimer);
             var cur = totalEl ? totalEl.textContent : '';
             ctaEl.textContent = '已锁定战靴 · ' + cur;
-            window.setTimeout(sync, 1200);
+            ctaTimer = window.setTimeout(function () {
+              ctaTimer = null;
+              sync();
+            }, 1200);
           });
         }
 

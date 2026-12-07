@@ -63,6 +63,11 @@
       box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
     }
 
+    .k17-strip-lanes {
+      width: 100%;
+      min-width: 0;
+    }
+
     .k17-strip-lane {
       width: 100%;
       overflow: hidden;
@@ -87,8 +92,8 @@
       animation: k17-scroll-right 26s linear infinite;
     }
 
-    .k17-strip-root:hover .k17-strip-belt,
-    .k17-strip-root:focus-within .k17-strip-belt,
+    .k17-strip-lanes:hover .k17-strip-belt,
+    .k17-strip-lanes:focus-within .k17-strip-belt,
     .k17-strip-root[data-k17-paused="1"] .k17-strip-belt {
       animation-play-state: paused;
     }
@@ -184,52 +189,54 @@
     <button type="button" class="k17-strip-pause" data-k17-pause aria-pressed="false">暂停滚动</button>
   </div>
 
-  <div class="k17-strip-lane">
-    <div class="k17-strip-belt">
-      <div class="k17-strip-group">
-        <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>PMMA-CAST 8MM</span>
-        <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>RA 0.8μM SATIN</span>
-        <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>CNC ±0.05MM</span>
-        <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>UV-STABLE 10YR</span>
-      </div>
-      <div class="k17-strip-group" aria-hidden="true">
-        <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>PMMA-CAST 8MM</span>
-        <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>RA 0.8μM SATIN</span>
-        <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>CNC ±0.05MM</span>
-        <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>UV-STABLE 10YR</span>
+  <div class="k17-strip-lanes">
+    <div class="k17-strip-lane">
+      <div class="k17-strip-belt">
+        <div class="k17-strip-group">
+          <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>PMMA-CAST 8MM</span>
+          <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>RA 0.8μM SATIN</span>
+          <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>CNC ±0.05MM</span>
+          <span class="k17-strip-swatch"><span class="k17-strip-pin" aria-hidden="true"></span>UV-STABLE 10YR</span>
+        </div>
+        <div class="k17-strip-group" aria-hidden="true">
+          <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>PMMA-CAST 8MM</span>
+          <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>RA 0.8μM SATIN</span>
+          <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>CNC ±0.05MM</span>
+          <span class="k17-strip-swatch"><span class="k17-strip-pin"></span>UV-STABLE 10YR</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="k17-strip-lane">
-    <div class="k17-strip-belt k17-strip-belt-rev">
-      <div class="k17-strip-group">
-        <article class="k17-strip-review">
-          <div class="k17-strip-quote">“8mm 倒角边缘在侧光下像一块温润冰砖，展厅灯箱零炫光。”</div>
-          <div class="k17-strip-author">林致远 · 建筑照明总监</div>
-        </article>
-        <article class="k17-strip-review">
-          <div class="k17-strip-quote">“微珠磨砂不沾指纹，五轴铣槽公差严丝合缝卡进铝框。”</div>
-          <div class="k17-strip-author">周沐白 · 工业设计主理人</div>
-        </article>
-        <article class="k17-strip-review">
-          <div class="k17-strip-quote">“靛蓝激光边在自然光下克制高级，实物比渲染图更有分量。”</div>
-          <div class="k17-strip-author">陈知微 · 策展空间顾问</div>
-        </article>
-      </div>
-      <div class="k17-strip-group" aria-hidden="true">
-        <article class="k17-strip-review">
-          <div class="k17-strip-quote">“8mm 倒角边缘在侧光下像一块温润冰砖，展厅灯箱零炫光。”</div>
-          <div class="k17-strip-author">林致远 · 建筑照明总监</div>
-        </article>
-        <article class="k17-strip-review">
-          <div class="k17-strip-quote">“微珠磨砂不沾指纹，五轴铣槽公差严丝合缝卡进铝框。”</div>
-          <div class="k17-strip-author">周沐白 · 工业设计主理人</div>
-        </article>
-        <article class="k17-strip-review">
-          <div class="k17-strip-quote">“靛蓝激光边在自然光下克制高级，实物比渲染图更有分量。”</div>
-          <div class="k17-strip-author">陈知微 · 策展空间顾问</div>
-        </article>
+    <div class="k17-strip-lane">
+      <div class="k17-strip-belt k17-strip-belt-rev">
+        <div class="k17-strip-group">
+          <article class="k17-strip-review">
+            <div class="k17-strip-quote">“8mm 倒角边缘在侧光下像一块温润冰砖，展厅灯箱零炫光。”</div>
+            <div class="k17-strip-author">林致远 · 建筑照明总监</div>
+          </article>
+          <article class="k17-strip-review">
+            <div class="k17-strip-quote">“微珠磨砂不沾指纹，五轴铣槽公差严丝合缝卡进铝框。”</div>
+            <div class="k17-strip-author">周沐白 · 工业设计主理人</div>
+          </article>
+          <article class="k17-strip-review">
+            <div class="k17-strip-quote">“靛蓝激光边在自然光下克制高级，实物比渲染图更有分量。”</div>
+            <div class="k17-strip-author">陈知微 · 策展空间顾问</div>
+          </article>
+        </div>
+        <div class="k17-strip-group" aria-hidden="true">
+          <article class="k17-strip-review">
+            <div class="k17-strip-quote">“8mm 倒角边缘在侧光下像一块温润冰砖，展厅灯箱零炫光。”</div>
+            <div class="k17-strip-author">林致远 · 建筑照明总监</div>
+          </article>
+          <article class="k17-strip-review">
+            <div class="k17-strip-quote">“微珠磨砂不沾指纹，五轴铣槽公差严丝合缝卡进铝框。”</div>
+            <div class="k17-strip-author">周沐白 · 工业设计主理人</div>
+          </article>
+          <article class="k17-strip-review">
+            <div class="k17-strip-quote">“靛蓝激光边在自然光下克制高级，实物比渲染图更有分量。”</div>
+            <div class="k17-strip-author">陈知微 · 策展空间顾问</div>
+          </article>
+        </div>
       </div>
     </div>
   </div>

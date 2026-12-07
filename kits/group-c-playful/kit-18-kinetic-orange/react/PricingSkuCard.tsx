@@ -247,8 +247,20 @@ const STYLES = `
 }
 `;
 
+function clampIdx(value: number, len: number, fallback: number): number {
+  if (len <= 0) return 0;
+  const safeFallback = Math.max(0, Math.min(Math.trunc(fallback), len - 1));
+  return Number.isFinite(value)
+    ? Math.max(0, Math.min(Math.trunc(value), len - 1))
+    : safeFallback;
+}
+
+function safeMoney(value: number, fallback = 0): number {
+  return Number.isFinite(value) ? value : fallback;
+}
+
 function formatRmb(n: number): string {
-  return `¥${n.toLocaleString('en-US')}`;
+  return `¥${safeMoney(n, 0).toLocaleString('en-US')}`;
 }
 
 export function PricingSkuCard({
@@ -268,14 +280,14 @@ export function PricingSkuCard({
   const safeSizes = sizes.length > 0 ? sizes : DEFAULT_SIZES;
   const safeColors = colorways.length > 0 ? colorways : DEFAULT_COLORWAYS;
 
-  const [edIdx, setEdIdx] = useState<number>(
-    Math.max(0, Math.min(defaultEditionIndex, safeEditions.length - 1))
+  const [edIdx, setEdIdx] = useState<number>(() =>
+    clampIdx(defaultEditionIndex, safeEditions.length, 1)
   );
-  const [sizeIdx, setSizeIdx] = useState<number>(
-    Math.max(0, Math.min(defaultSizeIndex, safeSizes.length - 1))
+  const [sizeIdx, setSizeIdx] = useState<number>(() =>
+    clampIdx(defaultSizeIndex, safeSizes.length, 2)
   );
-  const [colorIdx, setColorIdx] = useState<number>(
-    Math.max(0, Math.min(defaultColorIndex, safeColors.length - 1))
+  const [colorIdx, setColorIdx] = useState<number>(() =>
+    clampIdx(defaultColorIndex, safeColors.length, 0)
   );
   const [flash, setFlash] = useState<boolean>(false);
 
@@ -293,7 +305,7 @@ export function PricingSkuCard({
   const curEd = safeEditions[edIdx] ?? safeEditions[0];
   const curSize = safeSizes[sizeIdx] ?? safeSizes[0] ?? '42';
   const curColor = safeColors[colorIdx] ?? safeColors[0];
-  const total = (curEd?.price ?? 0) + (curColor?.delta ?? 0);
+  const total = safeMoney(curEd?.price ?? 0, 0) + safeMoney(curColor?.delta ?? 0, 0);
 
   const handleRadioKey = (
     idx: number,

@@ -305,8 +305,10 @@
           var listRect = tablist.getBoundingClientRect();
           var tabRect = t.getBoundingClientRect();
           if (listRect.width > 0 && tabRect.width > 0) {
-            rail.style.width = Math.max(24, tabRect.width - 10) + 'px';
-            rail.style.transform = 'translateX(' + (tabRect.left - listRect.left - 6 + 5) + 'px) skewX(-10deg)';
+            var railW = Math.max(24, tabRect.width - 10);
+            var x = tabRect.left - listRect.left - tablist.clientLeft - 6 + (tabRect.width - railW) / 2;
+            rail.style.width = railW + 'px';
+            rail.style.transform = 'translateX(' + x + 'px) skewX(-10deg)';
           }
         }
 

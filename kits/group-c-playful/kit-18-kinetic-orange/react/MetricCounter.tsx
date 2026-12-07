@@ -256,12 +256,18 @@ export function MetricCounter({
 
       <div className="k18-timer-grid" aria-live="polite">
         {safeMetrics.map((item) => {
-          const pct = Math.max(0, Math.min(100, item.barPercent));
+          const pct = Number.isFinite(item.barPercent)
+            ? Math.max(0, Math.min(100, item.barPercent))
+            : 0;
+          const safeTarget = Number.isFinite(item.target) ? item.target : 0;
+          const safeDecimals = Number.isFinite(item.decimals)
+            ? Math.max(0, Math.min(6, Math.trunc(item.decimals)))
+            : 0;
           return (
             <div key={item.id} className="k18-timer-tile">
               <div className="k18-timer-row">
                 <div className="k18-timer-val">
-                  <span>{(item.target * progress).toFixed(item.decimals)}</span>
+                  <span>{(safeTarget * progress).toFixed(safeDecimals)}</span>
                   <span className="k18-timer-unit">{item.unit}</span>
                 </div>
                 <span className="k18-timer-tag">{item.tag}</span>

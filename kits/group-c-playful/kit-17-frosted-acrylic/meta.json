@@ -92,7 +92,7 @@
       "name": "亚克力工艺档案手风琴",
       "nameEn": "Acrylic Craft Dossier Accordion",
       "category": "accordion",
-      "description": "带四角定位销与 S-01..S-04 激光编号的工艺档案折叠板，支持单展/全展切换与 0fr→1fr 丝滑展开。",
+      "description": "带 S-01..S-04 激光编号的磨砂工艺档案折叠板，支持单项自由折叠与一键全展/全折切换及 0fr→1fr 丝滑展开。",
       "vanillaFile": "vanilla/accordion-faq.html",
       "reactFile": "react/AccordionFaq.tsx"
     },

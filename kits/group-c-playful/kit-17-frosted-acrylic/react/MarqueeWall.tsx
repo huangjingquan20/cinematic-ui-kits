@@ -81,6 +81,7 @@ const STYLES = `
   cursor: pointer;
   box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
 }
+.k17-strip-lanes { width: 100%; min-width: 0; }
 .k17-strip-lane {
   width: 100%;
   overflow: hidden;
@@ -97,8 +98,8 @@ const STYLES = `
   animation: k17-scroll-left 20s linear infinite;
 }
 .k17-strip-belt-rev { animation: k17-scroll-right 26s linear infinite; }
-.k17-strip-root:hover .k17-strip-belt,
-.k17-strip-root:focus-within .k17-strip-belt,
+.k17-strip-lanes:hover .k17-strip-belt,
+.k17-strip-lanes:focus-within .k17-strip-belt,
 .k17-strip-root[data-k17-paused="1"] .k17-strip-belt {
   animation-play-state: paused;
 }
@@ -208,44 +209,46 @@ export function MarqueeWall({
         </button>
       </div>
 
-      <div className="k17-strip-lane">
-        <div className="k17-strip-belt">
-          <div className="k17-strip-group">
-            {safeSwatches.map((text, idx) => (
-              <span key={`a-${idx}`} className="k17-strip-swatch">
-                <span className="k17-strip-pin" aria-hidden="true" />
-                {text}
-              </span>
-            ))}
-          </div>
-          <div className="k17-strip-group" aria-hidden="true">
-            {safeSwatches.map((text, idx) => (
-              <span key={`b-${idx}`} className="k17-strip-swatch">
-                <span className="k17-strip-pin" />
-                {text}
-              </span>
-            ))}
+      <div className="k17-strip-lanes">
+        <div className="k17-strip-lane">
+          <div className="k17-strip-belt">
+            <div className="k17-strip-group">
+              {safeSwatches.map((text, idx) => (
+                <span key={`a-${idx}`} className="k17-strip-swatch">
+                  <span className="k17-strip-pin" aria-hidden="true" />
+                  {text}
+                </span>
+              ))}
+            </div>
+            <div className="k17-strip-group" aria-hidden="true">
+              {safeSwatches.map((text, idx) => (
+                <span key={`b-${idx}`} className="k17-strip-swatch">
+                  <span className="k17-strip-pin" />
+                  {text}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="k17-strip-lane">
-        <div className="k17-strip-belt k17-strip-belt-rev">
-          <div className="k17-strip-group">
-            {safeReviews.map((item, idx) => (
-              <article key={`ra-${idx}`} className="k17-strip-review">
-                <div className="k17-strip-quote">{item.quote}</div>
-                <div className="k17-strip-author">{item.author}</div>
-              </article>
-            ))}
-          </div>
-          <div className="k17-strip-group" aria-hidden="true">
-            {safeReviews.map((item, idx) => (
-              <article key={`rb-${idx}`} className="k17-strip-review">
-                <div className="k17-strip-quote">{item.quote}</div>
-                <div className="k17-strip-author">{item.author}</div>
-              </article>
-            ))}
+        <div className="k17-strip-lane">
+          <div className="k17-strip-belt k17-strip-belt-rev">
+            <div className="k17-strip-group">
+              {safeReviews.map((item, idx) => (
+                <article key={`ra-${idx}`} className="k17-strip-review">
+                  <div className="k17-strip-quote">{item.quote}</div>
+                  <div className="k17-strip-author">{item.author}</div>
+                </article>
+              ))}
+            </div>
+            <div className="k17-strip-group" aria-hidden="true">
+              {safeReviews.map((item, idx) => (
+                <article key={`rb-${idx}`} className="k17-strip-review">
+                  <div className="k17-strip-quote">{item.quote}</div>
+                  <div className="k17-strip-author">{item.author}</div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

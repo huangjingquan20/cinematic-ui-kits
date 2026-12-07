@@ -264,8 +264,20 @@ const STYLES = `
 }
 `;
 
+function clampIdx(value: number, len: number, fallback: number): number {
+  if (len <= 0) return 0;
+  const safeFallback = Math.max(0, Math.min(Math.trunc(fallback), len - 1));
+  return Number.isFinite(value)
+    ? Math.max(0, Math.min(Math.trunc(value), len - 1))
+    : safeFallback;
+}
+
+function safeMoney(value: number, fallback = 0): number {
+  return Number.isFinite(value) ? value : fallback;
+}
+
 function formatRmb(amount: number): string {
-  return `¥${amount.toLocaleString('en-US')}`;
+  return `¥${safeMoney(amount, 0).toLocaleString('en-US')}`;
 }
 
 export function PricingSkuCard({
@@ -283,12 +295,13 @@ export function PricingSkuCard({
 }: PricingSkuCardProps) {
   const safePackages = packages.length > 0 ? packages : DEFAULT_PACKAGES;
   const safeTints = tints.length > 0 ? tints : DEFAULT_TINTS;
+  const safeEngraveFee = safeMoney(engraveFee, 0);
 
-  const [pkgIdx, setPkgIdx] = useState<number>(
-    Math.max(0, Math.min(defaultPackageIndex, safePackages.length - 1))
+  const [pkgIdx, setPkgIdx] = useState<number>(() =>
+    clampIdx(defaultPackageIndex, safePackages.length, 1)
   );
-  const [tintIdx, setTintIdx] = useState<number>(
-    Math.max(0, Math.min(defaultTintIndex, safeTints.length - 1))
+  const [tintIdx, setTintIdx] = useState<number>(() =>
+    clampIdx(defaultTintIndex, safeTints.length, 1)
   );
   const [hasEngrave, setHasEngrave] = useState<boolean>(defaultEngrave);
   const [lockedFlash, setLockedFlash] = useState<boolean>(false);
@@ -306,7 +319,9 @@ export function PricingSkuCard({
   const currentPkg = safePackages[pkgIdx] ?? safePackages[0];
   const currentTint = safeTints[tintIdx] ?? safeTints[0];
   const total =
-    (currentPkg?.price ?? 0) + (currentTint?.delta ?? 0) + (hasEngrave ? engraveFee : 0);
+    safeMoney(currentPkg?.price ?? 0, 0) +
+    safeMoney(currentTint?.delta ?? 0, 0) +
+    (hasEngrave ? safeEngraveFee : 0);
   const serial = `K17-${currentPkg?.code ?? 'STD'}-${currentTint?.code ?? 'IND'}${hasEngrave ? '-ENG' : ''}`;
 
   const handleRadioKey = (
@@ -426,7 +441,7 @@ export function PricingSkuCard({
           onClick={() => setHasEngrave((v) => !v)}
         >
           <span className="k17-spec-addon-dot" aria-hidden="true" />
-          <span>激光微雕铭文 (+{formatRmb(engraveFee)})</span>
+          <span>激光微雕铭文 (+{formatRmb(safeEngraveFee)})</span>
         </button>
         <button type="button" className="k17-spec-cta" onClick={handleConfirm}>
           {lockedFlash ? `已锁定配置 · ${formatRmb(total)}` : `立即锁单 · ${formatRmb(total)}`}

@@ -214,11 +214,11 @@ export function FeatureCard({
   const [grade, setGrade] = useState<AcrylicFrostGrade>(defaultGrade);
   const [sheenX, setSheenX] = useState<number>(35);
 
-  const spec = GRADE_SPECS[grade];
+  const spec = GRADE_SPECS[grade] ?? GRADE_SPECS['8'];
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    if (rect.width > 0) {
+    if (rect.width > 0 && Number.isFinite(e.clientX)) {
       const pct = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
       setSheenX(Number(pct.toFixed(1)));
     }

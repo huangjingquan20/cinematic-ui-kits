@@ -170,7 +170,7 @@ export function FeatureCard({
   const foamGradId = `${uid}-foam-grad`;
   const [stride, setStride] = useState<KineticStrideMode>(defaultStride);
 
-  const spec = STRIDE_SPECS[stride];
+  const spec = STRIDE_SPECS[stride] ?? STRIDE_SPECS.forefoot;
 
   const handleSelect = (mode: KineticStrideMode) => {
     setStride(mode);

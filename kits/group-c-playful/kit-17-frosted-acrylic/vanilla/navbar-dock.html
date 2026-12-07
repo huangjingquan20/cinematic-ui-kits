@@ -222,7 +222,6 @@
       font-family: var(--k17-mono, ui-monospace, monospace);
       font-size: 9px;
       letter-spacing: 0.06em;
-      opacity: 0.78;
     }
 
     .k17-slab-dock-root[data-k17-depth="4mm"] .k17-slab-item-idx {
@@ -348,7 +347,7 @@
           var wellRect = well.getBoundingClientRect();
           var itemRect = target.getBoundingClientRect();
           if (wellRect.width > 0 && itemRect.width > 0) {
-            var offset = itemRect.left - wellRect.left - 4;
+            var offset = itemRect.left - wellRect.left - well.clientLeft - 4;
             slider.style.width = itemRect.width + 'px';
             slider.style.transform = 'translateX(' + offset + 'px)';
           } else {

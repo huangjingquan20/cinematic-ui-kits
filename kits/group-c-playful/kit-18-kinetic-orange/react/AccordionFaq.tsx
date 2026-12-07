@@ -191,7 +191,9 @@ export function AccordionFaq({
   const uid = useId();
   const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;
   const [openIndices, setOpenIndices] = useState<number[]>(() =>
-    defaultOpenIndices.filter((i) => i >= 0 && i < safeItems.length)
+    Array.from(
+      new Set(defaultOpenIndices.filter((i) => Number.isInteger(i) && i >= 0 && i < safeItems.length))
+    )
   );
 
   const allOpen = safeItems.length > 0 && safeItems.every((_, idx) => openIndices.includes(idx));

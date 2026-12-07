@@ -73,6 +73,7 @@ const STYLES = `
   font-weight: 700;
   cursor: pointer;
 }
+.k18-bib-lanes { width: 100%; min-width: 0; }
 .k18-bib-lane {
   width: 100%;
   overflow: hidden;
@@ -89,8 +90,8 @@ const STYLES = `
   animation: k18-race-left 18s linear infinite;
 }
 .k18-bib-belt-rev { animation: k18-race-right 25s linear infinite; }
-.k18-bib-root:hover .k18-bib-belt,
-.k18-bib-root:focus-within .k18-bib-belt,
+.k18-bib-lanes:hover .k18-bib-belt,
+.k18-bib-lanes:focus-within .k18-bib-belt,
 .k18-bib-root[data-k18-paused="1"] .k18-bib-belt {
   animation-play-state: paused;
 }
@@ -207,48 +208,50 @@ export function MarqueeWall({
         </button>
       </div>
 
-      <div className="k18-bib-lane">
-        <div className="k18-bib-belt">
-          <div className="k18-bib-group">
-            {safeTickers.map((t, idx) => (
-              <span key={`ta-${idx}`} className="k18-bib-ticker">
-                <span>{t}</span>
-              </span>
-            ))}
-          </div>
-          <div className="k18-bib-group" aria-hidden="true">
-            {safeTickers.map((t, idx) => (
-              <span key={`tb-${idx}`} className="k18-bib-ticker">
-                <span>{t}</span>
-              </span>
-            ))}
+      <div className="k18-bib-lanes">
+        <div className="k18-bib-lane">
+          <div className="k18-bib-belt">
+            <div className="k18-bib-group">
+              {safeTickers.map((t, idx) => (
+                <span key={`ta-${idx}`} className="k18-bib-ticker">
+                  <span>{t}</span>
+                </span>
+              ))}
+            </div>
+            <div className="k18-bib-group" aria-hidden="true">
+              {safeTickers.map((t, idx) => (
+                <span key={`tb-${idx}`} className="k18-bib-ticker">
+                  <span>{t}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="k18-bib-lane">
-        <div className="k18-bib-belt k18-bib-belt-rev">
-          <div className="k18-bib-group">
-            {safeReviews.map((item, idx) => (
-              <article key={`ra-${idx}`} className="k18-bib-card">
-                <div className="k18-bib-card-top">
-                  <span className="k18-bib-num">{item.bib}</span>
-                  <span className="k18-bib-pb">{item.pbTag}</span>
-                </div>
-                <div className="k18-bib-quote">{item.quote}</div>
-              </article>
-            ))}
-          </div>
-          <div className="k18-bib-group" aria-hidden="true">
-            {safeReviews.map((item, idx) => (
-              <article key={`rb-${idx}`} className="k18-bib-card">
-                <div className="k18-bib-card-top">
-                  <span className="k18-bib-num">{item.bib}</span>
-                  <span className="k18-bib-pb">{item.pbTag}</span>
-                </div>
-                <div className="k18-bib-quote">{item.quote}</div>
-              </article>
-            ))}
+        <div className="k18-bib-lane">
+          <div className="k18-bib-belt k18-bib-belt-rev">
+            <div className="k18-bib-group">
+              {safeReviews.map((item, idx) => (
+                <article key={`ra-${idx}`} className="k18-bib-card">
+                  <div className="k18-bib-card-top">
+                    <span className="k18-bib-num">{item.bib}</span>
+                    <span className="k18-bib-pb">{item.pbTag}</span>
+                  </div>
+                  <div className="k18-bib-quote">{item.quote}</div>
+                </article>
+              ))}
+            </div>
+            <div className="k18-bib-group" aria-hidden="true">
+              {safeReviews.map((item, idx) => (
+                <article key={`rb-${idx}`} className="k18-bib-card">
+                  <div className="k18-bib-card-top">
+                    <span className="k18-bib-num">{item.bib}</span>
+                    <span className="k18-bib-pb">{item.pbTag}</span>
+                  </div>
+                  <div className="k18-bib-quote">{item.quote}</div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -332,12 +332,17 @@
         var pkgIdx = 1;
         var tintIdx = 1;
         var hasEngrave = false;
+        var ctaTimer = null;
 
         function formatRmb(num) {
           return '¥' + num.toLocaleString('en-US');
         }
 
         function sync() {
+          if (ctaTimer !== null) {
+            window.clearTimeout(ctaTimer);
+            ctaTimer = null;
+          }
           var pkg = pkgBtns[pkgIdx];
           var tint = tintBtns[tintIdx];
           if (!pkg || !tint) return;
@@ -407,9 +412,13 @@
 
         if (ctaEl) {
           ctaEl.addEventListener('click', function () {
+            if (ctaTimer !== null) window.clearTimeout(ctaTimer);
             var cur = totalEl ? totalEl.textContent : '';
             ctaEl.textContent = '已锁定配置 · ' + cur;
-            window.setTimeout(sync, 1200);
+            ctaTimer = window.setTimeout(function () {
+              ctaTimer = null;
+              sync();
+            }, 1200);
           });
         }
 

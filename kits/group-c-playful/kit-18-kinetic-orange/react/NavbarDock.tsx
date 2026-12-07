@@ -207,6 +207,14 @@ const STYLES = `
 }
 `;
 
+function clampIdx(value: number, len: number, fallback = 0): number {
+  if (len <= 0) return 0;
+  const safeFallback = Math.max(0, Math.min(Math.trunc(fallback), len - 1));
+  return Number.isFinite(value)
+    ? Math.max(0, Math.min(Math.trunc(value), len - 1))
+    : safeFallback;
+}
+
 export function NavbarDock({
   badgeCode = 'K18',
   brandName = '极速能量跑研所',
@@ -217,8 +225,8 @@ export function NavbarDock({
   className,
 }: NavbarDockProps) {
   const safeMods = modules.length > 0 ? modules : DEFAULT_MODULES;
-  const [activeIdx, setActiveIdx] = useState<number>(
-    Math.max(0, Math.min(defaultActiveIndex, safeMods.length - 1))
+  const [activeIdx, setActiveIdx] = useState<number>(() =>
+    clampIdx(defaultActiveIndex, safeMods.length, 0)
   );
   const [raceMode, setRaceMode] = useState<boolean>(defaultRaceMode);
   const [runnerGeom, setRunnerGeom] = useState<{ x: number; w: number } | null>(null);
@@ -233,9 +241,10 @@ export function NavbarDock({
     const railRect = rail.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
     if (railRect.width > 0 && btnRect.width > 0) {
+      const runnerW = Math.max(20, btnRect.width - 8);
       setRunnerGeom({
-        x: btnRect.left - railRect.left - 6 + 4,
-        w: Math.max(20, btnRect.width - 8),
+        x: btnRect.left - railRect.left - rail.clientLeft - 6 + (btnRect.width - runnerW) / 2,
+        w: runnerW,
       });
     }
   }, []);

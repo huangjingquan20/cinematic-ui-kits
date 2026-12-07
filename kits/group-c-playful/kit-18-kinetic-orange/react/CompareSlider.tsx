@@ -160,6 +160,10 @@ const STYLES = `
 }
 `;
 
+function clampPos(value: number, fallback = 50): number {
+  return Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : fallback;
+}
+
 export function CompareSlider({
   title = '常规 EVA 发泡 vs K18 氮气碳板推进',
   beforeLabel = '普通 EVA 缓震 58%',
@@ -174,13 +178,15 @@ export function CompareSlider({
   const nitroGlowId = `${uid}-nglow`;
   const evaBgId = `${uid}-ebg`;
 
-  const [pos, setPos] = useState<number>(Math.max(0, Math.min(100, Math.round(defaultPosition))));
+  const [pos, setPos] = useState<number>(() => clampPos(defaultPosition, 50));
   const draggingRef = useRef<boolean>(false);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const handleRef = useRef<HTMLDivElement | null>(null);
 
+  const safePresets = presets.filter((p) => Number.isFinite(p)).map((p) => clampPos(p, 50));
+
   const commitPos = (next: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(next)));
+    const clamped = clampPos(next, pos);
     setPos(clamped);
     if (onPositionChange) onPositionChange(clamped);
   };
@@ -253,9 +259,9 @@ export function CompareSlider({
       <div className="k18-grip-head">
         <span className="k18-grip-title">{title}</span>
         <div className="k18-grip-presets" role="group" aria-label="对比快捷位置">
-          {presets.map((p) => (
+          {safePresets.map((p, idx) => (
             <button
-              key={p}
+              key={`${p}-${idx}`}
               type="button"
               className="k18-grip-jump"
               aria-pressed={pos === p}

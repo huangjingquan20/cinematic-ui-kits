@@ -290,7 +290,13 @@ export function MetricCounter({
               : item.tone === 'mint'
                 ? 'k17-gauge-fill k17-gauge-fill-mint'
                 : 'k17-gauge-fill';
-          const pct = Math.max(0, Math.min(100, item.fillPercent));
+          const pct = Number.isFinite(item.fillPercent)
+            ? Math.max(0, Math.min(100, item.fillPercent))
+            : 0;
+          const safeTarget = Number.isFinite(item.target) ? item.target : 0;
+          const safeDecimals = Number.isFinite(item.decimals)
+            ? Math.max(0, Math.min(6, Math.trunc(item.decimals)))
+            : 0;
           return (
             <div key={item.code} className="k17-gauge-card">
               <div className="k17-gauge-column" aria-hidden="true">
@@ -299,7 +305,7 @@ export function MetricCounter({
               <div className="k17-gauge-meta">
                 <div className="k17-gauge-code">{item.code}</div>
                 <div className="k17-gauge-val">
-                  <span>{(item.target * progress).toFixed(item.decimals)}</span>
+                  <span>{(safeTarget * progress).toFixed(safeDecimals)}</span>
                   <span className="k17-gauge-unit">{item.unit}</span>
                 </div>
                 <div className="k17-gauge-name">{item.label}</div>

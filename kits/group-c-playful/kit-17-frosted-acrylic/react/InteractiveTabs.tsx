@@ -219,6 +219,14 @@ const STYLES = `
 }
 `;
 
+function clampIdx(value: number, len: number, fallback = 0): number {
+  if (len <= 0) return 0;
+  const safeFallback = Math.max(0, Math.min(Math.trunc(fallback), len - 1));
+  return Number.isFinite(value)
+    ? Math.max(0, Math.min(Math.trunc(value), len - 1))
+    : safeFallback;
+}
+
 export function InteractiveTabs({
   tabs = DEFAULT_TABS,
   defaultActiveIndex = 0,
@@ -227,8 +235,8 @@ export function InteractiveTabs({
 }: InteractiveTabsProps) {
   const uid = useId();
   const safeTabs = tabs.length > 0 ? tabs : DEFAULT_TABS;
-  const [activeIdx, setActiveIdx] = useState<number>(
-    Math.max(0, Math.min(defaultActiveIndex, safeTabs.length - 1))
+  const [activeIdx, setActiveIdx] = useState<number>(() =>
+    clampIdx(defaultActiveIndex, safeTabs.length, 0)
   );
   const [railGeom, setRailGeom] = useState<{ x: number; w: number } | null>(null);
 
@@ -242,9 +250,10 @@ export function InteractiveTabs({
     const listRect = list.getBoundingClientRect();
     const tabRect = btn.getBoundingClientRect();
     if (listRect.width > 0 && tabRect.width > 0) {
+      const railW = Math.max(24, tabRect.width - 16);
       setRailGeom({
-        x: tabRect.left - listRect.left - 4 + 8,
-        w: Math.max(24, tabRect.width - 16),
+        x: tabRect.left - listRect.left - list.clientLeft - 4 + (tabRect.width - railW) / 2,
+        w: railW,
       });
     }
   }, []);
@@ -338,7 +347,9 @@ export function InteractiveTabs({
 
       <div className="k17-index-sheet">
         {safeTabs.map((tab, idx) => {
-          const pct = Math.max(0, Math.min(100, tab.meterPercent));
+          const pct = Number.isFinite(tab.meterPercent)
+            ? Math.max(0, Math.min(100, tab.meterPercent))
+            : 0;
           return (
             <section
               key={tab.id}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 export type KineticToastTone = 'energy' | 'pb' | 'alert';
 
@@ -156,6 +156,7 @@ const STYLES = `
   gap: 8px;
   overflow-y: auto;
 }
+.k18-locker-drawer:focus:not(:focus-visible) { outline: none; }
 .k18-locker-drawer-head {
   display: flex;
   align-items: center;
@@ -304,6 +305,7 @@ export function DrawerToastBadge({
   const [laceLocked, setLaceLocked] = useState<boolean>(true);
   const [toasts, setToasts] = useState<KineticToast[]>([]);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
@@ -324,20 +326,7 @@ export function DrawerToastBadge({
       idSeqRef.current += 1;
       const id = idSeqRef.current;
 
-      setToasts((prev) => {
-        const next = [...prev, { id, message, tone }];
-        while (next.length > 3) {
-          const old = next.shift();
-          if (old) {
-            const oldTimer = timersRef.current.get(old.id);
-            if (oldTimer !== undefined) {
-              window.clearTimeout(oldTimer);
-              timersRef.current.delete(old.id);
-            }
-          }
-        }
-        return next;
-      });
+      setToasts((prev) => [...prev, { id, message, tone }].slice(-3));
 
       const ms = Number.isFinite(toastDurationMs) && toastDurationMs > 0 ? toastDurationMs : 3600;
       const timer = window.setTimeout(() => {
@@ -349,39 +338,115 @@ export function DrawerToastBadge({
     [toastDurationMs]
   );
 
+  useEffect(() => {
+    const activeIds = new Set(toasts.map((item) => item.id));
+    timersRef.current.forEach((timerId, id) => {
+      if (!activeIds.has(id)) {
+        window.clearTimeout(timerId);
+        timersRef.current.delete(id);
+      }
+    });
+  }, [toasts]);
+
   const closeDrawer = useCallback((restoreFocus: boolean) => {
     if (restoreFocus) {
       openBtnRef.current?.focus({ preventScroll: true });
     }
+    rootRef.current?.removeAttribute('data-k18-open-seq');
+    rootRef.current?.removeAttribute('data-modal-seq');
     setOpen(false);
   }, []);
 
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (open) {
+      const openRoots = document.querySelectorAll('[data-modal-seq]');
+      let maxSeq = 0;
+      openRoots.forEach((node) => {
+        if (node === root) return;
+        const n = Number(node.getAttribute('data-modal-seq') || 0);
+        if (Number.isFinite(n) && n > maxSeq) maxSeq = n;
+      });
+      const seq = String(maxSeq + 1);
+      root.setAttribute('data-k18-open-seq', seq);
+      root.setAttribute('data-modal-seq', seq);
+    } else {
+      root.removeAttribute('data-k18-open-seq');
+      root.removeAttribute('data-modal-seq');
+    }
+    return () => {
+      root.removeAttribute('data-k18-open-seq');
+      root.removeAttribute('data-modal-seq');
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
-    const raf = window.requestAnimationFrame(() => {
-      closeBtnRef.current?.focus({ preventScroll: true });
-    });
+    closeBtnRef.current?.focus({ preventScroll: true });
+
+    const isActiveModalOwner = (): boolean => {
+      const root = rootRef.current;
+      if (!root) return false;
+      const active = document.activeElement;
+      if (active && root.contains(active)) return true;
+      if (active instanceof Element) {
+        const otherOpen = active.closest('[data-modal-seq]');
+        if (otherOpen && otherOpen !== root) return false;
+      }
+      const openRoots = document.querySelectorAll('[data-modal-seq]');
+      let maxSeq = -1;
+      let topRoot: Element | null = null;
+      openRoots.forEach((node) => {
+        const seq = Number(node.getAttribute('data-modal-seq') || 0);
+        if (Number.isFinite(seq) && seq >= maxSeq) {
+          maxSeq = seq;
+          topRoot = node;
+        }
+      });
+      return topRoot === root;
+    };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const drawer = drawerRef.current;
+      if (!drawer) return;
+      if (e.key !== 'Escape' && e.key !== 'Tab') return;
+      if (!isActiveModalOwner()) return;
+
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopImmediatePropagation();
         closeDrawer(true);
         return;
       }
-      if (e.key === 'Tab' && drawerRef.current) {
+      if (e.key === 'Tab') {
         const focusables = Array.from(
-          drawerRef.current.querySelectorAll<HTMLElement>(
+          drawer.querySelectorAll<HTMLElement>(
             'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
           )
         );
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (!first || !last) return;
-        if (e.shiftKey && document.activeElement === first) {
+        if (!first || !last) {
           e.preventDefault();
+          e.stopImmediatePropagation();
+          drawer.focus({ preventScroll: true });
+          return;
+        }
+        const active = document.activeElement;
+        if (!active || !drawer.contains(active) || active === drawer) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          (e.shiftKey ? last : first).focus({ preventScroll: true });
+          return;
+        }
+        if (e.shiftKey && active === first) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
           last.focus({ preventScroll: true });
-        } else if (!e.shiftKey && document.activeElement === last) {
+        } else if (!e.shiftKey && active === last) {
           e.preventDefault();
+          e.stopImmediatePropagation();
           first.focus({ preventScroll: true });
         }
       }
@@ -389,7 +454,6 @@ export function DrawerToastBadge({
 
     document.addEventListener('keydown', onKeyDown);
     return () => {
-      window.cancelAnimationFrame(raf);
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [open, closeDrawer]);
@@ -405,7 +469,11 @@ export function DrawerToastBadge({
   const readyCount = (gelPacked ? 1 : 0) + (laceLocked ? 1 : 0);
 
   return (
-    <div className={className ? `k18-locker-root ${className}` : 'k18-locker-root'}>
+    <div
+      ref={rootRef}
+      className={className ? `k18-locker-root ${className}` : 'k18-locker-root'}
+      data-k18-drawer-root="1"
+    >
       <style>{STYLES}</style>
       <div className="k18-locker-badges">
         <span className="k18-locker-badge k18-locker-badge-pace">
@@ -469,6 +537,7 @@ export function DrawerToastBadge({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-hidden={!open}
+        tabIndex={-1}
         data-open={open ? '1' : '0'}
         hidden={!open}
       >

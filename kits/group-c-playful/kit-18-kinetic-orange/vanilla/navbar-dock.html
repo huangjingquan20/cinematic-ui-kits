@@ -274,8 +274,9 @@
           var wrapRect = wrap.getBoundingClientRect();
           var elRect = el.getBoundingClientRect();
           if (wrapRect.width > 0 && elRect.width > 0) {
-            var x = elRect.left - wrapRect.left - 6 + 4;
-            runner.style.width = Math.max(20, elRect.width - 8) + 'px';
+            var runnerW = Math.max(20, elRect.width - 8);
+            var x = elRect.left - wrapRect.left - wrap.clientLeft - 6 + (elRect.width - runnerW) / 2;
+            runner.style.width = runnerW + 'px';
             runner.style.transform = 'translateX(' + x + 'px) skewX(-10deg)';
           }
         }
