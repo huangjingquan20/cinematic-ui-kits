@@ -1,0 +1,94 @@
+/* kit-17-frosted-acrylic · 折光造物所 K17 ACRYLIC STUDIO */
+:root {
+  --k17-bg: #e9eff5;
+  --k17-surface: #f5f8fc;
+  --k17-well: #dde6f0;
+  --k17-edge: #c9d6e5;
+  --k17-edge-shadow: #b6c6d9;
+  --k17-text: #182234;
+  --k17-muted: #4b5a73;
+  --k17-accent: #4f46e5;
+  --k17-accent-deep: #3730a3;
+  --k17-accent-soft: #6366f1;
+  --k17-cyan-etch: #0c627a;
+  --k17-mint-status: #046c4e;
+  --k17-radius-slab: 14px;
+  --k17-radius-key: 10px;
+  --k17-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --k17-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", system-ui, sans-serif;
+  --k17-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.k17-slab-surface {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24) 0 1px,
+      transparent 1px 7px
+    ),
+    linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(245, 248, 252, 0.90) 52%,
+      rgba(233, 239, 245, 0.95) 100%
+    );
+  border: 1px solid var(--k17-edge, #c9d6e5);
+  border-radius: var(--k17-radius-slab, 14px);
+  color: var(--k17-text, #182234);
+  font-family: var(--k17-font, system-ui, sans-serif);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+    inset -1px -1px 0 rgba(182, 198, 217, 0.55),
+    0 3px 0 var(--k17-edge, #c9d6e5),
+    0 4px 0 var(--k17-edge-shadow, #b6c6d9),
+    0 14px 28px rgba(24, 34, 52, 0.12);
+}
+
+.k17-milled-well {
+  background: linear-gradient(180deg, #d7e1ec 0%, var(--k17-well, #dde6f0) 100%);
+  border: 1px solid var(--k17-edge-shadow, #b6c6d9);
+  box-shadow:
+    inset 0 2px 4px rgba(24, 34, 52, 0.11),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.k17-relief-key {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, var(--k17-surface, #f5f8fc) 100%);
+  border: 1px solid var(--k17-edge, #c9d6e5);
+  color: var(--k17-text, #182234);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 3px 0 var(--k17-edge, #c9d6e5),
+    0 4px 0 var(--k17-edge-shadow, #b6c6d9),
+    0 7px 14px rgba(24, 34, 52, 0.09);
+  transition: transform 180ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    box-shadow 180ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color 180ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+[data-canvas-theme="dark"] .k17-slab-surface {
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+    inset -1px -1px 0 rgba(182, 198, 217, 0.55),
+    0 0 0 1px rgba(245, 248, 252, 0.72),
+    0 4px 0 #8fa3bc,
+    0 20px 44px rgba(0, 0, 0, 0.48);
+}
+
+.k17-slab-surface :focus-visible,
+[class*="k17-"] :focus-visible {
+  outline: 2px solid var(--k17-accent-deep, #3730a3);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="k17-"],
+  [class*="k17-"] *,
+  [class*="k17-"] *::before,
+  [class*="k17-"] *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

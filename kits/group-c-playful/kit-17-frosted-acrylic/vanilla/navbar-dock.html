@@ -1,0 +1,424 @@
+<div class="k17-slab-dock-root" data-k17-depth="8mm">
+  <style>
+    .k17-slab-dock-root,
+    .k17-slab-dock-root *,
+    .k17-slab-dock-root *::before,
+    .k17-slab-dock-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k17-slab-dock-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      min-width: 0;
+      overflow: hidden;
+      overflow: clip;
+      padding: 14px;
+      border-radius: 14px;
+      color: var(--k17-text, #182234);
+      font-family: var(--k17-font, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 7px),
+        linear-gradient(158deg, rgba(255, 255, 255, 0.94) 0%, var(--k17-surface, #f5f8fc) 55%, var(--k17-bg, #e9eff5) 100%);
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        inset -1px -1px 0 rgba(182, 198, 217, 0.55),
+        0 4px 0 var(--k17-edge, #c9d6e5),
+        0 6px 0 var(--k17-edge-shadow, #b6c6d9),
+        0 14px 28px rgba(24, 34, 52, 0.12);
+      transition: box-shadow 220ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+        padding 220ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-slab-dock-root[data-k17-depth="4mm"] {
+      padding: 10px 12px;
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.96),
+        inset -1px -1px 0 rgba(182, 198, 217, 0.45),
+        0 2px 0 var(--k17-edge, #c9d6e5),
+        0 3px 0 var(--k17-edge-shadow, #b6c6d9),
+        0 8px 18px rgba(24, 34, 52, 0.09);
+    }
+
+    [data-canvas-theme="dark"] .k17-slab-dock-root {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        0 0 0 1px rgba(245, 248, 252, 0.72),
+        0 4px 0 #8fa3bc,
+        0 20px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    .k17-slab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .k17-slab-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .k17-slab-pin {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #ffffff 0%, var(--k17-bg, #e9eff5) 100%);
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
+    }
+
+    .k17-slab-pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--k17-accent, #4f46e5);
+      transform: rotate(45deg);
+    }
+
+    .k17-slab-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k17-slab-code {
+      font-family: var(--k17-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--k17-cyan-etch, #0c627a);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(12, 98, 122, 0.08);
+      border: 1px solid rgba(12, 98, 122, 0.22);
+      white-space: nowrap;
+    }
+
+    .k17-slab-depth-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--k17-edge, #c9d6e5);
+      background: linear-gradient(180deg, #ffffff 0%, var(--k17-surface, #f5f8fc) 100%);
+      color: var(--k17-text, #182234);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 var(--k17-edge-shadow, #b6c6d9);
+      transition: transform 180ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+        box-shadow 180ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+        border-color 180ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-slab-depth-btn:hover {
+      border-color: var(--k17-accent, #4f46e5);
+    }
+
+    .k17-slab-depth-btn:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 1px 2px rgba(24, 34, 52, 0.14);
+    }
+
+    .k17-slab-depth-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--k17-accent, #4f46e5);
+    }
+
+    .k17-slab-well {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #d6e0ec 0%, var(--k17-well, #dde6f0) 100%);
+      border: 1px solid var(--k17-edge-shadow, #b6c6d9);
+      box-shadow:
+        inset 0 2px 5px rgba(24, 34, 52, 0.12),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.88);
+    }
+
+    .k17-slab-slider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      width: calc(25% - 5px);
+      border-radius: 8px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, var(--k17-surface, #f5f8fc) 100%);
+      border: 1px solid rgba(79, 70, 229, 0.34);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 2px 0 var(--k17-edge, #c9d6e5),
+        0 3px 0 var(--k17-edge-shadow, #b6c6d9),
+        0 6px 12px rgba(79, 70, 229, 0.14);
+      transition: transform 240ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+        width 240ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-slab-dock-root[data-k17-depth="4mm"] .k17-slab-slider {
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 1px 0 var(--k17-edge-shadow, #b6c6d9),
+        0 3px 8px rgba(79, 70, 229, 0.12);
+    }
+
+    .k17-slab-item {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--k17-muted, #4b5a73);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 180ms var(--k17-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+
+    .k17-slab-item:hover {
+      color: var(--k17-text, #182234);
+    }
+
+    .k17-slab-item[aria-current="page"] {
+      color: var(--k17-accent-deep, #3730a3);
+    }
+
+    .k17-slab-item-idx {
+      font-family: var(--k17-mono, ui-monospace, monospace);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+    }
+
+    .k17-slab-dock-root[data-k17-depth="4mm"] .k17-slab-item-idx {
+      display: none;
+    }
+
+    .k17-slab-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--k17-edge-shadow, #b6c6d9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--k17-muted, #4b5a73);
+      min-width: 0;
+    }
+
+    .k17-slab-status {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k17-slab-status strong {
+      color: var(--k17-text, #182234);
+      font-weight: 700;
+    }
+
+    .k17-slab-spec-chip {
+      flex: 0 0 auto;
+      font-family: var(--k17-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--k17-accent, #4f46e5);
+      background: rgba(79, 70, 229, 0.08);
+      border: 1px solid rgba(79, 70, 229, 0.24);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .k17-slab-dock-root :focus-visible {
+      outline: 2px solid var(--k17-accent-deep, #3730a3);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .k17-slab-code {
+        display: none;
+      }
+      .k17-slab-item {
+        font-size: 11px;
+        padding: 7px 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k17-slab-dock-root,
+      .k17-slab-dock-root * {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+      }
+    }
+  </style>
+
+  <div class="k17-slab-head">
+    <div class="k17-slab-brand">
+      <span class="k17-slab-pin" aria-hidden="true"><span class="k17-slab-pin-dot"></span></span>
+      <span class="k17-slab-title">折光造物所 · K17</span>
+      <span class="k17-slab-code">PMMA-CAST</span>
+    </div>
+    <button type="button" class="k17-slab-depth-btn" data-k17-depth-toggle aria-pressed="false">
+      <span class="k17-slab-depth-led" aria-hidden="true"></span>
+      <span data-k17-depth-label>8mm 厚板</span>
+    </button>
+  </div>
+
+  <nav class="k17-slab-well" aria-label="折光造物所浮雕导航">
+    <span class="k17-slab-slider" data-k17-slider aria-hidden="true"></span>
+    <button type="button" class="k17-slab-item" data-k17-nav="0" data-k17-chapter="试片档案" data-k17-spec="Ra 0.8μm" aria-current="page">
+      <span class="k17-slab-item-idx">01</span>
+      <span>试片</span>
+    </button>
+    <button type="button" class="k17-slab-item" data-k17-nav="1" data-k17-chapter="光导矩阵" data-k17-spec="nD 1.49">
+      <span class="k17-slab-item-idx">02</span>
+      <span>光导</span>
+    </button>
+    <button type="button" class="k17-slab-item" data-k17-nav="2" data-k17-chapter="浮雕铣槽" data-k17-spec="±0.05mm">
+      <span class="k17-slab-item-idx">03</span>
+      <span>浮雕</span>
+    </button>
+    <button type="button" class="k17-slab-item" data-k17-nav="3" data-k17-chapter="工坊定制" data-k17-spec="CNC-5X">
+      <span class="k17-slab-item-idx">04</span>
+      <span>工坊</span>
+    </button>
+  </nav>
+
+  <div class="k17-slab-footer" aria-live="polite">
+    <span class="k17-slab-status">当前章节：<strong data-k17-active-text>试片档案</strong> · 光学台锁定</span>
+    <span class="k17-slab-spec-chip" data-k17-active-spec>Ra 0.8μm</span>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('.k17-slab-dock-root:not([data-k17-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k17-init', '1');
+        var well = root.querySelector('.k17-slab-well');
+        var slider = root.querySelector('[data-k17-slider]');
+        var items = Array.prototype.slice.call(root.querySelectorAll('[data-k17-nav]'));
+        var depthBtn = root.querySelector('[data-k17-depth-toggle]');
+        var depthLabel = root.querySelector('[data-k17-depth-label]');
+        var activeText = root.querySelector('[data-k17-active-text]');
+        var activeSpec = root.querySelector('[data-k17-active-spec]');
+        var activeIdx = 0;
+
+        function positionSlider(idx) {
+          var target = items[idx];
+          if (!target || !slider || !well) return;
+          var wellRect = well.getBoundingClientRect();
+          var itemRect = target.getBoundingClientRect();
+          if (wellRect.width > 0 && itemRect.width > 0) {
+            var offset = itemRect.left - wellRect.left - well.clientLeft - 4;
+            slider.style.width = itemRect.width + 'px';
+            slider.style.transform = 'translateX(' + offset + 'px)';
+          } else {
+            slider.style.width = 'calc(25% - 5px)';
+            slider.style.transform = 'translateX(' + (idx * 100) + '%)';
+          }
+        }
+
+        function setActive(idx, focusTarget) {
+          activeIdx = (idx + items.length) % items.length;
+          items.forEach(function (btn, i) {
+            if (i === activeIdx) {
+              btn.setAttribute('aria-current', 'page');
+            } else {
+              btn.removeAttribute('aria-current');
+            }
+          });
+          var current = items[activeIdx];
+          if (current) {
+            if (activeText) activeText.textContent = current.getAttribute('data-k17-chapter') || '';
+            if (activeSpec) activeSpec.textContent = current.getAttribute('data-k17-spec') || '';
+            if (focusTarget) current.focus({ preventScroll: true });
+          }
+          positionSlider(activeIdx);
+        }
+
+        items.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            setActive(idx, false);
+          });
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              setActive(idx + 1, true);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              setActive(idx - 1, true);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              setActive(0, true);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              setActive(items.length - 1, true);
+            }
+          });
+        });
+
+        if (depthBtn) {
+          depthBtn.addEventListener('click', function () {
+            var isThin = root.getAttribute('data-k17-depth') === '4mm';
+            var next = isThin ? '8mm' : '4mm';
+            root.setAttribute('data-k17-depth', next);
+            depthBtn.setAttribute('aria-pressed', String(!isThin));
+            if (depthLabel) depthLabel.textContent = next === '4mm' ? '4mm 薄片' : '8mm 厚板';
+            positionSlider(activeIdx);
+          });
+        }
+
+        if (typeof ResizeObserver === 'function' && well) {
+          var ro = new ResizeObserver(function () {
+            positionSlider(activeIdx);
+          });
+          ro.observe(well);
+        } else {
+          window.addEventListener('resize', function () {
+            positionSlider(activeIdx);
+          });
+        }
+
+        setActive(0, false);
+      });
+    })();
+  </script>
+</div>

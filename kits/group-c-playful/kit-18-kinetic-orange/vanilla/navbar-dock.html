@@ -1,0 +1,333 @@
+<div class="k18-pace-root" data-k18-mode="train">
+  <style>
+    .k18-pace-root,
+    .k18-pace-root *,
+    .k18-pace-root *::before,
+    .k18-pace-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k18-pace-root {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      min-width: 0;
+      overflow: hidden;
+      overflow: clip;
+      padding: 13px 14px;
+      border-radius: 12px;
+      color: var(--k18-text, #f3f5f7);
+      font-family: var(--k18-font, -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 18px, transparent 18px 34px),
+        linear-gradient(180deg, var(--k18-surface, #1a1e22) 0%, var(--k18-bg, #111315) 100%);
+      border: 1px solid var(--k18-border, #303740);
+      box-shadow: 0 16px 34px rgba(17, 19, 21, 0.28);
+      transition: border-color 200ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1)),
+        padding 200ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1));
+    }
+
+    .k18-pace-root[data-k18-mode="race"] {
+      padding: 10px 12px;
+      border-color: var(--k18-accent, #ff5500);
+    }
+
+    [data-canvas-theme="dark"] .k18-pace-root {
+      box-shadow: 0 0 0 1px rgba(255, 85, 0, 0.24), 0 18px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    .k18-pace-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .k18-pace-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .k18-pace-chevron {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--k18-accent, #ff5500);
+      color: var(--k18-ink-on-accent, #0e1012);
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 900;
+      transform: skewX(-10deg);
+    }
+
+    .k18-pace-chevron span {
+      display: inline-block;
+      transform: skewX(10deg);
+    }
+
+    .k18-pace-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k18-pace-mode-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--k18-border, #303740);
+      background: var(--k18-surface-alt, #23282e);
+      color: var(--k18-text, #f3f5f7);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 200ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1)),
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+    }
+
+    .k18-pace-mode-btn[aria-pressed="true"] {
+      background: var(--k18-volt-lime, #bef264);
+      border-color: var(--k18-volt-lime, #bef264);
+      color: var(--k18-ink-on-accent, #0e1012);
+    }
+
+    .k18-pace-mode-btn:active {
+      transform: scale(0.96);
+    }
+
+    .k18-pace-rail-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px 6px 8px;
+      border-radius: 9px;
+      background: var(--k18-bg, #111315);
+      border: 1px solid var(--k18-border, #303740);
+    }
+
+    .k18-pace-runner {
+      position: absolute;
+      left: 6px;
+      bottom: 3px;
+      height: 4px;
+      width: calc(25% - 6px);
+      border-radius: 2px;
+      background: var(--k18-accent, #ff5500);
+      transform: translateX(0) skewX(-10deg);
+      pointer-events: none;
+      transition: transform 240ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1)),
+        width 240ms var(--k18-ease, cubic-bezier(0.22, 1.35, 0.36, 1));
+    }
+
+    .k18-pace-link {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--k18-muted, #9aa4b2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .k18-pace-link:hover {
+      color: var(--k18-text, #f3f5f7);
+    }
+
+    .k18-pace-link[aria-current="page"] {
+      color: var(--k18-text, #f3f5f7);
+      background: rgba(255, 85, 0, 0.14);
+    }
+
+    .k18-pace-strip {
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--k18-surface-alt, #23282e);
+      border: 1px solid var(--k18-border, #303740);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--k18-muted, #9aa4b2);
+      min-width: 0;
+    }
+
+    .k18-pace-root[data-k18-mode="race"] .k18-pace-strip {
+      background: rgba(190, 242, 100, 0.12);
+      border-color: rgba(190, 242, 100, 0.45);
+    }
+
+    .k18-pace-strip-left {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k18-pace-strip-left strong {
+      color: var(--k18-text, #f3f5f7);
+    }
+
+    .k18-pace-split {
+      flex: 0 0 auto;
+      font-family: var(--k18-mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--k18-volt-lime, #bef264);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .k18-pace-root :focus-visible {
+      outline: 2px solid var(--k18-volt-lime, #bef264);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 400px) {
+      .k18-pace-link {
+        font-size: 11px;
+        padding: 6px 2px;
+      }
+      .k18-pace-name {
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k18-pace-root,
+      .k18-pace-root * {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+      }
+    }
+  </style>
+
+  <div class="k18-pace-top">
+    <div class="k18-pace-brand">
+      <span class="k18-pace-chevron" aria-hidden="true"><span>K18</span></span>
+      <span class="k18-pace-name">极速能量跑研所</span>
+    </div>
+    <button type="button" class="k18-pace-mode-btn" data-k18-mode-btn aria-pressed="false">
+      <span data-k18-mode-text>训练态 · 4&apos;35&quot;</span>
+    </button>
+  </div>
+
+  <nav class="k18-pace-rail-wrap" aria-label="极速能量跑研所赛道导航">
+    <span class="k18-pace-runner" data-k18-runner aria-hidden="true"></span>
+    <button type="button" class="k18-pace-link" data-k18-nav="0" data-k18-detail="全掌碳板竞速矩阵" data-k18-pace="4'12&quot;/km" aria-current="page">碳板鞋</button>
+    <button type="button" class="k18-pace-link" data-k18-nav="1" data-k18-detail="乳酸阈分段配速测算" data-k18-pace="4'05&quot;/km">配速测</button>
+    <button type="button" class="k18-pace-link" data-k18-nav="2" data-k18-detail="双源碳水能量胶补给" data-k18-pace="30g/45m">能量胶</button>
+    <button type="button" class="k18-pace-link" data-k18-nav="3" data-k18-detail="破三特训营周赛排期" data-k18-pace="SUB-3">赛事营</button>
+  </nav>
+
+  <div class="k18-pace-strip" aria-live="polite">
+    <span class="k18-pace-strip-left">当前通道：<strong data-k18-detail-out>全掌碳板竞速矩阵</strong></span>
+    <span class="k18-pace-split" data-k18-pace-out>4&apos;12&quot;/km</span>
+  </div>
+
+  <script>
+    (function () {
+      var roots = document.querySelectorAll('.k18-pace-root:not([data-k18-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k18-init', '1');
+        var wrap = root.querySelector('.k18-pace-rail-wrap');
+        var runner = root.querySelector('[data-k18-runner]');
+        var links = Array.prototype.slice.call(root.querySelectorAll('[data-k18-nav]'));
+        var modeBtn = root.querySelector('[data-k18-mode-btn]');
+        var modeText = root.querySelector('[data-k18-mode-text]');
+        var detailOut = root.querySelector('[data-k18-detail-out]');
+        var paceOut = root.querySelector('[data-k18-pace-out]');
+        var activeIdx = 0;
+
+        function moveRunner(idx) {
+          var el = links[idx];
+          if (!el || !runner || !wrap) return;
+          var wrapRect = wrap.getBoundingClientRect();
+          var elRect = el.getBoundingClientRect();
+          if (wrapRect.width > 0 && elRect.width > 0) {
+            var runnerW = Math.max(20, elRect.width - 8);
+            var x = elRect.left - wrapRect.left - wrap.clientLeft - 6 + (elRect.width - runnerW) / 2;
+            runner.style.width = runnerW + 'px';
+            runner.style.transform = 'translateX(' + x + 'px) skewX(-10deg)';
+          }
+        }
+
+        function setActive(idx, focusTarget) {
+          activeIdx = (idx + links.length) % links.length;
+          links.forEach(function (btn, i) {
+            if (i === activeIdx) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          });
+          var cur = links[activeIdx];
+          if (cur) {
+            if (detailOut) detailOut.textContent = cur.getAttribute('data-k18-detail') || '';
+            if (paceOut) {
+              var raceMode = root.getAttribute('data-k18-mode') === 'race';
+              paceOut.textContent = raceMode ? "PB 4'12\"/km" : (cur.getAttribute('data-k18-pace') || '');
+            }
+            if (focusTarget) cur.focus({ preventScroll: true });
+          }
+          moveRunner(activeIdx);
+        }
+
+        links.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () { setActive(idx, false); });
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); setActive(idx + 1, true); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); setActive(idx - 1, true); }
+            else if (e.key === 'Home') { e.preventDefault(); setActive(0, true); }
+            else if (e.key === 'End') { e.preventDefault(); setActive(links.length - 1, true); }
+          });
+        });
+
+        if (modeBtn) {
+          modeBtn.addEventListener('click', function () {
+            var toRace = root.getAttribute('data-k18-mode') !== 'race';
+            root.setAttribute('data-k18-mode', toRace ? 'race' : 'train');
+            modeBtn.setAttribute('aria-pressed', String(toRace));
+            if (modeText) modeText.textContent = toRace ? "竞速态 · 4'12\"" : "训练态 · 4'35\"";
+            setActive(activeIdx, false);
+          });
+        }
+
+        if (typeof ResizeObserver === 'function' && wrap) {
+          var ro = new ResizeObserver(function () { moveRunner(activeIdx); });
+          ro.observe(wrap);
+        } else {
+          window.addEventListener('resize', function () { moveRunner(activeIdx); });
+        }
+
+        setActive(0, false);
+      });
+    })();
+  </script>
+</div>
