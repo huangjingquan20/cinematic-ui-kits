@@ -1,0 +1,114 @@
+{
+  "id": "kit-05-holo-prism",
+  "name": "全息棱镜折射套装",
+  "nameEn": "Holographic Prism Kit",
+  "group": "group-a-tech",
+  "cssPrefix": "k05",
+  "mode": "dark",
+  "scenes": ["ecommerce", "showcase"],
+  "styleTags": ["holographic", "prism", "iridescent", "dispersion", "optics", "全息棱镜"],
+  "description": "面向 LYRA-OPTICS 空间全息光子成像与衍射波导展示的暗夜光谱棱镜套装，以薄膜干涉锥形流光边框、色散焦散光束与晶体斜切高光打造丝滑光学交互。",
+  "palette": {
+    "bg": "#0b0918",
+    "surface": "#15112a",
+    "accent": "#c084fc",
+    "text": "#f3eeff",
+    "accentAlt": "#38f2e6",
+    "prismRose": "#f26bb8",
+    "prismGold": "#f6cf57",
+    "border": "#2c2452",
+    "muted": "#b4a9d6"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "棱镜光谱浮岛导航",
+      "nameEn": "Spectral Prism Floating Dock",
+      "category": "navbar",
+      "description": "环形光谱边框浮岛导航，滑动折射透镜指示器随波长自动切换色散光谱，内置折射率 nD 档位调节。",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "全息色散交互按钮组",
+      "nameEn": "Chromatic Dispersion Button Suite",
+      "category": "buttons",
+      "description": "包含指针焦散反光主按钮、分光采样描边按钮、偏振锁止开关及激光波长步进器的光学工作室操作台。",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "全息棱镜折射光路卡",
+      "nameEn": "Holographic Prism Dispersion Card",
+      "category": "card",
+      "description": "内置实时指针交互三角形晶体棱镜光路图，随入射角弯曲四色色散光扇，并可切换 BK7/SF11/LiNbO₃ 介质。",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "全息光学模组 SKU 选配卡",
+      "nameEn": "Holographic Optics SKU Card",
+      "category": "pricing",
+      "description": "LYRA-H5 全息衍射投影仪旗舰选配单，支持三档波导版本与薄膜镀膜色标实时计算人民币价格并标注推荐规格。",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "光谱折射分层标签器",
+      "nameEn": "Spectral Refraction Layered Tabs",
+      "category": "tabs",
+      "description": "滑动棱镜透镜胶囊分段控制器，联动 400nm–700nm 连续光谱标尺游标与光学参数面板，完整支持键盘导航。",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "光子通量光谱指标矩阵",
+      "nameEn": "Photonic Flux Spectral Metrics",
+      "category": "metrics",
+      "description": "三联晶体斜切指标卡，同步执行 RAF 数字递增与垂直光谱均衡柱跃升动画，支持手动重新校准回放。",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "全息折射展签流光墙",
+      "nameEn": "Iridescent Optical Exhibition Ribbon",
+      "category": "marquee",
+      "description": "带左侧虹彩薄膜棱边的光学实验室展签无限无缝跑马灯，支持悬停缓停、方向反转及减少动效滚动降级。",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "白光 / 棱镜色散对比滑块",
+      "nameEn": "Coherent vs. Dispersed Spectrum Compare",
+      "category": "compare",
+      "description": "光具座单色原光与棱镜全息分光实时拖拽对比视窗，配备菱形棱镜握柄、光阑预设档位与键盘微调。",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "棱镜光学参数手风琴",
+      "nameEn": "Spectral Optical Spec Accordion",
+      "category": "accordion",
+      "description": "悬浮晶体玻璃参数手风琴，展开时顶边流转虹彩光谱并旋转菱形棱镜图标，支持全部展开/收起与键盘导航。",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "底部晶幕抽屉与顶栏光谱通知组",
+      "nameEn": "Bottom Crystal Sheet & Spectral Toasts",
+      "category": "feedback",
+      "description": "顶部独立预留光谱通告泊位、中段光学状态徽章台与底部升起晶幕抽屉组合，三联通知零遮挡交互。",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}
