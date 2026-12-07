@@ -1,0 +1,283 @@
+<div class="k23-kiln-root k23-hearth-root" data-k23-metrics>
+  <style>
+    .k23-hearth-root,
+    .k23-hearth-root *,
+    .k23-hearth-root *::before,
+    .k23-hearth-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k23-hearth-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 20px 14px 22px 16px;
+      background-color: var(--k23-bg, #f2ebe3);
+      background-image:
+        radial-gradient(rgba(150, 70, 40, 0.07) 1px, transparent 1px),
+        linear-gradient(155deg, rgba(250, 245, 238, 0.88) 0%, rgba(230, 220, 208, 0.42) 100%);
+      background-size: 20px 20px, 100% 100%;
+      border: 1px solid var(--k23-border, #d4c5b5);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 14px 28px -16px rgba(44, 34, 29, 0.34),
+        0 2px 6px rgba(44, 34, 29, 0.08);
+      color: var(--k23-text, #2c221d);
+      font-family: var(--k23-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k23-hearth-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .k23-hearth-title {
+      font-family: var(--k23-font-serif, "Songti SC", Georgia, serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--k23-text, #2c221d);
+    }
+
+    .k23-hearth-sub {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      color: var(--k23-muted, #5e4e44);
+      margin-top: 2px;
+    }
+
+    .k23-hearth-replay {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--k23-accent-deep, #964628);
+      background-color: var(--k23-surface, #faf5ee);
+      color: var(--k23-accent-deep, #964628);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px 8px 12px 9px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .k23-hearth-replay:hover {
+      background-color: var(--k23-accent-deep, #964628);
+      color: #ffffff;
+    }
+
+    .k23-hearth-replay:focus-visible {
+      outline: 2px solid var(--k23-accent-deep, #964628);
+      outline-offset: 2px;
+    }
+
+    .k23-hearth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .k23-hearth-tile {
+      padding: 12px 10px 11px;
+      border-radius: 15px 11px 17px 12px;
+      background-color: var(--k23-surface, #faf5ee);
+      border: 1px solid var(--k23-border, #d4c5b5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .k23-hearth-ring {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .k23-hearth-val {
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--k23-text, #2c221d);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .k23-hearth-name {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--k23-muted, #5e4e44);
+    }
+
+    .k23-hearth-tag {
+      margin-top: 5px;
+      font-family: var(--k23-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--k23-accent-alt, #526348);
+    }
+
+    @media (max-width: 420px) {
+      .k23-hearth-root {
+        padding: 12px 10px;
+      }
+
+      .k23-hearth-grid {
+        gap: 6px;
+      }
+
+      .k23-hearth-tile {
+        padding: 9px 6px;
+      }
+
+      .k23-hearth-ring {
+        width: 54px;
+        height: 54px;
+      }
+
+      .k23-hearth-val {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k23-hearth-root,
+      .k23-hearth-root *,
+      .k23-hearth-root *::before,
+      .k23-hearth-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k23-hearth-head">
+    <div>
+      <div class="k23-hearth-title">秋窑第 09 炉 · 烧成度指标盘</div>
+      <div class="k23-hearth-sub">SUYAO WOOD-KILN TELEMETRY</div>
+    </div>
+    <button type="button" class="k23-hearth-replay" data-k23-replay>重新点窑</button>
+  </div>
+
+  <div class="k23-hearth-grid">
+    <div class="k23-hearth-tile" data-k23-item data-target="1260" data-decimals="0" data-suffix="°C" data-ratio="0.88">
+      <svg class="k23-hearth-ring" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <circle cx="36" cy="36" r="28" stroke="#e6dcd0" stroke-width="5.5" />
+        <circle cx="36" cy="36" r="28" stroke="#b85d3b" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="175.93" transform="rotate(-90 36 36)" data-k23-arc />
+        <text x="36" y="40" text-anchor="middle" fill="#964628" font-size="11" font-weight="700" font-family="ui-monospace, monospace">88%</text>
+      </svg>
+      <div class="k23-hearth-val" data-k23-val>0°C</div>
+      <div class="k23-hearth-name">巅峰窑温</div>
+      <div class="k23-hearth-tag">松木赤焰</div>
+    </div>
+
+    <div class="k23-hearth-tile" data-k23-item data-target="72" data-decimals="0" data-suffix="h" data-ratio="0.76">
+      <svg class="k23-hearth-ring" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <circle cx="36" cy="36" r="28" stroke="#e6dcd0" stroke-width="5.5" />
+        <circle cx="36" cy="36" r="28" stroke="#526348" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="175.93" transform="rotate(-90 36 36)" data-k23-arc />
+        <text x="36" y="40" text-anchor="middle" fill="#526348" font-size="11" font-weight="700" font-family="ui-monospace, monospace">76%</text>
+      </svg>
+      <div class="k23-hearth-val" data-k23-val>0h</div>
+      <div class="k23-hearth-name">持续投柴</div>
+      <div class="k23-hearth-tag">三昼夜守窑</div>
+    </div>
+
+    <div class="k23-hearth-tile" data-k23-item data-target="18.4" data-decimals="1" data-suffix="%" data-ratio="0.64">
+      <svg class="k23-hearth-ring" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <circle cx="36" cy="36" r="28" stroke="#e6dcd0" stroke-width="5.5" />
+        <circle cx="36" cy="36" r="28" stroke="#964628" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="175.93" transform="rotate(-90 36 36)" data-k23-arc />
+        <text x="36" y="40" text-anchor="middle" fill="#964628" font-size="11" font-weight="700" font-family="ui-monospace, monospace">64%</text>
+      </svg>
+      <div class="k23-hearth-val" data-k23-val>0.0%</div>
+      <div class="k23-hearth-name">自然落灰率</div>
+      <div class="k23-hearth-tag">无人工施釉</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var CIRC = 2 * Math.PI * 28;
+      var roots = document.querySelectorAll('[data-k23-metrics]:not([data-k23-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k23-init', '1');
+        var tiles = Array.prototype.slice.call(root.querySelectorAll('[data-k23-item]'));
+        var replayBtn = root.querySelector('[data-k23-replay]');
+        var rafId = null;
+
+        var items = tiles.map(function (tile) {
+          return {
+            target: parseFloat(tile.getAttribute('data-target') || '0') || 0,
+            decimals: parseInt(tile.getAttribute('data-decimals') || '0', 10) || 0,
+            suffix: tile.getAttribute('data-suffix') || '',
+            ratio: parseFloat(tile.getAttribute('data-ratio') || '0.75') || 0.75,
+            valEl: tile.querySelector('[data-k23-val]'),
+            arcEl: tile.querySelector('[data-k23-arc]')
+          };
+        });
+
+        function formatVal(value, decimals, suffix) {
+          if (decimals > 0) return value.toFixed(decimals) + suffix;
+          return Math.round(value).toLocaleString('zh-CN') + suffix;
+        }
+
+        function applyProgress(p) {
+          items.forEach(function (it) {
+            if (it.valEl) it.valEl.textContent = formatVal(it.target * p, it.decimals, it.suffix);
+            if (it.arcEl) {
+              var offset = CIRC * (1 - it.ratio * p);
+              it.arcEl.setAttribute('stroke-dashoffset', offset.toFixed(2));
+            }
+          });
+        }
+
+        function startRun() {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) {
+            applyProgress(1);
+            return;
+          }
+          applyProgress(0);
+          var duration = 950;
+          var startTime = performance.now();
+
+          function tick(now) {
+            var elapsed = Math.max(0, now - startTime);
+            var raw = Math.min(1, elapsed / duration);
+            var eased = 1 - Math.pow(1 - raw, 3);
+            applyProgress(eased);
+            if (raw < 1) {
+              rafId = window.requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+            }
+          }
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener('click', startRun);
+        }
+
+        startRun();
+      });
+    })();
+  </script>
+</div>

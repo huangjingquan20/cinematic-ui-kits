@@ -1,0 +1,366 @@
+<div class="k24-codex-root k24-folio-nav" data-k24-dock data-compact="false">
+  <style>
+    .k24-folio-nav,
+    .k24-folio-nav *,
+    .k24-folio-nav *::before,
+    .k24-folio-nav *::after {
+      box-sizing: border-box;
+    }
+
+    .k24-folio-nav {
+      color-scheme: light;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 15px 15px;
+      border-radius: 6px;
+      background-color: var(--k24-bg, #efe4c8);
+      background-image:
+        radial-gradient(ellipse at 14% 12%, rgba(255, 250, 236, 0.72), transparent 55%),
+        radial-gradient(ellipse at 88% 90%, rgba(180, 146, 88, 0.24), transparent 54%);
+      border: 1px solid var(--k24-border, #ccb98e);
+      box-shadow:
+        inset 0 0 0 3px var(--k24-surface, #f8f0dc),
+        inset 0 0 0 4px var(--k24-border, #ccb98e),
+        0 14px 28px -16px rgba(35, 26, 18, 0.36),
+        0 2px 6px rgba(35, 26, 18, 0.1);
+      color: var(--k24-text, #231a12);
+      font-family: var(--k24-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k24-folio-mast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 10px;
+      border-bottom: 1px double var(--k24-border, #ccb98e);
+      margin-bottom: 10px;
+    }
+
+    .k24-folio-script {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .k24-folio-crest {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--k24-accent, #8f251b);
+      color: var(--k24-surface, #f8f0dc);
+      display: grid;
+      place-items: center;
+      font-family: var(--k24-font-serif, Palatino, Georgia, serif);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px rgba(196, 154, 56, 0.65);
+    }
+
+    .k24-folio-brand {
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--k24-text, #231a12);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .k24-folio-mode {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--k24-gold-ink, #75520e);
+      background-color: var(--k24-surface, #f8f0dc);
+      color: var(--k24-gold-ink, #75520e);
+      font-family: var(--k24-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .k24-folio-mode:hover {
+      background-color: var(--k24-gold-ink, #75520e);
+      color: #ffffff;
+    }
+
+    .k24-folio-mode:focus-visible,
+    .k24-folio-chap:focus-visible {
+      outline: 2px solid var(--k24-lapis, #243b6b);
+      outline-offset: 2px;
+    }
+
+    .k24-folio-ribbon-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px 4px 12px;
+      background-color: var(--k24-surface, #f8f0dc);
+      border: 1px solid var(--k24-border, #ccb98e);
+      border-radius: 4px;
+    }
+
+    .k24-folio-tassel {
+      position: absolute;
+      bottom: 3px;
+      left: 0;
+      height: 5px;
+      background-color: var(--k24-accent, #8f251b);
+      border-radius: 1px 1px 4px 4px;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition: none;
+    }
+
+    .k24-folio-nav[data-k24-ready="1"] .k24-folio-tassel {
+      transition:
+        transform 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1)),
+        width 240ms var(--k24-ease, cubic-bezier(0.22, 0.8, 0.32, 1));
+    }
+
+    .k24-folio-tassel::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--k24-accent, #8f251b);
+    }
+
+    .k24-folio-chap {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--k24-muted, #574636);
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: color 180ms ease, background-color 180ms ease;
+    }
+
+    .k24-folio-chap[aria-current="page"] {
+      color: var(--k24-accent, #8f251b);
+      background-color: rgba(143, 37, 27, 0.08);
+    }
+
+    .k24-folio-chap:not([aria-current="page"]):hover {
+      color: var(--k24-text, #231a12);
+    }
+
+    .k24-folio-roman {
+      font-family: var(--k24-font-serif, Palatino, Georgia, serif);
+      font-size: 11px;
+      color: var(--k24-gold-ink, #75520e);
+    }
+
+    .k24-folio-nav[data-compact="true"] .k24-folio-roman {
+      display: none;
+    }
+
+    .k24-folio-colophon {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background-color: var(--k24-surface-deep, #e3d3ad);
+      border: 1px solid var(--k24-border, #ccb98e);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .k24-folio-incipit {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--k24-text, #231a12);
+      font-weight: 600;
+    }
+
+    .k24-folio-code {
+      flex-shrink: 0;
+      font-family: var(--k24-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--k24-lapis, #243b6b);
+    }
+
+    @media (max-width: 420px) {
+      .k24-folio-nav {
+        padding: 11px 10px;
+      }
+
+      .k24-folio-roman {
+        display: none;
+      }
+
+      .k24-folio-chap {
+        font-size: 12px;
+        padding: 6px 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k24-folio-nav,
+      .k24-folio-nav *,
+      .k24-folio-nav *::before,
+      .k24-folio-nav *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k24-folio-mast">
+    <div class="k24-folio-script">
+      <span class="k24-folio-crest" aria-hidden="true">S</span>
+      <span class="k24-folio-brand">SCRIPTORIUM AUREUM</span>
+    </div>
+    <button type="button" class="k24-folio-mode" data-k24-compact-btn aria-pressed="false">缩略卷号</button>
+  </div>
+
+  <nav class="k24-folio-ribbon-bar" aria-label="抄本卷帙章节导览" data-k24-bar>
+    <span class="k24-folio-tassel" aria-hidden="true" data-k24-tassel></span>
+    <button type="button" class="k24-folio-chap" data-k24-chap="0" data-code="MS. LAT. 1348" data-incipit="卷一 · 小牛皮对开圣咏原抄本" aria-current="page">
+      <span class="k24-folio-roman">I.</span><span>经卷</span>
+    </button>
+    <button type="button" class="k24-folio-chap" data-k24-chap="1" data-code="FOL. 42v" data-incipit="卷二 · 锤炼金箔与青金石细密画" aria-current="false">
+      <span class="k24-folio-roman">II.</span><span>泥金</span>
+    </button>
+    <button type="button" class="k24-folio-chap" data-k24-chap="2" data-code="SIG. VII" data-incipit="卷三 · 威尼斯朱砂蜂蜡纹章钤印" aria-current="false">
+      <span class="k24-folio-roman">III.</span><span>蜡印</span>
+    </button>
+    <button type="button" class="k24-folio-chap" data-k24-chap="3" data-code="ARCH. IV" data-incipit="卷四 · 恒湿珍本库编目与借阅" aria-current="false">
+      <span class="k24-folio-roman">IV.</span><span>馆藏</span>
+    </button>
+  </nav>
+
+  <div class="k24-folio-colophon" role="status" aria-live="polite">
+    <span class="k24-folio-incipit" data-k24-incipit>卷一 · 小牛皮对开圣咏原抄本</span>
+    <span class="k24-folio-code" data-k24-code>MS. LAT. 1348</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var roots = document.querySelectorAll('[data-k24-dock]:not([data-k24-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k24-init', '1');
+        var bar = root.querySelector('[data-k24-bar]');
+        var tassel = root.querySelector('[data-k24-tassel]');
+        var chaps = Array.prototype.slice.call(root.querySelectorAll('[data-k24-chap]'));
+        var incipitEl = root.querySelector('[data-k24-incipit]');
+        var codeEl = root.querySelector('[data-k24-code]');
+        var modeBtn = root.querySelector('[data-k24-compact-btn]');
+        if (!bar || !tassel || !chaps.length) return;
+
+        var active = 0;
+
+        function getBorderLeft(el) {
+          var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+          var bl = cs ? parseFloat(cs.borderLeftWidth) : NaN;
+          return Number.isFinite(bl) ? bl : (el.clientLeft || 0);
+        }
+
+        function placeTassel() {
+          var btn = chaps[active];
+          if (!btn) return;
+          var barRect = bar.getBoundingClientRect();
+          var btnRect = btn.getBoundingClientRect();
+          var inset = Math.min(10, btnRect.width * 0.16);
+          var offsetX = btnRect.left - barRect.left - getBorderLeft(bar) + inset;
+          tassel.style.width = Math.max(12, btnRect.width - inset * 2) + 'px';
+          tassel.style.transform = 'translate3d(' + offsetX + 'px, 0, 0)';
+        }
+
+        function setChap(idx, shouldFocus) {
+          active = ((idx % chaps.length) + chaps.length) % chaps.length;
+          chaps.forEach(function (btn, i) {
+            var cur = i === active;
+            btn.setAttribute('aria-current', cur ? 'page' : 'false');
+            btn.setAttribute('tabindex', cur ? '0' : '-1');
+          });
+          var curr = chaps[active];
+          if (incipitEl && curr) incipitEl.textContent = curr.getAttribute('data-incipit') || '';
+          if (codeEl && curr) codeEl.textContent = curr.getAttribute('data-code') || '';
+          placeTassel();
+          if (shouldFocus && curr) curr.focus({ preventScroll: true });
+        }
+
+        chaps.forEach(function (btn, i) {
+          btn.setAttribute('tabindex', i === 0 ? '0' : '-1');
+          btn.addEventListener('click', function () {
+            setChap(i, false);
+          });
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              setChap(active + 1, true);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              setChap(active - 1, true);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              setChap(0, true);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              setChap(chaps.length - 1, true);
+            }
+          });
+        });
+
+        if (modeBtn) {
+          modeBtn.addEventListener('click', function () {
+            var next = root.getAttribute('data-compact') !== 'true';
+            root.setAttribute('data-compact', next ? 'true' : 'false');
+            modeBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+            modeBtn.textContent = next ? '显示卷号' : '缩略卷号';
+            window.requestAnimationFrame(placeTassel);
+          });
+        }
+
+        if (typeof ResizeObserver === 'function') {
+          var ro = new ResizeObserver(placeTassel);
+          ro.observe(bar);
+        }
+        window.addEventListener('resize', placeTassel);
+        placeTassel();
+        window.requestAnimationFrame(function () {
+          placeTassel();
+          void tassel.offsetWidth;
+          root.setAttribute('data-k24-ready', '1');
+        });
+      });
+    })();
+  </script>
+</div>

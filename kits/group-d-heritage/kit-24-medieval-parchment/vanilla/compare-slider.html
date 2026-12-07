@@ -1,0 +1,366 @@
+<div class="k24-codex-root k24-restore-root" data-k24-compare style="--k24-pos: 50;">
+  <style>
+    .k24-restore-root,
+    .k24-restore-root *,
+    .k24-restore-root *::before,
+    .k24-restore-root *::after {
+      box-sizing: border-box;
+    }
+
+    .k24-restore-root {
+      color-scheme: light;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 15px 14px 14px;
+      border-radius: 6px;
+      background-color: var(--k24-bg, #efe4c8);
+      background-image:
+        radial-gradient(ellipse at 14% 12%, rgba(255, 250, 236, 0.72), transparent 55%),
+        radial-gradient(ellipse at 88% 90%, rgba(180, 146, 88, 0.24), transparent 54%);
+      border: 1px solid var(--k24-border, #ccb98e);
+      box-shadow:
+        inset 0 0 0 3px var(--k24-surface, #f8f0dc),
+        inset 0 0 0 4px var(--k24-border, #ccb98e),
+        0 14px 28px -16px rgba(35, 26, 18, 0.36),
+        0 2px 6px rgba(35, 26, 18, 0.1);
+      color: var(--k24-text, #231a12);
+      font-family: var(--k24-font-sans, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif);
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .k24-restore-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .k24-restore-title {
+      font-family: var(--k24-font-serif, Palatino, Georgia, "Songti SC", serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--k24-text, #231a12);
+    }
+
+    .k24-restore-pct {
+      font-family: var(--k24-font-mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--k24-accent, #8f251b);
+      background-color: var(--k24-surface, #f8f0dc);
+      border: 1px solid var(--k24-border, #ccb98e);
+      padding: 2px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .k24-restore-gutter {
+      padding: 4px 19px;
+    }
+
+    .k24-restore-stage {
+      position: relative;
+      width: 100%;
+      height: 186px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: ew-resize;
+    }
+
+    .k24-restore-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1.5px solid var(--k24-border, #ccb98e);
+      box-shadow: inset 0 2px 6px rgba(35, 26, 18, 0.15);
+    }
+
+    .k24-restore-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .k24-restore-after {
+      background:
+        radial-gradient(circle at 72% 28%, rgba(196, 154, 56, 0.25), transparent 55%),
+        linear-gradient(150deg, #faf2df 0%, #ead8b2 100%);
+    }
+
+    .k24-restore-before {
+      background:
+        repeating-linear-gradient(0deg, rgba(87, 70, 54, 0.05) 0 1px, transparent 1px 16px),
+        linear-gradient(150deg, #dcd2bc 0%, #c6b89a 100%);
+      clip-path: inset(0 calc((100 - var(--k24-pos, 50)) * 1%) 0 0);
+    }
+
+    .k24-restore-tag {
+      position: absolute;
+      top: 9px;
+      font-family: var(--k24-font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .k24-restore-tag-l {
+      left: 9px;
+      background-color: rgba(35, 26, 18, 0.8);
+      color: #ffffff;
+    }
+
+    .k24-restore-tag-r {
+      right: 9px;
+      background-color: var(--k24-lapis, #243b6b);
+      color: #ffffff;
+    }
+
+    .k24-restore-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--k24-pos, 50) * 1%);
+      width: 2px;
+      transform: translateX(-50%);
+      background-color: var(--k24-accent, #8f251b);
+      pointer-events: none;
+    }
+
+    .k24-restore-wax {
+      position: absolute;
+      top: 50%;
+      left: calc(var(--k24-pos, 50) * 1%);
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--k24-gold-leaf, #c49a38);
+      background-color: var(--k24-accent, #8f251b);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(35, 26, 18, 0.38);
+      cursor: ew-resize;
+      z-index: 4;
+    }
+
+    .k24-restore-wax:focus-visible {
+      outline: 2px solid var(--k24-lapis, #243b6b);
+      outline-offset: 2px;
+    }
+
+    .k24-restore-foot {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--k24-muted, #574636);
+    }
+
+    .k24-restore-jump {
+      appearance: none;
+      border: 1px solid var(--k24-border, #ccb98e);
+      background-color: var(--k24-surface, #f8f0dc);
+      color: var(--k24-accent, #8f251b);
+      font-family: var(--k24-font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .k24-restore-jump:focus-visible {
+      outline: 2px solid var(--k24-lapis, #243b6b);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .k24-restore-root {
+        padding: 12px 10px;
+      }
+
+      .k24-restore-stage {
+        height: 162px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k24-restore-root,
+      .k24-restore-root *,
+      .k24-restore-root *::before,
+      .k24-restore-root *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <div class="k24-restore-head">
+    <span class="k24-restore-title">褪色残卷 / 泥金修复对比</span>
+    <span class="k24-restore-pct" data-k24-pct>修复显影 50%</span>
+  </div>
+
+  <div class="k24-restore-gutter">
+    <div class="k24-restore-stage" data-k24-stage>
+      <div class="k24-restore-frame">
+        <div class="k24-restore-layer k24-restore-after" aria-hidden="true">
+          <svg width="260" height="148" viewBox="0 0 260 148" fill="none">
+            <rect x="20" y="14" width="220" height="120" rx="3" fill="#f8f0dc" stroke="#c49a38" stroke-width="2" />
+            <rect x="27" y="21" width="206" height="106" fill="none" stroke="#8f251b" stroke-width="1" stroke-dasharray="4 3" />
+            <rect x="38" y="34" width="52" height="56" rx="2" fill="#243b6b" stroke="#c49a38" stroke-width="2.2" />
+            <path d="M48 79L64 44l16 35M54 67h20" stroke="#c49a38" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M104 42h112M104 56h104M104 70h110M104 84h94M38 106h178" stroke="#231a12" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M104 42h38" stroke="#8f251b" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+          <span class="k24-restore-tag k24-restore-tag-r">馆藏泥金修复</span>
+        </div>
+
+        <div class="k24-restore-layer k24-restore-before" aria-hidden="true">
+          <svg width="260" height="148" viewBox="0 0 260 148" fill="none">
+            <rect x="20" y="14" width="220" height="120" rx="3" fill="#d3c7ad" stroke="#8c7d63" stroke-width="1.5" />
+            <rect x="38" y="34" width="52" height="56" rx="2" fill="#a89c84" stroke="#7d6f58" stroke-width="1.4" stroke-dasharray="5 3" />
+            <path d="M48 79L64 44l16 35" stroke="#6f624e" stroke-opacity="0.6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M104 42h96M104 56h82M104 70h90M104 84h64M38 106h138" stroke="#5e5242" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+            <circle cx="192" cy="96" r="18" fill="#8b7653" fill-opacity="0.24" />
+          </svg>
+          <span class="k24-restore-tag k24-restore-tag-l">氧化褪色残卷</span>
+        </div>
+
+        <div class="k24-restore-line" aria-hidden="true"></div>
+      </div>
+
+      <div
+        class="k24-restore-wax"
+        role="slider"
+        tabindex="0"
+        aria-label="褪色残卷与泥金修复对比位置"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+        data-k24-handle
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="k24-restore-foot">
+    <span>拖动火漆印章或使用 ← / → 键微调</span>
+    <div>
+      <button type="button" class="k24-restore-jump" data-k24-jump="15">残卷</button>
+      <button type="button" class="k24-restore-jump" data-k24-jump="50">对开</button>
+      <button type="button" class="k24-restore-jump" data-k24-jump="85">泥金</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var roots = document.querySelectorAll('[data-k24-compare]:not([data-k24-init])');
+      roots.forEach(function (root) {
+        root.setAttribute('data-k24-init', '1');
+        var stage = root.querySelector('[data-k24-stage]');
+        var handle = root.querySelector('[data-k24-handle]');
+        var pctEl = root.querySelector('[data-k24-pct]');
+        var jumps = Array.prototype.slice.call(root.querySelectorAll('[data-k24-jump]'));
+        if (!stage || !handle) return;
+
+        var pos = 50;
+        var dragging = false;
+        var activePointerId = null;
+
+        function setPos(next) {
+          var clamped = Math.max(0, Math.min(100, Math.round(next)));
+          pos = clamped;
+          root.style.setProperty('--k24-pos', String(clamped));
+          handle.setAttribute('aria-valuenow', String(clamped));
+          if (pctEl) pctEl.textContent = '修复显影 ' + clamped + '%';
+        }
+
+        function updateFromClientX(clientX) {
+          var rect = stage.getBoundingClientRect();
+          if (!rect.width) return;
+          setPos(((clientX - rect.left) / rect.width) * 100);
+        }
+
+        function stopDrag() {
+          if (!dragging) return;
+          dragging = false;
+          if (activePointerId !== null) {
+            try {
+              stage.releasePointerCapture(activePointerId);
+            } catch (_) {}
+            activePointerId = null;
+          }
+          window.removeEventListener('pointerup', stopDrag);
+          window.removeEventListener('pointercancel', stopDrag);
+        }
+
+        stage.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          dragging = true;
+          activePointerId = e.pointerId;
+          try {
+            stage.setPointerCapture(e.pointerId);
+          } catch (_) {}
+          window.addEventListener('pointerup', stopDrag);
+          window.addEventListener('pointercancel', stopDrag);
+          updateFromClientX(e.clientX);
+          handle.focus({ preventScroll: true });
+        });
+
+        stage.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          updateFromClientX(e.clientX);
+        });
+
+        stage.addEventListener('pointerup', stopDrag);
+        stage.addEventListener('pointercancel', stopDrag);
+
+        handle.addEventListener('keydown', function (e) {
+          var step = e.shiftKey ? 10 : 5;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setPos(pos - step);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setPos(pos + step);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            setPos(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            setPos(100);
+          }
+        });
+
+        jumps.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var v = parseFloat(btn.getAttribute('data-k24-jump') || '50');
+            if (Number.isFinite(v)) setPos(v);
+          });
+        });
+
+        setPos(50);
+      });
+    })();
+  </script>
+</div>
