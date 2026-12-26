@@ -28,7 +28,7 @@
 
 ## 套件总览表
 
-> Wave 4 累计已交付 **29 套 · 共 290 个双版本组件**。
+> Wave 5 累计已交付 **30 套 · 共 300 个双版本组件**。
 
 | 编号 | 套装名称 | 所属派系 | 明暗调 | 适用场景 | 组件数 |
 | --- | --- | --- | --- | --- | --- |
@@ -61,3 +61,4 @@
 | `kit-27-pixel-arcade` | 像素街机套装（Pixel Arcade Kit） | `group-c-playful` | 暗色（`dark`） | 宣传 / 电商 | 10 |
 | `kit-28-cobalt-porcelain` | 青花瓷套装（Cobalt Porcelain Kit） | `group-d-heritage` | 明亮（`light`） | 宣传 / 电商 | 10 |
 | `kit-29-abyss-atlas` | 深海等高线套装（Abyss Atlas Kit） | `group-a-tech` | 暗色（`dark`） | 宣传 / 电商 | 10 |
+| `kit-30-event-horizon` | 事件视界套装（Event Horizon Kit） | `group-a-tech` | 暗色（`dark`） | 宣传 / 电商 | 10 |

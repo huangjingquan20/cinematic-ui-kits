@@ -1,0 +1,97 @@
+{
+  "id": "kit-30-event-horizon",
+  "name": "事件视界套装",
+  "nameEn": "Event Horizon Kit",
+  "group": "group-a-tech",
+  "mode": "dark",
+  "scenes": [
+    "showcase",
+    "ecommerce"
+  ],
+  "styleTags": [
+    "black-hole",
+    "orbital",
+    "amber",
+    "canvas"
+  ],
+  "description": "移动指针偏转光盘，按住蓄力，松开释放引力波。支持触屏与空格键。",
+  "cssPrefix": "ck30",
+  "palette": {
+    "bg": "#090809",
+    "surface": "#151110",
+    "accent": "#ffb578",
+    "text": "#fff1e0"
+  },
+  "components": [
+    {
+      "slug": "feature-card",
+      "name": "事件视界 · 引力蓄能",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "navbar-dock",
+      "name": "事件视界 · 滑动导航",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "事件视界 · 收藏操作",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "事件视界 · 版本选购",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "事件视界 · 分类切换",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "事件视界 · 动态计数",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "事件视界 · 循环展带",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "事件视界 · 色彩对比",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "事件视界 · 常见问题",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "事件视界 · 清单通知",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}
