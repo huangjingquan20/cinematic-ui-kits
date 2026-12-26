@@ -1,0 +1,95 @@
+{
+  "id": "kit-28-cobalt-porcelain",
+  "name": "青花瓷套装",
+  "nameEn": "Cobalt Porcelain Kit",
+  "group": "group-d-heritage",
+  "mode": "light",
+  "scenes": [
+    "showcase",
+    "ecommerce"
+  ],
+  "styleTags": [
+    "cobalt",
+    "porcelain"
+  ],
+  "description": "青花器物志 · 釉下的缠枝纹，留白与折肩，炉盖上的镂空纹",
+  "cssPrefix": "ck28",
+  "palette": {
+    "bg": "#e2edf6",
+    "surface": "#fbfcff",
+    "accent": "#174996",
+    "text": "#122f5a"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "青花瓷 · 滑动导航",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "青花瓷 · 收藏操作",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "青花瓷 · 聚光特写",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "青花瓷 · 版本选购",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "青花瓷 · 分类切换",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "青花瓷 · 动态计数",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "青花瓷 · 循环展带",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "青花瓷 · 色彩对比",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "青花瓷 · 常见问题",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "青花瓷 · 清单通知",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

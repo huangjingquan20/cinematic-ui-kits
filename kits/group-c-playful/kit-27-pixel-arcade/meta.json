@@ -1,0 +1,95 @@
+{
+  "id": "kit-27-pixel-arcade",
+  "name": "像素街机套装",
+  "nameEn": "Pixel Arcade Kit",
+  "group": "group-c-playful",
+  "mode": "dark",
+  "scenes": [
+    "showcase",
+    "ecommerce"
+  ],
+  "styleTags": [
+    "pixel",
+    "arcade"
+  ],
+  "description": "街机游戏厅 · 刷新单圈纪录，探索隐藏地图，破解机关阵列",
+  "cssPrefix": "ck27",
+  "palette": {
+    "bg": "#241236",
+    "surface": "#401d60",
+    "accent": "#ffe057",
+    "text": "#fff6fa"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "像素街机 · 滑动导航",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "像素街机 · 收藏操作",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "像素街机 · 聚光特写",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "像素街机 · 版本选购",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "像素街机 · 分类切换",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "像素街机 · 动态计数",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "像素街机 · 循环展带",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "像素街机 · 色彩对比",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "像素街机 · 常见问题",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "像素街机 · 清单通知",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

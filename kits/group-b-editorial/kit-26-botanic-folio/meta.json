@@ -1,0 +1,95 @@
+{
+  "id": "kit-26-botanic-folio",
+  "name": "植物图鉴套装",
+  "nameEn": "Botanic Folio Kit",
+  "group": "group-b-editorial",
+  "mode": "light",
+  "scenes": [
+    "showcase",
+    "ecommerce"
+  ],
+  "styleTags": [
+    "botanic",
+    "folio"
+  ],
+  "description": "植物标本集 · 林下的蕨与苔，水岸的挺水植物，雪线边缘的花序",
+  "cssPrefix": "ck26",
+  "palette": {
+    "bg": "#ebeadd",
+    "surface": "#fffdf1",
+    "accent": "#315641",
+    "text": "#213b2d"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "植物图鉴 · 滑动导航",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "植物图鉴 · 收藏操作",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "植物图鉴 · 聚光特写",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "植物图鉴 · 版本选购",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "植物图鉴 · 分类切换",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "植物图鉴 · 动态计数",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "植物图鉴 · 循环展带",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "植物图鉴 · 色彩对比",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "植物图鉴 · 常见问题",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "植物图鉴 · 清单通知",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}

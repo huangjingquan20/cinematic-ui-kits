@@ -28,7 +28,7 @@
 
 ## 套件总览表
 
-> 随开发推进由总管在此自动维护已上线套装清单（当前进度：**Wave 3 累计已交付 24 套 · 共 240 个双版本组件**，已达成 24 套 / 240+ 组件目标）：
+> Wave 4 累计已交付 **29 套 · 共 290 个双版本组件**。
 
 | 编号 | 套装名称 | 所属派系 | 明暗调 | 适用场景 | 组件数 |
 | --- | --- | --- | --- | --- | --- |
@@ -56,3 +56,8 @@
 | `kit-22-walnut-brass` | 胡桃木黄铜声学套装（Walnut & Brass Hi-Fi Kit） | `group-d-heritage`（东方复古工业派） | 暗夜（`dark`） | 电商 / 宣传（`ecommerce`、`showcase`） | 10 |
 | `kit-23-wabi-terracotta` | 侘寂赤陶自然肌理套装（Wabi-Sabi Terracotta Kit） | `group-d-heritage`（东方复古工业派） | 明亮（`light`） | 电商 / 宣传（`ecommerce`、`showcase`） | 10 |
 | `kit-24-medieval-parchment` | 中世纪典藏羊皮卷套装（Illuminated Parchment Kit） | `group-d-heritage`（东方复古工业派） | 明亮（`light`） | 宣传（`showcase`） | 10 |
+| `kit-25-aurora-audio` | 极光频谱套装（Aurora Audio Kit） | `group-a-tech` | 暗色（`dark`） | 宣传 / 电商 | 10 |
+| `kit-26-botanic-folio` | 植物图鉴套装（Botanic Folio Kit） | `group-b-editorial` | 明亮（`light`） | 宣传 / 电商 | 10 |
+| `kit-27-pixel-arcade` | 像素街机套装（Pixel Arcade Kit） | `group-c-playful` | 暗色（`dark`） | 宣传 / 电商 | 10 |
+| `kit-28-cobalt-porcelain` | 青花瓷套装（Cobalt Porcelain Kit） | `group-d-heritage` | 明亮（`light`） | 宣传 / 电商 | 10 |
+| `kit-29-abyss-atlas` | 深海等高线套装（Abyss Atlas Kit） | `group-a-tech` | 暗色（`dark`） | 宣传 / 电商 | 10 |

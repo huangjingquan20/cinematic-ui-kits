@@ -1,0 +1,95 @@
+{
+  "id": "kit-25-aurora-audio",
+  "name": "极光频谱套装",
+  "nameEn": "Aurora Audio Kit",
+  "group": "group-a-tech",
+  "mode": "dark",
+  "scenes": [
+    "showcase",
+    "ecommerce"
+  ],
+  "styleTags": [
+    "aurora",
+    "audio"
+  ],
+  "description": "音频工作站 · 雕刻每一层声音，捕捉现场的细节，为最终输出校准响度",
+  "cssPrefix": "ck25",
+  "palette": {
+    "bg": "#0e0c21",
+    "surface": "#211c3d",
+    "accent": "#b5ffcb",
+    "text": "#f6f3ff"
+  },
+  "components": [
+    {
+      "slug": "navbar-dock",
+      "name": "极光频谱 · 滑动导航",
+      "category": "navbar",
+      "vanillaFile": "vanilla/navbar-dock.html",
+      "reactFile": "react/NavbarDock.tsx"
+    },
+    {
+      "slug": "action-buttons",
+      "name": "极光频谱 · 收藏操作",
+      "category": "buttons",
+      "vanillaFile": "vanilla/action-buttons.html",
+      "reactFile": "react/ActionButtons.tsx"
+    },
+    {
+      "slug": "feature-card",
+      "name": "极光频谱 · 聚光特写",
+      "category": "card",
+      "vanillaFile": "vanilla/feature-card.html",
+      "reactFile": "react/FeatureCard.tsx"
+    },
+    {
+      "slug": "pricing-sku-card",
+      "name": "极光频谱 · 版本选购",
+      "category": "pricing",
+      "vanillaFile": "vanilla/pricing-sku-card.html",
+      "reactFile": "react/PricingSkuCard.tsx"
+    },
+    {
+      "slug": "interactive-tabs",
+      "name": "极光频谱 · 分类切换",
+      "category": "tabs",
+      "vanillaFile": "vanilla/interactive-tabs.html",
+      "reactFile": "react/InteractiveTabs.tsx"
+    },
+    {
+      "slug": "metric-counter",
+      "name": "极光频谱 · 动态计数",
+      "category": "metrics",
+      "vanillaFile": "vanilla/metric-counter.html",
+      "reactFile": "react/MetricCounter.tsx"
+    },
+    {
+      "slug": "marquee-wall",
+      "name": "极光频谱 · 循环展带",
+      "category": "marquee",
+      "vanillaFile": "vanilla/marquee-wall.html",
+      "reactFile": "react/MarqueeWall.tsx"
+    },
+    {
+      "slug": "compare-slider",
+      "name": "极光频谱 · 色彩对比",
+      "category": "compare",
+      "vanillaFile": "vanilla/compare-slider.html",
+      "reactFile": "react/CompareSlider.tsx"
+    },
+    {
+      "slug": "accordion-faq",
+      "name": "极光频谱 · 常见问题",
+      "category": "accordion",
+      "vanillaFile": "vanilla/accordion-faq.html",
+      "reactFile": "react/AccordionFaq.tsx"
+    },
+    {
+      "slug": "drawer-toast-badge",
+      "name": "极光频谱 · 清单通知",
+      "category": "feedback",
+      "vanillaFile": "vanilla/drawer-toast-badge.html",
+      "reactFile": "react/DrawerToastBadge.tsx"
+    }
+  ]
+}
